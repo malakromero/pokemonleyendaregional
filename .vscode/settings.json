@@ -1,0 +1,9 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "../../tools/gbagfx/gbagfx": true,
+        "make": true,
+        "gh": true,
+        "wsl": true,
+        "mv": true
+    }
+}
