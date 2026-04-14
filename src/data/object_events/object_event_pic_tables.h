@@ -3029,3 +3029,171 @@ static const struct SpriteFrameImage sPicTable_MomFrlg[] = {
 };
 
 #endif // IS_FRLG
+
+
+const struct SpriteFrameImage sPicTable_MalakNormal[] = {
+    overworld_ascending_frames(gObjectEventPic_MalakNormalRunning, 2, 4),
+};
+const struct SpriteFrameImage sPicTable_MalakMachBike[] = {
+    overworld_ascending_frames(gObjectEventPic_MalakMachBike, 4, 4),
+};
+const struct SpriteFrameImage sPicTable_MalakAcroBike[] = {
+    overworld_ascending_frames(gObjectEventPic_MalakAcroBike, 4, 4),
+};
+const struct SpriteFrameImage sPicTable_MalakSurfing[] = {
+    overworld_frame(gObjectEventPic_MalakSurfing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_MalakSurfing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_MalakSurfing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_MalakSurfing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_MalakSurfing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_MalakSurfing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_MalakSurfing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_MalakSurfing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_MalakSurfing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_MalakSurfing, 4, 4, 1),
+    overworld_frame(gObjectEventPic_MalakSurfing, 4, 4, 3),
+    overworld_frame(gObjectEventPic_MalakSurfing, 4, 4, 5),
+};
+const struct SpriteFrameImage sPicTable_MalakUnderwater[] = {
+    overworld_frame(gObjectEventPic_MalakUnderwater, 4, 4, 0),
+    overworld_frame(gObjectEventPic_MalakUnderwater, 4, 4, 1),
+    overworld_frame(gObjectEventPic_MalakUnderwater, 4, 4, 2),
+    overworld_frame(gObjectEventPic_MalakUnderwater, 4, 4, 0),
+    overworld_frame(gObjectEventPic_MalakUnderwater, 4, 4, 0),
+    overworld_frame(gObjectEventPic_MalakUnderwater, 4, 4, 1),
+    overworld_frame(gObjectEventPic_MalakUnderwater, 4, 4, 1),
+    overworld_frame(gObjectEventPic_MalakUnderwater, 4, 4, 2),
+    overworld_frame(gObjectEventPic_MalakUnderwater, 4, 4, 2),
+};
+const struct SpriteFrameImage sPicTable_MalakFieldMove[] = {
+    overworld_ascending_frames(gObjectEventPic_MalakFieldMove, 4, 4),
+};
+const struct SpriteFrameImage sPicTable_MalakFishing[] = {
+    overworld_ascending_frames(gObjectEventPic_MalakFishing, 4, 4),
+};
+const struct SpriteFrameImage sPicTable_MalakWatering[] = {
+    overworld_frame(gObjectEventPic_MalakWatering, 4, 4, 0),
+    overworld_frame(gObjectEventPic_MalakWatering, 4, 4, 2),
+    overworld_frame(gObjectEventPic_MalakWatering, 4, 4, 4),
+    overworld_frame(gObjectEventPic_MalakWatering, 4, 4, 1),
+    overworld_frame(gObjectEventPic_MalakWatering, 4, 4, 1),
+    overworld_frame(gObjectEventPic_MalakWatering, 4, 4, 3),
+    overworld_frame(gObjectEventPic_MalakWatering, 4, 4, 3),
+    overworld_frame(gObjectEventPic_MalakWatering, 4, 4, 5),
+    overworld_frame(gObjectEventPic_MalakWatering, 4, 4, 5),
+};
+const struct SpriteFrameImage sPicTable_MalakDecorating[] = {
+    obj_frame_tiles(gObjectEventPic_MalakDecorating),
+};
+
+
+const struct SpriteFrameImage sPicTable_BluePNormal[] = {
+    overworld_ascending_frames(gObjectEventPic_BluePNormalRunning, 2, 4),
+};
+const struct SpriteFrameImage sPicTable_BluePMachBike[] = {
+    overworld_ascending_frames(gObjectEventPic_BluePMachBike, 4, 4),
+};
+const struct SpriteFrameImage sPicTable_BluePAcroBike[] = {
+    overworld_ascending_frames(gObjectEventPic_BluePAcroBike, 4, 4),
+};
+const struct SpriteFrameImage sPicTable_BluePSurfing[] = {
+    overworld_frame(gObjectEventPic_BluePSurfing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_BluePSurfing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_BluePSurfing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_BluePSurfing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_BluePSurfing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_BluePSurfing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_BluePSurfing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_BluePSurfing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_BluePSurfing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_BluePSurfing, 4, 4, 1),
+    overworld_frame(gObjectEventPic_BluePSurfing, 4, 4, 3),
+    overworld_frame(gObjectEventPic_BluePSurfing, 4, 4, 5),
+};
+const struct SpriteFrameImage sPicTable_BluePUnderwater[] = {
+    overworld_frame(gObjectEventPic_BluePUnderwater, 4, 4, 0),
+    overworld_frame(gObjectEventPic_BluePUnderwater, 4, 4, 1),
+    overworld_frame(gObjectEventPic_BluePUnderwater, 4, 4, 2),
+    overworld_frame(gObjectEventPic_BluePUnderwater, 4, 4, 0),
+    overworld_frame(gObjectEventPic_BluePUnderwater, 4, 4, 0),
+    overworld_frame(gObjectEventPic_BluePUnderwater, 4, 4, 1),
+    overworld_frame(gObjectEventPic_BluePUnderwater, 4, 4, 1),
+    overworld_frame(gObjectEventPic_BluePUnderwater, 4, 4, 2),
+    overworld_frame(gObjectEventPic_BluePUnderwater, 4, 4, 2),
+};
+const struct SpriteFrameImage sPicTable_BluePFieldMove[] = {
+    overworld_ascending_frames(gObjectEventPic_BluePFieldMove, 4, 4),
+};
+const struct SpriteFrameImage sPicTable_BluePFishing[] = {
+    overworld_ascending_frames(gObjectEventPic_BluePFishing, 4, 4),
+};
+const struct SpriteFrameImage sPicTable_BluePWatering[] = {
+    overworld_frame(gObjectEventPic_BluePWatering, 4, 4, 0),
+    overworld_frame(gObjectEventPic_BluePWatering, 4, 4, 2),
+    overworld_frame(gObjectEventPic_BluePWatering, 4, 4, 4),
+    overworld_frame(gObjectEventPic_BluePWatering, 4, 4, 1),
+    overworld_frame(gObjectEventPic_BluePWatering, 4, 4, 1),
+    overworld_frame(gObjectEventPic_BluePWatering, 4, 4, 3),
+    overworld_frame(gObjectEventPic_BluePWatering, 4, 4, 3),
+    overworld_frame(gObjectEventPic_BluePWatering, 4, 4, 5),
+    overworld_frame(gObjectEventPic_BluePWatering, 4, 4, 5),
+};
+const struct SpriteFrameImage sPicTable_BluePDecorating[] = {
+    obj_frame_tiles(gObjectEventPic_BluePDecorating),
+};
+
+
+const struct SpriteFrameImage sPicTable_ChrisNormal[] = {
+    overworld_ascending_frames(gObjectEventPic_ChrisNormalRunning, 2, 4),
+};
+const struct SpriteFrameImage sPicTable_ChrisMachBike[] = {
+    overworld_ascending_frames(gObjectEventPic_ChrisMachBike, 4, 4),
+};
+const struct SpriteFrameImage sPicTable_ChrisAcroBike[] = {
+    overworld_ascending_frames(gObjectEventPic_ChrisAcroBike, 4, 4),
+};
+const struct SpriteFrameImage sPicTable_ChrisSurfing[] = {
+    overworld_frame(gObjectEventPic_ChrisSurfing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_ChrisSurfing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_ChrisSurfing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_ChrisSurfing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_ChrisSurfing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_ChrisSurfing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_ChrisSurfing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_ChrisSurfing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_ChrisSurfing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_ChrisSurfing, 4, 4, 1),
+    overworld_frame(gObjectEventPic_ChrisSurfing, 4, 4, 3),
+    overworld_frame(gObjectEventPic_ChrisSurfing, 4, 4, 5),
+};
+const struct SpriteFrameImage sPicTable_ChrisUnderwater[] = {
+    overworld_frame(gObjectEventPic_ChrisUnderwater, 4, 4, 0),
+    overworld_frame(gObjectEventPic_ChrisUnderwater, 4, 4, 1),
+    overworld_frame(gObjectEventPic_ChrisUnderwater, 4, 4, 2),
+    overworld_frame(gObjectEventPic_ChrisUnderwater, 4, 4, 0),
+    overworld_frame(gObjectEventPic_ChrisUnderwater, 4, 4, 0),
+    overworld_frame(gObjectEventPic_ChrisUnderwater, 4, 4, 1),
+    overworld_frame(gObjectEventPic_ChrisUnderwater, 4, 4, 1),
+    overworld_frame(gObjectEventPic_ChrisUnderwater, 4, 4, 2),
+    overworld_frame(gObjectEventPic_ChrisUnderwater, 4, 4, 2),
+};
+const struct SpriteFrameImage sPicTable_ChrisFieldMove[] = {
+    overworld_ascending_frames(gObjectEventPic_ChrisFieldMove, 4, 4),
+};
+const struct SpriteFrameImage sPicTable_ChrisFishing[] = {
+    overworld_ascending_frames(gObjectEventPic_ChrisFishing, 4, 4),
+};
+const struct SpriteFrameImage sPicTable_ChrisWatering[] = {
+    overworld_frame(gObjectEventPic_ChrisWatering, 4, 4, 0),
+    overworld_frame(gObjectEventPic_ChrisWatering, 4, 4, 2),
+    overworld_frame(gObjectEventPic_ChrisWatering, 4, 4, 4),
+    overworld_frame(gObjectEventPic_ChrisWatering, 4, 4, 1),
+    overworld_frame(gObjectEventPic_ChrisWatering, 4, 4, 1),
+    overworld_frame(gObjectEventPic_ChrisWatering, 4, 4, 3),
+    overworld_frame(gObjectEventPic_ChrisWatering, 4, 4, 3),
+    overworld_frame(gObjectEventPic_ChrisWatering, 4, 4, 5),
+    overworld_frame(gObjectEventPic_ChrisWatering, 4, 4, 5),
+};
+const struct SpriteFrameImage sPicTable_ChrisDecorating[] = {
+    obj_frame_tiles(gObjectEventPic_ChrisDecorating),
+};

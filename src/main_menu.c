@@ -451,8 +451,8 @@ static const struct WindowTemplate sNewGameBirchSpeechTextWindows[] =
 static const u16 sMainMenuBgPal[] = INCBIN_U16("graphics/interface/main_menu_bg.gbapal");
 static const u16 sMainMenuTextPal[] = INCBIN_U16("graphics/interface/main_menu_text.gbapal");
 
-static const u8 sTextColor_Headers[] = {TEXT_DYNAMIC_COLOR_1, TEXT_DYNAMIC_COLOR_2, TEXT_DYNAMIC_COLOR_3};
-static const u8 sTextColor_MenuInfo[] = {TEXT_DYNAMIC_COLOR_1, TEXT_COLOR_WHITE, TEXT_DYNAMIC_COLOR_3};
+static const u8 sTextColor_Headers[] = {TEXT_DYNAMIC_COLOR_1, TEXT_COLOR_TRANSPARENT, TEXT_DYNAMIC_COLOR_3};
+static const u8 sTextColor_MenuInfo[] = {TEXT_DYNAMIC_COLOR_1, TEXT_COLOR_TRANSPARENT, TEXT_DYNAMIC_COLOR_3};
 
 static const struct BgTemplate sMainMenuBgTemplates[] = {
     {
@@ -2295,25 +2295,19 @@ static void DrawMainMenuOptionWindow(u8 windowId, const u8 *title, bool8 feature
     u8 titleY = 1;
     u8 titleX;
 
-    FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
+    FillWindowPixelBuffer(windowId, PIXEL_FILL(0));
     if (featured)
     {
-        FillWindowPixelRect(windowId, PIXEL_FILL(0xB), 4, 4, width - 8, height - 8);
-        FillWindowPixelRect(windowId, PIXEL_FILL(0xA), 4, 4, 10, height - 8);
         if (selected)
         {
-            FillWindowPixelRect(windowId, PIXEL_FILL(0xC), 18, 4, width - 26, 3);
-            FillWindowPixelRect(windowId, PIXEL_FILL(0xC), 18, height - 7, width - 26, 3);
+            FillWindowPixelRect(windowId, PIXEL_FILL(1), 0, 0, width, height); // Highlight box
         }
     }
     else
     {
-        FillWindowPixelRect(windowId, PIXEL_FILL(0xB), 4, 4, width - 8, height - 8);
-        FillWindowPixelRect(windowId, PIXEL_FILL(0xA), 4, 4, 10, height - 8);
         if (selected)
         {
-            FillWindowPixelRect(windowId, PIXEL_FILL(0xC), 18, 4, width - 26, 3);
-            FillWindowPixelRect(windowId, PIXEL_FILL(0xC), 18, height - 7, width - 26, 3);
+            FillWindowPixelRect(windowId, PIXEL_FILL(1), 0, 0, width, height); // Highlight box
         }
     }
 
@@ -2327,13 +2321,10 @@ static void DrawMainMenuContinueWindow(bool8 selected)
     u8 titleX;
     u8 subtitleX;
 
-    FillWindowPixelBuffer(2, PIXEL_FILL(1));
-    FillWindowPixelRect(2, PIXEL_FILL(0xA), 4, 4, width - 8, 40);
-    FillWindowPixelRect(2, PIXEL_FILL(0xC), 4, 4, 10, 40);
+    FillWindowPixelBuffer(2, PIXEL_FILL(0));
     if (selected)
     {
-        FillWindowPixelRect(2, PIXEL_FILL(0xB), 18, 4, width - 26, 3);
-        FillWindowPixelRect(2, PIXEL_FILL(0xB), 18, 41, width - 26, 3);
+        FillWindowPixelRect(2, PIXEL_FILL(1), 0, 0, width, 40);
     }
 
     titleX = GetStringCenterAlignXOffset(FONT_NORMAL, gText_MainMenuContinue, width - 8) + 4;
@@ -2479,7 +2470,7 @@ static void NewGameBirchSpeech_ClearGenderWindowTilemap(u8 bg, u8 x, u8 y, u8 wi
 static void NewGameBirchSpeech_ClearGenderWindow(u8 windowId, bool8 copyToVram)
 {
     CallWindowFunction(windowId, NewGameBirchSpeech_ClearGenderWindowTilemap);
-    FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
+    FillWindowPixelBuffer(windowId, PIXEL_FILL(0));
     ClearWindowTilemap(windowId);
     if (copyToVram == TRUE)
         CopyWindowToVram(windowId, COPYWIN_FULL);

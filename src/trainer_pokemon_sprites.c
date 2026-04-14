@@ -356,6 +356,9 @@ u16 PlayerGenderToFrontTrainerPicId_Debug(enum Gender gender, bool8 getClass)
         FACILITY_CLASS_MAY,
         FACILITY_CLASS_RED,
         FACILITY_CLASS_LEAF,
+        FACILITY_CLASS_MALAK,
+        FACILITY_CLASS_BLUE_P,
+        FACILITY_CLASS_CHRIS,
     };
     if (getClass == TRUE)
     {

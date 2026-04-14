@@ -15,7 +15,7 @@
 #define TRAINER_LINK_OPPONENT               2048
 #define TRAINER_UNION_ROOM                  3072
 
-enum __attribute__((packed)) TrainerPicID
+enum TrainerPicID
 {
     TRAINER_PIC_FRONT_HIKER,
     TRAINER_PIC_FRONT_AQUA_GRUNT_M,
@@ -108,6 +108,9 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_FRONT_PYRAMID_KING_BRANDON,
     TRAINER_PIC_FRONT_RED,
     TRAINER_PIC_FRONT_LEAF,
+    TRAINER_PIC_FRONT_MALAK,
+    TRAINER_PIC_FRONT_BLUE_P,
+    TRAINER_PIC_FRONT_CHRIS,
     TRAINER_PIC_FRONT_RS_BRENDAN,
     TRAINER_PIC_FRONT_RS_MAY,
     TRAINER_PIC_FRONT_POKEMON_RANGER_M_FRLG,
@@ -177,6 +180,9 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_BACK_MAY,
     TRAINER_PIC_BACK_RED,
     TRAINER_PIC_BACK_LEAF,
+    TRAINER_PIC_BACK_MALAK,
+    TRAINER_PIC_BACK_BLUE_P,
+    TRAINER_PIC_BACK_CHRIS,
     TRAINER_PIC_BACK_RUBY_SAPPHIRE_BRENDAN,
     TRAINER_PIC_BACK_RUBY_SAPPHIRE_MAY,
     TRAINER_PIC_BACK_WALLY,
@@ -310,7 +316,10 @@ enum __attribute__((packed)) TrainerPicID
 #define FACILITY_CLASS_BEAUTY_FRLG           0x75
 #define FACILITY_CLASS_LASS_FRLG             0x76
 
-#define FACILITY_CLASSES_COUNT               0x77
+#define FACILITY_CLASS_MALAK                 0x77
+#define FACILITY_CLASS_BLUE_P                0x78
+#define FACILITY_CLASS_CHRIS                 0x79
+#define FACILITY_CLASSES_COUNT               0x7a
 
 
 

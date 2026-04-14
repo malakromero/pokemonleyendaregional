@@ -481,6 +481,19 @@ const u16 gTrainerBackPicPalette_Red[] = INCBIN_U16("graphics/trainers/back_pics
 const u16 gTrainerBackPicPalette_Leaf[] = INCBIN_U16("graphics/trainers/back_pics/leaf.gbapal");
 const u16 gTrainerBackPicPalette_Pokedude[] = INCBIN_U16("graphics/trainers/back_pics/pokedude.gbapal");
 const u16 gTrainerBackPicPalette_OldMan[] = INCBIN_U16("graphics/trainers/back_pics/old_man.gbapal");
+const u32 gTrainerFrontPic_Malak[] = INCBIN_U32("graphics/trainers/front_pics/Malak.4bpp.smol");
+const u16 gTrainerPalette_Malak[] = INCBIN_U16("graphics/trainers/front_pics/Malak.gbapal");
+
+const u32 gTrainerFrontPic_BlueP[] = INCBIN_U32("graphics/trainers/front_pics/brendan.4bpp.smol");
+const u16 gTrainerPalette_BlueP[] = INCBIN_U16("graphics/trainers/palettes/brendan.gbapal");
+
+const u32 gTrainerFrontPic_Chris[] = INCBIN_U32("graphics/trainers/front_pics/brendan.4bpp.smol");
+const u16 gTrainerPalette_Chris[] = INCBIN_U16("graphics/trainers/palettes/brendan.gbapal");
+
+const u8 gTrainerBackPic_Malak[] = INCBIN_U8("graphics/trainers/back_pics/malak.4bpp");
+const u8 gTrainerBackPic_BlueP[] = INCBIN_U8("graphics/trainers/back_pics/blue_p.4bpp");
+const u8 gTrainerBackPic_Chris[] = INCBIN_U8("graphics/trainers/back_pics/chris.4bpp");
+
 
 // The first two parameters invoke a front pic and palette by
 // calling a "TRAINER_PIC" constant (e.g. TRAINER_PIC_FRONT_HIKER), and
@@ -653,6 +666,10 @@ const struct TrainerSprite gTrainerSprites[] =
     TRAINER_SPRITE(TRAINER_PIC_FRONT_RUIN_MANIAC_FRLG, gTrainerFrontPic_RuinManiacFrlg, gTrainerPalette_RuinManiacFrlg),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_LADY_FRLG, gTrainerFrontPic_LadyFrlg, gTrainerPalette_LadyFrlg),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_PAINTER_FRLG, gTrainerFrontPic_PainterFrlg, gTrainerPalette_PainterFrlg),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_MALAK, gTrainerFrontPic_Malak, gTrainerPalette_Malak),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_BLUE_P, gTrainerFrontPic_BlueP, gTrainerPalette_BlueP),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_CHRIS, gTrainerFrontPic_Chris, gTrainerPalette_Chris),
+
 };
 
 static const union AnimCmd sAnimCmd_Hoenn[] =
@@ -744,5 +761,9 @@ const struct TrainerBacksprite gTrainerBacksprites[] =
     TRAINER_BACK_SPRITE(TRAINER_PIC_BACK_STEVEN, 4, gTrainerBackPic_Steven, gTrainerPalette_Steven, sBackAnims_Hoenn),
     TRAINER_BACK_SPRITE(TRAINER_PIC_BACK_POKEDUDE, 4, gTrainerBackPic_Pokedude, gTrainerBackPicPalette_Pokedude, sBackAnims_OldManPokedude),
     TRAINER_BACK_SPRITE(TRAINER_PIC_BACK_OLD_MAN, 4, gTrainerBackPic_OldMan, gTrainerBackPicPalette_OldMan, sBackAnims_OldManPokedude),
+    TRAINER_BACK_SPRITE(TRAINER_PIC_BACK_MALAK, 4, gTrainerBackPic_Malak, gTrainerPalette_Malak, sBackAnims_Hoenn),
+    TRAINER_BACK_SPRITE(TRAINER_PIC_BACK_BLUE_P, 4, gTrainerBackPic_BlueP, gTrainerPalette_BlueP, sBackAnims_Hoenn),
+    TRAINER_BACK_SPRITE(TRAINER_PIC_BACK_CHRIS, 4, gTrainerBackPic_Chris, gTrainerPalette_Chris, sBackAnims_Hoenn),
+
 
 };

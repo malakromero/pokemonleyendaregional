@@ -4,10 +4,12 @@
 #include "global.h"
 
 // Presets de color de piel (índices de paleta)
-#define SKIN_COLOR_LIGHT    0
-#define SKIN_COLOR_MEDIUM   1
-#define SKIN_COLOR_DARK     2
-#define SKIN_COLOR_COUNT    3
+#define SKIN_COLOR_VERY_LIGHT 0
+#define SKIN_COLOR_LIGHT    1
+#define SKIN_COLOR_MEDIUM   2
+#define SKIN_COLOR_DARK     3
+#define SKIN_COLOR_VERY_DARK 4
+#define SKIN_COLOR_COUNT    5
 
 // Presets de color de ropa (índices de paleta)
 #define OUTFIT_COLOR_DEFAULT  0
@@ -22,7 +24,10 @@
 #define CHAR_SPRITE_MAY      1
 #define CHAR_SPRITE_RED      2
 #define CHAR_SPRITE_LEAF     3
-#define CHAR_SPRITE_COUNT    4
+#define CHAR_SPRITE_MALAK    4
+#define CHAR_SPRITE_BLUE     5
+#define CHAR_SPRITE_CHRIS    6
+#define CHAR_SPRITE_COUNT    7
 
 // Estructura con la personalización elegida por el jugador
 struct CharCustomization

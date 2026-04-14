@@ -423,7 +423,36 @@
 // NOTE: The maximum amount of object events has been expanded from 255 to 65535.
 // Since dynamic graphics ids still require at least 16 free values, the actual limit
 // is 65519, but even considering follower Pokémon, this should be more than enough :)
-#define NUM_OBJ_EVENT_GFX                        388
+#define OBJ_EVENT_GFX_MALAK_NORMAL                 388
+#define OBJ_EVENT_GFX_MALAK_MACH_BIKE              389
+#define OBJ_EVENT_GFX_MALAK_ACRO_BIKE              390
+#define OBJ_EVENT_GFX_MALAK_SURFING                391
+#define OBJ_EVENT_GFX_MALAK_FIELD_MOVE             392
+#define OBJ_EVENT_GFX_MALAK_FISHING                393
+#define OBJ_EVENT_GFX_MALAK_WATERING               394
+#define OBJ_EVENT_GFX_MALAK_DECORATING             395
+#define OBJ_EVENT_GFX_MALAK_UNDERWATER             396
+
+#define OBJ_EVENT_GFX_BLUE_P_NORMAL                397
+#define OBJ_EVENT_GFX_BLUE_P_MACH_BIKE             398
+#define OBJ_EVENT_GFX_BLUE_P_ACRO_BIKE             399
+#define OBJ_EVENT_GFX_BLUE_P_SURFING               400
+#define OBJ_EVENT_GFX_BLUE_P_FIELD_MOVE            401
+#define OBJ_EVENT_GFX_BLUE_P_FISHING               402
+#define OBJ_EVENT_GFX_BLUE_P_WATERING              403
+#define OBJ_EVENT_GFX_BLUE_P_DECORATING            404
+#define OBJ_EVENT_GFX_BLUE_P_UNDERWATER            405
+#define OBJ_EVENT_GFX_CHRIS_NORMAL                 406
+#define OBJ_EVENT_GFX_CHRIS_MACH_BIKE              407
+#define OBJ_EVENT_GFX_CHRIS_ACRO_BIKE              408
+#define OBJ_EVENT_GFX_CHRIS_SURFING                409
+#define OBJ_EVENT_GFX_CHRIS_FIELD_MOVE             410
+#define OBJ_EVENT_GFX_CHRIS_FISHING                411
+#define OBJ_EVENT_GFX_CHRIS_WATERING               412
+#define OBJ_EVENT_GFX_CHRIS_DECORATING             413
+#define OBJ_EVENT_GFX_CHRIS_UNDERWATER             414
+
+#define NUM_OBJ_EVENT_GFX                        415
 
 
 // These are dynamic object gfx ids.
@@ -568,6 +597,14 @@
 #define OBJ_EVENT_PAL_TAG_METEORITE               0x1131
 #define OBJ_EVENT_PAL_TAG_SEAGALLOP               0x1132
 #define OBJ_EVENT_PAL_TAG_SS_ANNE                 0x1133
+#define OBJ_EVENT_PAL_TAG_MALAK                   0x1134
+#define OBJ_EVENT_PAL_TAG_MALAK_REFLECTION        0x1135
+#define OBJ_EVENT_PAL_TAG_BLUE_P                  0x1136
+#define OBJ_EVENT_PAL_TAG_BLUE_P_REFLECTION        0x1137
+#define OBJ_EVENT_PAL_TAG_CHRIS                   0x1138
+#define OBJ_EVENT_PAL_TAG_CHRIS_REFLECTION        0x1139
+
+
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

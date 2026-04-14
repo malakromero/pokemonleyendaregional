@@ -1,4 +1,11 @@
 #include "global.h"
+
+extern const u16 gObjectEventPalette_BlueP[];
+extern const u16 gObjectEventPalette_BluePReflection[];
+extern const u16 gObjectEventPalette_Chris[];
+extern const u16 gObjectEventPalette_ChrisReflection[];
+extern const u16 gObjectEventPalette_Malak[];
+extern const u16 gObjectEventPalette_MalakReflection[];
 #include "malloc.h"
 #include "battle_anim.h"
 #include "battle_pyramid.h"
@@ -495,6 +502,12 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Npc2Reflection,        OBJ_EVENT_PAL_TAG_NPC_2_REFLECTION},
     {gObjectEventPal_Npc3Reflection,        OBJ_EVENT_PAL_TAG_NPC_3_REFLECTION},
     {gObjectEventPal_Npc4Reflection,        OBJ_EVENT_PAL_TAG_NPC_4_REFLECTION},
+        {gObjectEventPalette_BlueP, OBJ_EVENT_PAL_TAG_BLUE_P},
+    {gObjectEventPalette_BluePReflection, OBJ_EVENT_PAL_TAG_BLUE_P_REFLECTION},
+    {gObjectEventPalette_Chris, OBJ_EVENT_PAL_TAG_CHRIS},
+    {gObjectEventPalette_ChrisReflection, OBJ_EVENT_PAL_TAG_CHRIS_REFLECTION},
+    {gObjectEventPalette_Malak,             OBJ_EVENT_PAL_TAG_MALAK},
+    {gObjectEventPalette_MalakReflection,   OBJ_EVENT_PAL_TAG_MALAK_REFLECTION},
     {gObjectEventPal_Brendan,               OBJ_EVENT_PAL_TAG_BRENDAN},
     {gObjectEventPal_BrendanReflection,     OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION},
     {gObjectEventPal_BridgeReflection,      OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION},
