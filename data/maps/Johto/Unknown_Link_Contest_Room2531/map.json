@@ -1,0 +1,19 @@
+{
+  "id": "MAP_JOHTO_UNKNOWN_LINK_CONTEST_SALA_2531",
+  "name": "Unknown_Link_Contest_Room2531",
+  "layout": "LAYOUT_UNKNOWN_LINK_CONTEST_ROOM_25_31",
+  "music": "MUS_GSC_PEWTER",
+  "region_map_section": "MAPSEC_DYNAMIC",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "shared_events_map": "Contest_Hall",
+  "shared_scripts_map": "Contest_Hall",
+  "phone_service": true
+}

@@ -1,0 +1,62 @@
+.global Five_Isla_Memorial_Pillar_MapScripts
+Five_Isla_Memorial_Pillar_MapScripts::
+	.byte 0
+
+.global Five_Isla_Memorial_Pillar_EventScript_MemorialMan
+Five_Isla_Memorial_Pillar_EventScript_MemorialMan::
+	lock
+	goto_if_set FLAG_GOT_TM42_AT_MEMORIAL_PILLAR, Five_Isla_MemorialPillar_EventScript_AlreadyGotTM42
+	msgbox Five_Isla_MemorialPillar_Text_ScrubScrub
+	release
+	end
+
+.global Five_Isla_Memorial_Pillar_EventScript_Memorial
+Five_Isla_Memorial_Pillar_EventScript_Memorial::
+	msgbox Five_Isla_MemorialPillar_Text_HereLiesTectonix, MSGBOX_SIGN
+	end
+
+.global Five_Isla_Memorial_Pillar_EventScript_Milo
+Five_Isla_Memorial_Pillar_EventScript_Milo::
+	trainerbattle_single TRAINER_BIRD_KEEPER_MILO, Five_Isla_MemorialPillar_Text_MiloIntro, Five_Isla_MemorialPillar_Text_MiloDefeat
+	msgbox Five_Isla_MemorialPillar_Text_MiloPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Five_Isla_Memorial_Pillar_EventScript_Chaz
+Five_Isla_Memorial_Pillar_EventScript_Chaz::
+	trainerbattle_single TRAINER_BIRD_KEEPER_CHAZ, Five_Isla_MemorialPillar_Text_ChazIntro, Five_Isla_MemorialPillar_Text_ChazDefeat
+	msgbox Five_Isla_MemorialPillar_Text_ChazPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Five_Isla_Memorial_Pillar_EventScript_Harold
+Five_Isla_Memorial_Pillar_EventScript_Harold::
+	trainerbattle_single TRAINER_BIRD_KEEPER_HAROLD, Five_Isla_MemorialPillar_Text_HaroldIntro, Five_Isla_MemorialPillar_Text_HaroldDefeat
+	msgbox Five_Isla_MemorialPillar_Text_HaroldPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Five_Isla_Memorial_Pillar_EventScript_ItemMetalCoat
+Five_Isla_Memorial_Pillar_EventScript_ItemMetalCoat::
+	finditem ITEM_METAL_COAT
+	end
+
+.global Five_Isla_MemorialPillar_Text_MiloIntro
+Five_Isla_MemorialPillar_Text_MiloIntro: .string "Milo Intro.$"
+.global Five_Isla_MemorialPillar_Text_MiloDefeat
+Five_Isla_MemorialPillar_Text_MiloDefeat: .string "Milo Defeat.$"
+.global Five_Isla_MemorialPillar_Text_MiloPostBattle
+Five_Isla_MemorialPillar_Text_MiloPostBattle: .string "Milo Post.$"
+.global Five_Isla_MemorialPillar_Text_ChazIntro
+Five_Isla_MemorialPillar_Text_ChazIntro: .string "Chaz Intro.$"
+.global Five_Isla_MemorialPillar_Text_ChazDefeat
+Five_Isla_MemorialPillar_Text_ChazDefeat: .string "Chaz Defeat.$"
+.global Five_Isla_MemorialPillar_Text_ChazPostBattle
+Five_Isla_MemorialPillar_Text_ChazPostBattle: .string "Chaz Post.$"
+.global Five_Isla_MemorialPillar_Text_HaroldIntro
+Five_Isla_MemorialPillar_Text_HaroldIntro: .string "Harold Intro.$"
+.global Five_Isla_MemorialPillar_Text_HaroldDefeat
+Five_Isla_MemorialPillar_Text_HaroldDefeat: .string "Harold Defeat.$"
+.global Five_Isla_MemorialPillar_Text_HaroldPostBattle
+Five_Isla_MemorialPillar_Text_HaroldPostBattle: .string "Harold Post.$"
+.global Five_Isla_MemorialPillar_Text_ScrubScrub
+Five_Isla_MemorialPillar_Text_ScrubScrub: .string "Scrub.$"
+.global Five_Isla_MemorialPillar_Text_HereLiesTectonix
+Five_Isla_MemorialPillar_Text_HereLiesTectonix: .string "Here lies Onix.$"

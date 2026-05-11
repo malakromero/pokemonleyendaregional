@@ -1,0 +1,31 @@
+.global Ruta_22North_Entrada_MapScripts
+Ruta_22North_Entrada_MapScripts::
+	.byte 0
+
+.global Ruta22_NorthEntrance_EventScript_BoulderBadgeGuard
+Ruta22_NorthEntrance_EventScript_BoulderBadgeGuard::
+	lock
+	faceplayer
+	setvar VAR_TEMP_1, 1
+	bufferstdstring STR_VAR_1, STDSTRING_BOULDER_BADGE
+	goto Ruta22_NorthEntrance_EventScript_BadgeGuard
+	end
+
+.global Ruta22_NorthEntrance_EventScript_BoulderBadgeGuardTrigger
+Ruta22_NorthEntrance_EventScript_BoulderBadgeGuardTrigger::
+	lockall
+	setvar VAR_TEMP_1, 1
+	setvar VAR_0x8009, 1
+	bufferstdstring STR_VAR_1, STDSTRING_BOULDER_BADGE
+	goto Ruta23_EventScript_BadgeGuardTrigger
+	end
+
+.global Ruta_22North_Entrada_EventScript_BoulderBadgeGuard
+.global Ruta_22North_Entrada_EventScript_BoulderBadgeGuard
+Ruta_22North_Entrada_EventScript_BoulderBadgeGuard::
+	goto Ruta22_NorthEntrance_EventScript_BoulderBadgeGuard
+
+.global Ruta_22North_Entrada_EventScript_BoulderBadgeGuardTrigger
+.global Ruta_22North_Entrada_EventScript_BoulderBadgeGuardTrigger
+Ruta_22North_Entrada_EventScript_BoulderBadgeGuardTrigger::
+	goto Ruta22_NorthEntrance_EventScript_BoulderBadgeGuardTrigger

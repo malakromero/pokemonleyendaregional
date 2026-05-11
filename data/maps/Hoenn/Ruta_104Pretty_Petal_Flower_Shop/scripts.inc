@@ -1,0 +1,97 @@
+Ruta_104Pretty_Petal_Flower_Shop_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Ruta_104Pretty_Petal_Flower_Shop_OnTransition
+	.byte 0
+
+Ruta_104Pretty_Petal_Flower_Shop_OnTransition:
+	setflag FLAG_LANDMARK_FLOWER_SHOP
+	goto_if_unset FLAG_MET_PRETTY_PETAL_SHOP_OWNER, Ruta_104Pretty_Petal_Flower_Shop_EventScript_MoveShopOwner
+	goto_if_unset FLAG_BADGE03_GET, Ruta_104Pretty_Petal_Flower_Shop_EventScript_MoveShopOwner
+	setflag FLAG_TEMP_1
+	end
+
+Ruta_104Pretty_Petal_Flower_Shop_EventScript_MoveShopOwner::
+	setobjectxyperm LOCALID_FLOWER_SHOP_OWNER, 4, 6
+	end
+
+Ruta_104Pretty_Petal_Flower_Shop_EventScript_ShopOwner::
+	lock
+	faceplayer
+	goto_if_set FLAG_TEMP_1, Ruta_104Pretty_Petal_Flower_Shop_EventScript_SellDecorations
+	msgbox Ruta_104Pretty_Petal_Flower_Shop_Text_ThisIsPrettyPetalFlowerShop, MSGBOX_DEFAULT
+	goto_if_set FLAG_MET_PRETTY_PETAL_SHOP_OWNER, Ruta_104Pretty_Petal_Flower_Shop_EventScript_AlreadyMet
+	setflag FLAG_MET_PRETTY_PETAL_SHOP_OWNER
+	msgbox Ruta_104Pretty_Petal_Flower_Shop_Text_IntroLearnAboutBerries, MSGBOX_YESNO
+	call_if_eq VAR_RESULT, YES, Ruta_104Pretty_Petal_Flower_Shop_EventScript_ExplainBerries
+	call_if_eq VAR_RESULT, NO, Ruta_104Pretty_Petal_Flower_Shop_EventScript_DontExplainBerries
+	release
+	end
+
+Ruta_104Pretty_Petal_Flower_Shop_EventScript_AlreadyMet::
+	msgbox Ruta_104Pretty_Petal_Flower_Shop_Text_LearnAboutBerries, MSGBOX_YESNO
+	call_if_eq VAR_RESULT, YES, Ruta_104Pretty_Petal_Flower_Shop_EventScript_ExplainBerries
+	call_if_eq VAR_RESULT, NO, Ruta_104Pretty_Petal_Flower_Shop_EventScript_DontExplainBerries
+	release
+	end
+
+Ruta_104Pretty_Petal_Flower_Shop_EventScript_ExplainBerries::
+	msgbox Ruta_104Pretty_Petal_Flower_Shop_Text_BerriesExplanation, MSGBOX_DEFAULT
+	return
+
+Ruta_104Pretty_Petal_Flower_Shop_EventScript_DontExplainBerries::
+	msgbox Ruta_104Pretty_Petal_Flower_Shop_Text_FlowersBringHappiness, MSGBOX_DEFAULT
+	return
+
+Ruta_104Pretty_Petal_Flower_Shop_EventScript_SellDecorations::
+	message gText_PlayerWhatCanIDoForYou
+	waitmessage
+	pokemartdecoration2 Ruta_104Pretty_Petal_Flower_Shop_Pokemart_Plants
+	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
+	release
+	end
+
+	.align 2
+Ruta_104Pretty_Petal_Flower_Shop_Pokemart_Plants:
+	.2byte DECOR_RED_PLANT
+	.2byte DECOR_TROPICAL_PLANT
+	.2byte DECOR_PRETTY_FLOWERS
+	.2byte DECOR_COLORFUL_PLANT
+	.2byte DECOR_BIG_PLANT
+	.2byte DECOR_GORGEOUS_PLANT
+	pokemartlistend
+
+Ruta_104Pretty_Petal_Flower_Shop_EventScript_WailmerPailGirl::
+	lock
+	faceplayer
+	goto_if_unset FLAG_RECEIVED_WAILMER_PAIL, Ruta_104Pretty_Petal_Flower_Shop_EventScript_GiveWailmerPail
+	msgbox Ruta_104Pretty_Petal_Flower_Shop_Text_WailmerPailExplanation, MSGBOX_DEFAULT
+	release
+	end
+
+Ruta_104Pretty_Petal_Flower_Shop_EventScript_GiveWailmerPail::
+	msgbox Ruta_104Pretty_Petal_Flower_Shop_Text_YouCanHaveThis, MSGBOX_DEFAULT
+	giveitem ITEM_WAILMER_PAIL
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	msgbox Ruta_104Pretty_Petal_Flower_Shop_Text_WailmerPailExplanation, MSGBOX_DEFAULT
+	setflag FLAG_RECEIVED_WAILMER_PAIL
+	release
+	end
+
+Ruta_104Pretty_Petal_Flower_Shop_EventScript_RandomBerryGirl::
+	lock
+	faceplayer
+	dotimebasedevents
+	goto_if_set FLAG_DAILY_FLOWER_SHOP_RECEIVED_BERRY, Ruta_104Pretty_Petal_Flower_Shop_EventScript_AlreadyReceivedBerry
+	msgbox Ruta_104Pretty_Petal_Flower_Shop_Text_ImGrowingFlowers, MSGBOX_DEFAULT
+	random 8
+	addvar VAR_RESULT, FIRST_BERRY_INDEX
+	giveitem VAR_RESULT
+	goto_if_eq VAR_RESULT, 0, Common_EventScript_ShowBagIsFull
+	setflag FLAG_DAILY_FLOWER_SHOP_RECEIVED_BERRY
+	msgbox Ruta_104Pretty_Petal_Flower_Shop_Text_MachineMixesBerries, MSGBOX_DEFAULT
+	release
+	end
+
+Ruta_104Pretty_Petal_Flower_Shop_EventScript_AlreadyReceivedBerry::
+	msgbox Ruta_104Pretty_Petal_Flower_Shop_Text_MachineMixesBerries, MSGBOX_DEFAULT
+	release
+	end

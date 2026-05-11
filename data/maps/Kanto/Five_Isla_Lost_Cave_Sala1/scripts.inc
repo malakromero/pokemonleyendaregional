@@ -1,0 +1,16 @@
+.global Five_Isla_Lost_Cave_Sala1_MapScripts
+Five_Isla_Lost_Cave_Sala1_MapScripts::
+	.byte 0
+
+.global Five_Isla_Lost_Cave_Sala1_EventScript_Lawson
+Five_Isla_Lost_Cave_Sala1_EventScript_Lawson::
+	trainerbattle_single TRAINER_RUIN_MANIAC_LAWSON, Five_Isla_Lost_Cave_Text_LawsonIntro, Five_Isla_Lost_Cave_Text_LawsonDefeat
+	msgbox Five_Isla_Lost_Cave_Text_LawsonPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Five_Isla_Lost_Cave_Text_LawsonIntro
+Five_Isla_Lost_Cave_Text_LawsonIntro: .string "Lawson Intro.$"
+.global Five_Isla_Lost_Cave_Text_LawsonDefeat
+Five_Isla_Lost_Cave_Text_LawsonDefeat: .string "Lawson Defeat.$"
+.global Five_Isla_Lost_Cave_Text_LawsonPostBattle
+Five_Isla_Lost_Cave_Text_LawsonPostBattle: .string "Lawson Post.$"

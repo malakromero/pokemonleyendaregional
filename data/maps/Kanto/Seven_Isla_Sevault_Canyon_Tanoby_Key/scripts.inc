@@ -1,0 +1,61 @@
+.global Seven_Isla_Sevault_Canyon_Tanoby_Key_MapScripts
+Seven_Isla_Sevault_Canyon_Tanoby_Key_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Seven_Isla_Sevault_Canyon_Tanoby_Key_OnTransition
+	.byte 0
+
+.global Seven_Isla_Sevault_Canyon_Tanoby_Key_OnTransition
+Seven_Isla_Sevault_Canyon_Tanoby_Key_OnTransition::
+	setworldmapflag FLAG_WORLD_MAP_KANTO_SEVEN_ISLA_SEVAULT_CANYON_TANOBY_KEY
+	end
+
+.global Seven_Isla_Sevault_Canyon_Tanoby_Key_EventScript_Switch1
+Seven_Isla_Sevault_Canyon_Tanoby_Key_EventScript_Switch1::
+	lockall
+	msgbox Seven_Isla_Sevault_Canyon_Tanoby_Key_Text_MysteriousRumbleFarAway
+	releaseall
+	end
+
+.global Seven_Isla_Sevault_Canyon_Tanoby_Key_EventScript_Switch2
+Seven_Isla_Sevault_Canyon_Tanoby_Key_EventScript_Switch2::
+	lockall
+	msgbox Seven_Isla_Sevault_Canyon_Tanoby_Key_Text_MysteriousRumbleFarAway
+	releaseall
+	end
+
+.global Seven_Isla_Sevault_Canyon_Tanoby_Key_EventScript_Switch3
+Seven_Isla_Sevault_Canyon_Tanoby_Key_EventScript_Switch3::
+	lockall
+	msgbox Seven_Isla_Sevault_Canyon_Tanoby_Key_Text_MysteriousRumbleFarAway
+	releaseall
+	end
+
+.global Seven_Isla_Sevault_Canyon_Tanoby_Key_EventScript_Switch4
+Seven_Isla_Sevault_Canyon_Tanoby_Key_EventScript_Switch4::
+	lockall
+	msgbox Seven_Isla_Sevault_Canyon_Tanoby_Key_Text_MysteriousRumbleFarAway
+	releaseall
+	end
+
+.global Seven_Isla_Sevault_Canyon_Tanoby_Key_EventScript_Switch5
+Seven_Isla_Sevault_Canyon_Tanoby_Key_EventScript_Switch5::
+	lockall
+	msgbox Seven_Isla_Sevault_Canyon_Tanoby_Key_Text_MysteriousRumbleFarAway
+	releaseall
+	end
+
+.global Seven_Isla_Sevault_Canyon_Tanoby_Key_EventScript_Switch6
+Seven_Isla_Sevault_Canyon_Tanoby_Key_EventScript_Switch6::
+	lockall
+	msgbox Seven_Isla_Sevault_Canyon_Tanoby_Key_Text_MysteriousRumbleFarAway
+	releaseall
+	end
+
+.global Seven_Isla_Sevault_Canyon_Tanoby_Key_EventScript_Switch7
+Seven_Isla_Sevault_Canyon_Tanoby_Key_EventScript_Switch7::
+	lockall
+	msgbox Seven_Isla_Sevault_Canyon_Tanoby_Key_Text_MysteriousRumbleFarAway
+	releaseall
+	end
+
+.global Seven_Isla_Sevault_Canyon_Tanoby_Key_Text_MysteriousRumbleFarAway
+Seven_Isla_Sevault_Canyon_Tanoby_Key_Text_MysteriousRumbleFarAway: .string "Rumble...$"

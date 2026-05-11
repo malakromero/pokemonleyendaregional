@@ -1,0 +1,75 @@
+Ciudad_Arrecipolis_Mystery_Events_Casa_B1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Ciudad_Arrecipolis_Mystery_Events_Casa_B1F_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Ciudad_Arrecipolis_Mystery_Events_Casa_B1F_OnFrame
+	.byte 0
+
+Ciudad_Arrecipolis_Mystery_Events_Casa_B1F_OnTransition:
+	special SetEReaderTrainerGfxId
+	end
+
+Ciudad_Arrecipolis_Mystery_Events_Casa_B1F_OnFrame:
+	map_script_2 VAR_TEMP_1, 0, Ciudad_Arrecipolis_Mystery_Events_Casa_B1F_EventScript_BattleVisitingTrainer
+	.2byte 0
+
+Ciudad_Arrecipolis_Mystery_Events_Casa_B1F_EventScript_BattleVisitingTrainer::
+	lockall
+	applymovement LOCALID_PLAYER, Ciudad_Arrecipolis_Mystery_Events_Casa_B1F_Movement_PlayerEnterBasement
+	waitmovement 0
+	special CopyEReaderTrainerGreeting
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_0x8004, SPECIAL_BATTLE_EREADER
+	setvar VAR_0x8005, 0
+	special DoSpecialTrainerBattle
+	waitstate
+	call_if_eq VAR_RESULT, B_OUTCOME_DREW, Ciudad_Arrecipolis_Mystery_Events_Casa_B1F_EventScript_BattleTie
+	call_if_eq VAR_RESULT, B_OUTCOME_WON, Ciudad_Arrecipolis_Mystery_Events_Casa_B1F_EventScript_BattleWon
+	call_if_eq VAR_RESULT, B_OUTCOME_LOST, Ciudad_Arrecipolis_Mystery_Events_Casa_B1F_EventScript_BattleLost
+	closemessage
+	special HealPlayerParty
+	applymovement LOCALID_PLAYER, Ciudad_Arrecipolis_Mystery_Events_Casa_B1F_Movement_PlayerExitBasement
+	waitmovement 0
+	special LoadPlayerParty
+	setvar VAR_TEMP_1, 1
+	warp MAP_HOENN_CIUDAD_ARRECIPOLIS_MYSTERY_EVENTS_CASA_1_F, 3, 1
+	waitstate
+	releaseall
+	end
+
+Ciudad_Arrecipolis_Mystery_Events_Casa_B1F_EventScript_BattleTie::
+	setvar VAR_SOOTOPOLIS_MYSTERY_EVENTS_STATE, 3
+	msgbox Ciudad_Arrecipolis_Mystery_Events_Casa_B1F_Text_MatchEndedUpDraw, MSGBOX_DEFAULT
+	return
+
+Ciudad_Arrecipolis_Mystery_Events_Casa_B1F_EventScript_BattleWon::
+	setvar VAR_SOOTOPOLIS_MYSTERY_EVENTS_STATE, 1
+	special ShowFieldMessageStringVar4
+	waitmessage
+	waitbuttonpress
+	return
+
+Ciudad_Arrecipolis_Mystery_Events_Casa_B1F_EventScript_BattleLost::
+	setvar VAR_SOOTOPOLIS_MYSTERY_EVENTS_STATE, 2
+	special ShowFieldMessageStringVar4
+	waitmessage
+	waitbuttonpress
+	return
+
+Ciudad_Arrecipolis_Mystery_Events_Casa_B1F_Movement_PlayerEnterBasement:
+	walk_down
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	step_end
+
+Ciudad_Arrecipolis_Mystery_Events_Casa_B1F_Movement_PlayerExitBasement:
+	walk_left
+	walk_left
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	delay_8
+	step_end
+

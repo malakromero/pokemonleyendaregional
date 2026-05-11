@@ -1,0 +1,32 @@
+.global National_Park_Bug_Catching_Contest_MapScripts
+National_Park_Bug_Catching_Contest_MapScripts::
+	.byte 0
+
+.global National_Park_Bug_Catching_Contest_EventScript_ItemParalyzeHeal
+National_Park_Bug_Catching_Contest_EventScript_ItemParalyzeHeal::
+	finditem ITEM_PARALYZE_HEAL
+	end
+
+.global National_Park_Bug_Catching_Contest_EventScript_ItemTM28
+National_Park_Bug_Catching_Contest_EventScript_ItemTM28::
+	finditem ITEM_TM28
+	end
+
+.global National_Park_Bug_Catching_Contest_EventScript_RelaxationSquare
+National_Park_Bug_Catching_Contest_EventScript_RelaxationSquare::
+	msgbox National_Park_Bug_Catching_Contest_Text_RelaxationSquare, MSGBOX_SIGN
+	end
+
+.global National_Park_Bug_Catching_Contest_EventScript_BattleNotice
+National_Park_Bug_Catching_Contest_EventScript_BattleNotice::
+	msgbox National_Park_Bug_Catching_Contest_Text_BattleNotice, MSGBOX_SIGN
+	end
+
+.global National_Park_Bug_Catching_Contest_EventScript_TrainerTips
+National_Park_Bug_Catching_Contest_EventScript_TrainerTips::
+	msgbox National_Park_Bug_Catching_Contest_Text_TrainerTips, MSGBOX_SIGN
+	end
+
+National_Park_Bug_Catching_Contest_Text_RelaxationSquare: .string "Relaxation Square.$"
+National_Park_Bug_Catching_Contest_Text_BattleNotice: .string "Battle Notice.$"
+National_Park_Bug_Catching_Contest_Text_TrainerTips: .string "Trainer Tips.$"

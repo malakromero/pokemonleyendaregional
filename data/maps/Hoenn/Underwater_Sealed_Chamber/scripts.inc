@@ -1,0 +1,24 @@
+Underwater_Sealed_Chamber_MapScripts::
+	map_script MAP_SCRIPT_ON_DIVE_WARP, Underwater_Sealed_Chamber_OnDive
+	.byte 0
+
+Underwater_Sealed_Chamber_OnDive:
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_ne VAR_0x8004, 12, Underwater_Sealed_Chamber_EventScript_SurfaceRoute134
+	goto_if_ne VAR_0x8005, 44, Underwater_Sealed_Chamber_EventScript_SurfaceRoute134
+	goto Underwater_Sealed_Chamber_EventScript_SurfaceSealedChamber
+
+Underwater_Sealed_Chamber_EventScript_SurfaceRoute134::
+	setdivewarp MAP_HOENN_RUTA_134, 60, 31
+	end
+
+Underwater_Sealed_Chamber_EventScript_SurfaceSealedChamber::
+	setdivewarp MAP_HOENN_SEALED_CHAMBER_OUTER_SALA, 10, 19
+	end
+
+Underwater_Sealed_Chamber_EventScript_Braille::
+	lockall
+	braillemsgbox Underwater_Sealed_Chamber_Braille_GoUpHere
+	releaseall
+	end
+

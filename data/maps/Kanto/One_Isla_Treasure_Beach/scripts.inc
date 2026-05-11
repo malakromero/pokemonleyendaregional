@@ -1,0 +1,23 @@
+.global One_Isla_Treasure_Beach_MapScripts
+One_Isla_Treasure_Beach_MapScripts::
+	.byte 0
+
+.global One_Isla_Treasure_Beach_EventScript_Amara
+One_Isla_Treasure_Beach_EventScript_Amara::
+	trainerbattle_single TRAINER_SWIMMER_F_AMARA, One_Isla_TreasureBeach_Text_AmaraIntro, One_Isla_TreasureBeach_Text_AmaraDefeat
+	msgbox One_Isla_TreasureBeach_Text_AmaraPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global One_Isla_Treasure_Beach_EventScript_Boy
+One_Isla_Treasure_Beach_EventScript_Boy::
+	msgbox One_Isla_TreasureBeach_Text_GoodThingsWashUpOnBeach, MSGBOX_NPC
+	end
+
+.global One_Isla_TreasureBeach_Text_AmaraIntro
+One_Isla_TreasureBeach_Text_AmaraIntro: .string "Amara Intro.$"
+.global One_Isla_TreasureBeach_Text_AmaraDefeat
+One_Isla_TreasureBeach_Text_AmaraDefeat: .string "Amara Defeat.$"
+.global One_Isla_TreasureBeach_Text_AmaraPostBattle
+One_Isla_TreasureBeach_Text_AmaraPostBattle: .string "Amara Post.$"
+.global One_Isla_TreasureBeach_Text_GoodThingsWashUpOnBeach
+One_Isla_TreasureBeach_Text_GoodThingsWashUpOnBeach: .string "Beachcombing.$"

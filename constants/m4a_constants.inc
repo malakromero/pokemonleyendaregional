@@ -254,4 +254,4 @@
 	struct_field o_CgbChannel_dummy4, 8
 	struct_field CgbChannel_size, 0
 
-#endif  @ GUARD_CONSTANTS_M4A_CONSTANTS_INC
+#endif  // GUARD_CONSTANTS_M4A_CONSTANTS_INC

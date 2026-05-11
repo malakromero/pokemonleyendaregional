@@ -1,0 +1,78 @@
+.global Ciudad_Trigal_Underground_MapScripts
+Ciudad_Trigal_Underground_MapScripts::
+	.byte 0
+
+.global Ciudad_Trigal_Underground_EventScript_Eric
+Ciudad_Trigal_Underground_EventScript_Eric::
+	trainerbattle_single TRAINER_ERIC, Ciudad_Trigal_Underground_Text_EricIntro, Ciudad_Trigal_Underground_Text_EricDefeat
+	msgbox Ciudad_Trigal_Underground_Text_EricPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Ciudad_Trigal_Underground_EventScript_Teru
+Ciudad_Trigal_Underground_EventScript_Teru::
+	trainerbattle_single TRAINER_TERU, Ciudad_Trigal_Underground_Text_TeruIntro, Ciudad_Trigal_Underground_Text_TeruDefeat
+	msgbox Ciudad_Trigal_Underground_Text_TeruPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Ciudad_Trigal_Underground_EventScript_Isaac
+Ciudad_Trigal_Underground_EventScript_Isaac::
+	trainerbattle_single TRAINER_ISAAC, Ciudad_Trigal_Underground_Text_IsaacIntro, Ciudad_Trigal_Underground_Text_IsaacDefeat
+	msgbox Ciudad_Trigal_Underground_Text_IsaacPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Ciudad_Trigal_Underground_EventScript_Donald
+Ciudad_Trigal_Underground_EventScript_Donald::
+	trainerbattle_single TRAINER_DONALD, Ciudad_Trigal_Underground_Text_DonaldIntro, Ciudad_Trigal_Underground_Text_DonaldDefeat
+	msgbox Ciudad_Trigal_Underground_Text_DonaldPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ciudad_Trigal_Underground_Text_EricIntro: .string "Intro.$"
+Ciudad_Trigal_Underground_Text_EricDefeat: .string "Defeat.$"
+Ciudad_Trigal_Underground_Text_EricPostBattle: .string "Post.$"
+Ciudad_Trigal_Underground_Text_TeruIntro: .string "Intro.$"
+Ciudad_Trigal_Underground_Text_TeruDefeat: .string "Defeat.$"
+Ciudad_Trigal_Underground_Text_TeruPostBattle: .string "Post.$"
+Ciudad_Trigal_Underground_Text_IsaacIntro: .string "Intro.$"
+Ciudad_Trigal_Underground_Text_IsaacDefeat: .string "Defeat.$"
+Ciudad_Trigal_Underground_Text_IsaacPostBattle: .string "Post.$"
+Ciudad_Trigal_Underground_Text_DonaldIntro: .string "Intro.$"
+Ciudad_Trigal_Underground_Text_DonaldDefeat: .string "Defeat.$"
+Ciudad_Trigal_Underground_Text_DonaldPostBattle: .string "Post.$"
+Ciudad_Trigal_Underground_EventScript_BargainMerchant::
+	msgbox Ciudad_Trigal_Underground_Text_BargainMerchant, MSGBOX_NPC
+	end
+
+.global Ciudad_Trigal_Underground_EventScript_OlderHaircutBrother
+Ciudad_Trigal_Underground_EventScript_OlderHaircutBrother::
+	msgbox Ciudad_Trigal_Underground_Text_OlderHaircutBrother, MSGBOX_NPC
+	end
+
+.global Ciudad_Trigal_Underground_EventScript_YoungerHaircutBrother
+Ciudad_Trigal_Underground_EventScript_YoungerHaircutBrother::
+	msgbox Ciudad_Trigal_Underground_Text_YoungerHaircutBrother, MSGBOX_NPC
+	end
+
+.global Ciudad_Trigal_Underground_EventScript_HerbMerchant
+Ciudad_Trigal_Underground_EventScript_HerbMerchant::
+	msgbox Ciudad_Trigal_Underground_Text_HerbMerchant, MSGBOX_NPC
+	end
+
+.global Ciudad_Trigal_Underground_EventScript_Door
+Ciudad_Trigal_Underground_EventScript_Door::
+	msgbox Ciudad_Trigal_Underground_Text_Door, MSGBOX_SIGN
+	end
+
+.global Ciudad_Trigal_Underground_EventScript_NoEntry
+Ciudad_Trigal_Underground_EventScript_NoEntry::
+	msgbox Ciudad_Trigal_Underground_Text_NoEntry, MSGBOX_SIGN
+	end
+
+Ciudad_Trigal_Underground_Text_BargainMerchant: .string "Bargain merchant.$"
+Ciudad_Trigal_Underground_Text_OlderHaircutBrother: .string "Older haircut brother.$"
+Ciudad_Trigal_Underground_Text_YoungerHaircutBrother: .string "Younger haircut brother.$"
+Ciudad_Trigal_Underground_Text_HerbMerchant: .string "Herb merchant.$"
+Ciudad_Trigal_Underground_Text_Door: .string "It's locked.$"
+Ciudad_Trigal_Underground_Text_NoEntry: .string "No entry!$"
+Ciudad_Trigal_Underground_EventScript_ItemCoinCase::
+	finditem ITEM_COIN_CASE
+	end

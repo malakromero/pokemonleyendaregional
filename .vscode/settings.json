@@ -5,5 +5,12 @@
         "gh": true,
         "wsl": true,
         "mv": true
-    }
+    },
+    "python-envs.pythonProjects": [
+        {
+            "path": "src",
+            "envManager": "ms-python.python:venv",
+            "packageManager": "ms-python.python:pip"
+        }
+    ]
 }

@@ -1,0 +1,93 @@
+.global Ciudad_Azafran_Centro_Pokemon1F_MapScripts
+Ciudad_Azafran_Centro_Pokemon1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Ciudad_Azafran_PokemonCenter_1F_OnTransition
+	map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume
+	.byte 0
+
+.global Ciudad_Azafran_PokemonCenter_1F_OnTransition
+Ciudad_Azafran_PokemonCenter_1F_OnTransition::
+	setrespawn HEAL_LOCATION_AZAFRAN_CIUDAD
+	end
+
+.global Ciudad_Azafran_PokemonCenter_1F_EventScript_Nurse
+Ciudad_Azafran_PokemonCenter_1F_EventScript_Nurse::
+	lock
+	faceplayer
+	call EventScript_PkmnCenterNurse_Frlg
+	release
+	end
+
+.global Ciudad_Azafran_PokemonCenter_1F_EventScript_Gentleman
+Ciudad_Azafran_PokemonCenter_1F_EventScript_Gentleman::
+	msgbox Ciudad_Azafran_PokemonCenter_1F_Text_SilphCoVictimOfFame, MSGBOX_NPC
+	end
+
+.global Ciudad_Azafran_PokemonCenter_1F_EventScript_Woman
+Ciudad_Azafran_PokemonCenter_1F_EventScript_Woman::
+	msgbox Ciudad_Azafran_PokemonCenter_1F_Text_GrowthRatesDifferBySpecies, MSGBOX_NPC
+	end
+
+.global Ciudad_Azafran_PokemonCenter_1F_EventScript_Youngster
+Ciudad_Azafran_PokemonCenter_1F_EventScript_Youngster::
+	lock
+	faceplayer
+	goto_if_eq VAR_MAP_SCENE_SILPH_CO_11_F, 1, Ciudad_Azafran_PokemonCenter_1F_EventScript_YoungsterRocketsGone
+	msgbox Ciudad_Azafran_PokemonCenter_1F_Text_GreatIfEliteFourCameBeatRockets
+	release
+	end
+
+.global Ciudad_Azafran_PokemonCenter_1F_EventScript_YoungsterRocketsGone
+Ciudad_Azafran_PokemonCenter_1F_EventScript_YoungsterRocketsGone::
+	msgbox Ciudad_Azafran_PokemonCenter_1F_Text_TeamRocketTookOff
+	release
+	end
+
+.global Ciudad_Azafran_PokemonCenter_1F_Text_GrowthRatesDifferBySpecies
+Ciudad_Azafran_PokemonCenter_1F_Text_GrowthRatesDifferBySpecies::
+	.string "POKéMON growth rates differ from\n"
+	.string "species to species.$"
+
+.global Ciudad_Azafran_PokemonCenter_1F_Text_SilphCoVictimOfFame
+Ciudad_Azafran_PokemonCenter_1F_Text_SilphCoVictimOfFame::
+	.string "SILPH CO. is widely known to all.\p"
+	.string "It's a victim of its own fame - it\n"
+	.string "attracted TEAM ROCKET.$"
+
+.global Ciudad_Azafran_PokemonCenter_1F_Text_GreatIfEliteFourCameBeatRockets
+Ciudad_Azafran_PokemonCenter_1F_Text_GreatIfEliteFourCameBeatRockets::
+	.string "Sigh…\n"
+	.string "Wouldn't this be great?\p"
+	.string "If the ELITE FOUR came and\n"
+	.string "stomped TEAM ROCKET?$"
+
+.global Ciudad_Azafran_PokemonCenter_1F_Text_TeamRocketTookOff
+Ciudad_Azafran_PokemonCenter_1F_Text_TeamRocketTookOff::
+	.string "TEAM ROCKET took off!\n"
+	.string "We can go out safely again!\l"
+	.string "That's great!$"
+
+
+.global Ciudad_Azafran_Centro_Pokemon1F_EventScript_PokemonJournalSabrina
+.global Ciudad_Azafran_Centro_Pokemon1F_EventScript_PokemonJournalSabrina
+Ciudad_Azafran_Centro_Pokemon1F_EventScript_PokemonJournalSabrina::
+goto Ciudad_Azafran_PokemonCenter_1F_EventScript_PokemonJournalSabrina
+
+.global Ciudad_Azafran_Centro_Pokemon1F_EventScript_Nurse
+.global Ciudad_Azafran_Centro_Pokemon1F_EventScript_Nurse
+Ciudad_Azafran_Centro_Pokemon1F_EventScript_Nurse::
+	goto Ciudad_Azafran_PokemonCenter_1F_EventScript_Nurse
+
+.global Ciudad_Azafran_Centro_Pokemon1F_EventScript_Gentleman
+.global Ciudad_Azafran_Centro_Pokemon1F_EventScript_Gentleman
+Ciudad_Azafran_Centro_Pokemon1F_EventScript_Gentleman::
+	goto Ciudad_Azafran_PokemonCenter_1F_EventScript_Gentleman
+
+.global Ciudad_Azafran_Centro_Pokemon1F_EventScript_Woman
+.global Ciudad_Azafran_Centro_Pokemon1F_EventScript_Woman
+Ciudad_Azafran_Centro_Pokemon1F_EventScript_Woman::
+	goto Ciudad_Azafran_PokemonCenter_1F_EventScript_Woman
+
+.global Ciudad_Azafran_Centro_Pokemon1F_EventScript_Youngster
+.global Ciudad_Azafran_Centro_Pokemon1F_EventScript_Youngster
+Ciudad_Azafran_Centro_Pokemon1F_EventScript_Youngster::
+	goto Ciudad_Azafran_PokemonCenter_1F_EventScript_Youngster

@@ -1,0 +1,13 @@
+.global Four_Isla_Icefall_Cave_B1F_MapScripts
+Four_Isla_Icefall_Cave_B1F_MapScripts::
+	.byte 0
+
+.global Four_Isla_Icefall_Cave_B1F_EventScript_ItemFullRestore
+Four_Isla_Icefall_Cave_B1F_EventScript_ItemFullRestore::
+	finditem ITEM_FULL_RESTORE
+	end
+
+.global Four_Isla_Icefall_Cave_B1F_EventScript_ItemNeverMeltIce
+Four_Isla_Icefall_Cave_B1F_EventScript_ItemNeverMeltIce::
+	finditem ITEM_NEVER_MELT_ICE
+	end

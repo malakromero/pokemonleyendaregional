@@ -1,0 +1,79 @@
+.global Ruta_18East_Entrada2F_MapScripts
+Ruta_18East_Entrada2F_MapScripts::
+	.byte 0
+
+.global Ruta18_EastEntrance_2F_EventScript_LeftBinoculars
+Ruta18_EastEntrance_2F_EventScript_LeftBinoculars::
+	msgbox Ruta18_EastEntrance_2F_Text_Pueblo_PaletaInWest, MSGBOX_SIGN
+	end
+
+.global Ruta18_EastEntrance_2F_EventScript_RightBinoculars
+Ruta18_EastEntrance_2F_EventScript_RightBinoculars::
+	msgbox Ruta18_EastEntrance_2F_Text_PeopleSwimming, MSGBOX_SIGN
+	end
+
+.global Ruta18_EastEntrance_2F_EventScript_Haden
+Ruta18_EastEntrance_2F_EventScript_Haden::
+	lock
+	faceplayer
+	setvar VAR_0x8008, INGAME_TRADE_LICKITUNG
+	call EventScript_GetInGameTradeSpeciesInfo
+	goto_if_set FLAG_DID_MARC_TRADE, Ruta18_EastEntrance_2F_EventScript_AlreadyTraded
+	msgbox Trade_Text_LookingForMonWannaTradeForMon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Ruta18_EastEntrance_2F_EventScript_DeclineTrade
+	call EventScript_ChooseMonForInGameTrade
+	goto_if_ge VAR_0x8004, PARTY_SIZE, Ruta18_EastEntrance_2F_EventScript_DeclineTrade
+	call EventScript_GetInGameTradeSpecies
+	goto_if_ne VAR_RESULT, VAR_0x8009, Ruta18_EastEntrance_2F_EventScript_NotRequestedMon
+	call EventScript_DoInGameTrade
+	msgbox Trade_Text_HeyThanks
+	setflag FLAG_DID_MARC_TRADE
+	release
+	end
+
+.global Ruta18_EastEntrance_2F_EventScript_DeclineTrade
+Ruta18_EastEntrance_2F_EventScript_DeclineTrade::
+	msgbox Trade_Text_AwwOhWell
+	release
+	end
+
+.global Ruta18_EastEntrance_2F_EventScript_NotRequestedMon
+Ruta18_EastEntrance_2F_EventScript_NotRequestedMon::
+	bufferspeciesname STR_VAR_1, VAR_0x8009
+	msgbox Trade_Text_WhatThatsNoMon
+	release
+	end
+
+.global Ruta18_EastEntrance_2F_EventScript_AlreadyTraded
+Ruta18_EastEntrance_2F_EventScript_AlreadyTraded::
+	msgbox Trade_Text_IsntMyOldMonGreat
+	release
+	end
+
+.global Ruta18_EastEntrance_2F_Text_Pueblo_PaletaInWest
+Ruta18_EastEntrance_2F_Text_Pueblo_PaletaInWest::
+	.string "Let's see what the binoculars have\n"
+	.string "to show…\p"
+	.string "PALLET TOWN is in the west.$"
+
+.global Ruta18_EastEntrance_2F_Text_PeopleSwimming
+Ruta18_EastEntrance_2F_Text_PeopleSwimming::
+	.string "Let's see what the binoculars have\n"
+	.string "to show…\p"
+	.string "There are people swimming.$"
+
+
+.global Ruta_18East_Entrada2F_EventScript_LeftBinoculars
+.global Ruta_18East_Entrada2F_EventScript_LeftBinoculars
+Ruta_18East_Entrada2F_EventScript_LeftBinoculars::
+	goto Ruta18_EastEntrance_2F_EventScript_LeftBinoculars
+
+.global Ruta_18East_Entrada2F_EventScript_RightBinoculars
+.global Ruta_18East_Entrada2F_EventScript_RightBinoculars
+Ruta_18East_Entrada2F_EventScript_RightBinoculars::
+	goto Ruta18_EastEntrance_2F_EventScript_RightBinoculars
+
+.global Ruta_18East_Entrada2F_EventScript_Haden
+.global Ruta_18East_Entrada2F_EventScript_Haden
+Ruta_18East_Entrada2F_EventScript_Haden::
+	goto Ruta18_EastEntrance_2F_EventScript_Haden

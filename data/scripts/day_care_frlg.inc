@@ -1,85 +1,95 @@
-Route5_PokemonDayCare_EventScript_DaycareMan::
+.global Ruta5_PokemonDayCare_EventScript_DaycareMan
+Ruta5_PokemonDayCare_EventScript_DaycareMan::
 	lock
 	faceplayer
 	showmoneybox 0, 0
-	specialvar VAR_RESULT, IsThereMonInRoute5Daycare
-	goto_if_eq VAR_RESULT, TRUE, Route5_PokemonDayCare_EventScript_CheckOnMon
-	msgbox Route5_PokemonDayCare_Text_WantMeToRaiseMon, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, Route5_PokemonDayCare_EventScript_TryGiveMon
-	msgbox Route5_PokemonDayCare_Text_ComeAgain
-	goto Route5_PokemonDayCare_EventScript_CloseMoneyBox
+	specialvar VAR_RESULT, IsThereMonInRuta5Daycare
+	goto_if_eq VAR_RESULT, TRUE, Ruta5_PokemonDayCare_EventScript_CheckOnMon
+	msgbox Ruta5_PokemonDayCare_Text_WantMeToRaiseMon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Ruta5_PokemonDayCare_EventScript_TryGiveMon
+	msgbox Ruta5_PokemonDayCare_Text_ComeAgain
+	goto Ruta5_PokemonDayCare_EventScript_CloseMoneyBox
 	end
 
-Route5_PokemonDayCare_EventScript_TryGiveMon::
+.global Ruta5_PokemonDayCare_EventScript_TryGiveMon
+Ruta5_PokemonDayCare_EventScript_TryGiveMon::
 	specialvar VAR_RESULT, CountPartyNonEggMons
-	goto_if_eq VAR_RESULT, 1, Route5_PokemonDayCare_EventScript_OnlyOneMonInParty
-	msgbox Route5_PokemonDayCare_Text_WhichMonShouldIRaise
+	goto_if_eq VAR_RESULT, 1, Ruta5_PokemonDayCare_EventScript_OnlyOneMonInParty
+	msgbox Ruta5_PokemonDayCare_Text_WhichMonShouldIRaise
 	fadescreen FADE_TO_BLACK
 	hidemoneybox
 	special ChooseSendDaycareMon
 	waitstate
 	showmoneybox 0, 0
-	goto_if_ge VAR_0x8004, PARTY_SIZE, Route5_PokemonDayCare_EventScript_ComeAgain
+	goto_if_ge VAR_0x8004, PARTY_SIZE, Ruta5_PokemonDayCare_EventScript_ComeAgain
 	specialvar VAR_RESULT, CountPartyAliveNonEggMons_IgnoreVar0x8004Slot
-	goto_if_eq VAR_RESULT, 0, Route5_PokemonDayCare_EventScript_OnlyOneAliveMonInParty
+	goto_if_eq VAR_RESULT, 0, Ruta5_PokemonDayCare_EventScript_OnlyOneAliveMonInParty
 	specialvar VAR_0x8005, GetSelectedMonNicknameAndSpecies
-	msgbox Route5_PokemonDayCare_Text_LookAfterMonForAWhile
+	msgbox Ruta5_PokemonDayCare_Text_LookAfterMonForAWhile
 	waitse
 	playmoncry VAR_0x8005, CRY_MODE_NORMAL
-	msgbox Route5_PokemonDayCare_Text_ComeSeeMeInAWhile
+	msgbox Ruta5_PokemonDayCare_Text_ComeSeeMeInAWhile
 	waitmoncry
-	special PutMonInRoute5Daycare
+	special PutMonInRuta5Daycare
 	callnative UpdateFollowingPokemon
 	incrementgamestat GAME_STAT_USED_DAYCARE
-	goto Route5_PokemonDayCare_EventScript_CloseMoneyBox
+	goto Ruta5_PokemonDayCare_EventScript_CloseMoneyBox
 	end
 
-Route5_PokemonDayCare_EventScript_ComeAgain::
-	msgbox Route5_PokemonDayCare_Text_ComeAnytimeYouLike
-	goto Route5_PokemonDayCare_EventScript_CloseMoneyBox
+.global Ruta5_PokemonDayCare_EventScript_ComeAgain
+Ruta5_PokemonDayCare_EventScript_ComeAgain::
+	msgbox Ruta5_PokemonDayCare_Text_ComeAnytimeYouLike
+	goto Ruta5_PokemonDayCare_EventScript_CloseMoneyBox
 	end
 
-Route5_PokemonDayCare_EventScript_OnlyOneMonInParty::
-	msgbox Route5_PokemonDayCare_Text_OnlyHaveOneMonWithYou
-	goto Route5_PokemonDayCare_EventScript_CloseMoneyBox
+.global Ruta5_PokemonDayCare_EventScript_OnlyOneMonInParty
+Ruta5_PokemonDayCare_EventScript_OnlyOneMonInParty::
+	msgbox Ruta5_PokemonDayCare_Text_OnlyHaveOneMonWithYou
+	goto Ruta5_PokemonDayCare_EventScript_CloseMoneyBox
 	end
 
-Route5_PokemonDayCare_EventScript_OnlyOneAliveMonInParty::
-	msgbox Route5_PokemonDayCare_Text_WhatWillYouBattleWith
-	goto Route5_PokemonDayCare_EventScript_CloseMoneyBox
+.global Ruta5_PokemonDayCare_EventScript_OnlyOneAliveMonInParty
+Ruta5_PokemonDayCare_EventScript_OnlyOneAliveMonInParty::
+	msgbox Ruta5_PokemonDayCare_Text_WhatWillYouBattleWith
+	goto Ruta5_PokemonDayCare_EventScript_CloseMoneyBox
 	end
 
-Route5_PokemonDayCare_EventScript_CheckOnMon::
+.global Ruta5_PokemonDayCare_EventScript_CheckOnMon
+Ruta5_PokemonDayCare_EventScript_CheckOnMon::
 	setvar VAR_0x8004, 0
-	specialvar VAR_RESULT, GetNumLevelsGainedForRoute5DaycareMon
-	call_if_ne VAR_RESULT, 0, Route5_PokemonDayCare_EventScript_MonHasGrownByXLevels
-	call_if_eq VAR_RESULT, 0, Route5_PokemonDayCare_EventScript_NotEnoughTime
-	special GetCostToWithdrawRoute5DaycareMon
-	msgbox Route5_PokemonDayCare_Text_OweMeXForMonsReturn, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, Route5_PokemonDayCare_EventScript_TryRetrieveMon
-	goto Route5_PokemonDayCare_EventScript_ComeAgain
+	specialvar VAR_RESULT, GetNumLevelsGainedForRuta5DaycareMon
+	call_if_ne VAR_RESULT, 0, Ruta5_PokemonDayCare_EventScript_MonHasGrownByXLevels
+	call_if_eq VAR_RESULT, 0, Ruta5_PokemonDayCare_EventScript_NotEnoughTime
+	special GetCostToWithdrawRuta5DaycareMon
+	msgbox Ruta5_PokemonDayCare_Text_OweMeXForMonsReturn, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Ruta5_PokemonDayCare_EventScript_TryRetrieveMon
+	goto Ruta5_PokemonDayCare_EventScript_ComeAgain
 	end
 
-Route5_PokemonDayCare_EventScript_MonHasGrownByXLevels::
-	msgbox Route5_PokemonDayCare_Text_MonHasGrownByXLevels
+.global Ruta5_PokemonDayCare_EventScript_MonHasGrownByXLevels
+Ruta5_PokemonDayCare_EventScript_MonHasGrownByXLevels::
+	msgbox Ruta5_PokemonDayCare_Text_MonHasGrownByXLevels
 	return
 
-Route5_PokemonDayCare_EventScript_NotEnoughTime::
-	msgbox Route5_PokemonDayCare_Text_MonNeedsToSpendMoreTime
+.global Ruta5_PokemonDayCare_EventScript_NotEnoughTime
+Ruta5_PokemonDayCare_EventScript_NotEnoughTime::
+	msgbox Ruta5_PokemonDayCare_Text_MonNeedsToSpendMoreTime
 	return
 
-Route5_PokemonDayCare_EventScript_TryRetrieveMon::
+.global Ruta5_PokemonDayCare_EventScript_TryRetrieveMon
+Ruta5_PokemonDayCare_EventScript_TryRetrieveMon::
 	specialvar VAR_RESULT, CalculatePlayerPartyCount
-	goto_if_eq VAR_RESULT, PARTY_SIZE, Route5_PokemonDayCare_EventScript_NoRoomInParty
+	goto_if_eq VAR_RESULT, PARTY_SIZE, Ruta5_PokemonDayCare_EventScript_NoRoomInParty
 	specialvar VAR_RESULT, IsEnoughForCostInVar0x8005
-	goto_if_eq VAR_RESULT, TRUE, Route5_PokemonDayCare_EventScript_RetrieveMon
-	msgbox Route5_PokemonDayCare_Text_DontHaveEnoughMoney
-	goto Route5_PokemonDayCare_EventScript_CloseMoneyBox
+	goto_if_eq VAR_RESULT, TRUE, Ruta5_PokemonDayCare_EventScript_RetrieveMon
+	msgbox Ruta5_PokemonDayCare_Text_DontHaveEnoughMoney
+	goto Ruta5_PokemonDayCare_EventScript_CloseMoneyBox
 	end
 
-Route5_PokemonDayCare_EventScript_RetrieveMon::
+.global Ruta5_PokemonDayCare_EventScript_RetrieveMon
+Ruta5_PokemonDayCare_EventScript_RetrieveMon::
 	setvar VAR_0x8004, 0
-	specialvar VAR_RESULT, TakePokemonFromRoute5Daycare
+	specialvar VAR_RESULT, TakePokemonFromRuta5Daycare
 	special SubtractMoneyFromVar0x8005
 	updatemoneybox
 	copyvar VAR_0x8008, VAR_RESULT
@@ -87,22 +97,24 @@ Route5_PokemonDayCare_EventScript_RetrieveMon::
 	subvar VAR_RESULT, 1
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
 	copyvar VAR_RESULT, VAR_0x8008
-	msgbox Route5_PokemonDayCare_Text_ThankYouHeresMon
+	msgbox Ruta5_PokemonDayCare_Text_ThankYouHeresMon
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	waitse
 	playmoncry VAR_RESULT, CRY_MODE_NORMAL
-	msgbox Route5_PokemonDayCare_Text_PlayerGotMonBack
+	msgbox Ruta5_PokemonDayCare_Text_PlayerGotMonBack
 	call EventScript_RestorePrevTextColor
 	waitmoncry
-	goto Route5_PokemonDayCare_EventScript_CloseMoneyBox
+	goto Ruta5_PokemonDayCare_EventScript_CloseMoneyBox
 	end
 
-Route5_PokemonDayCare_EventScript_NoRoomInParty::
-	msgbox Route5_PokemonDayCare_Text_YouveGotNoRoomForIt
-	goto Route5_PokemonDayCare_EventScript_CloseMoneyBox
+.global Ruta5_PokemonDayCare_EventScript_NoRoomInParty
+Ruta5_PokemonDayCare_EventScript_NoRoomInParty::
+	msgbox Ruta5_PokemonDayCare_Text_YouveGotNoRoomForIt
+	goto Ruta5_PokemonDayCare_EventScript_CloseMoneyBox
 	end
 
-Route5_PokemonDayCare_EventScript_CloseMoneyBox::
+.global Ruta5_PokemonDayCare_EventScript_CloseMoneyBox
+Ruta5_PokemonDayCare_EventScript_CloseMoneyBox::
 	hidemoneybox
 	release
 	end

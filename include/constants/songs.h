@@ -281,7 +281,7 @@
 // Music
 #define START_MUS                   350
 #define MUS_LITTLEROOT_TEST         350 // MUS_TETSUJI          // Unused, likely a test track.
-#define MUS_GSC_ROUTE38             351 // MUS_FIELD13          // Unused, likely a test track.
+#define MUS_GSC_RUTA38             351 // MUS_FIELD13          // Unused, likely a test track.
 #define MUS_CAUGHT                  352 // MUS_KACHI22
 #define MUS_VICTORY_WILD            353 // MUS_KACHI2
 #define MUS_VICTORY_GYM_LEADER      354 // MUS_KACHI3           // Also used in Frontier Brain victories.
@@ -289,9 +289,9 @@
 #define MUS_C_COMM_CENTER           356 // MUS_PCC              // Unused, likely a test track.
 #define MUS_GSC_PEWTER              357 // MUS_NIBI             // Used in unused Contest Halls.
 #define MUS_C_VS_LEGEND_BEAST       358 // MUS_SUIKUN           // Unused, likely a test track.
-#define MUS_ROUTE101                359 // MUS_DOORO1           // Also used in Routes 102 and 103.
-#define MUS_ROUTE110                360 // MUS_DOORO_X1         // Also used in Routes 112, 114, 117, 111's non-desert section and 118's west half.
-#define MUS_ROUTE120                361 // MUS_DOORO_X3         // Also used in Routes 121, 124, 125, 126, 127 and 128.
+#define MUS_RUTA101                359 // MUS_DOORO1           // Also used in Routes 102 and 103.
+#define MUS_RUTA110                360 // MUS_DOORO_X1         // Also used in Routes 112, 114, 117, 111's non-desert section and 118's west half.
+#define MUS_RUTA120                361 // MUS_DOORO_X3         // Also used in Routes 121, 124, 125, 126, 127 and 128.
 #define MUS_PETALBURG               362 // MUS_MACHI_S2         // Also used in Mr. Briney's House and Pretty Petal Flower Shop.
 #define MUS_OLDALE                  363 // MUS_MACHI_S4         // Also used in Lavaridge Town.
 #define MUS_GYM                     364 // MUS_GIM
@@ -304,7 +304,7 @@
 #define MUS_EVOLVED                 371 // MUS_FANFA5           // Also used in egg hatching, trades and upon catching.
 #define MUS_OBTAIN_TMHM             372 // MUS_ME_WAZA
 #define MUS_LILYCOVE_MUSEUM         373 // MUS_BIJYUTU          // Also used in the Battle Frontier's Ranking Hall.
-#define MUS_ROUTE122                374 // MUS_DOORO_X4         // Also used in Route 123 and Birch's intro speech.
+#define MUS_RUTA122                374 // MUS_DOORO_X4         // Also used in Route 123 and Birch's intro speech.
 #define MUS_OCEANIC_MUSEUM          375 // MUS_FUNE_KAN
 #define MUS_EVOLUTION_INTRO         376 // MUS_ME_SHINKA        // Also used in egg hatching.
 #define MUS_EVOLUTION               377 // MUS_SHINKA           // Also used in egg hatching and trades.
@@ -331,8 +331,9 @@
 #define MUS_VERDANTURF              398 // MUS_GOMACHI0
 #define MUS_RUSTBORO                399 // MUS_GOTOWN           // Also used in Mauville City, Mossdeep City, Daycare, Weather Institute and several Route houses.
 #define MUS_POKE_CENTER             400 // MUS_POKECEN          // Also used in the Pokémon League's lobby.
-#define MUS_ROUTE104                401 // MUS_NEXTROAD         // Also used in Routes 105, 106, 107, 108, 109, 115 and 116.
-#define MUS_ROUTE119                402 // MUS_GRANROAD         // Also used in Routes 129, 130, 131, 132, 133, 134 and 118's east half.
+#define MUS_POKECOM_CENTER          356 // MUS_PCC
+#define MUS_RUTA104                401 // MUS_NEXTROAD         // Also used in Routes 105, 106, 107, 108, 109, 115 and 116.
+#define MUS_RUTA119                402 // MUS_GRANROAD         // Also used in Routes 129, 130, 131, 132, 133, 134 and 118's east half.
 #define MUS_CYCLING                 403 // MUS_CYCLING
 #define MUS_POKE_MART               404 // MUS_FRIENDLY         // Also used in Lilycove's Department Store.
 #define MUS_LITTLEROOT              405 // MUS_MISHIRO
@@ -348,7 +349,7 @@
 #define MUS_ENCOUNTER_MAY           415 // MUS_GIRL_SUP
 #define MUS_ENCOUNTER_INTENSE       416 // MUS_HAGESHII
 #define MUS_ENCOUNTER_COOL          417 // MUS_KAKKOII
-#define MUS_ROUTE113                418 // MUS_KAZANBAI
+#define MUS_RUTA113                418 // MUS_KAZANBAI
 #define MUS_ENCOUNTER_AQUA          419 // MUS_AQA_0
 #define MUS_FOLLOW_ME               420 // MUS_TSURETEK
 #define MUS_ENCOUNTER_BRENDAN       421 // MUS_BOY_SUP
@@ -434,10 +435,10 @@
 #define MUS_RG_MT_MOON              500 // MUS_RG_OTSUKIMI
 #define MUS_RG_POKE_MANSION         501 // MUS_RG_POKEYASHI
 #define MUS_RG_CREDITS              502 // MUS_RG_ENDING
-#define MUS_RG_ROUTE1               503 // MUS_RG_LOAD01
-#define MUS_RG_ROUTE24              504 // MUS_RG_OPENING
-#define MUS_RG_ROUTE3               505 // MUS_RG_LOAD02
-#define MUS_RG_ROUTE11              506 // MUS_RG_LOAD03
+#define MUS_RG_RUTA1               503 // MUS_RG_LOAD01
+#define MUS_RG_RUTA24              504 // MUS_RG_OPENING
+#define MUS_RG_RUTA3               505 // MUS_RG_LOAD02
+#define MUS_RG_RUTA11              506 // MUS_RG_LOAD03
 #define MUS_RG_VICTORY_ROAD         507 // MUS_RG_CHAMP_R
 #define MUS_RG_VS_GYM_LEADER        508 // MUS_RG_VS_GYM
 #define MUS_RG_VS_TRAINER           509 // MUS_RG_VS_TORE
@@ -476,7 +477,7 @@
 #define MUS_RG_BERRY_PICK           542 // MUS_RG_KINOMIKUI
 #define MUS_RG_SEVII_CAVE           543 // MUS_RG_NANADUNGEON   // Identical to MUS_RG_MT_MOON.
 #define MUS_RG_TEACHY_TV_SHOW       544 // MUS_RG_OSHIE_TV      // Identical to MUS_RG_FOLLOW_ME.
-#define MUS_RG_SEVII_ROUTE          545 // MUS_RG_NANASHIMA
+#define MUS_RG_SEVII_RUTA          545 // MUS_RG_NANASHIMA
 #define MUS_RG_SEVII_DUNGEON        546 // MUS_RG_NANAISEKI     // Identical to MUS_RG_VIRIDIAN_FOREST.
 #define MUS_RG_SEVII_123            547 // MUS_RG_NANA123       // Identical to MUS_RG_PEWTER
 #define MUS_RG_SEVII_45             548 // MUS_RG_NANA45
@@ -545,8 +546,9 @@
 #define PH_NURSE_BLEND              607
 #define PH_NURSE_HELD               608
 #define PH_NURSE_SOLO               609
+#define MUS_REGION_SELECT           610
 
-#define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
+#define MUS_RUTA118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 
 #define MUS_NONE                    0xFFFF
 
@@ -555,5 +557,53 @@
 #define NUM_PHONEME_SONGS           (LAST_PHONEME_SONG - FIRST_PHONEME_SONG + 1)
 #define PHONEME_ID(song)            ((song) - FIRST_PHONEME_SONG)
 #define PHONEME_ID_NONE             0xFF
+
+#define MUS_RUTA29                 620
+#define MUS_RUTA30                 621
+#define MUS_RUTA34                 622
+#define MUS_VIOLET                  623
+#define MUS_CHERRYGROVE             624
+#define MUS_ILEX_FOREST             625
+#define MUS_RUINS_OF_ALPH           626
+#define MUS_BUENAS_THEME            627
+#define MUS_DARK_CAVE               628
+#define MUS_ELMS_LAB                629
+#define MUS_OBTAIN_EGG              630
+#define MUS_PKMNCHANNEL_INTERLUDE   631
+#define MUS_POKEMON_MARCH           632
+#define MUS_GOLDENROD               633
+#define MUS_POKEMON_LULLABY         634
+#define MUS_NEW_BARK                635
+#define MUS_MOMS_THEME              636
+#define MUS_ENCOUNTER_RIVAL         637
+#define MUS_ENCOUNTER_SAGE          638
+#define MUS_ENCOUNTER_OFFICER       639
+#define MUS_MAIN_MENU               640
+#define MUS_ENCOUNTER_ROCKET        641
+#define MUS_RIVAL_EXIT              642
+#define MUS_AZALEA                  643
+#define MUS_BUG_CATCHING_CONTEST    644
+#define MUS_SPROUT_TOWER            645
+#define MUS_NATIONAL_PARK           646
+#define MUS_OAKS_THEME              647
+#define MUS_OAKS_LAB                648
+#define MUS_ROCKET_TAKEOVER         649
+#define MUS_UNOWN_RADIO             650
+#define MUS_BUG_CONTEST_PREP        651
+#define MUS_ENCOUNTER_FISHERMAN     652
+#define MUS_ENCOUNTER_KIMONO        653
+#define MUS_REGISTER_PHONE          654
+#define MUS_VS_JOHTO_WILD           655
+#define MUS_VS_ROCKET               656
+#define MUS_VS_JOHTO_TRAINER        657
+#define MUS_VS_JOHTO_LEADER         658
+#define MUS_VS_JOHTO_CHAMPION       659
+
+// temporary define for uninserted radio songs
+#define MUS_EVOLUTION_RADIO         MUS_WEATHER_GROUDON
+#define MUS_POKE_FLUTE_RADIO        MUS_RG_POKE_FLUTE
+#define MUS_PEWTER                  MUS_GSC_PEWTER
+#define MUS_PALLET                  MUS_RG_PALLET
+#define SE_INTRO_LOGO_DING          SE_DING_DONG
 
 #endif  // GUARD_CONSTANTS_SONGS_H

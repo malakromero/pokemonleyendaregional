@@ -1,0 +1,95 @@
+.global Kanto_Zona_Safari_North_MapScripts
+Kanto_Zona_Safari_North_MapScripts::
+	.byte 0
+
+.global SafariZone_North_EventScript_RestCasaSign
+SafariZone_North_EventScript_RestCasaSign::
+	msgbox SafariZone_North_Text_RestCasa, MSGBOX_SIGN
+	end
+
+.global SafariZone_North_EventScript_TrainerTips1
+SafariZone_North_EventScript_TrainerTips1::
+	msgbox SafariZone_North_Text_SecretCasaStillAhead, MSGBOX_SIGN
+	end
+
+.global SafariZone_North_EventScript_AreaSign
+SafariZone_North_EventScript_AreaSign::
+	msgbox SafariZone_North_Text_Area2, MSGBOX_SIGN
+	end
+
+.global SafariZone_North_EventScript_TrainerTips2
+SafariZone_North_EventScript_TrainerTips2::
+	msgbox SafariZone_North_Text_ZigzagThroughTallGrass, MSGBOX_SIGN
+	end
+
+.global SafariZone_North_EventScript_TrainerTips3
+SafariZone_North_EventScript_TrainerTips3::
+	msgbox SafariZone_North_Text_WinFreeHMFindSecretCasa, MSGBOX_SIGN
+	end
+
+.global SafariZone_North_Text_RestCasa
+SafariZone_North_Text_RestCasa::
+	.string "REST HOUSE$"
+
+.global SafariZone_North_Text_SecretCasaStillAhead
+SafariZone_North_Text_SecretCasaStillAhead::
+	.string "TRAINER TIPS\p"
+	.string "The SECRET HOUSE is still ahead.$"
+
+.global SafariZone_North_Text_Area2
+SafariZone_North_Text_Area2::
+	.string "AREA 2$"
+
+.global SafariZone_North_Text_ZigzagThroughTallGrass
+SafariZone_North_Text_ZigzagThroughTallGrass::
+	.string "TRAINER TIPS\p"
+	.string "POKéMON hide in tall grass.\p"
+	.string "Zigzag through grassy areas to\n"
+	.string "flush them out.$"
+
+.global SafariZone_North_Text_WinFreeHMFindSecretCasa
+SafariZone_North_Text_WinFreeHMFindSecretCasa::
+	.string "TRAINER TIPS\p"
+	.string "Win a free HM for finding the\n"
+	.string "SECRET HOUSE.$"
+
+
+.global Kanto_Zona_Safari_North_EventScript_AreaSign
+.global Kanto_Zona_Safari_North_EventScript_AreaSign
+Kanto_Zona_Safari_North_EventScript_AreaSign::
+goto SafariZone_North_EventScript_AreaSign
+
+.global Kanto_Zona_Safari_North_EventScript_ItemProtein
+.global Kanto_Zona_Safari_North_EventScript_ItemProtein
+Kanto_Zona_Safari_North_EventScript_ItemProtein::
+goto SafariZone_North_EventScript_ItemProtein
+
+.global Kanto_Zona_Safari_North_EventScript_ItemQuickClaw
+.global Kanto_Zona_Safari_North_EventScript_ItemQuickClaw
+Kanto_Zona_Safari_North_EventScript_ItemQuickClaw::
+goto SafariZone_North_EventScript_ItemQuickClaw
+
+.global Kanto_Zona_Safari_North_EventScript_ItemTM47
+.global Kanto_Zona_Safari_North_EventScript_ItemTM47
+Kanto_Zona_Safari_North_EventScript_ItemTM47::
+goto SafariZone_North_EventScript_ItemTM47
+
+.global Kanto_Zona_Safari_North_EventScript_RestHouseSign
+.global Kanto_Zona_Safari_North_EventScript_RestHouseSign
+Kanto_Zona_Safari_North_EventScript_RestHouseSign::
+goto SafariZone_North_EventScript_RestCasaSign
+
+.global Kanto_Zona_Safari_North_EventScript_TrainerTips1
+.global Kanto_Zona_Safari_North_EventScript_TrainerTips1
+Kanto_Zona_Safari_North_EventScript_TrainerTips1::
+goto SafariZone_North_EventScript_TrainerTips1
+
+.global Kanto_Zona_Safari_North_EventScript_TrainerTips2
+.global Kanto_Zona_Safari_North_EventScript_TrainerTips2
+Kanto_Zona_Safari_North_EventScript_TrainerTips2::
+goto SafariZone_North_EventScript_TrainerTips2
+
+.global Kanto_Zona_Safari_North_EventScript_TrainerTips3
+.global Kanto_Zona_Safari_North_EventScript_TrainerTips3
+Kanto_Zona_Safari_North_EventScript_TrainerTips3::
+goto SafariZone_North_EventScript_TrainerTips3

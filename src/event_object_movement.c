@@ -6,6 +6,9 @@ extern const u16 gObjectEventPalette_Chris[];
 extern const u16 gObjectEventPalette_ChrisReflection[];
 extern const u16 gObjectEventPalette_Malak[];
 extern const u16 gObjectEventPalette_MalakReflection[];
+extern const u16 gObjectEventPalette_Gold[];
+extern const u16 gObjectEventPalette_GoldReflection[];
+extern const u16 gObjectEventPalette_Silver[];
 #include "malloc.h"
 #include "battle_anim.h"
 #include "battle_pyramid.h"
@@ -24,6 +27,7 @@ extern const u16 gObjectEventPalette_MalakReflection[];
 #include "field_effect_helpers.h"
 #include "field_player_avatar.h"
 #include "field_weather.h"
+#include "char_customize.h"
 #include "fieldmap.h"
 #include "follower_npc.h"
 #include "follower_helper.h"
@@ -506,6 +510,9 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPalette_BluePReflection, OBJ_EVENT_PAL_TAG_BLUE_P_REFLECTION},
     {gObjectEventPalette_Chris, OBJ_EVENT_PAL_TAG_CHRIS},
     {gObjectEventPalette_ChrisReflection, OBJ_EVENT_PAL_TAG_CHRIS_REFLECTION},
+    {gObjectEventPalette_Gold, OBJ_EVENT_PAL_TAG_GOLD},
+    {gObjectEventPalette_GoldReflection, OBJ_EVENT_PAL_TAG_GOLD_REFLECTION},
+    {gObjectEventPalette_Silver, OBJ_EVENT_PAL_TAG_SILVER},
     {gObjectEventPalette_Malak,             OBJ_EVENT_PAL_TAG_MALAK},
     {gObjectEventPalette_MalakReflection,   OBJ_EVENT_PAL_TAG_MALAK_REFLECTION},
     {gObjectEventPal_Brendan,               OBJ_EVENT_PAL_TAG_BRENDAN},
@@ -2650,42 +2657,42 @@ void GetFollowerAction(struct ScriptContext *ctx) // Essentially a big switch fo
     {
         switch (gMapHeader.regionMapSectionId)
         {
-        case MAPSEC_RUSTBORO_CITY:
-        case MAPSEC_PEWTER_CITY:
+        case MAPSEC_CIUDAD_FERRICA:
+        case MAPSEC_CIUDAD_PLATEADA:
             multi = TYPE_ROCK;
             break;
-        case MAPSEC_DEWFORD_TOWN:
+        case MAPSEC_PUEBLO_AZULIZA:
             multi = TYPE_FIGHTING;
             break;
-        case MAPSEC_MAUVILLE_CITY:
-        case MAPSEC_VERMILION_CITY:
+        case MAPSEC_CIUDAD_MALVALONA:
+        case MAPSEC_CIUDAD_CARMIN:
             multi = TYPE_ELECTRIC;
             break;
-        case MAPSEC_LAVARIDGE_TOWN:
-        case MAPSEC_CINNABAR_ISLAND:
+        case MAPSEC_PUEBLO_LAVACALDA:
+        case MAPSEC_ISLA_CANELA:
             multi = TYPE_FIRE;
             break;
-        case MAPSEC_PETALBURG_CITY:
+        case MAPSEC_CIUDAD_PETALIA:
             multi = TYPE_NORMAL;
             break;
-        case MAPSEC_FORTREE_CITY:
+        case MAPSEC_CIUDAD_ARBORADA:
             multi = TYPE_FLYING;
             break;
-        case MAPSEC_MOSSDEEP_CITY:
-        case MAPSEC_SAFFRON_CITY:
+        case MAPSEC_CIUDAD_ALGARIA:
+        case MAPSEC_CIUDAD_AZAFRAN:
             multi = TYPE_PSYCHIC;
             break;
-        case MAPSEC_SOOTOPOLIS_CITY:
-        case MAPSEC_CERULEAN_CITY:
+        case MAPSEC_CIUDAD_ARRECIPOLIS:
+        case MAPSEC_CIUDAD_CELESTE:
             multi = TYPE_WATER;
             break;
-        case MAPSEC_CELADON_CITY:
+        case MAPSEC_CIUDAD_AZULONA:
             multi = TYPE_GRASS;
             break;
-        case MAPSEC_FUCHSIA_CITY:
+        case MAPSEC_CIUDAD_FUCSIA:
             multi = TYPE_POISON;
             break;
-        case MAPSEC_VIRIDIAN_CITY:
+        case MAPSEC_CIUDAD_VERDE:
             multi = TYPE_GROUND;
             break;
         default:
@@ -3336,17 +3343,33 @@ u8 LoadObjectEventPaletteCopy(u16 originalTag, u16 copyTag)
 u8 LoadPlayerObjectEventPalette(enum Gender gender)
 {
     u16 paletteTag;
-    switch (gender)
+    u8 spriteIdx = gSaveBlock2Ptr->playerSpriteIndex;
+    
+    if (spriteIdx >= CHAR_SPRITE_COUNT)
+        spriteIdx = (gender == MALE) ? CHAR_SPRITE_BRENDAN : CHAR_SPRITE_MAY;
+
+    switch (spriteIdx)
     {
     default:
-    case MALE:
-        paletteTag = OBJ_EVENT_PAL_TAG_BRENDAN;
-        break;
-    case FEMALE:
-        paletteTag = OBJ_EVENT_PAL_TAG_MAY;
-        break;
+    case CHAR_SPRITE_BRENDAN: paletteTag = OBJ_EVENT_PAL_TAG_BRENDAN; break;
+    case CHAR_SPRITE_MAY:     paletteTag = OBJ_EVENT_PAL_TAG_MAY; break;
+    case CHAR_SPRITE_RED:     paletteTag = OBJ_EVENT_PAL_TAG_PLAYER_RED; break;
+    case CHAR_SPRITE_LEAF:    paletteTag = OBJ_EVENT_PAL_TAG_PLAYER_GREEN; break;
+    case CHAR_SPRITE_MALAK:   paletteTag = OBJ_EVENT_PAL_TAG_MALAK; break;
+    case CHAR_SPRITE_BLUE:    paletteTag = OBJ_EVENT_PAL_TAG_BLUE_P; break;
+    case CHAR_SPRITE_GOLD:    paletteTag = OBJ_EVENT_PAL_TAG_GOLD; break;
+    case CHAR_SPRITE_KRIS:    paletteTag = OBJ_EVENT_PAL_TAG_CHRIS; break;
+    case CHAR_SPRITE_SILVER:  paletteTag = OBJ_EVENT_PAL_TAG_SILVER; break;
     }
-    return LoadObjectEventPalette(paletteTag);
+
+    u8 palSlot = LoadObjectEventPalette(paletteTag);
+    
+    // Apply custom colors to the loaded palette in RAM
+    u16 *objPal = &gPlttBufferUnfaded[OBJ_PLTT_ID(palSlot)];
+    ApplyPlayerCustomColorsToPalette(objPal, spriteIdx, gSaveBlock2Ptr->playerSkinColor, gSaveBlock2Ptr->playerOutfitColor);
+    CpuCopy16(objPal, &gPlttBufferFaded[OBJ_PLTT_ID(palSlot)], 32);
+    
+    return palSlot;
 }
 
 static void UNUSED LoadObjectEventPaletteSet(u16 *paletteTags)

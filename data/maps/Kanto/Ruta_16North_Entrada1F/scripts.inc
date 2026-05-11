@@ -1,0 +1,190 @@
+.global Ruta_16North_Entrada1F_MapScripts
+Ruta_16North_Entrada1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Ruta16_NorthEntrance_1F_OnTransition
+	.byte 0
+
+.global Ruta16_NorthEntrance_1F_OnTransition
+Ruta16_NorthEntrance_1F_OnTransition::
+	clearflag FLAG_SYS_ON_CYCLING_ROAD
+	call_if_set FLAG_GOT_BICYCLE, Ruta16_NorthEntrance_1F_EventScript_DisableNeedBikeTrigger
+	end
+
+.global Ruta16_NorthEntrance_1F_EventScript_DisableNeedBikeTrigger
+Ruta16_NorthEntrance_1F_EventScript_DisableNeedBikeTrigger::
+	setvar VAR_TEMP_1, 1
+	return
+
+.global Ruta16_NorthEntrance_1F_EventScript_Guard
+Ruta16_NorthEntrance_1F_EventScript_Guard::
+	msgbox Ruta16_NorthEntrance_1F_Text_CyclingRoadIsDownhillCourse, MSGBOX_NPC
+	end
+
+.global Ruta16_NorthEntrance_1F_EventScript_NeedBikeTriggerTop
+Ruta16_NorthEntrance_1F_EventScript_NeedBikeTriggerTop::
+	lockall
+	setvar VAR_0x8008, 0
+	goto Ruta16_NorthEntrance_1F_EventScript_NeedBikeTrigger
+	end
+
+.global Ruta16_NorthEntrance_1F_EventScript_NeedBikeTriggerMidTop
+Ruta16_NorthEntrance_1F_EventScript_NeedBikeTriggerMidTop::
+	lockall
+	setvar VAR_0x8008, 1
+	goto Ruta16_NorthEntrance_1F_EventScript_NeedBikeTrigger
+	end
+
+.global Ruta16_NorthEntrance_1F_EventScript_NeedBikeTriggerMid
+Ruta16_NorthEntrance_1F_EventScript_NeedBikeTriggerMid::
+	lockall
+	setvar VAR_0x8008, 2
+	goto Ruta16_NorthEntrance_1F_EventScript_NeedBikeTrigger
+	end
+
+.global Ruta16_NorthEntrance_1F_EventScript_NeedBikeTriggerMidBottom
+Ruta16_NorthEntrance_1F_EventScript_NeedBikeTriggerMidBottom::
+	lockall
+	setvar VAR_0x8008, 3
+	goto Ruta16_NorthEntrance_1F_EventScript_NeedBikeTrigger
+	end
+
+.global Ruta16_NorthEntrance_1F_EventScript_NeedBikeTriggerBottom
+Ruta16_NorthEntrance_1F_EventScript_NeedBikeTriggerBottom::
+	lockall
+	setvar VAR_0x8008, 4
+	goto Ruta16_NorthEntrance_1F_EventScript_NeedBikeTrigger
+	end
+
+.global Ruta16_NorthEntrance_1F_EventScript_NeedBikeTrigger
+Ruta16_NorthEntrance_1F_EventScript_NeedBikeTrigger::
+	textcolor NPC_TEXT_COLOR_MALE
+	msgbox Ruta16_NorthEntrance_1F_Text_ExcuseMeWaitUp
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	delay 20
+	call_if_eq VAR_0x8008, 1, Ruta16_NorthEntrance_1F_EventScript_PlayerWalkToCounterMidTop
+	call_if_eq VAR_0x8008, 2, Ruta16_NorthEntrance_1F_EventScript_PlayerWalkToCounterMid
+	call_if_eq VAR_0x8008, 3, Ruta16_NorthEntrance_1F_EventScript_PlayerWalkToCounterMidBottom
+	call_if_eq VAR_0x8008, 4, Ruta16_NorthEntrance_1F_EventScript_PlayerWalkToCounterBottom
+	msgbox Ruta16_NorthEntrance_1F_Text_NoPedestriansOnCyclingRoad
+	closemessage
+	applymovement LOCALID_PLAYER, Ruta16_NorthEntrance_1F_Movement_WalkRight
+	waitmovement 0
+	releaseall
+	end
+
+.global Ruta16_NorthEntrance_1F_EventScript_PlayerWalkToCounterMidTop
+Ruta16_NorthEntrance_1F_EventScript_PlayerWalkToCounterMidTop::
+	applymovement LOCALID_PLAYER, Ruta16_NorthEntrance_1F_Movement_WalkUp
+	waitmovement 0
+	return
+
+.global Ruta16_NorthEntrance_1F_EventScript_PlayerWalkToCounterMid
+Ruta16_NorthEntrance_1F_EventScript_PlayerWalkToCounterMid::
+	applymovement LOCALID_PLAYER, Ruta16_NorthEntrance_1F_Movement_WalkUp2
+	waitmovement 0
+	return
+
+.global Ruta16_NorthEntrance_1F_EventScript_PlayerWalkToCounterMidBottom
+Ruta16_NorthEntrance_1F_EventScript_PlayerWalkToCounterMidBottom::
+	applymovement LOCALID_PLAYER, Ruta16_NorthEntrance_1F_Movement_WalkUp3
+	waitmovement 0
+	return
+
+.global Ruta16_NorthEntrance_1F_EventScript_PlayerWalkToCounterBottom
+Ruta16_NorthEntrance_1F_EventScript_PlayerWalkToCounterBottom::
+	applymovement LOCALID_PLAYER, Ruta16_NorthEntrance_1F_Movement_WalkUp4
+	waitmovement 0
+	return
+
+.global Ruta16_NorthEntrance_1F_Movement_WalkUp
+Ruta16_NorthEntrance_1F_Movement_WalkUp::
+	walk_up
+	step_end
+
+.global Ruta16_NorthEntrance_1F_Movement_WalkUp2
+Ruta16_NorthEntrance_1F_Movement_WalkUp2::
+	walk_up
+	walk_up
+	step_end
+
+.global Ruta16_NorthEntrance_1F_Movement_WalkUp3
+Ruta16_NorthEntrance_1F_Movement_WalkUp3::
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+.global Ruta16_NorthEntrance_1F_Movement_WalkUp4
+Ruta16_NorthEntrance_1F_Movement_WalkUp4::
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+.global Ruta16_NorthEntrance_1F_Movement_WalkRight
+Ruta16_NorthEntrance_1F_Movement_WalkRight::
+	walk_right
+	step_end
+
+.global Ruta16_NorthEntrance_1F_EventScript_OldMan
+Ruta16_NorthEntrance_1F_EventScript_OldMan::
+	msgbox Ruta16_NorthEntrance_1F_Text_HowdYouGetInGoodEffort, MSGBOX_NPC
+	end
+
+.global Ruta16_NorthEntrance_1F_Text_NoPedestriansOnCyclingRoad
+Ruta16_NorthEntrance_1F_Text_NoPedestriansOnCyclingRoad::
+	.string "No pedestrians are allowed on\n"
+	.string "CYCLING ROAD!$"
+
+.global Ruta16_NorthEntrance_1F_Text_CyclingRoadIsDownhillCourse
+Ruta16_NorthEntrance_1F_Text_CyclingRoadIsDownhillCourse::
+	.string "CYCLING ROAD is a downhill course\n"
+	.string "by the sea. It's a great ride.$"
+
+.global Ruta16_NorthEntrance_1F_Text_ExcuseMeWaitUp
+Ruta16_NorthEntrance_1F_Text_ExcuseMeWaitUp::
+	.string "Excuse me!\n"
+	.string "Wait up, please!$"
+
+.global Ruta16_NorthEntrance_1F_Text_HowdYouGetInGoodEffort
+Ruta16_NorthEntrance_1F_Text_HowdYouGetInGoodEffort::
+	.string "How'd you get in?\n"
+	.string "Good effort!$"
+
+
+.global Ruta_16North_Entrada1F_EventScript_Guard
+.global Ruta_16North_Entrada1F_EventScript_Guard
+Ruta_16North_Entrada1F_EventScript_Guard::
+	goto Ruta16_NorthEntrance_1F_EventScript_Guard
+
+.global Ruta_16North_Entrada1F_EventScript_OldMan
+.global Ruta_16North_Entrada1F_EventScript_OldMan
+Ruta_16North_Entrada1F_EventScript_OldMan::
+	goto Ruta16_NorthEntrance_1F_EventScript_OldMan
+
+.global Ruta_16North_Entrada1F_EventScript_NeedBikeTriggerTop
+.global Ruta_16North_Entrada1F_EventScript_NeedBikeTriggerTop
+Ruta_16North_Entrada1F_EventScript_NeedBikeTriggerTop::
+	goto Ruta16_NorthEntrance_1F_EventScript_NeedBikeTriggerTop
+
+.global Ruta_16North_Entrada1F_EventScript_NeedBikeTriggerMidTop
+.global Ruta_16North_Entrada1F_EventScript_NeedBikeTriggerMidTop
+Ruta_16North_Entrada1F_EventScript_NeedBikeTriggerMidTop::
+	goto Ruta16_NorthEntrance_1F_EventScript_NeedBikeTriggerMidTop
+
+.global Ruta_16North_Entrada1F_EventScript_NeedBikeTriggerMid
+.global Ruta_16North_Entrada1F_EventScript_NeedBikeTriggerMid
+Ruta_16North_Entrada1F_EventScript_NeedBikeTriggerMid::
+	goto Ruta16_NorthEntrance_1F_EventScript_NeedBikeTriggerMid
+
+.global Ruta_16North_Entrada1F_EventScript_NeedBikeTriggerMidBottom
+.global Ruta_16North_Entrada1F_EventScript_NeedBikeTriggerMidBottom
+Ruta_16North_Entrada1F_EventScript_NeedBikeTriggerMidBottom::
+	goto Ruta16_NorthEntrance_1F_EventScript_NeedBikeTriggerMidBottom
+
+.global Ruta_16North_Entrada1F_EventScript_NeedBikeTriggerBottom
+.global Ruta_16North_Entrada1F_EventScript_NeedBikeTriggerBottom
+Ruta_16North_Entrada1F_EventScript_NeedBikeTriggerBottom::
+	goto Ruta16_NorthEntrance_1F_EventScript_NeedBikeTriggerBottom

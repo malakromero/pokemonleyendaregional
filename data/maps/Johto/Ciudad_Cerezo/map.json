@@ -1,0 +1,190 @@
+{
+  "id": "MAP_JOHTO_CIUDAD_CEREZO",
+  "name": "Ciudad_Cerezo",
+  "layout": "LAYOUT_CIUDAD_CEREZO",
+  "music": "MUS_CHERRYGROVE",
+  "region_map_section": "MAPSEC_CIUDAD_CEREZO",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_PUEBLO",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "phone_service": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "direction": "up",
+      "offset": 18,
+      "map": "MAP_JOHTO_RUTA_30"
+    },
+    {
+      "direction": "right",
+      "offset": 2,
+      "map": "MAP_JOHTO_RUTA_29"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
+      "in_connection": false,
+      "x": 46,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Ciudad_Cerezo_EventScript_GuideGent",
+      "flag": "FLAG_HIDE_CHERRYGROVE_CITY_GUIDE_GENT_OUTSIDE"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL",
+      "in_connection": false,
+      "x": 55,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0",
+      "flag": "FLAG_HIDE_CHERRYGROVE_CITY_RIVAL"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_1",
+      "in_connection": false,
+      "x": 38,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Ciudad_Cerezo_EventScript_Teacher",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+      "in_connection": false,
+      "x": 34,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Ciudad_Cerezo_EventScript_Youngster",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
+      "in_connection": false,
+      "x": 15,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 26,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_CIUDAD_CEREZO_CASA_1",
+      "dest_warp_id": 0
+    },
+    {
+      "x": 36,
+      "y": 12,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_CIUDAD_CEREZO_GUIDE_GENTS_CASA",
+      "dest_warp_id": 0
+    },
+    {
+      "x": 42,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_CIUDAD_CEREZO_CENTRO_POKEMON_1_F",
+      "dest_warp_id": 0
+    },
+    {
+      "x": 36,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_JOHTO_CIUDAD_CEREZO_TIENDA",
+      "dest_warp_id": 0
+    },
+    {
+      "x": 44,
+      "y": 15,
+      "elevation": 3,
+      "dest_map": "MAP_JOHTO_CIUDAD_CEREZO_CASA_2",
+      "dest_warp_id": 0
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 47,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_CHERRYGROVE_CITY_STATE",
+      "var_value": "1",
+      "script": "Ciudad_Cerezo_EventScript_Rival1"
+    },
+    {
+      "type": "trigger",
+      "x": 47,
+      "y": 9,
+      "elevation": 3,
+      "var": "VAR_CHERRYGROVE_CITY_STATE",
+      "var_value": "1",
+      "script": "Ciudad_Cerezo_EventScript_Rival2"
+    },
+    {
+      "type": "trigger",
+      "x": 47,
+      "y": 10,
+      "elevation": 3,
+      "var": "VAR_CHERRYGROVE_CITY_STATE",
+      "var_value": "1",
+      "script": "Ciudad_Cerezo_EventScript_Rival3"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 43,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Ciudad_Cerezo_EventScript_Slogan"
+    },
+    {
+      "type": "sign",
+      "x": 34,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Ciudad_Cerezo_EventScript_GuideGentsHouse"
+    }
+  ]
+}

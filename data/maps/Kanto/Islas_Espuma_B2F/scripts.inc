@@ -1,0 +1,8 @@
+.global Islas_Espuma_B2F_MapScripts
+Islas_Espuma_B2F_MapScripts::
+	.byte 0
+
+.global Islas_Espuma_B2F_EventScript_ItemBigPearl
+.global Islas_Espuma_B2F_EventScript_ItemBigPearl
+Islas_Espuma_B2F_EventScript_ItemBigPearl::
+goto SeafoamIslands_B2F_EventScript_ItemBigPearl

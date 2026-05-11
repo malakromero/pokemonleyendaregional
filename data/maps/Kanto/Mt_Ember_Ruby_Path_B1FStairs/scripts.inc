@@ -1,0 +1,3 @@
+.global Mt_Ember_Ruby_Path_B1FStairs_MapScripts
+Mt_Ember_Ruby_Path_B1FStairs_MapScripts::
+	.byte 0

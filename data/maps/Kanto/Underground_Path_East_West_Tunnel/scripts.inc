@@ -1,0 +1,9 @@
+.global Underground_Path_East_West_Tunnel_MapScripts
+Underground_Path_East_West_Tunnel_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, UndergroundPath_EastWestTunnel_OnTransition
+	.byte 0
+
+.global UndergroundPath_EastWestTunnel_OnTransition
+UndergroundPath_EastWestTunnel_OnTransition::
+	setworldmapflag FLAG_WORLD_MAP_KANTO_UNDERGROUND_PATH_ESTE_OESTE_TUNNEL
+	end

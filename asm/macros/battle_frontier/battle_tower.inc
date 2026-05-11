@@ -46,7 +46,7 @@
 	special CallBattleTowerFunc
 	.endm
 
-	@ Buffer the opponent's easy chat intro speech to STR_VAR_4
+	@ Buffer the opponents easy chat intro speech to STR_VAR_4
 	.macro tower_getopponentintro opponent:req
 	setvar VAR_0x8004, BATTLE_TOWER_FUNC_GET_OPPONENT_INTRO
 	setvar VAR_0x8005, \opponent

@@ -1,0 +1,238 @@
+@ On this map the player will automatically walk into the room, but the camera is supposed to remain still.
+@ To do this GF sets the player (LOCALID_PLAYER) invisible and creates a fake player object (LOCALID_FALLARBOR_TENT_BATTLE_PLAYER).
+@ The graphics of this fake player object are represented with VAR_OBJ_GFX_ID_1.
+@ The graphics of the opponent are represented with VAR_OBJ_GFX_ID_0, which will ultimately be set by tower_setopponent.
+Pueblo_Pardal_Battle_Tent_Battle_Room_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Pueblo_Pardal_Battle_Tent_Battle_Room_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Pueblo_Pardal_Battle_Tent_Battle_Room_OnFrame
+	map_script MAP_SCRIPT_ON_WARP_INTO_TABLE, Pueblo_Pardal_Battle_Tent_Battle_Room_OnWarp
+	.byte 0
+
+Pueblo_Pardal_Battle_Tent_Battle_Room_OnTransition:
+	call Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_SetPlayerGfx
+	end
+
+Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_SetPlayerGfx::
+	checkplayergender
+	goto_if_eq VAR_RESULT, MALE, Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_SetPlayerGfxMale
+	goto_if_eq VAR_RESULT, FEMALE, Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_SetPlayerGfxFemale
+	return
+
+Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_SetPlayerGfxMale::
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL
+	return
+
+Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_SetPlayerGfxFemale::
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_RIVAL_MAY_NORMAL
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_RIVAL_MAY_NORMAL
+	return
+
+Pueblo_Pardal_Battle_Tent_Battle_Room_OnFrame:
+	map_script_2 VAR_TEMP_0, 0, Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_EnterRoom
+	.2byte 0
+
+Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_EnterRoom::
+	lockall
+	showobjectat LOCALID_FALLARBOR_TENT_BATTLE_PLAYER, MAP_HOENN_PUEBLO_PARDAL_BATTLE_TENT_SALA
+	applymovement LOCALID_FALLARBOR_TENT_BATTLE_PLAYER, Pueblo_Pardal_Battle_Tent_Battle_Room_Movement_PlayerEnter
+	waitmovement 0
+	frontier_get FRONTIER_DATA_BATTLE_NUM
+	goto_if_ne VAR_RESULT, 0, Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_ResumeChallenge
+Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_NextOpponentEnter::
+	tower_setopponent
+	addobject LOCALID_FALLARBOR_TENT_BATTLE_OPPONENT
+	applymovement LOCALID_FALLARBOR_TENT_BATTLE_OPPONENT, Pueblo_Pardal_Battle_Tent_Battle_Room_Movement_OpponentEnter
+	waitmovement 0
+	applymovement LOCALID_FALLARBOR_TENT_BATTLE_ATTENDANT, Pueblo_Pardal_Battle_Tent_Battle_Room_Movement_AttendantJump
+	playse SE_M_BELLY_DRUM
+	waitse
+	waitmovement 0
+	msgbox BattleFrontier_BattleArenaBattleRoom_Text_SetKOTourneyBegin, MSGBOX_DEFAULT
+	battletent_getopponentintro
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	waitmessage
+	call BattleFrontier_BattleArenaBattleRoom_EventScript_DoArenaBattle
+	switch VAR_RESULT
+	case 1, Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_DefeatedOpponent
+	applymovement LOCALID_FALLARBOR_TENT_BATTLE_ATTENDANT, Pueblo_Pardal_Battle_Tent_Battle_Room_Movement_AttendantJump
+	playse SE_M_SNORE
+	waitse
+	waitmovement 0
+	fallarbortent_getopponentname
+	msgbox BattleFrontier_BattleArenaBattleRoom_Text_WinnerIsOpponent, MSGBOX_DEFAULT
+Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_WarpToLobbyLost::
+	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, CHALLENGE_STATUS_LOST
+	special LoadPlayerParty
+	warp MAP_HOENN_PUEBLO_PARDAL_BATTLE_TENT_LOBBY, 6, 6
+	waitstate
+
+Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_DefeatedOpponent::
+	applymovement LOCALID_FALLARBOR_TENT_BATTLE_ATTENDANT, Pueblo_Pardal_Battle_Tent_Battle_Room_Movement_AttendantJump
+	playse SE_BANG
+	waitse
+	waitmovement 0
+	msgbox BattleFrontier_BattleArenaBattleRoom_Text_WinnerIsPlayer, MSGBOX_DEFAULT
+	closemessage
+Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_IncrementBattleNum::
+	frontier_get FRONTIER_DATA_BATTLE_NUM
+	addvar VAR_RESULT, 1
+	frontier_set FRONTIER_DATA_BATTLE_NUM, VAR_RESULT
+	switch VAR_RESULT
+	case 3, Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_WarpToLobbyWon
+	applymovement LOCALID_FALLARBOR_TENT_BATTLE_OPPONENT, Pueblo_Pardal_Battle_Tent_Battle_Room_Movement_OpponentExit
+	waitmovement 0
+	removeobject LOCALID_FALLARBOR_TENT_BATTLE_OPPONENT
+	applymovement LOCALID_FALLARBOR_TENT_BATTLE_ATTENDANT, Pueblo_Pardal_Battle_Tent_Battle_Room_Movement_AttendantApproachPlayer
+	waitmovement 0
+	applymovement LOCALID_FALLARBOR_TENT_BATTLE_PLAYER, Pueblo_Pardal_Battle_Tent_Battle_Room_Movement_PlayerFaceAttendant
+	waitmovement 0
+	msgbox BattleFrontier_BattleArenaBattleRoom_Text_MonsWillBeRestored, MSGBOX_DEFAULT
+	special LoadPlayerParty
+	special SavePlayerParty
+	frontier_setpartyorder FRONTIER_PARTY_SIZE
+	playfanfare MUS_HEAL
+	waitfanfare
+	special HealPlayerParty
+Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_AskContinueChallenge::
+	frontier_get FRONTIER_DATA_BATTLE_NUM
+	call_if_eq VAR_RESULT, 1, Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_ReadyFor2ndOpponent
+	call_if_eq VAR_RESULT, 2, Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_ReadyFor3rdOpponent
+	multichoice 20, 6, MULTI_GO_ON_REST_RETIRE, TRUE
+	switch VAR_RESULT
+	case 0, Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_ContinueChallenge
+	case 1, Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_AskPauseChallenge
+	case 2, Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_AskRetireChallenge
+
+Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_AskPauseChallenge::
+	msgbox BattleFrontier_BattleArenaBattleRoom_Text_SaveAndShutDown, MSGBOX_YESNO
+	switch VAR_RESULT
+	case NO, Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_AskContinueChallenge
+	case YES, Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_PauseChallenge
+	case MULTI_B_PRESSED, Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_AskContinueChallenge
+
+Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_AskRetireChallenge::
+	message BattleFrontier_BattleArenaBattleRoom_Text_RetireFromChallenge
+	waitmessage
+	multichoicedefault 20, 8, MULTI_YESNO, 1, FALSE
+	switch VAR_RESULT
+	case 1, Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_AskContinueChallenge
+	case 0, Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_WarpToLobbyLost
+	case MULTI_B_PRESSED, Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_AskContinueChallenge
+
+Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_ContinueChallenge::
+	closemessage
+	applymovement LOCALID_FALLARBOR_TENT_BATTLE_ATTENDANT, Pueblo_Pardal_Battle_Tent_Battle_Room_Movement_AttendantReturnToPos
+	waitmovement 0
+	applymovement LOCALID_FALLARBOR_TENT_BATTLE_PLAYER, Pueblo_Pardal_Battle_Tent_Battle_Room_Movement_PlayerFaceBattle
+	waitmovement 0
+	goto Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_NextOpponentEnter
+	waitstate
+
+Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_WarpToLobbyWon::
+	delay 60
+	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, CHALLENGE_STATUS_WON
+	special LoadPlayerParty
+	warp MAP_HOENN_PUEBLO_PARDAL_BATTLE_TENT_LOBBY, 6, 6
+	waitstate
+
+@ Unreachable code block? The flow into the next block also doesnt make sense
+	arena_get ARENA_DATA_WIN_STREAK
+	goto_if_eq VAR_RESULT, MAX_STREAK, Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_IncrementBattleNum
+	addvar VAR_RESULT, 1
+	arena_set ARENA_DATA_WIN_STREAK, VAR_RESULT
+@ See above
+
+Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_ReadyFor2ndOpponent::
+	message BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor2ndOpponent
+	waitmessage
+	return
+
+Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_ReadyFor3rdOpponent::
+	message BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor3rdOpponent
+	waitmessage
+	return
+
+Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_PauseChallenge::
+	message BattleFrontier_BattleArenaBattleRoom_Text_SavingPleaseWait
+	waitmessage
+	fallarbortent_save CHALLENGE_STATUS_PAUSED
+	playse SE_SAVE
+	waitse
+	fadescreen FADE_TO_BLACK
+	frontier_reset
+	end
+
+Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_ResumeChallenge::
+	applymovement LOCALID_FALLARBOR_TENT_BATTLE_ATTENDANT, Pueblo_Pardal_Battle_Tent_Battle_Room_Movement_AttendantApproachPlayer
+	waitmovement 0
+	applymovement LOCALID_FALLARBOR_TENT_BATTLE_PLAYER, Pueblo_Pardal_Battle_Tent_Battle_Room_Movement_PlayerFaceAttendant
+	waitmovement 0
+	goto Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_AskContinueChallenge
+	end
+
+Pueblo_Pardal_Battle_Tent_Battle_Room_Movement_PlayerEnter:
+	walk_up
+	walk_up
+	walk_up
+	walk_in_place_faster_right
+	step_end
+
+Pueblo_Pardal_Battle_Tent_Battle_Room_Movement_PlayerFaceBattle:
+	walk_in_place_faster_right
+	step_end
+
+Pueblo_Pardal_Battle_Tent_Battle_Room_Movement_PlayerFaceAttendant:
+	walk_in_place_faster_left
+	step_end
+
+Pueblo_Pardal_Battle_Tent_Battle_Room_Movement_OpponentEnter:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_in_place_faster_left
+	step_end
+
+@ Unused
+Pueblo_Pardal_Battle_Tent_Battle_Room_Movement_OpponentStepForward:
+	walk_left
+	step_end
+
+Pueblo_Pardal_Battle_Tent_Battle_Room_Movement_OpponentExit:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+Pueblo_Pardal_Battle_Tent_Battle_Room_Movement_AttendantJump:
+	disable_jump_landing_ground_effect
+	jump_in_place_down
+	step_end
+
+Pueblo_Pardal_Battle_Tent_Battle_Room_Movement_AttendantApproachPlayer:
+	walk_down
+	walk_down
+	walk_down
+	walk_in_place_faster_right
+	step_end
+
+Pueblo_Pardal_Battle_Tent_Battle_Room_Movement_AttendantReturnToPos:
+	walk_up
+	walk_up
+	walk_up
+	walk_in_place_faster_down
+	step_end
+
+Pueblo_Pardal_Battle_Tent_Battle_Room_OnWarp:
+	map_script_2 VAR_TEMP_1, 0, Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_SetUpObjects
+	.2byte 0
+
+Pueblo_Pardal_Battle_Tent_Battle_Room_EventScript_SetUpObjects::
+	hideobjectat LOCALID_PLAYER, MAP_HOENN_PUEBLO_PARDAL_BATTLE_TENT_SALA
+	hideobjectat LOCALID_FALLARBOR_TENT_BATTLE_PLAYER, MAP_HOENN_PUEBLO_PARDAL_BATTLE_TENT_SALA
+	removeobject LOCALID_FALLARBOR_TENT_BATTLE_OPPONENT
+	setvar VAR_TEMP_1, 1
+	end
+

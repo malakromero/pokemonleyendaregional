@@ -1,0 +1,22 @@
+.global Ruta_34Ilex_North_Gatehouse_MapScripts
+Ruta_34Ilex_North_Gatehouse_MapScripts::
+	.byte 0
+
+.global Ruta_34Ilex_North_Gatehouse_EventScript_TauntWoman
+Ruta_34Ilex_North_Gatehouse_EventScript_TauntWoman::
+	msgbox Ruta_34Ilex_North_Gatehouse_Text_TauntWoman, MSGBOX_NPC
+	end
+
+.global Ruta_34Ilex_North_Gatehouse_EventScript_Butterfree
+Ruta_34Ilex_North_Gatehouse_EventScript_Butterfree::
+	msgbox Ruta_34Ilex_North_Gatehouse_Text_Butterfree, MSGBOX_NPC
+	end
+
+.global Ruta_34Ilex_North_Gatehouse_EventScript_Girl
+Ruta_34Ilex_North_Gatehouse_EventScript_Girl::
+	msgbox Ruta_34Ilex_North_Gatehouse_Text_Girl, MSGBOX_NPC
+	end
+
+Ruta_34Ilex_North_Gatehouse_Text_TauntWoman: .string "Taunt woman.$"
+Ruta_34Ilex_North_Gatehouse_Text_Butterfree: .string "Butterfree.$"
+Ruta_34Ilex_North_Gatehouse_Text_Girl: .string "Girl.$"

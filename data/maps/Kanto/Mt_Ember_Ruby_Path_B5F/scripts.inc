@@ -1,0 +1,30 @@
+.global Mt_Ember_Ruby_Path_B5F_MapScripts
+Mt_Ember_Ruby_Path_B5F_MapScripts::
+	.byte 0
+
+.global MtEmber_RubyPath_B5F_EventScript_BrailleMessage
+MtEmber_RubyPath_B5F_EventScript_BrailleMessage::
+	lockall
+	setvar VAR_0x8005, 130
+	braillemessage_wait Braille_Text_Everything
+	braillemessage_wait Braille_Text_HasMeaning1
+	braillemessage_wait Braille_Text_Existence
+	braillemessage_wait Braille_Text_HasMeaning2
+	braillemessage_wait Braille_Text_BeingAlive
+	braillemessage_wait Braille_Text_HasMeaning3
+	braillemessage_wait Braille_Text_HaveDreams
+	braillemsgbox Braille_Text_UsePower
+	releaseall
+	end
+
+	.global Mt_Ember_Ruby_Path_B5F_EventScript_Ruby
+.global Mt_Ember_Ruby_Path_B5F_EventScript_Ruby
+Mt_Ember_Ruby_Path_B5F_EventScript_Ruby::
+	goto MtEmber_RubyPath_B5F_EventScript_Ruby
+
+	.global Mt_Ember_Ruby_Path_B5F_EventScript_BrailleMessage
+.global Mt_Ember_Ruby_Path_B5F_EventScript_BrailleMessage
+Mt_Ember_Ruby_Path_B5F_EventScript_BrailleMessage::
+	goto MtEmber_RubyPath_B5F_EventScript_BrailleMessage
+
+

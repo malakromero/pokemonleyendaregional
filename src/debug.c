@@ -1137,26 +1137,26 @@ static const u16 sLocationFlags[] =
     FLAG_VISITED_EVER_GRANDE_CITY,
     FLAG_LANDMARK_POKEMON_LEAGUE,
     FLAG_LANDMARK_BATTLE_FRONTIER,
-    FLAG_WORLD_MAP_PALLET_TOWN,
-    FLAG_WORLD_MAP_VIRIDIAN_CITY,
-    FLAG_WORLD_MAP_PEWTER_CITY,
-    FLAG_WORLD_MAP_CERULEAN_CITY,
-    FLAG_WORLD_MAP_LAVENDER_TOWN,
-    FLAG_WORLD_MAP_VERMILION_CITY,
-    FLAG_WORLD_MAP_CELADON_CITY,
-    FLAG_WORLD_MAP_FUCHSIA_CITY,
-    FLAG_WORLD_MAP_CINNABAR_ISLAND,
-    FLAG_WORLD_MAP_INDIGO_PLATEAU_EXTERIOR,
-    FLAG_WORLD_MAP_SAFFRON_CITY,
-    FLAG_WORLD_MAP_ONE_ISLAND,
-    FLAG_WORLD_MAP_TWO_ISLAND,
-    FLAG_WORLD_MAP_THREE_ISLAND,
-    FLAG_WORLD_MAP_FOUR_ISLAND,
-    FLAG_WORLD_MAP_FIVE_ISLAND,
-    FLAG_WORLD_MAP_SEVEN_ISLAND,
-    FLAG_WORLD_MAP_SIX_ISLAND,
-    FLAG_WORLD_MAP_ROUTE4_POKEMON_CENTER_1F,
-    FLAG_WORLD_MAP_ROUTE10_POKEMON_CENTER_1F,
+    FLAG_WORLD_MAP_KANTO_PUEBLO_PALETA,
+    FLAG_WORLD_MAP_KANTO_CIUDAD_VERDE,
+    FLAG_WORLD_MAP_KANTO_CIUDAD_PLATEADA,
+    FLAG_WORLD_MAP_KANTO_CIUDAD_CELESTE,
+    FLAG_WORLD_MAP_KANTO_PUEBLO_LAVANDA,
+    FLAG_WORLD_MAP_KANTO_CIUDAD_CARMIN,
+    FLAG_WORLD_MAP_KANTO_CIUDAD_AZULONA,
+    FLAG_WORLD_MAP_KANTO_CIUDAD_FUCSIA,
+    FLAG_WORLD_MAP_KANTO_ISLA_CANELA,
+    FLAG_WORLD_MAP_KANTO_MESETA_ANIL_EXTERIOR,
+    FLAG_WORLD_MAP_KANTO_CIUDAD_AZAFRAN,
+    FLAG_WORLD_MAP_KANTO_ONE_ISLA,
+    FLAG_WORLD_MAP_KANTO_TWO_ISLA,
+    FLAG_WORLD_MAP_KANTO_THREE_ISLA,
+    FLAG_WORLD_MAP_KANTO_FOUR_ISLA,
+    FLAG_WORLD_MAP_KANTO_FIVE_ISLA,
+    FLAG_WORLD_MAP_KANTO_SEVEN_ISLA,
+    FLAG_WORLD_MAP_KANTO_SIX_ISLA,
+    FLAG_WORLD_MAP_KANTO_RUTA_4_CENTRO_POKEMON_1_F,
+    FLAG_WORLD_MAP_KANTO_RUTA_10_CENTRO_POKEMON_1_F,
 };
 
 static u32 Debug_CheckToggleFlags(u8 id)
@@ -4075,7 +4075,7 @@ static void DebugAction_DestroyFollowerNPC(u8 taskId)
 
 #define SOUND_LIST_BGM              \
     X(MUS_LITTLEROOT_TEST)          \
-    X(MUS_GSC_ROUTE38)              \
+    X(MUS_GSC_RUTA38)              \
     X(MUS_CAUGHT)                   \
     X(MUS_VICTORY_WILD)             \
     X(MUS_VICTORY_GYM_LEADER)       \
@@ -4083,9 +4083,9 @@ static void DebugAction_DestroyFollowerNPC(u8 taskId)
     X(MUS_C_COMM_CENTER)            \
     X(MUS_GSC_PEWTER)               \
     X(MUS_C_VS_LEGEND_BEAST)        \
-    X(MUS_ROUTE101)                 \
-    X(MUS_ROUTE110)                 \
-    X(MUS_ROUTE120)                 \
+    X(MUS_RUTA101)                 \
+    X(MUS_RUTA110)                 \
+    X(MUS_RUTA120)                 \
     X(MUS_PETALBURG)                \
     X(MUS_OLDALE)                   \
     X(MUS_GYM)                      \
@@ -4098,7 +4098,7 @@ static void DebugAction_DestroyFollowerNPC(u8 taskId)
     X(MUS_EVOLVED)                  \
     X(MUS_OBTAIN_TMHM)              \
     X(MUS_LILYCOVE_MUSEUM)          \
-    X(MUS_ROUTE122)                 \
+    X(MUS_RUTA122)                 \
     X(MUS_OCEANIC_MUSEUM)           \
     X(MUS_EVOLUTION_INTRO)          \
     X(MUS_EVOLUTION)                \
@@ -4125,8 +4125,8 @@ static void DebugAction_DestroyFollowerNPC(u8 taskId)
     X(MUS_VERDANTURF)               \
     X(MUS_RUSTBORO)                 \
     X(MUS_POKE_CENTER)              \
-    X(MUS_ROUTE104)                 \
-    X(MUS_ROUTE119)                 \
+    X(MUS_RUTA104)                 \
+    X(MUS_RUTA119)                 \
     X(MUS_CYCLING)                  \
     X(MUS_POKE_MART)                \
     X(MUS_LITTLEROOT)               \
@@ -4142,7 +4142,7 @@ static void DebugAction_DestroyFollowerNPC(u8 taskId)
     X(MUS_ENCOUNTER_MAY)            \
     X(MUS_ENCOUNTER_INTENSE)        \
     X(MUS_ENCOUNTER_COOL)           \
-    X(MUS_ROUTE113)                 \
+    X(MUS_RUTA113)                 \
     X(MUS_ENCOUNTER_AQUA)           \
     X(MUS_FOLLOW_ME)                \
     X(MUS_ENCOUNTER_BRENDAN)        \
@@ -4227,10 +4227,10 @@ static void DebugAction_DestroyFollowerNPC(u8 taskId)
     X(MUS_RG_MT_MOON)               \
     X(MUS_RG_POKE_MANSION)          \
     X(MUS_RG_CREDITS)               \
-    X(MUS_RG_ROUTE1)                \
-    X(MUS_RG_ROUTE24)               \
-    X(MUS_RG_ROUTE3)                \
-    X(MUS_RG_ROUTE11)               \
+    X(MUS_RG_RUTA1)                \
+    X(MUS_RG_RUTA24)               \
+    X(MUS_RG_RUTA3)                \
+    X(MUS_RG_RUTA11)               \
     X(MUS_RG_VICTORY_ROAD)          \
     X(MUS_RG_VS_GYM_LEADER)         \
     X(MUS_RG_VS_TRAINER)            \
@@ -4269,7 +4269,7 @@ static void DebugAction_DestroyFollowerNPC(u8 taskId)
     X(MUS_RG_BERRY_PICK)            \
     X(MUS_RG_SEVII_CAVE)            \
     X(MUS_RG_TEACHY_TV_SHOW)        \
-    X(MUS_RG_SEVII_ROUTE)           \
+    X(MUS_RG_SEVII_RUTA)           \
     X(MUS_RG_SEVII_DUNGEON)         \
     X(MUS_RG_SEVII_123)             \
     X(MUS_RG_SEVII_45)              \

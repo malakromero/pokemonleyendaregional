@@ -1,0 +1,62 @@
+Trainer_Hill_Roof_MapScripts::
+	map_script MAP_SCRIPT_ON_RESUME, TrainerHill_OnResume
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, TrainerHill_OnFrame
+	.byte 0
+
+Trainer_Hill_Roof_EventScript_Owner::
+	trainerhill_settrainerflags
+	lock
+	faceplayer
+	trainerhill_getownerstate
+	switch VAR_RESULT
+	case 0, Trainer_Hill_Roof_EventScript_Arrived
+	case 1, Trainer_Hill_Roof_EventScript_GivePrize
+	case 2, Trainer_Hill_Roof_EventScript_AlreadyReceivedPrize
+Trainer_Hill_Roof_EventScript_Arrived::
+	msgbox Trainer_Hill_Roof_Text_YouFinallyCameBravo, MSGBOX_DEFAULT
+Trainer_Hill_Roof_EventScript_GivePrize::
+	trainerhill_giveprize
+	switch VAR_RESULT
+	case 0, Trainer_Hill_Roof_EventScript_ReceivePrize
+	case 1, Trainer_Hill_Roof_EventScript_NoRoomForPrize
+	case 2, Trainer_Hill_Roof_EventScript_CheckFinalTime
+Trainer_Hill_Roof_EventScript_ReceivePrize::
+	msgbox Trainer_Hill_Roof_Text_HaveTheMostMarvelousGift, MSGBOX_DEFAULT
+	playfanfare MUS_LEVEL_UP
+	message gText_ObtainedTheItem
+	waitfanfare
+	waitmessage
+	goto Trainer_Hill_Roof_EventScript_CheckFinalTime
+
+Trainer_Hill_Roof_EventScript_NoRoomForPrize::
+	msgbox Trainer_Hill_Roof_Text_HaveTheMostMarvelousGift, MSGBOX_DEFAULT
+	msgbox gText_TheBagIsFull, MSGBOX_DEFAULT
+	msgbox Trainer_Hill_Roof_Text_FullUpBeBackLaterForThis, MSGBOX_DEFAULT
+	goto Trainer_Hill_Roof_EventScript_CheckFinalTime
+
+Trainer_Hill_Roof_EventScript_CheckFinalTime::
+	trainerhill_finaltime
+	switch VAR_RESULT
+	case 0, Trainer_Hill_Roof_EventScript_NewRecord
+	case 1, Trainer_Hill_Roof_EventScript_NoNewRecord
+	case 2, Trainer_Hill_Roof_EventScript_EndSpeakToOwner
+Trainer_Hill_Roof_EventScript_NewRecord::
+	msgbox Trainer_Hill_Roof_Text_GotHereMarvelouslyQuickly, MSGBOX_DEFAULT
+	goto Trainer_Hill_Roof_EventScript_EndSpeakToOwner
+	end
+
+Trainer_Hill_Roof_EventScript_NoNewRecord::
+	msgbox Trainer_Hill_Roof_Text_YouWerentVeryQuick, MSGBOX_DEFAULT
+	goto Trainer_Hill_Roof_EventScript_EndSpeakToOwner
+	end
+
+Trainer_Hill_Roof_EventScript_EndSpeakToOwner::
+	msgbox Trainer_Hill_Roof_Text_ArriveZippierNextTime, MSGBOX_DEFAULT
+	release
+	end
+
+Trainer_Hill_Roof_EventScript_AlreadyReceivedPrize::
+	msgbox Trainer_Hill_Roof_Text_ArriveZippierNextTime, MSGBOX_DEFAULT
+	release
+	end
+

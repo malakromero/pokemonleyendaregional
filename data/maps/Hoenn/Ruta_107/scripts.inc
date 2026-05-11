@@ -1,0 +1,54 @@
+Ruta_107_MapScripts::
+	.byte 0
+
+Ruta_107_EventScript_Darrin::
+	trainerbattle_single TRAINER_DARRIN, Ruta_107_Text_DarrinIntro, Ruta_107_Text_DarrinDefeated
+	msgbox Ruta_107_Text_DarrinPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_107_EventScript_Tony::
+	trainerbattle_single TRAINER_TONY_1, Ruta_107_Text_TonyIntro, Ruta_107_Text_TonyDefeated, Ruta_107_EventScript_TonyRegisterMatchCallAfterBattle
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Ruta_107_EventScript_TonyRematch
+	msgbox Ruta_107_Text_TonyPostBattle, MSGBOX_DEFAULT
+	release
+	end
+
+Ruta_107_EventScript_TonyRegisterMatchCallAfterBattle::
+	special PlayerFaceTrainerAfterBattle
+	waitmovement 0
+	msgbox Ruta_107_Text_TonyRegister, MSGBOX_DEFAULT
+	register_matchcall TRAINER_TONY_1
+	release
+	end
+
+Ruta_107_EventScript_TonyRematch::
+	trainerbattle_rematch TRAINER_TONY_1, Ruta_107_Text_TonyRematchIntro, Ruta_107_Text_TonyRematchDefeated
+	msgbox Ruta_107_Text_TonyRematchPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_107_EventScript_Denise::
+	trainerbattle_single TRAINER_DENISE, Ruta_107_Text_DeniseIntro, Ruta_107_Text_DeniseDefeated
+	msgbox Ruta_107_Text_DenisePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_107_EventScript_Beth::
+	trainerbattle_single TRAINER_BETH, Ruta_107_Text_BethIntro, Ruta_107_Text_BethDefeated
+	msgbox Ruta_107_Text_BethPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_107_EventScript_Lisa::
+	trainerbattle_double TRAINER_LISA_AND_RAY, Ruta_107_Text_LisaIntro, Ruta_107_Text_LisaDefeated, Ruta_107_Text_LisaNotEnoughPokemon
+	msgbox Ruta_107_Text_LisaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_107_EventScript_Ray::
+	trainerbattle_double TRAINER_LISA_AND_RAY, Ruta_107_Text_RayIntro, Ruta_107_Text_RayDefeated, Ruta_107_Text_RayNotEnoughPokemon
+	msgbox Ruta_107_Text_RayPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_107_EventScript_Camron::
+	trainerbattle_single TRAINER_CAMRON, Ruta_107_Text_CamronIntro, Ruta_107_Text_CamronDefeated
+	msgbox Ruta_107_Text_CamronPostBattle, MSGBOX_AUTOCLOSE
+	end
+

@@ -1,0 +1,8 @@
+.global Five_Isla_Lost_Cave_Sala10_MapScripts
+Five_Isla_Lost_Cave_Sala10_MapScripts::
+	.byte 0
+
+.global Five_Isla_Lost_Cave_Sala10_EventScript_ItemSilkScarf
+Five_Isla_Lost_Cave_Sala10_EventScript_ItemSilkScarf::
+	finditem ITEM_SILK_SCARF
+	end

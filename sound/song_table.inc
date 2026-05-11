@@ -616,6 +616,47 @@ gSongTable::
 	song ph_nurse_blend, MUSIC_PLAYER_SE2, 2
 	song ph_nurse_held, MUSIC_PLAYER_SE2, 2
 	song ph_nurse_solo, MUSIC_PLAYER_SE2, 2
+	song mus_region_select, MUSIC_PLAYER_BGM, 0
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_RUTA29
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_RUTA30
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_RUTA34
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_VIOLET
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_CHERRYGROVE
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_ILEX_FOREST
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_RUINS_OF_ALPH
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_BUENAS_THEME
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_DARK_CAVE
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_ELMS_LAB
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_OBTAIN_EGG
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_PKMNCHANNEL_INTERLUDE
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_POKEMON_MARCH
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_GOLDENROD
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_POKEMON_LULLABY
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_NEW_BARK
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_MOMS_THEME
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_ENCOUNTER_RIVAL
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_ENCOUNTER_SAGE
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_ENCOUNTER_OFFICER
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_MAIN_MENU
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_ENCOUNTER_ROCKET
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_RIVAL_EXIT
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_AZALEA
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_BUG_CATCHING_CONTEST
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_SPROUT_TOWER
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_NATIONAL_PARK
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_OAKS_THEME
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_OAKS_LAB
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_ROCKET_TAKEOVER
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_UNOWN_RADIO
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_BUG_CONTEST_PREP
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_ENCOUNTER_FISHERMAN
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_ENCOUNTER_KIMONO
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_REGISTER_PHONE
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_VS_JOHTO_WILD
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_VS_ROCKET
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_VS_JOHTO_TRAINER
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_VS_JOHTO_LEADER
+	song dummy_song_header, MUSIC_PLAYER_BGM, 0 @ MUS_VS_JOHTO_CHAMPION
 
 	.align 2
 dummy_song_header:

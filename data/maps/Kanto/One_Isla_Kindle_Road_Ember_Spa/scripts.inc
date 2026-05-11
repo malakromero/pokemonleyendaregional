@@ -1,0 +1,64 @@
+.global One_Isla_Kindle_Road_Ember_Spa_MapScripts
+One_Isla_Kindle_Road_Ember_Spa_MapScripts::
+	.byte 0
+
+.global One_Isla_Kindle_Road_Ember_Spa_EventScript_OldMan
+One_Isla_Kindle_Road_Ember_Spa_EventScript_OldMan::
+	msgbox One_Isla_KindleRoad_EmberSpa_Text_WaterWarmsMeToCore, MSGBOX_NPC
+	end
+
+.global One_Isla_Kindle_Road_Ember_Spa_EventScript_BaldingMan1
+One_Isla_Kindle_Road_Ember_Spa_EventScript_BaldingMan1::
+	msgbox One_Isla_KindleRoad_EmberSpa_Text_EnjoyBowlOfChowder, MSGBOX_NPC
+	end
+
+.global One_Isla_Kindle_Road_Ember_Spa_EventScript_BaldingMan2
+One_Isla_Kindle_Road_Ember_Spa_EventScript_BaldingMan2::
+	msgbox One_Isla_KindleRoad_EmberSpa_Text_HotSpringIsTherapeutic, MSGBOX_NPC
+	end
+
+.global One_Isla_Kindle_Road_Ember_Spa_EventScript_OldWoman
+One_Isla_Kindle_Road_Ember_Spa_EventScript_OldWoman::
+	msgbox One_Isla_KindleRoad_EmberSpa_Text_SeeHowSmoothMySkinIs, MSGBOX_NPC
+	end
+
+.global One_Isla_Kindle_Road_Ember_Spa_EventScript_BlackBelt
+One_Isla_Kindle_Road_Ember_Spa_EventScript_BlackBelt::
+	msgbox One_Isla_KindleRoad_EmberSpa_Text_BrunoVisitsSpaOnOccasion, MSGBOX_NPC
+	end
+
+.global One_Isla_Kindle_Road_Ember_Spa_EventScript_RockSmashMan
+One_Isla_Kindle_Road_Ember_Spa_EventScript_RockSmashMan::
+	msgbox One_Isla_KindleRoad_EmberSpa_Text_UsedThisToMakeEmberSpa, MSGBOX_NPC
+	end
+
+.global One_Isla_Kindle_Road_Ember_Spa_EventScript_SpaHeal
+One_Isla_Kindle_Road_Ember_Spa_EventScript_SpaHeal::
+	lockall
+	fadescreen FADE_TO_WHITE
+	special HealPlayerParty
+	fadescreen FADE_FROM_WHITE
+	msgbox One_Isla_KindleRoad_EmberSpa_Text_WaterExquisiteFullyRefreshed
+	releaseall
+	end
+
+One_Isla_KindleRoad_EmberSpa_Text_WaterWarmsMeToCore::
+	.string "Heavenly water.$"
+
+One_Isla_KindleRoad_EmberSpa_Text_EnjoyBowlOfChowder::
+	.string "Chowder time.$"
+
+One_Isla_KindleRoad_EmberSpa_Text_WaterExquisiteFullyRefreshed::
+	.string "Fully refreshed.$"
+
+One_Isla_KindleRoad_EmberSpa_Text_HotSpringIsTherapeutic::
+	.string "Therapeutic.$"
+
+One_Isla_KindleRoad_EmberSpa_Text_SeeHowSmoothMySkinIs::
+	.string "Smooth skin.$"
+
+One_Isla_KindleRoad_EmberSpa_Text_BrunoVisitsSpaOnOccasion::
+	.string "Bruno was here.$"
+
+One_Isla_KindleRoad_EmberSpa_Text_UsedThisToMakeEmberSpa::
+	.string "Rock Smash!$"

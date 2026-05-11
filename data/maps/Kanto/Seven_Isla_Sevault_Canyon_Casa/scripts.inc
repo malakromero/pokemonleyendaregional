@@ -1,0 +1,137 @@
+.set DID_CHANSEY_DANCE, FLAG_TEMP_2
+
+.global Seven_Isla_Sevault_Canyon_Casa_MapScripts
+Seven_Isla_Sevault_Canyon_Casa_MapScripts::
+	.byte 0
+
+.global Seven_Isla_SevaultCanyon_Casa_EventScript_ChanseyDanceMan
+Seven_Isla_SevaultCanyon_Casa_EventScript_ChanseyDanceMan::
+	lock
+	goto_if_set DID_CHANSEY_DANCE, Seven_Isla_SevaultCanyon_Casa_EventScript_AlreadyDanced
+	playbgm MUS_SCHOOL, 0
+	applymovement LOCALID_CHANSEY_DANCE_MAN, Seven_Isla_SevaultCanyon_Casa_Movement_ChanseyDance
+	waitmovement 0
+	fadedefaultbgm
+	delay 30
+	applymovement LOCALID_CHANSEY_DANCE_MAN, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox Seven_Isla_SevaultCanyon_Casa_Text_ChanseyDanceJoinIn
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	msgbox Seven_Isla_SevaultCanyon_Casa_Text_WouldYouLikeToDance, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Seven_Isla_SevaultCanyon_Casa_EventScript_DeclineDance
+	msgbox Seven_Isla_SevaultCanyon_Casa_Text_DancedChanseyDance
+	closemessage
+	call EventScript_RestorePrevTextColor
+	call_if_ne VAR_FACING, DIR_SOUTH, Seven_Isla_SevaultCanyon_Casa_EventScript_PlayerFaceDown
+	delay 30
+	playbgm MUS_SCHOOL, 0
+	applymovement LOCALID_PLAYER, Seven_Isla_SevaultCanyon_Casa_Movement_ChanseyDance
+	waitmovement 0
+	fadedefaultbgm
+	delay 30
+	call Common_EventScript_OutOfCenterPartyHeal
+	msgbox Seven_Isla_SevaultCanyon_Casa_Text_YoureAllChipperNow
+	setflag DID_CHANSEY_DANCE
+	release
+	end
+
+.global Seven_Isla_SevaultCanyon_Casa_EventScript_PlayerFaceDown
+Seven_Isla_SevaultCanyon_Casa_EventScript_PlayerFaceDown::
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	return
+
+.global Seven_Isla_SevaultCanyon_Casa_EventScript_AlreadyDanced
+Seven_Isla_SevaultCanyon_Casa_EventScript_AlreadyDanced::
+	applymovement LOCALID_CHANSEY_DANCE_MAN, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox Seven_Isla_SevaultCanyon_Casa_Text_ChanseyDanceJoinIn
+	release
+	end
+
+.global Seven_Isla_SevaultCanyon_Casa_EventScript_DeclineDance
+Seven_Isla_SevaultCanyon_Casa_EventScript_DeclineDance::
+	textcolor NPC_TEXT_COLOR_MALE
+	msgbox Seven_Isla_SevaultCanyon_Casa_Text_ComeOnDance
+	release
+	end
+
+.global Seven_Isla_SevaultCanyon_Casa_Movement_ChanseyDance
+Seven_Isla_SevaultCanyon_Casa_Movement_ChanseyDance::
+	walk_in_place_down
+	delay_16
+	walk_in_place_down
+	delay_16
+	walk_in_place_down
+	delay_16
+	walk_in_place_down
+	delay_16
+	walk_in_place_faster_right
+	delay_4
+	walk_in_place_faster_up
+	delay_4
+	walk_in_place_faster_left
+	delay_4
+	walk_in_place_faster_down
+	delay_4
+	step_end
+
+.global Seven_Isla_SevaultCanyon_Casa_EventScript_Chansey
+Seven_Isla_SevaultCanyon_Casa_EventScript_Chansey::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_CHANSEY, CRY_MODE_NORMAL
+	msgbox Seven_Isla_SevaultCanyon_Casa_Text_Chansey
+	waitmoncry
+	release
+	end
+
+.global Seven_Isla_SevaultCanyon_Casa_Text_ChanseyDanceJoinIn
+Seven_Isla_SevaultCanyon_Casa_Text_ChanseyDanceJoinIn::
+	.string "Dance, dance!\n"
+	.string "CHANSEY Dance!\p"
+	.string "You join in, too!\n"
+	.string "Dance, dance!$"
+
+.global Seven_Isla_SevaultCanyon_Casa_Text_WouldYouLikeToDance
+Seven_Isla_SevaultCanyon_Casa_Text_WouldYouLikeToDance::
+	.string "Would you like to dance?$"
+
+.global Seven_Isla_SevaultCanyon_Casa_Text_ComeOnDance
+Seven_Isla_SevaultCanyon_Casa_Text_ComeOnDance::
+	.string "Come on, dance!$"
+
+.global Seven_Isla_SevaultCanyon_Casa_Text_DancedChanseyDance
+Seven_Isla_SevaultCanyon_Casa_Text_DancedChanseyDance::
+	.string "{PLAYER} danced the CHANSEY Dance!$"
+
+.global Seven_Isla_SevaultCanyon_Casa_Text_YoureAllChipperNow
+Seven_Isla_SevaultCanyon_Casa_Text_YoureAllChipperNow::
+	.string "Ahahahaha!\p"
+	.string "There, you're all chipper now!\n"
+	.string "Lucky!$"
+
+.global Seven_Isla_SevaultCanyon_Casa_Text_Chansey
+Seven_Isla_SevaultCanyon_Casa_Text_Chansey::
+	.string "CHANSEY: Chansi! Chansi!$"
+
+.global Seven_Isla_SevaultCanyon_Casa_EventScript_ItemLuckyPunch
+Seven_Isla_SevaultCanyon_Casa_EventScript_ItemLuckyPunch::
+	finditem ITEM_LUCKY_PUNCH
+	end
+
+.global Seven_Isla_Sevault_Canyon_Casa_EventScript_ChanseyDanceMan
+.global Seven_Isla_Sevault_Canyon_Casa_EventScript_ChanseyDanceMan
+Seven_Isla_Sevault_Canyon_Casa_EventScript_ChanseyDanceMan::
+	goto Seven_Isla_SevaultCanyon_Casa_EventScript_ChanseyDanceMan
+
+.global Seven_Isla_Sevault_Canyon_Casa_EventScript_Chansey
+.global Seven_Isla_Sevault_Canyon_Casa_EventScript_Chansey
+Seven_Isla_Sevault_Canyon_Casa_EventScript_Chansey::
+	goto Seven_Isla_SevaultCanyon_Casa_EventScript_Chansey
+
+.global Seven_Isla_Sevault_Canyon_Casa_EventScript_ItemLuckyPunch
+.global Seven_Isla_Sevault_Canyon_Casa_EventScript_ItemLuckyPunch
+Seven_Isla_Sevault_Canyon_Casa_EventScript_ItemLuckyPunch::
+	goto Seven_Isla_SevaultCanyon_Casa_EventScript_ItemLuckyPunch

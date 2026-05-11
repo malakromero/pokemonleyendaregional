@@ -1,0 +1,29 @@
+.global Ruta_32Centro_Pokemon2F_MapScripts
+Ruta_32Centro_Pokemon2F_MapScripts::
+	.byte 0
+
+.global Ruta_32Centro_Pokemon2F_EventScript_UnionRoomAttendant
+Ruta_32Centro_Pokemon2F_EventScript_UnionRoomAttendant::
+	msgbox Ruta_32Centro_Pokemon2F_Text_UnionRoomAttendant, MSGBOX_NPC
+	end
+
+Ruta_32Centro_Pokemon2F_Text_UnionRoomAttendant: .string "Union room attendant.$"
+
+.global Ruta_32Centro_Pokemon2F_EventScript_WirelessClubAttendant
+Ruta_32Centro_Pokemon2F_EventScript_WirelessClubAttendant::
+	msgbox Ruta_32Centro_Pokemon2F_Text_WirelessClubAttendant, MSGBOX_NPC
+	end
+
+.global Ruta_32Centro_Pokemon2F_EventScript_DirectCornerAttendant
+Ruta_32Centro_Pokemon2F_EventScript_DirectCornerAttendant::
+	msgbox Ruta_32Centro_Pokemon2F_Text_DirectCornerAttendant, MSGBOX_NPC
+	end
+
+.global Ruta_32Centro_Pokemon2F_EventScript_MysteryGiftMan
+Ruta_32Centro_Pokemon2F_EventScript_MysteryGiftMan::
+	msgbox Ruta_32Centro_Pokemon2F_Text_MysteryGiftMan, MSGBOX_NPC
+	end
+
+Ruta_32Centro_Pokemon2F_Text_WirelessClubAttendant: .string "Wireless club attendant.$"
+Ruta_32Centro_Pokemon2F_Text_DirectCornerAttendant: .string "Direct corner attendant.$"
+Ruta_32Centro_Pokemon2F_Text_MysteryGiftMan: .string "Mystery gift man.$"

@@ -290,6 +290,30 @@ graphics/pokemon_jump/bg.4bpp: %.4bpp: %.png
 graphics/pokenav/region_map/map.8bpp: %.8bpp: %.png
 	$(GFX) $< $@ -num_tiles 233 -Wnum_tiles
 
+graphics/pokenav/region_map/map_kanto.8bpp: %.8bpp: %.png
+	$(GFX) $< $@ -num_tiles 192 -Wnum_tiles
+
+graphics/pokenav/region_map/map_johto.8bpp: %.8bpp: %.png
+	$(GFX) $< $@ -num_tiles 240 -Wnum_tiles
+
+Seleccion_Mapas/KANTOHGSS.8bpp.lz: Seleccion_Mapas/KANTOHGSS.png
+	$(GFX) $< $@
+
+Seleccion_Mapas/KANTOHGSS.gbapal: Seleccion_Mapas/KANTOHGSS.png
+	$(GFX) $< $@
+
+Seleccion_Mapas/JOHTOHGSS.8bpp.lz: Seleccion_Mapas/JOHTOHGSS.png
+	$(GFX) $< $@
+
+Seleccion_Mapas/JOHTOHGSS.gbapal: Seleccion_Mapas/JOHTOHGSS.png
+	$(GFX) $< $@
+
+Seleccion_Mapas/HOENHGSS.8bpp.lz: Seleccion_Mapas/HOENHGSS.png
+	$(GFX) $< $@
+
+Seleccion_Mapas/HOENHGSS.gbapal: Seleccion_Mapas/HOENHGSS.png
+	$(GFX) $< $@
+
 $(MISCGFXDIR)/japanese_hof.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -num_tiles 29 -Wnum_tiles
 

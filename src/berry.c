@@ -1780,7 +1780,7 @@ bool32 ObjectEventInteractionWaterBerryTree(void)
     case BERRY_STAGE_PLANTED:
         tree->watered |= (1 << 0);
         break;
-    case BERRY_STAGE_SPROUTED:
+    case BERRY_STAGE_SPRUTAD:
         tree->watered |= (1 << 1);
         break;
     case BERRY_STAGE_TALLER:
@@ -1834,7 +1834,7 @@ bool32 BerryTreeGrow(struct BerryTree *tree)
     case BERRY_STAGE_FLOWERING:
         tree->berryYield = CalcBerryYield(tree);
     case BERRY_STAGE_PLANTED:
-    case BERRY_STAGE_SPROUTED:
+    case BERRY_STAGE_SPRUTAD:
     case BERRY_STAGE_TRUNK:
         tree->stage++;
         break;
@@ -1853,7 +1853,7 @@ bool32 BerryTreeGrow(struct BerryTree *tree)
             break;
         tree->watered = 0;
         tree->berryYield = 0;
-        tree->stage = BERRY_STAGE_SPROUTED;
+        tree->stage = BERRY_STAGE_SPRUTAD;
         tree->moistureLevel = 100;
         if (++tree->regrowthCount == ((tree->mulch == ITEM_TO_MULCH(ITEM_GOOEY_MULCH)) ? 15 : 10))
             *tree = gBlankBerryTree;

@@ -1,0 +1,57 @@
+Ruta_131_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Ruta_131_OnTransition
+	.byte 0
+
+Ruta_131_OnTransition:
+	call_if_ge VAR_SOOTOPOLIS_CITY_STATE, 4, Ruta_131_EventScript_CheckSetAbnormalWeather
+	call Ruta_131_EventScript_SetLayout
+	end
+
+Ruta_131_EventScript_SetLayout::
+	setmaplayoutindex LAYOUT_ROUTE131_SKY_PILLAR
+	return
+
+Ruta_131_EventScript_CheckSetAbnormalWeather::
+	call_if_set FLAG_SYS_WEATHER_CTRL, Common_EventScript_SetAbnormalWeather
+	return
+
+Ruta_131_EventScript_Richard::
+	trainerbattle_single TRAINER_RICHARD, Ruta_131_Text_RichardIntro, Ruta_131_Text_RichardDefeat
+	msgbox Ruta_131_Text_RichardPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_131_EventScript_Herman::
+	trainerbattle_single TRAINER_HERMAN, Ruta_131_Text_HermanIntro, Ruta_131_Text_HermanDefeat
+	msgbox Ruta_131_Text_HermanPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_131_EventScript_Susie::
+	trainerbattle_single TRAINER_SUSIE, Ruta_131_Text_SusieIntro, Ruta_131_Text_SusieDefeat
+	msgbox Ruta_131_Text_SusiePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_131_EventScript_Kara::
+	trainerbattle_single TRAINER_KARA, Ruta_131_Text_KaraIntro, Ruta_131_Text_KaraDefeat
+	msgbox Ruta_131_Text_KaraPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_131_EventScript_Reli::
+	trainerbattle_double TRAINER_RELI_AND_IAN, Ruta_131_Text_ReliIntro, Ruta_131_Text_ReliDefeat, Ruta_131_Text_ReliNotEnoughMons
+	msgbox Ruta_131_Text_ReliPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_131_EventScript_Ian::
+	trainerbattle_double TRAINER_RELI_AND_IAN, Ruta_131_Text_IanIntro, Ruta_131_Text_IanDefeat, Ruta_131_Text_IanNotEnoughMons
+	msgbox Ruta_131_Text_IanPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_131_EventScript_Talia::
+	trainerbattle_single TRAINER_TALIA, Ruta_131_Text_TaliaIntro, Ruta_131_Text_TaliaDefeat
+	msgbox Ruta_131_Text_TaliaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_131_EventScript_Kevin::
+	trainerbattle_single TRAINER_KEVIN, Ruta_131_Text_KevinIntro, Ruta_131_Text_KevinDefeat
+	msgbox Ruta_131_Text_KevinPostBattle, MSGBOX_AUTOCLOSE
+	end
+

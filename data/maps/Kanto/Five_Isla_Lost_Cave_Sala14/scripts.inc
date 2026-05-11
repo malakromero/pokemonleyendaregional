@@ -1,0 +1,8 @@
+.global Five_Isla_Lost_Cave_Sala14_MapScripts
+Five_Isla_Lost_Cave_Sala14_MapScripts::
+	.byte 0
+
+.global Five_Isla_Lost_Cave_Sala14_EventScript_ItemRareCandy
+Five_Isla_Lost_Cave_Sala14_EventScript_ItemRareCandy::
+	finditem ITEM_RARE_CANDY
+	end

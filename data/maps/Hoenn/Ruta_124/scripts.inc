@@ -1,0 +1,104 @@
+Ruta_124_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Ruta_124_OnTransition
+	.byte 0
+
+Ruta_124_OnTransition:
+	call_if_set FLAG_SYS_WEATHER_CTRL, Common_EventScript_SetAbnormalWeather
+	end
+
+Ruta_124_EventScript_HuntersHouseSign::
+	msgbox Ruta_124_Text_HuntersHouse, MSGBOX_SIGN
+	end
+
+Ruta_124_EventScript_Spencer::
+	trainerbattle_single TRAINER_SPENCER, Ruta_124_Text_SpencerIntro, Ruta_124_Text_SpencerDefeat
+	msgbox Ruta_124_Text_SpencerPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_124_EventScript_Roland::
+	trainerbattle_single TRAINER_ROLAND, Ruta_124_Text_RolandIntro, Ruta_124_Text_RolandDefeat
+	msgbox Ruta_124_Text_RolandPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_124_EventScript_Jenny::
+	trainerbattle_single TRAINER_JENNY_1, Ruta_124_Text_JennyIntro, Ruta_124_Text_JennyDefeat, Ruta_124_EventScript_RegisterJenny
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Ruta_124_EventScript_RematchJenny
+	msgbox Ruta_124_Text_JennyPostBattle, MSGBOX_DEFAULT
+	release
+	end
+
+Ruta_124_EventScript_RegisterJenny::
+	special PlayerFaceTrainerAfterBattle
+	waitmovement 0
+	msgbox Ruta_124_Text_JennyRegister, MSGBOX_DEFAULT
+	register_matchcall TRAINER_JENNY_1
+	release
+	end
+
+Ruta_124_EventScript_RematchJenny::
+	trainerbattle_rematch TRAINER_JENNY_1, Ruta_124_Text_JennyRematchIntro, Ruta_124_Text_JennyRematchDefeat
+	msgbox Ruta_124_Text_JennyPostRematch, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_124_EventScript_Grace::
+	trainerbattle_single TRAINER_GRACE, Ruta_124_Text_GraceIntro, Ruta_124_Text_GraceDefeat
+	msgbox Ruta_124_Text_GracePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_124_EventScript_Chad::
+	trainerbattle_single TRAINER_CHAD, Ruta_124_Text_ChadIntro, Ruta_124_Text_ChadDefeat
+	msgbox Ruta_124_Text_ChadPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_124_EventScript_Lila::
+	trainerbattle_double TRAINER_LILA_AND_ROY_1, Ruta_124_Text_LilaIntro, Ruta_124_Text_LilaDefeat, Ruta_124_Text_LilaNotEnoughMons, Ruta_124_EventScript_RegisterLila
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Ruta_124_EventScript_RematchLila
+	msgbox Ruta_124_Text_LilaPostBattle, MSGBOX_DEFAULT
+	release
+	end
+
+Ruta_124_EventScript_RegisterLila::
+	msgbox Ruta_124_Text_LilaRoyRegister, MSGBOX_DEFAULT
+	register_matchcall TRAINER_LILA_AND_ROY_1
+	release
+	end
+
+Ruta_124_EventScript_RematchLila::
+	trainerbattle_rematch_double TRAINER_LILA_AND_ROY_1, Ruta_124_Text_LilaRematchIntro, Ruta_124_Text_LilaRematchDefeat, Ruta_124_Text_LilaRematchNotEnoughMons
+	msgbox Ruta_124_Text_LilaPostRematch, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_124_EventScript_Roy::
+	trainerbattle_double TRAINER_LILA_AND_ROY_1, Ruta_124_Text_RoyIntro, Ruta_124_Text_RoyDefeat, Ruta_124_Text_RoyNotEnoughMons, Ruta_124_EventScript_RegisterRoy
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Ruta_124_EventScript_RematchRoy
+	msgbox Ruta_124_Text_RoyPostBattle, MSGBOX_DEFAULT
+	release
+	end
+
+Ruta_124_EventScript_RegisterRoy::
+	msgbox Ruta_124_Text_LilaRoyRegister, MSGBOX_DEFAULT
+	register_matchcall TRAINER_LILA_AND_ROY_1
+	release
+	end
+
+Ruta_124_EventScript_RematchRoy::
+	trainerbattle_rematch_double TRAINER_LILA_AND_ROY_1, Ruta_124_Text_RoyRematchIntro, Ruta_124_Text_RoyRematchDefeat, Ruta_124_Text_RoyRematchNotEnoughMons
+	msgbox Ruta_124_Text_RoyPostRematch, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_124_EventScript_Declan::
+	trainerbattle_single TRAINER_DECLAN, Ruta_124_Text_DeclanIntro, Ruta_124_Text_DeclanDefeat
+	msgbox Ruta_124_Text_DeclanPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_124_EventScript_Isabella::
+	trainerbattle_single TRAINER_ISABELLA, Ruta_124_Text_IsabellaIntro, Ruta_124_Text_IsabellaDefeat
+	msgbox Ruta_124_Text_IsabellaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_124_Text_HuntersHouse:
+	.string "HUNTER'S HOUSE$"
+

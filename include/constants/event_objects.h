@@ -451,8 +451,18 @@
 #define OBJ_EVENT_GFX_CHRIS_WATERING               412
 #define OBJ_EVENT_GFX_CHRIS_DECORATING             413
 #define OBJ_EVENT_GFX_CHRIS_UNDERWATER             414
+#define OBJ_EVENT_GFX_GOLD_NORMAL                 415
+#define OBJ_EVENT_GFX_GOLD_MACH_BIKE              416
+#define OBJ_EVENT_GFX_GOLD_ACRO_BIKE              417
+#define OBJ_EVENT_GFX_GOLD_SURFING                418
+#define OBJ_EVENT_GFX_GOLD_FIELD_MOVE             419
+#define OBJ_EVENT_GFX_GOLD_FISHING                420
+#define OBJ_EVENT_GFX_GOLD_WATERING               421
+#define OBJ_EVENT_GFX_GOLD_DECORATING             422
+#define OBJ_EVENT_GFX_GOLD_UNDERWATER             423
+#define OBJ_EVENT_GFX_SILVER                      424
 
-#define NUM_OBJ_EVENT_GFX                        415
+#define NUM_OBJ_EVENT_GFX                        425
 
 
 // These are dynamic object gfx ids.
@@ -603,6 +613,9 @@
 #define OBJ_EVENT_PAL_TAG_BLUE_P_REFLECTION        0x1137
 #define OBJ_EVENT_PAL_TAG_CHRIS                   0x1138
 #define OBJ_EVENT_PAL_TAG_CHRIS_REFLECTION        0x1139
+#define OBJ_EVENT_PAL_TAG_GOLD                    0x113A
+#define OBJ_EVENT_PAL_TAG_GOLD_REFLECTION         0x113B
+#define OBJ_EVENT_PAL_TAG_SILVER                  0x113C
 
 
 

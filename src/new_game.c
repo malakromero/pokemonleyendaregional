@@ -1,6 +1,5 @@
 #include "global.h"
 #include "new_game.h"
-#include "region_select.h"
 #include "random.h"
 #include "pokemon.h"
 #include "roamer.h"
@@ -48,6 +47,7 @@
 #include "mystery_gift.h"
 #include "union_room_chat.h"
 #include "constants/map_groups.h"
+#include "constants/maps.h"
 #include "constants/items.h"
 #include "difficulty.h"
 #include "follower_npc.h"
@@ -133,10 +133,100 @@ static void ClearFrontierRecord(void)
     gSaveBlock2Ptr->frontier.opponentNames[1][0] = EOS;
 }
 
+struct WarpLocation {
+    s8 group;
+    s8 map;
+    s8 warp;
+    s16 x;
+    s16 y;
+};
+
+static const struct WarpLocation sHoennCityWarps[] = {
+    {MAP_GROUP(MAP_HOENN_VILLA_RAIZ), MAP_NUM(MAP_HOENN_VILLA_RAIZ), -1, 4, 4},
+    {MAP_GROUP(MAP_HOENN_PUEBLO_ESCASO), MAP_NUM(MAP_HOENN_PUEBLO_ESCASO), -1, 7, 10},
+    {MAP_GROUP(MAP_HOENN_CIUDAD_PETALIA), MAP_NUM(MAP_HOENN_CIUDAD_PETALIA), -1, 11, 10},
+    {MAP_GROUP(MAP_HOENN_CIUDAD_FERRICA), MAP_NUM(MAP_HOENN_CIUDAD_FERRICA), -1, 14, 30},
+    {MAP_GROUP(MAP_HOENN_PUEBLO_AZULIZA), MAP_NUM(MAP_HOENN_PUEBLO_AZULIZA), -1, 3, 7},
+    {MAP_GROUP(MAP_HOENN_CIUDAD_PORTUAL), MAP_NUM(MAP_HOENN_CIUDAD_PORTUAL), -1, 13, 22},
+    {MAP_GROUP(MAP_HOENN_CIUDAD_MALVALONA), MAP_NUM(MAP_HOENN_CIUDAD_MALVALONA), -1, 22, 10},
+    {MAP_GROUP(MAP_HOENN_PUEBLO_VERDEGAL), MAP_NUM(MAP_HOENN_PUEBLO_VERDEGAL), -1, 10, 7},
+    {MAP_GROUP(MAP_HOENN_PUEBLO_LAVACALDA), MAP_NUM(MAP_HOENN_PUEBLO_LAVACALDA), -1, 11, 8},
+    {MAP_GROUP(MAP_HOENN_PUEBLO_PARDAL), MAP_NUM(MAP_HOENN_PUEBLO_PARDAL), -1, 10, 10},
+    {MAP_GROUP(MAP_HOENN_CIUDAD_ARBORADA), MAP_NUM(MAP_HOENN_CIUDAD_ARBORADA), -1, 14, 11},
+    {MAP_GROUP(MAP_HOENN_CIUDAD_CALAGUA), MAP_NUM(MAP_HOENN_CIUDAD_CALAGUA), -1, 22, 14},
+    {MAP_GROUP(MAP_HOENN_CIUDAD_ALGARIA), MAP_NUM(MAP_HOENN_CIUDAD_ALGARIA), -1, 28, 14},
+    {MAP_GROUP(MAP_HOENN_CIUDAD_ARRECIPOLIS), MAP_NUM(MAP_HOENN_CIUDAD_ARRECIPOLIS), -1, 31, 30},
+    {MAP_GROUP(MAP_HOENN_PUEBLO_OROMAR), MAP_NUM(MAP_HOENN_PUEBLO_OROMAR), -1, 11, 10},
+};
+
+static const struct WarpLocation sJohtoCityWarps[] = {
+    {MAP_GROUP(MAP_JOHTO_PUEBLO_PRIMAVERA), MAP_NUM(MAP_JOHTO_PUEBLO_PRIMAVERA), -1, 16, 10},
+    {MAP_GROUP(MAP_JOHTO_CIUDAD_CEREZO), MAP_NUM(MAP_JOHTO_CIUDAD_CEREZO), -1, 18, 5},
+    {MAP_GROUP(MAP_JOHTO_CIUDAD_MALVA), MAP_NUM(MAP_JOHTO_CIUDAD_MALVA), -1, 31, 25},
+    {MAP_GROUP(MAP_JOHTO_PUEBLO_AZALEA), MAP_NUM(MAP_JOHTO_PUEBLO_AZALEA), -1, 15, 8},
+    {MAP_GROUP(MAP_JOHTO_CIUDAD_TRIGAL), MAP_NUM(MAP_JOHTO_CIUDAD_TRIGAL), -1, 30, 15},
+    {MAP_GROUP(MAP_JOHTO_PUEBLO_PRIMAVERA), MAP_NUM(MAP_JOHTO_PUEBLO_PRIMAVERA), -1, 23, 28}, // CIUDAD_IRIS
+    {MAP_GROUP(MAP_JOHTO_PUEBLO_PRIMAVERA), MAP_NUM(MAP_JOHTO_PUEBLO_PRIMAVERA), -1, 13, 17}, // CIUDAD_OLIVO
+    {MAP_GROUP(MAP_JOHTO_PUEBLO_PRIMAVERA), MAP_NUM(MAP_JOHTO_PUEBLO_PRIMAVERA), -1, 23, 38}, // CIUDAD_ORQUIDEA
+    {MAP_GROUP(MAP_JOHTO_PUEBLO_PRIMAVERA), MAP_NUM(MAP_JOHTO_PUEBLO_PRIMAVERA), -1, 15, 9}, // PUEBLO_CAOBA
+    {MAP_GROUP(MAP_JOHTO_PUEBLO_PRIMAVERA), MAP_NUM(MAP_JOHTO_PUEBLO_PRIMAVERA), -1, 23, 14}, // CIUDAD_ENDRINO
+};
+
+static const struct WarpLocation sKantoCityWarps[] = {
+    {MAP_GROUP(MAP_KANTO_PUEBLO_PALETA), MAP_NUM(MAP_KANTO_PUEBLO_PALETA), -1, 6, 6},
+    {MAP_GROUP(MAP_KANTO_CIUDAD_VERDE), MAP_NUM(MAP_KANTO_CIUDAD_VERDE), -1, 23, 25},
+    {MAP_GROUP(MAP_KANTO_CIUDAD_PLATEADA), MAP_NUM(MAP_KANTO_CIUDAD_PLATEADA), -1, 18, 19},
+    {MAP_GROUP(MAP_KANTO_CIUDAD_CELESTE), MAP_NUM(MAP_KANTO_CIUDAD_CELESTE), -1, 25, 18},
+    {MAP_GROUP(MAP_KANTO_CIUDAD_CARMIN), MAP_NUM(MAP_KANTO_CIUDAD_CARMIN), -1, 16, 12},
+    {MAP_GROUP(MAP_KANTO_PUEBLO_LAVANDA), MAP_NUM(MAP_KANTO_PUEBLO_LAVANDA), -1, 7, 6},
+    {MAP_GROUP(MAP_KANTO_CIUDAD_AZULONA), MAP_NUM(MAP_KANTO_CIUDAD_AZULONA), -1, 34, 13},
+    {MAP_GROUP(MAP_KANTO_CIUDAD_FUCSIA), MAP_NUM(MAP_KANTO_CIUDAD_FUCSIA), -1, 23, 23},
+    {MAP_GROUP(MAP_KANTO_CIUDAD_AZAFRAN), MAP_NUM(MAP_KANTO_CIUDAD_AZAFRAN), -1, 25, 33},
+    {MAP_GROUP(MAP_KANTO_ISLA_CANELA), MAP_NUM(MAP_KANTO_ISLA_CANELA), -1, 17, 13},
+};
+
+void EstablecerDestinoWarpDesdeSeleccion(void)
+{
+    u8 region = gSaveBlock2Ptr->selectedRegion;
+    u8 city = gSaveBlock2Ptr->selectedCity;
+    struct WarpLocation warp;
+
+    switch (region)
+    {
+    case 0: // KANTO
+        if (city < ARRAY_COUNT(sKantoCityWarps))
+            warp = sKantoCityWarps[city];
+        else
+            warp = sKantoCityWarps[0];
+        break;
+    case 1: // JOHTO
+        if (city < ARRAY_COUNT(sJohtoCityWarps))
+            warp = sJohtoCityWarps[city];
+        else
+            warp = sJohtoCityWarps[0];
+        break;
+    case 2: // HOENN
+    default:
+        if (city < ARRAY_COUNT(sHoennCityWarps))
+            warp = sHoennCityWarps[city];
+        else
+            warp = sHoennCityWarps[0];
+        break;
+    }
+    
+    SetDynamicWarpWithCoords(0, warp.group, warp.map, warp.warp, warp.x, warp.y);
+}
+
 static void WarpToTruck(void)
 {
-    SetWarpDestinationFromRegionSelection();
+    // Establecemos el destino del camión a la oficina del camión
+    SetWarpDestination(MAP_GROUP(MAP_HOENN_INSIDE_OF_TRUCK), MAP_NUM(MAP_HOENN_INSIDE_OF_TRUCK), -1, 3, 2);
     WarpIntoMap();
+}
+
+void Special_SetDynamicWarpDesdeSeleccion(void)
+{
+    EstablecerDestinoWarpDesdeSeleccion();
 }
 
 void Sav2_ClearSetDefault(void)
@@ -157,6 +247,11 @@ void ResetMenuAndMonGlobals(void)
 
 void NewGameInitData(void)
 {
+    u8 region = gSaveBlock2Ptr->selectedRegion;
+    u8 city = gSaveBlock2Ptr->selectedCity;
+    u8 spriteIndex = gSaveBlock2Ptr->playerSpriteIndex;
+    u8 skinColor = gSaveBlock2Ptr->playerSkinColor;
+    u8 outfitColor = gSaveBlock2Ptr->playerOutfitColor;
 #if IS_FRLG
     u8 rivalName[PLAYER_NAME_LENGTH + 1];
 #endif
@@ -180,7 +275,31 @@ void NewGameInitData(void)
     InitPlayerTrainerId();
     PlayTimeCounter_Reset();
     ClearPokedexFlags();
+    
     InitEventData();
+    
+    gSaveBlock2Ptr->selectedRegion = region;
+    gSaveBlock2Ptr->selectedCity = city;
+    gSaveBlock2Ptr->playerSpriteIndex = spriteIndex;
+    gSaveBlock2Ptr->playerSkinColor = skinColor;
+    gSaveBlock2Ptr->playerOutfitColor = outfitColor;
+    
+    VarSet(VAR_REGION_SELECCIONADA, region);
+    VarSet(VAR_CIUDAD_SELECCIONADA, city);
+    
+    // Give starter Pokémon if selected
+    {
+        u16 starterSpecies = VarGet(VAR_INICIAL_SELECCIONADO);
+        if (starterSpecies != SPECIES_NONE && starterSpecies != 0)
+        {
+            CreateRandomMon(&gPlayerParty[0], starterSpecies, 5);
+            gPlayerPartyCount = 1;
+            // Set flag so Profs know you have it
+            FlagSet(FLAG_SYS_POKEMON_GET);
+            VarSet(VAR_STARTER_MON, starterSpecies);
+        }
+    }
+
     ClearTVShowData();
     ResetGabbyAndTy();
     ClearSecretBases();
@@ -207,6 +326,7 @@ void NewGameInitData(void)
     InitDewfordTrend();
     ResetFanClub();
     ResetLotteryCorner();
+    EstablecerDestinoWarpDesdeSeleccion();
     WarpToTruck();
     if (IS_FRLG)
         RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);

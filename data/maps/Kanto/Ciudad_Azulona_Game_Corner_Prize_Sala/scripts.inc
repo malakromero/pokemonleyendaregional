@@ -1,0 +1,498 @@
+.global Ciudad_Azulona_Game_Corner_Prize_Sala_MapScripts
+Ciudad_Azulona_Game_Corner_Prize_Sala_MapScripts::
+	.byte 0
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_BaldingMan
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_BaldingMan::
+	msgbox Ciudad_Azulona_GameCorner_PrizeRoom_Text_FancyThatPorygon, MSGBOX_NPC
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_OldMan
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_OldMan::
+	msgbox Ciudad_Azulona_GameCorner_PrizeRoom_Text_RakedItInToday, MSGBOX_NPC
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_PrizeClerkMons
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_PrizeClerkMons::
+	lock
+	faceplayer
+	goto_if_unset FLAG_GOT_COIN_CASE, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_NeedCoinCase
+	showcoinsbox 1, 1
+	msgbox Ciudad_Azulona_GameCorner_PrizeRoom_Text_WeExchangeCoinsForPrizes
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ChoosePrizeMon
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ChoosePrizeMon
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ChoosePrizeMon::
+	message Ciudad_Azulona_GameCorner_PrizeRoom_Text_WhichPrize
+	waitmessage
+	multichoice 11, 0, MULTI_GAME_CORNER_POKEMON_PRIZES, FALSE
+	switch VAR_RESULT
+	case 0, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_Abra
+	case 1, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_Clefairy
+	case 2, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_DratiniPinsir
+	case 3, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ScytherDratini
+	case 4, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_Porygon
+	case 5, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_EndPrizeExchange
+	case 127, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_EndPrizeExchange
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_EndPrizeExchange
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_EndPrizeExchange::
+	hidecoinsbox 0, 0
+	release
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_Abra
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_Abra::
+	#ifdef FIRERED
+	setvar VAR_TEMP_1, SPECIES_ABRA
+	setvar VAR_TEMP_2, 180
+	#else
+	#ifdef LEAFGREEN
+	setvar VAR_TEMP_1, SPECIES_ABRA
+	setvar VAR_TEMP_2, 120
+	#endif
+	#endif
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ConfirmPrizeMon
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_Clefairy
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_Clefairy::
+	#ifdef FIRERED
+	setvar VAR_TEMP_1, SPECIES_CLEFAIRY
+	setvar VAR_TEMP_2, 500
+	#else
+	#ifdef LEAFGREEN
+	setvar VAR_TEMP_1, SPECIES_CLEFAIRY
+	setvar VAR_TEMP_2, 750
+	#endif
+	#endif
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ConfirmPrizeMon
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_DratiniPinsir
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_DratiniPinsir::
+	#ifdef FIRERED
+	setvar VAR_TEMP_1, SPECIES_DRATINI
+	setvar VAR_TEMP_2, 2800
+	#else
+	#ifdef LEAFGREEN
+	setvar VAR_TEMP_1, SPECIES_PINSIR
+	setvar VAR_TEMP_2, 2500
+	#endif
+	#endif
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ConfirmPrizeMon
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ScytherDratini
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ScytherDratini::
+	#ifdef FIRERED
+	setvar VAR_TEMP_1, SPECIES_SCYTHER
+	setvar VAR_TEMP_2, 5500
+	#else
+	#ifdef LEAFGREEN
+	setvar VAR_TEMP_1, SPECIES_DRATINI
+	setvar VAR_TEMP_2, 4600
+	#endif
+	#endif
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ConfirmPrizeMon
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_Porygon
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_Porygon::
+	#ifdef FIRERED
+	setvar VAR_TEMP_1, SPECIES_PORYGON
+	setvar VAR_TEMP_2, 9999
+	#else
+	#ifdef LEAFGREEN
+	setvar VAR_TEMP_1, SPECIES_PORYGON
+	setvar VAR_TEMP_2, 6500
+	#endif
+	#endif
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ConfirmPrizeMon
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ConfirmPrizeMon
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ConfirmPrizeMon::
+	bufferspeciesname STR_VAR_1, VAR_TEMP_1
+	msgbox Ciudad_Azulona_GameCorner_PrizeRoom_Text_YouWantPrize, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_EndPrizeExchange
+	checkcoins VAR_RESULT
+	goto_if_lt VAR_RESULT, VAR_TEMP_2, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_NotEnoughCoins
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	switch VAR_TEMP_1
+	case SPECIES_ABRA,     Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_GiveAbra
+	case SPECIES_CLEFAIRY, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_GiveClefairy
+	case SPECIES_DRATINI,  Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_GiveDratini
+	case SPECIES_SCYTHER,  Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_GiveScyther
+	case SPECIES_PORYGON,  Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_GivePorygon
+	case SPECIES_PINSIR,   Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_GivePinsir
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_GiveAbra
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_GiveAbra::
+	#ifdef FIRERED
+	givemon VAR_TEMP_1, 9
+	#else
+	#ifdef LEAFGREEN
+	givemon VAR_TEMP_1, 7
+	#endif
+	#endif
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_CheckReceivedMon
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_GiveClefairy
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_GiveClefairy::
+	#ifdef FIRERED
+	givemon VAR_TEMP_1, 8
+	#else
+	#ifdef LEAFGREEN
+	givemon VAR_TEMP_1, 12
+	#endif
+	#endif
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_CheckReceivedMon
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_GiveDratini
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_GiveDratini::
+	#ifdef FIRERED
+	givemon VAR_TEMP_1, 18
+	#else
+	#ifdef LEAFGREEN
+	givemon VAR_TEMP_1, 24
+	#endif
+	#endif
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_CheckReceivedMon
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_GiveScyther
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_GiveScyther::
+	givemon VAR_TEMP_1, 25
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_CheckReceivedMon
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_GivePorygon
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_GivePorygon::
+	#ifdef FIRERED
+	givemon VAR_TEMP_1, 26
+	#else
+	#ifdef LEAFGREEN
+	givemon VAR_TEMP_1, 18
+	#endif
+	#endif
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_CheckReceivedMon
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_GivePinsir
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_GivePinsir::
+	givemon VAR_TEMP_1, 18
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_CheckReceivedMon
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_CheckReceivedMon
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_CheckReceivedMon::
+	goto_if_eq VAR_RESULT, 0, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ReceivedMonParty
+	goto_if_eq VAR_RESULT, 1, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ReceivedMonPC
+	goto_if_eq VAR_RESULT, 2, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_PartyFull
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_PartyFull
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_PartyFull::
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	msgbox gText_NoMoreRoomForPokemon
+	hidecoinsbox 0, 0
+	release
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_NicknamePartyMon
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_NicknamePartyMon::
+	getpartysize
+	subvar VAR_RESULT, 1
+	copyvar VAR_0x8004, VAR_RESULT
+	call Common_EventScript_NameReceivedPartyMon
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_EndPrizeExchange
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_NeedCoinCase
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_NeedCoinCase::
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	msgbox Ciudad_Azulona_GameCorner_PrizeRoom_Text_CoinCaseRequired
+	release
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_NotEnoughCoins
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_NotEnoughCoins::
+	msgbox Ciudad_Azulona_GameCorner_PrizeRoom_Text_NeedMoreCoins
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_EndPrizeExchange
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ReceivedMonParty
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ReceivedMonParty::
+	removecoins VAR_TEMP_2
+	updatecoinsbox 0, 5
+	bufferspeciesname STR_VAR_1, VAR_TEMP_1
+	playfanfare MUS_LEVEL_UP
+	message gText_PlayerObtainedTheMon
+	waitmessage
+	waitfanfare
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_NicknamePartyMon
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_EndPrizeExchange
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ReceivedMonPC
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ReceivedMonPC::
+	removecoins VAR_TEMP_2
+	updatecoinsbox 0, 5
+	bufferspeciesname STR_VAR_1, VAR_TEMP_1
+	playfanfare MUS_LEVEL_UP
+	message gText_PlayerObtainedTheMon
+	waitmessage
+	waitfanfare
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_TransferredToPC
+	call Common_EventScript_NameReceivedBoxMon
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_TransferredToPC
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_TransferredToPC
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_TransferredToPC::
+	call Common_EventScript_TransferredToPC
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_EndPrizeExchange
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_PrizeClerkTMs
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_PrizeClerkTMs::
+	lock
+	faceplayer
+	goto_if_unset FLAG_GOT_COIN_CASE, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_NeedCoinCase
+	showcoinsbox 1, 1
+	msgbox Ciudad_Azulona_GameCorner_PrizeRoom_Text_WeExchangeCoinsForPrizes
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ChoosePrizeTM
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ChoosePrizeTM
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ChoosePrizeTM::
+	message Ciudad_Azulona_GameCorner_PrizeRoom_Text_WhichPrize
+	waitmessage
+	multichoice 11, 0, MULTI_GAME_CORNER_TMPRIZES, FALSE
+	switch VAR_RESULT
+	case 0, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_TM13
+	case 1, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_TM23
+	case 2, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_TM24
+	case 3, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_TM30
+	case 4, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_TM35
+	case 5, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_EndPrizeExchange
+	case 127, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_EndPrizeExchange
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_TM13
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_TM13::
+	setvar VAR_TEMP_1, ITEM_TM13
+	setvar VAR_TEMP_2, 4000
+	buffermovename STR_VAR_2, MOVE_ICE_BEAM
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ConfirmPrizeTM
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_TM23
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_TM23::
+	setvar VAR_TEMP_1, ITEM_TM23
+	setvar VAR_TEMP_2, 3500
+	buffermovename STR_VAR_2, MOVE_IRON_TAIL
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ConfirmPrizeTM
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_TM24
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_TM24::
+	setvar VAR_TEMP_1, ITEM_TM24
+	setvar VAR_TEMP_2, 4000
+	buffermovename STR_VAR_2, MOVE_THUNDERBOLT
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ConfirmPrizeTM
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_TM30
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_TM30::
+	setvar VAR_TEMP_1, ITEM_TM30
+	setvar VAR_TEMP_2, 4500
+	buffermovename STR_VAR_2, MOVE_SHADOW_BALL
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ConfirmPrizeTM
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_TM35
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_TM35::
+	setvar VAR_TEMP_1, ITEM_TM35
+	setvar VAR_TEMP_2, 4000
+	buffermovename STR_VAR_2, MOVE_FLAMETHROWER
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ConfirmPrizeTM
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ConfirmPrizeTM
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ConfirmPrizeTM::
+	msgbox Ciudad_Azulona_GameCorner_PrizeRoom_Text_YouWantTM, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_EndPrizeExchange
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_TryGivePrize
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ConfirmPrizeItem
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ConfirmPrizeItem::
+	bufferitemname STR_VAR_1, VAR_TEMP_1
+	msgbox Ciudad_Azulona_GameCorner_PrizeRoom_Text_YouWantPrize, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_EndPrizeExchange
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_TryGivePrize
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_TryGivePrize
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_TryGivePrize::
+	bufferitemname STR_VAR_1, VAR_TEMP_1
+	checkcoins VAR_RESULT
+	goto_if_lt VAR_RESULT, VAR_TEMP_2, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_NotEnoughCoins
+	checkitemspace VAR_TEMP_1
+	goto_if_eq VAR_RESULT, FALSE, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_BagFull
+	removecoins VAR_TEMP_2
+	updatecoinsbox 0, 5
+	giveitem VAR_TEMP_1
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_EndPrizeExchange
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_BagFull
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_BagFull::
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	msgbox gText_TooBadBagIsFull
+	hidecoinsbox 0, 0
+	release
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_PrizeClerkItems
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_PrizeClerkItems::
+	lock
+	faceplayer
+	goto_if_unset FLAG_GOT_COIN_CASE, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_NeedCoinCase
+	showcoinsbox 1, 1
+	msgbox Ciudad_Azulona_GameCorner_PrizeRoom_Text_WeExchangeCoinsForPrizes
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ChoosePrizeItem
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ChoosePrizeItem
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ChoosePrizeItem::
+	message Ciudad_Azulona_GameCorner_PrizeRoom_Text_WhichPrize
+	waitmessage
+	multichoice 10, 0, MULTI_GAME_CORNER_BATTLE_ITEM_PRIZES, FALSE
+	switch VAR_RESULT
+	case 0, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_SmokeBall
+	case 1, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_MiracleSeed
+	case 2, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_Charcoal
+	case 3, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_MysticWater
+	case 4, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_YellowFlute
+	case 5, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_EndPrizeExchange
+	case 127, Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_EndPrizeExchange
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_SmokeBall
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_SmokeBall::
+	setvar VAR_TEMP_1, ITEM_SMOKE_BALL
+	setvar VAR_TEMP_2, 800
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ConfirmPrizeItem
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_MiracleSeed
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_MiracleSeed::
+	setvar VAR_TEMP_1, ITEM_MIRACLE_SEED
+	setvar VAR_TEMP_2, 1000
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ConfirmPrizeItem
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_Charcoal
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_Charcoal::
+	setvar VAR_TEMP_1, ITEM_CHARCOAL
+	setvar VAR_TEMP_2, 1000
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ConfirmPrizeItem
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_MysticWater
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_MysticWater::
+	setvar VAR_TEMP_1, ITEM_MYSTIC_WATER
+	setvar VAR_TEMP_2, 1000
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ConfirmPrizeItem
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_YellowFlute
+Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_YellowFlute::
+	setvar VAR_TEMP_1, ITEM_YELLOW_FLUTE
+	setvar VAR_TEMP_2, 1600
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_ConfirmPrizeItem
+	end
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_Text_FancyThatPorygon
+Ciudad_Azulona_GameCorner_PrizeRoom_Text_FancyThatPorygon::
+	.string  "..."
+	.string  "..."
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_Text_RakedItInToday
+Ciudad_Azulona_GameCorner_PrizeRoom_Text_RakedItInToday::
+	.string  "..."
+	.string  "..."
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_Text_CoinCaseRequired
+Ciudad_Azulona_GameCorner_PrizeRoom_Text_CoinCaseRequired::
+	.string  "..."
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_Text_WeExchangeCoinsForPrizes
+Ciudad_Azulona_GameCorner_PrizeRoom_Text_WeExchangeCoinsForPrizes::
+	.string  "..."
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_Text_WhichPrize
+Ciudad_Azulona_GameCorner_PrizeRoom_Text_WhichPrize::
+	.string  "..."
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_Text_HereYouGo
+Ciudad_Azulona_GameCorner_PrizeRoom_Text_HereYouGo::
+	.string  "..."
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_Text_YouWantPrize
+Ciudad_Azulona_GameCorner_PrizeRoom_Text_YouWantPrize::
+	.string  "..."
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_Text_YouWantTM
+Ciudad_Azulona_GameCorner_PrizeRoom_Text_YouWantTM::
+	.string  "..."
+	.string  "..."
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_Text_NeedMoreCoins
+Ciudad_Azulona_GameCorner_PrizeRoom_Text_NeedMoreCoins::
+	.string  "..."
+	.string  "..."
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_Text_OopsNotEnoughRoom
+Ciudad_Azulona_GameCorner_PrizeRoom_Text_OopsNotEnoughRoom::
+	.string  "..."
+
+.global Ciudad_Azulona_GameCorner_PrizeRoom_Text_OhFineThen
+Ciudad_Azulona_GameCorner_PrizeRoom_Text_OhFineThen::
+	.string  "..."
+
+
+.global Ciudad_Azulona_Game_Corner_Prize_Sala_EventScript_BaldingMan
+.global Ciudad_Azulona_Game_Corner_Prize_Sala_EventScript_BaldingMan
+Ciudad_Azulona_Game_Corner_Prize_Sala_EventScript_BaldingMan::
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_BaldingMan
+
+.global Ciudad_Azulona_Game_Corner_Prize_Sala_EventScript_OldMan
+.global Ciudad_Azulona_Game_Corner_Prize_Sala_EventScript_OldMan
+Ciudad_Azulona_Game_Corner_Prize_Sala_EventScript_OldMan::
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_OldMan
+
+.global Ciudad_Azulona_Game_Corner_Prize_Sala_EventScript_PrizeClerkMons
+.global Ciudad_Azulona_Game_Corner_Prize_Sala_EventScript_PrizeClerkMons
+Ciudad_Azulona_Game_Corner_Prize_Sala_EventScript_PrizeClerkMons::
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_PrizeClerkMons
+
+.global Ciudad_Azulona_Game_Corner_Prize_Sala_EventScript_PrizeClerkTMs
+.global Ciudad_Azulona_Game_Corner_Prize_Sala_EventScript_PrizeClerkTMs
+Ciudad_Azulona_Game_Corner_Prize_Sala_EventScript_PrizeClerkTMs::
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_PrizeClerkTMs
+
+.global Ciudad_Azulona_Game_Corner_Prize_Sala_EventScript_PrizeClerkItems
+.global Ciudad_Azulona_Game_Corner_Prize_Sala_EventScript_PrizeClerkItems
+Ciudad_Azulona_Game_Corner_Prize_Sala_EventScript_PrizeClerkItems::
+	goto Ciudad_Azulona_GameCorner_PrizeRoom_EventScript_PrizeClerkItems

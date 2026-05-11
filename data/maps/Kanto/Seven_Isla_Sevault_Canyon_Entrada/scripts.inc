@@ -1,0 +1,79 @@
+.global Seven_Isla_Sevault_Canyon_Entrada_MapScripts
+Seven_Isla_Sevault_Canyon_Entrada_MapScripts::
+	.byte 0
+
+.global Seven_Isla_Sevault_Canyon_Entrada_EventScript_RouteSign
+Seven_Isla_Sevault_Canyon_Entrada_EventScript_RouteSign::
+	msgbox Seven_Isla_Sevault_Canyon_Entrada_Text_RouteSign, MSGBOX_SIGN
+	end
+
+.global Seven_Isla_Sevault_Canyon_Entrada_EventScript_Miah
+Seven_Isla_Sevault_Canyon_Entrada_EventScript_Miah::
+	trainerbattle_single TRAINER_CRUSH_GIRL_MIAH, Seven_Isla_SevaultCanyon_Entrance_Text_MiahIntro, Seven_Isla_SevaultCanyon_Entrance_Text_MiahDefeat
+	msgbox Seven_Isla_SevaultCanyon_Entrance_Text_MiahPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Seven_Isla_Sevault_Canyon_Entrada_EventScript_Eve
+Seven_Isla_Sevault_Canyon_Entrada_EventScript_Eve::
+	trainerbattle_double TRAINER_YOUNG_COUPLE_EVE_AND_JON, Seven_Isla_SevaultCanyon_Entrance_Text_EveIntro, Seven_Isla_SevaultCanyon_Entrance_Text_EveDefeat, Seven_Isla_SevaultCanyon_Entrance_Text_EveNotEnoughMons
+	msgbox Seven_Isla_SevaultCanyon_Entrance_Text_EvePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Seven_Isla_Sevault_Canyon_Entrada_EventScript_Jon
+Seven_Isla_Sevault_Canyon_Entrada_EventScript_Jon::
+	trainerbattle_double TRAINER_YOUNG_COUPLE_EVE_AND_JON, Seven_Isla_SevaultCanyon_Entrance_Text_JonIntro, Seven_Isla_SevaultCanyon_Entrance_Text_JonDefeat, Seven_Isla_SevaultCanyon_Entrance_Text_JonNotEnoughMons
+	msgbox Seven_Isla_SevaultCanyon_Entrance_Text_JonPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Seven_Isla_Sevault_Canyon_Entrada_EventScript_Nicolas
+Seven_Isla_Sevault_Canyon_Entrada_EventScript_Nicolas::
+	trainerbattle_single TRAINER_PKMN_RANGER_NICOLAS, Seven_Isla_SevaultCanyon_Entrance_Text_NicolasIntro, Seven_Isla_SevaultCanyon_Entrance_Text_NicolasDefeat
+	msgbox Seven_Isla_SevaultCanyon_Entrance_Text_NicolasPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Seven_Isla_Sevault_Canyon_Entrada_EventScript_Madeline
+Seven_Isla_Sevault_Canyon_Entrada_EventScript_Madeline::
+	trainerbattle_single TRAINER_PKMN_RANGER_MADELINE, Seven_Isla_SevaultCanyon_Entrance_Text_MadelineIntro, Seven_Isla_SevaultCanyon_Entrance_Text_MadelineDefeat
+	msgbox Seven_Isla_SevaultCanyon_Entrance_Text_MadelinePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Seven_Isla_Sevault_Canyon_Entrada_EventScript_Mason
+Seven_Isla_Sevault_Canyon_Entrada_EventScript_Mason::
+	trainerbattle_single TRAINER_CRUSH_KIN_RON_AND_MYRA, Seven_Isla_SevaultCanyon_Entrance_Text_MasonIntro, Seven_Isla_SevaultCanyon_Entrance_Text_MasonDefeat
+	msgbox Seven_Isla_SevaultCanyon_Entrance_Text_MasonPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Seven_Isla_Sevault_Canyon_Entrada_Text_RouteSign:
+	.string "SEVAULT CANYON ENTRANCE\p"
+	.string "TRAINERS are asked to refrain from\n"
+	.string "damaging plants in the CANYON.$"
+
+.global Seven_Isla_SevaultCanyon_Entrance_Text_JonIntro
+Seven_Isla_SevaultCanyon_Entrance_Text_JonIntro: .string "JON: Intro text.$"
+.global Seven_Isla_SevaultCanyon_Entrance_Text_JonDefeat
+Seven_Isla_SevaultCanyon_Entrance_Text_JonDefeat: .string "JON: Defeat text.$"
+.global Seven_Isla_SevaultCanyon_Entrance_Text_JonNotEnoughMons
+Seven_Isla_SevaultCanyon_Entrance_Text_JonNotEnoughMons: .string "JON: Not enough mons.$"
+.global Seven_Isla_SevaultCanyon_Entrance_Text_JonPostBattle
+Seven_Isla_SevaultCanyon_Entrance_Text_JonPostBattle: .string "JON: Post battle.$"
+
+.global Seven_Isla_SevaultCanyon_Entrance_Text_NicolasIntro
+Seven_Isla_SevaultCanyon_Entrance_Text_NicolasIntro: .string "Nicolas: Intro.$"
+.global Seven_Isla_SevaultCanyon_Entrance_Text_NicolasDefeat
+Seven_Isla_SevaultCanyon_Entrance_Text_NicolasDefeat: .string "Nicolas: Defeat.$"
+.global Seven_Isla_SevaultCanyon_Entrance_Text_NicolasPostBattle
+Seven_Isla_SevaultCanyon_Entrance_Text_NicolasPostBattle: .string "Nicolas: Post.$"
+
+.global Seven_Isla_SevaultCanyon_Entrance_Text_MadelineIntro
+Seven_Isla_SevaultCanyon_Entrance_Text_MadelineIntro: .string "Madeline: Intro.$"
+.global Seven_Isla_SevaultCanyon_Entrance_Text_MadelineDefeat
+Seven_Isla_SevaultCanyon_Entrance_Text_MadelineDefeat: .string "Madeline: Defeat.$"
+.global Seven_Isla_SevaultCanyon_Entrance_Text_MadelinePostBattle
+Seven_Isla_SevaultCanyon_Entrance_Text_MadelinePostBattle: .string "Madeline: Post.$"
+
+.global Seven_Isla_SevaultCanyon_Entrance_Text_MasonIntro
+Seven_Isla_SevaultCanyon_Entrance_Text_MasonIntro: .string "Mason: Intro.$"
+.global Seven_Isla_SevaultCanyon_Entrance_Text_MasonDefeat
+Seven_Isla_SevaultCanyon_Entrance_Text_MasonDefeat: .string "Mason: Defeat.$"
+.global Seven_Isla_SevaultCanyon_Entrance_Text_MasonPostBattle
+Seven_Isla_SevaultCanyon_Entrance_Text_MasonPostBattle: .string "Mason: Post.$"

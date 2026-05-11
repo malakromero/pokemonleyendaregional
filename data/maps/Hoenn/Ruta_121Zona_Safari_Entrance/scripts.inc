@@ -1,0 +1,131 @@
+Ruta_121Zona_Safari_Entrance_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Ruta_121Zona_Safari_Entrance_OnFrame
+	.byte 0
+
+Ruta_121Zona_Safari_Entrance_OnFrame:
+	map_script_2 VAR_SAFARI_ZONE_STATE, 1, Ruta_121Zona_Safari_Entrance_EventScript_ExitSafariZone
+	.2byte 0
+
+Ruta_121Zona_Safari_Entrance_EventScript_ExitSafariZone::
+	lockall
+	applymovement LOCALID_PLAYER, Ruta_121Zona_Safari_Entrance_Movement_ExitSafariZone
+	waitmovement 0
+	setvar VAR_SAFARI_ZONE_STATE, 0
+	releaseall
+	end
+
+Ruta_121Zona_Safari_Entrance_Movement_ExitSafariZone:
+	walk_up
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+Ruta_121Zona_Safari_Entrance_EventScript_WelcomeAttendant::
+	msgbox Ruta_121Zona_Safari_Entrance_Text_WelcomeToSafariZone, MSGBOX_NPC
+	end
+
+Ruta_121Zona_Safari_Entrance_EventScript_InfoAttendant::
+	lock
+	faceplayer
+	msgbox Ruta_121Zona_Safari_Entrance_Text_WelcomeFirstTime, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Ruta_121Zona_Safari_Entrance_EventScript_FirstTimeInfo
+	msgbox Ruta_121Zona_Safari_Entrance_Text_ComeInAndEnjoy, MSGBOX_DEFAULT
+	release
+	end
+
+Ruta_121Zona_Safari_Entrance_EventScript_FirstTimeInfo::
+	msgbox Ruta_121Zona_Safari_Entrance_Text_FirstTimeInfo, MSGBOX_DEFAULT
+	release
+	end
+
+Ruta_121Zona_Safari_Entrance_EventScript_EntranceCounterTrigger::
+	lockall
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	showmoneybox 0, 0
+	msgbox Ruta_121Zona_Safari_Entrance_Text_WouldYouLikeToPlay, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Ruta_121Zona_Safari_Entrance_EventScript_TryEnterSafariZone
+	msgbox Ruta_121Zona_Safari_Entrance_Text_PlayAnotherTime, MSGBOX_DEFAULT
+	goto Ruta_121Zona_Safari_Entrance_EventScript_MovePlayerBackFromCounter
+	end
+
+Ruta_121Zona_Safari_Entrance_EventScript_TryEnterSafariZone::
+	checkitem ITEM_POKEBLOCK_CASE
+	goto_if_eq VAR_RESULT, 0, Ruta_121Zona_Safari_Entrance_EventScript_NoPokeblockCase
+	call Ruta_121Zona_Safari_Entrance_EventScript_CheckHasRoomForPokemon
+	checkmoney 500
+	goto_if_eq VAR_RESULT, 0, Ruta_121Zona_Safari_Entrance_EventScript_NotEnoughMoney
+	playse SE_SHOP
+	msgbox Ruta_121Zona_Safari_Entrance_Text_ThatWillBe500Please, MSGBOX_DEFAULT
+	removemoney 500
+	updatemoneybox
+	msgbox Ruta_121Zona_Safari_Entrance_Text_HereAreYourSafariBalls, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	message Ruta_121Zona_Safari_Entrance_Text_Received30SafariBalls
+	waitfanfare
+	msgbox Ruta_121Zona_Safari_Entrance_Text_PleaseEnjoyYourself, MSGBOX_DEFAULT
+	closemessage
+	hidemoneybox
+	applymovement LOCALID_PLAYER, Ruta_121Zona_Safari_Entrance_Movement_EnterSafariZone
+	waitmovement 0
+	special EnterSafariMode
+	setvar VAR_SAFARI_ZONE_STATE, 2
+	clearflag FLAG_GOOD_LUCK_SAFARI_ZONE
+	warp MAP_HOENN_ZONA_SAFARI_SUR, 32, 33
+	waitstate
+	end
+
+Ruta_121Zona_Safari_Entrance_EventScript_CheckHasRoomForPokemon::
+	getpartysize
+	goto_if_ne VAR_RESULT, PARTY_SIZE, Ruta_121Zona_Safari_Entrance_EventScript_HasRoomForPokemon
+	specialvar VAR_RESULT, ScriptCheckFreePokemonStorageSpace
+	goto_if_eq VAR_RESULT, 1, Ruta_121Zona_Safari_Entrance_EventScript_HasRoomForPokemon
+	msgbox Ruta_121Zona_Safari_Entrance_Text_PCIsFull, MSGBOX_DEFAULT
+	goto Ruta_121Zona_Safari_Entrance_EventScript_MovePlayerBackFromCounter
+	end
+
+Ruta_121Zona_Safari_Entrance_EventScript_HasRoomForPokemon::
+	return
+
+Ruta_121Zona_Safari_Entrance_EventScript_NoPokeblockCase::
+	msgbox Ruta_121Zona_Safari_Entrance_Text_YouNeedPokeblockCase, MSGBOX_DEFAULT
+	goto Ruta_121Zona_Safari_Entrance_EventScript_MovePlayerBackFromCounter
+	end
+
+Ruta_121Zona_Safari_Entrance_EventScript_NotEnoughMoney::
+	msgbox Ruta_121Zona_Safari_Entrance_Text_NotEnoughMoney, MSGBOX_DEFAULT
+	goto Ruta_121Zona_Safari_Entrance_EventScript_MovePlayerBackFromCounter
+	end
+
+Ruta_121Zona_Safari_Entrance_EventScript_MovePlayerBackFromCounter::
+	closemessage
+	hidemoneybox
+	applymovement LOCALID_PLAYER, Ruta_121Zona_Safari_Entrance_Movement_BackAwayFromCounter
+	waitmovement 0
+	releaseall
+	end
+
+Ruta_121Zona_Safari_Entrance_Movement_BackAwayFromCounter:
+	walk_right
+	step_end
+
+Ruta_121Zona_Safari_Entrance_Movement_EnterSafariZone:
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_down
+	delay_16
+	step_end
+
+Ruta_121Zona_Safari_Entrance_EventScript_TrainerTipSign::
+	msgbox Ruta_121Zona_Safari_Entrance_Text_TrainerTip, MSGBOX_SIGN
+	end
+

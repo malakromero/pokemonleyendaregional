@@ -1,0 +1,18 @@
+.global Cueva_Celeste2F_MapScripts
+Cueva_Celeste2F_MapScripts::
+	.byte 0
+
+.global Cueva_Celeste2F_EventScript_ItemPPUp
+.global Cueva_Celeste2F_EventScript_ItemPPUp
+Cueva_Celeste2F_EventScript_ItemPPUp::
+goto CeruleanCave_2F_EventScript_ItemPPUp
+
+.global Cueva_Celeste2F_EventScript_ItemUltraBall
+.global Cueva_Celeste2F_EventScript_ItemUltraBall
+Cueva_Celeste2F_EventScript_ItemUltraBall::
+goto CeruleanCave_2F_EventScript_ItemUltraBall
+
+.global Cueva_Celeste2F_EventScript_ItemFullRestore
+.global Cueva_Celeste2F_EventScript_ItemFullRestore
+Cueva_Celeste2F_EventScript_ItemFullRestore::
+goto CeruleanCave_2F_EventScript_ItemFullRestore

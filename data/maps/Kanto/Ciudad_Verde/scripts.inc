@@ -1,0 +1,275 @@
+.global Ciudad_Verde_MapScripts
+Ciudad_Verde_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Ciudad_Verde_OnTransition
+	.byte 0
+
+.global Ciudad_Verde_OnTransition
+Ciudad_Verde_OnTransition::
+	setworldmapflag FLAG_WORLD_MAP_KANTO_CIUDAD_VERDE
+	call_if_eq VAR_MAP_SCENE_VERDE_CIUDAD_OLD_MAN, 0, Ciudad_Verde_EventScript_SetOldManBlockingRoad
+	call_if_eq VAR_MAP_SCENE_VERDE_CIUDAD_OLD_MAN, 1, Ciudad_Verde_EventScript_SetOldManStandingByRoad
+	call_if_ge VAR_MAP_SCENE_VERDE_CIUDAD_OLD_MAN, 2, Ciudad_Verde_EventScript_SetOldManNormal
+	call_if_eq VAR_MAP_SCENE_VERDE_CIUDAD_GIMNASIO_DOOR, 0, Ciudad_Verde_EventScript_TryUnlockGimnasio
+	end
+
+.global Ciudad_Verde_EventScript_SetOldManNormal
+Ciudad_Verde_EventScript_SetOldManNormal::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_OLD_MAN_1
+	return
+
+.global Ciudad_Verde_EventScript_SetOldManStandingByRoad
+Ciudad_Verde_EventScript_SetOldManStandingByRoad::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_OLD_MAN_1
+	setobjectxyperm LOCALID_TUTORIAL_MAN, 21, 8
+	setobjectmovementtype LOCALID_TUTORIAL_MAN, MOVEMENT_TYPE_LOOK_AROUND
+	return
+
+.global Ciudad_Verde_EventScript_SetOldManBlockingRoad
+Ciudad_Verde_EventScript_SetOldManBlockingRoad::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_OLD_MAN_LYING_DOWN
+	setobjectxyperm LOCALID_TUTORIAL_MAN, 21, 11
+	setobjectmovementtype LOCALID_TUTORIAL_MAN, MOVEMENT_TYPE_FACE_DOWN
+	return
+
+.global Ciudad_Verde_EventScript_TryUnlockGimnasio
+Ciudad_Verde_EventScript_TryUnlockGimnasio::
+	goto_if_unset FLAG_BADGE02_GET, EventScript_Return
+	goto_if_unset FLAG_BADGE03_GET, EventScript_Return
+	goto_if_unset FLAG_BADGE04_GET, EventScript_Return
+	goto_if_unset FLAG_BADGE05_GET, EventScript_Return
+	goto_if_unset FLAG_BADGE06_GET, EventScript_Return
+	goto_if_unset FLAG_BADGE07_GET, EventScript_Return
+	setvar VAR_MAP_SCENE_VERDE_CIUDAD_GIMNASIO_DOOR, 1
+	return
+
+.global Ciudad_Verde_EventScript_GymDoorLocked
+Ciudad_Verde_EventScript_GymDoorLocked::
+	lockall
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	delay 20
+	msgbox Ciudad_Verde_Text_GimnasioDoorsAreLocked
+	closemessage
+	applymovement LOCALID_PLAYER, Ciudad_Verde_Movement_JumpDownLedge
+	waitmovement 0
+	releaseall
+	end
+
+.global Ciudad_Verde_Movement_JumpDownLedge
+Ciudad_Verde_Movement_JumpDownLedge::
+	jump_2_down
+	step_end
+
+.global Ciudad_Verde_EventScript_CitySign
+Ciudad_Verde_EventScript_CitySign::
+	msgbox Ciudad_Verde_Text_CitySign, MSGBOX_SIGN
+	end
+
+.global Ciudad_Verde_EventScript_TrainerTips1
+Ciudad_Verde_EventScript_TrainerTips1::
+	msgbox Ciudad_Verde_Text_CatchMonsForEasierBattles, MSGBOX_SIGN
+	end
+
+.global Ciudad_Verde_EventScript_TrainerTips2
+Ciudad_Verde_EventScript_TrainerTips2::
+	msgbox Ciudad_Verde_Text_MovesLimitedByPP, MSGBOX_SIGN
+	end
+
+.global Ciudad_Verde_EventScript_GymSign
+Ciudad_Verde_EventScript_GymSign::
+	msgbox Ciudad_Verde_Text_GimnasioSign, MSGBOX_SIGN
+	end
+
+.global Ciudad_Verde_EventScript_GymDoor
+Ciudad_Verde_EventScript_GymDoor::
+	msgbox Ciudad_Verde_Text_GimnasioDoorsAreLocked, MSGBOX_SIGN
+	end
+
+.global Ciudad_Verde_EventScript_Boy
+Ciudad_Verde_EventScript_Boy::
+	msgbox Ciudad_Verde_Text_CanCarryMonsAnywhere, MSGBOX_NPC
+	end
+
+@ Other old man, not the tutorial old man
+.global Ciudad_Verde_EventScript_OldMan
+Ciudad_Verde_EventScript_OldMan::
+	lock
+	faceplayer
+	goto_if_eq VAR_MAP_SCENE_VERDE_CIUDAD_GIMNASIO_DOOR, 1, Ciudad_Verde_EventScript_OldManGimnasioLeaderReturned
+	msgbox Ciudad_Verde_Text_GimnasioClosedWonderWhoLeaderIs
+	closemessage
+	applymovement LOCALID_VIRIDIAN_OLD_MAN, Common_Movement_FaceOriginalDirection
+	waitmovement 0
+	release
+	end
+
+.global Ciudad_Verde_EventScript_OldManGimnasioLeaderReturned
+Ciudad_Verde_EventScript_OldManGimnasioLeaderReturned::
+	msgbox Ciudad_Verde_Text_ViridiansGimnasioLeaderReturned
+	release
+	end
+
+.global Ciudad_Verde_EventScript_TutorialOldMan
+Ciudad_Verde_EventScript_TutorialOldMan::
+	lock
+	faceplayer
+	goto_if_set FLAG_BADGE01_GET, Ciudad_Verde_EventScript_AskIfTeachyTVHelpful
+	goto_if_ge VAR_MAP_SCENE_VERDE_CIUDAD_OLD_MAN, 2, Ciudad_Verde_EventScript_TutorialCompleted
+	goto_if_eq VAR_MAP_SCENE_VERDE_CIUDAD_OLD_MAN, 1, Ciudad_Verde_EventScript_TutorialStart
+	goto_if_eq VAR_MAP_SCENE_VERDE_CIUDAD_OLD_MAN, 0, Ciudad_Verde_EventScript_TutorialNotReady
+	end
+
+.global Ciudad_Verde_EventScript_AskIfTeachyTVHelpful
+Ciudad_Verde_EventScript_AskIfTeachyTVHelpful::
+	msgbox Ciudad_Verde_Text_HowsTeachyTVHelping, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Ciudad_Verde_EventScript_TeachyTVNotHelpful
+	msgbox Ciudad_Verde_Text_MyGrandsonOnTheShow
+	release
+	end
+
+.global Ciudad_Verde_EventScript_TeachyTVNotHelpful
+Ciudad_Verde_EventScript_TeachyTVNotHelpful::
+	msgbox Ciudad_Verde_Text_TooBusyForTeachyTV
+	release
+	end
+
+.global Ciudad_Verde_EventScript_TutorialCompleted
+Ciudad_Verde_EventScript_TutorialCompleted::
+	msgbox Ciudad_Verde_Text_WeakenMonsFirstToCatch
+	release
+	end
+
+.global Ciudad_Verde_EventScript_TutorialStart
+Ciudad_Verde_EventScript_TutorialStart::
+	call Ciudad_Verde_EventScript_DoTutorialBattle
+	release
+	end
+
+@ Unused
+.global Ciudad_Verde_EventScript_WatchToLearnBasics
+Ciudad_Verde_EventScript_WatchToLearnBasics::
+	msgbox Ciudad_Verde_Text_WatchThatToLearnBasics
+	release
+	end
+
+@ Unused. Starts battle after the post battle text, which is odd.
+.global Ciudad_Verde_EventScript_TutorialUnused
+Ciudad_Verde_EventScript_TutorialUnused::
+	msgbox Ciudad_Verde_Text_ThatWasEducationalTakeThis
+	@ goto_if_questlog EventScript_ReleaseEnd
+	@ special QuestLog_CutRecording
+	special StartOldManTutorialBattle
+	waitstate
+	release
+	end
+
+.global Ciudad_Verde_EventScript_TutorialNotReady
+Ciudad_Verde_EventScript_TutorialNotReady::
+	msgbox Ciudad_Verde_Text_ThisIsPrivateProperty
+	closemessage
+	release
+	end
+
+.global Ciudad_Verde_EventScript_Youngster
+Ciudad_Verde_EventScript_Youngster::
+	lock
+	faceplayer
+	msgbox Ciudad_Verde_Text_WantToKnowAboutCaterpillarMons, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Ciudad_Verde_EventScript_YoungsterExplainCaterpillars
+	goto_if_eq VAR_RESULT, NO, Ciudad_Verde_EventScript_YoungsterDeclineExplanation
+	end
+
+.global Ciudad_Verde_EventScript_YoungsterExplainCaterpillars
+Ciudad_Verde_EventScript_YoungsterExplainCaterpillars::
+	msgbox Ciudad_Verde_Text_ExplainCaterpieWeedle
+	release
+	end
+
+.global Ciudad_Verde_EventScript_YoungsterDeclineExplanation
+Ciudad_Verde_EventScript_YoungsterDeclineExplanation::
+	msgbox Ciudad_Verde_Text_OhOkayThen
+	release
+	end
+
+.global Ciudad_Verde_EventScript_Woman
+Ciudad_Verde_EventScript_Woman::
+	lock
+	faceplayer
+	goto_if_eq VAR_MAP_SCENE_VERDE_CIUDAD_OLD_MAN, 0, Ciudad_Verde_EventScript_WomanRoadBlocked
+	msgbox Ciudad_Verde_Text_GoShoppingInPewterOccasionally
+	release
+	end
+
+.global Ciudad_Verde_EventScript_WomanRoadBlocked
+Ciudad_Verde_EventScript_WomanRoadBlocked::
+	msgbox Ciudad_Verde_Text_GrandpaHasntHadCoffeeYet
+	closemessage
+	applymovement LOCALID_VIRIDIAN_WOMAN, Common_Movement_FaceOriginalDirection
+	waitmovement 0
+	release
+	end
+
+.global Ciudad_Verde_EventScript_DreamEaterTutor
+Ciudad_Verde_EventScript_DreamEaterTutor::
+	goto EventScript_DreamEaterTutor
+	end
+
+.global Ciudad_Verde_EventScript_RoadBlocked
+Ciudad_Verde_EventScript_RoadBlocked::
+	lockall
+	textcolor NPC_TEXT_COLOR_MALE
+	msgbox Ciudad_Verde_Text_ThisIsPrivateProperty
+	closemessage
+	applymovement LOCALID_PLAYER, Ciudad_Verde_Movement_WalkDown
+	waitmovement 0
+	releaseall
+	end
+
+.global Ciudad_Verde_Movement_WalkDown
+Ciudad_Verde_Movement_WalkDown::
+	walk_down
+	step_end
+
+.global Ciudad_Verde_EventScript_TutorialTriggerLeft
+Ciudad_Verde_EventScript_TutorialTriggerLeft::
+	lockall
+	textcolor NPC_TEXT_COLOR_MALE
+	applymovement LOCALID_TUTORIAL_MAN, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	call Ciudad_Verde_EventScript_DoTutorialBattle
+	release
+	end
+
+.global Ciudad_Verde_EventScript_TutorialTriggerRight
+Ciudad_Verde_EventScript_TutorialTriggerRight::
+	lockall
+	textcolor NPC_TEXT_COLOR_MALE
+	applymovement LOCALID_TUTORIAL_MAN, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	call Ciudad_Verde_EventScript_DoTutorialBattle
+	release
+	end
+
+.global Ciudad_Verde_EventScript_DoTutorialBattle
+Ciudad_Verde_EventScript_DoTutorialBattle::
+	msgbox Ciudad_Verde_Text_ShowYouHowToCatchMons
+	closemessage
+	@ goto_if_questlog EventScript_ReleaseEnd
+	@ special QuestLog_CutRecording
+	special StartOldManTutorialBattle
+	waitstate
+	lock
+	faceplayer
+	msgbox Ciudad_Verde_Text_ThatWasEducationalTakeThis
+	setvar VAR_MAP_SCENE_VERDE_CIUDAD_OLD_MAN, 2
+	giveitem ITEM_TEACHY_TV
+	msgbox Ciudad_Verde_Text_WatchThatToLearnBasics
+	return
+
+	.include "data/maps/Kanto/Ciudad_Verde/text.inc"
+

@@ -1,0 +1,86 @@
+.global Isla_Canela_Pokemon_Lab_Entrada_MapScripts
+Isla_Canela_Pokemon_Lab_Entrada_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Isla_Canela_PokemonLab_Entrance_OnTransition
+	.byte 0
+
+.global Isla_Canela_PokemonLab_Entrance_OnTransition
+Isla_Canela_PokemonLab_Entrance_OnTransition::
+	call_if_eq VAR_MAP_SCENE_CANELA_ISLA_POKEMON_LABORATORIO_EXPERIMENT_SALA_REVIVE_STATE, 1, Isla_Canela_PokemonLab_Entrance_EventScript_ReadyFossil
+	end
+
+.global Isla_Canela_PokemonLab_Entrance_EventScript_ReadyFossil
+Isla_Canela_PokemonLab_Entrance_EventScript_ReadyFossil::
+	setvar VAR_MAP_SCENE_CANELA_ISLA_POKEMON_LABORATORIO_EXPERIMENT_SALA_REVIVE_STATE, 2
+	return
+
+.global Isla_Canela_PokemonLab_Entrance_EventScript_Scientist
+Isla_Canela_PokemonLab_Entrance_EventScript_Scientist::
+	msgbox Isla_Canela_PokemonLab_Entrance_Text_StudyMonsExtensively, MSGBOX_NPC
+	end
+
+.global Isla_Canela_PokemonLab_Entrance_EventScript_DrFujiPhoto
+Isla_Canela_PokemonLab_Entrance_EventScript_DrFujiPhoto::
+	msgbox Isla_Canela_PokemonLab_Entrance_Text_PhotoOfLabFounderDrFuji, MSGBOX_SIGN
+	end
+
+.global Isla_Canela_PokemonLab_Entrance_EventScript_MeetingRoomSign
+Isla_Canela_PokemonLab_Entrance_EventScript_MeetingRoomSign::
+	msgbox Isla_Canela_PokemonLab_Entrance_Text_MeetingRoomSign, MSGBOX_SIGN
+	end
+
+.global Isla_Canela_PokemonLab_Entrance_EventScript_RAndDRoomSign
+Isla_Canela_PokemonLab_Entrance_EventScript_RAndDRoomSign::
+	msgbox Isla_Canela_PokemonLab_Entrance_Text_RAndDRoomSign, MSGBOX_SIGN
+	end
+
+.global Isla_Canela_PokemonLab_Entrance_EventScript_TestingRoomSign
+Isla_Canela_PokemonLab_Entrance_EventScript_TestingRoomSign::
+	msgbox Isla_Canela_PokemonLab_Entrance_Text_TestingRoomSign, MSGBOX_SIGN
+	end
+
+.global Isla_Canela_Gimnasio_Text_PhotoOfBlaineAndFuji
+Isla_Canela_Gimnasio_Text_PhotoOfBlaineAndFuji::
+	.string "It's a photo of BLAINE and\n"
+	.string "MR. FUJI.\p"
+	.string "They're standing shoulder to\n"
+	.string "shoulder with big grins.$"
+
+.global Isla_Canela_PokemonLab_Entrance_Text_StudyMonsExtensively
+Isla_Canela_PokemonLab_Entrance_Text_StudyMonsExtensively::
+	.string "We study POKéMON extensively\n"
+	.string "every day.\p"
+	.string "People often bring us rare POKéMON\n"
+	.string "for examination.$"
+
+.global Isla_Canela_PokemonLab_Entrance_Text_PhotoOfLabFounderDrFuji
+Isla_Canela_PokemonLab_Entrance_Text_PhotoOfLabFounderDrFuji::
+	.string "A photo of the LAB's founder…\n"
+	.string "DR. FUJI?!$"
+
+.global Isla_Canela_PokemonLab_Entrance_Text_MeetingRoomSign
+Isla_Canela_PokemonLab_Entrance_Text_MeetingRoomSign::
+	.string "POKéMON LAB\n"
+	.string "Meeting Room$"
+
+.global Isla_Canela_PokemonLab_Entrance_Text_RAndDRoomSign
+Isla_Canela_PokemonLab_Entrance_Text_RAndDRoomSign::
+	.string "POKéMON LAB\n"
+	.string "R & D Room$"
+
+.global Isla_Canela_PokemonLab_Entrance_Text_TestingRoomSign
+Isla_Canela_PokemonLab_Entrance_Text_TestingRoomSign::
+	.string "POKéMON LAB\n"
+	.string "Testing Room$"
+
+	.global Isla_Canela_Pokemon_Lab_Entrada_EventScript_Scientist
+Isla_Canela_Pokemon_Lab_Entrada_EventScript_Scientist = Isla_Canela_PokemonLab_Entrance_EventScript_Scientist
+	.global Isla_Canela_Pokemon_Lab_Entrada_EventScript_DrFujiPhoto
+Isla_Canela_Pokemon_Lab_Entrada_EventScript_DrFujiPhoto = Isla_Canela_PokemonLab_Entrance_EventScript_DrFujiPhoto
+	.global Isla_Canela_Pokemon_Lab_Entrada_EventScript_MeetingRoomSign
+Isla_Canela_Pokemon_Lab_Entrada_EventScript_MeetingRoomSign = Isla_Canela_PokemonLab_Entrance_EventScript_MeetingRoomSign
+	.global Isla_Canela_Pokemon_Lab_Entrada_EventScript_RAndDRoomSign
+Isla_Canela_Pokemon_Lab_Entrada_EventScript_RAndDRoomSign = Isla_Canela_PokemonLab_Entrance_EventScript_RAndDRoomSign
+	.global Isla_Canela_Pokemon_Lab_Entrada_EventScript_TestingRoomSign
+Isla_Canela_Pokemon_Lab_Entrada_EventScript_TestingRoomSign = Isla_Canela_PokemonLab_Entrance_EventScript_TestingRoomSign
+
+

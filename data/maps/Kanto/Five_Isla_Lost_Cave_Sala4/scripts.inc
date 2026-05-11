@@ -1,0 +1,16 @@
+.global Five_Isla_Lost_Cave_Sala4_MapScripts
+Five_Isla_Lost_Cave_Sala4_MapScripts::
+	.byte 0
+
+.global Five_Isla_Lost_Cave_Sala4_EventScript_Laura
+Five_Isla_Lost_Cave_Sala4_EventScript_Laura::
+	trainerbattle_single TRAINER_PSYCHIC_LAURA, Five_Isla_Lost_Cave_Text_LauraIntro, Five_Isla_Lost_Cave_Text_LauraDefeat
+	msgbox Five_Isla_Lost_Cave_Text_LauraPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Five_Isla_Lost_Cave_Text_LauraIntro
+Five_Isla_Lost_Cave_Text_LauraIntro: .string "Laura Intro.$"
+.global Five_Isla_Lost_Cave_Text_LauraDefeat
+Five_Isla_Lost_Cave_Text_LauraDefeat: .string "Laura Defeat.$"
+.global Five_Isla_Lost_Cave_Text_LauraPostBattle
+Five_Isla_Lost_Cave_Text_LauraPostBattle: .string "Laura Post.$"

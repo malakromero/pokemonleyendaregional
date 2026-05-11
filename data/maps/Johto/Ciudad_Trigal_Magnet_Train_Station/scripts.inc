@@ -1,0 +1,16 @@
+.global Ciudad_Trigal_Magnet_Train_Station_MapScripts
+Ciudad_Trigal_Magnet_Train_Station_MapScripts::
+	.byte 0
+
+.global CiudadTrigal_MagnetTrainStation_Officer
+CiudadTrigal_MagnetTrainStation_Officer::
+	msgbox CiudadTrigal_MagnetTrainStation_Text_Officer, MSGBOX_NPC
+	end
+
+.global CiudadTrigal_MagnetTrainStation_Gentleman
+CiudadTrigal_MagnetTrainStation_Gentleman::
+	msgbox CiudadTrigal_MagnetTrainStation_Text_Gentleman, MSGBOX_NPC
+	end
+
+CiudadTrigal_MagnetTrainStation_Text_Officer: .string "Officer.$"
+CiudadTrigal_MagnetTrainStation_Text_Gentleman: .string "Gentleman.$"

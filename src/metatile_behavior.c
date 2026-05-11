@@ -124,7 +124,7 @@ static const u8 sTileBitAttributes[NUM_METATILE_BEHAVIORS] =
     [MB_VERTICAL_RAIL]                      = TILE_FLAG_UNUSED,
     [MB_HORIZONTAL_RAIL]                    = TILE_FLAG_UNUSED,
     [MB_SIGNPOST]                           = TILE_FLAG_UNUSED,
-    [MB_POKEMON_CENTER_SIGN]                = TILE_FLAG_UNUSED,
+    [MB_CENTRO_POKEMON_SIGN]                = TILE_FLAG_UNUSED,
     [MB_POKEMART_SIGN]                      = TILE_FLAG_UNUSED,
     [MB_SIDEWAYS_STAIRS_RIGHT_SIDE]         = TILE_FLAG_UNUSED,
     [MB_SIDEWAYS_STAIRS_LEFT_SIDE]          = TILE_FLAG_UNUSED,
@@ -1342,7 +1342,7 @@ bool8 MetatileBehavior_IsBookShelf(u8 metatileBehavior)
 
 bool8 MetatileBehavior_IsPokeCenterBookShelf(u8 metatileBehavior)
 {
-    if (metatileBehavior == MB_POKEMON_CENTER_BOOKSHELF)
+    if (metatileBehavior == MB_CENTRO_POKEMON_BOOKSHELF)
         return TRUE;
     else
         return FALSE;
@@ -1490,7 +1490,7 @@ bool8 MetatileBehavior_IsSignpost(u32 metatileBehavior)
 
 bool8 MetatileBehavior_IsPokemonCenterSign(u32 metatileBehavior)
 {
-    return (metatileBehavior == MB_POKEMON_CENTER_SIGN);
+    return (metatileBehavior == MB_CENTRO_POKEMON_SIGN);
 }
 
 bool8 MetatileBehavior_IsPokeMartSign(u32 metatileBehavior)

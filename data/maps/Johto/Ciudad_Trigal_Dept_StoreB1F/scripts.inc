@@ -1,0 +1,55 @@
+.global Ciudad_Trigal_Dept_StoreB1F_MapScripts
+Ciudad_Trigal_Dept_StoreB1F_MapScripts::
+	.byte 0
+
+.global Ciudad_Trigal_Dept_StoreB1F_EventScript_ItemEther
+Ciudad_Trigal_Dept_StoreB1F_EventScript_ItemEther::
+	finditem ITEM_ETHER
+	end
+
+.global Ciudad_Trigal_Dept_StoreB1F_EventScript_ItemAmuletCoin
+Ciudad_Trigal_Dept_StoreB1F_EventScript_ItemAmuletCoin::
+	finditem ITEM_AMULET_COIN
+	end
+
+.global Ciudad_Trigal_Dept_StoreB1F_EventScript_ItemBurnHeal
+Ciudad_Trigal_Dept_StoreB1F_EventScript_ItemBurnHeal::
+	finditem ITEM_BURN_HEAL
+	end
+
+.global Ciudad_Trigal_Dept_StoreB1F_EventScript_ItemUltraBall
+Ciudad_Trigal_Dept_StoreB1F_EventScript_ItemUltraBall::
+	finditem ITEM_ULTRA_BALL
+	end
+
+.global Ciudad_Trigal_Dept_StoreB1F_EventScript_UnseenMan
+Ciudad_Trigal_Dept_StoreB1F_EventScript_UnseenMan::
+	msgbox Ciudad_Trigal_Dept_StoreB1F_Text_UnseenMan, MSGBOX_NPC
+	end
+
+.global Ciudad_Trigal_Dept_StoreB1F_EventScript_PassionlessMan
+Ciudad_Trigal_Dept_StoreB1F_EventScript_PassionlessMan::
+	msgbox Ciudad_Trigal_Dept_StoreB1F_Text_PassionlessMan, MSGBOX_NPC
+	end
+
+.global Ciudad_Trigal_Dept_StoreB1F_EventScript_JunkMan
+Ciudad_Trigal_Dept_StoreB1F_EventScript_JunkMan::
+	msgbox Ciudad_Trigal_Dept_StoreB1F_Text_JunkMan, MSGBOX_NPC
+	end
+
+.global Ciudad_Trigal_Dept_StoreB1F_EventScript_Machoke
+Ciudad_Trigal_Dept_StoreB1F_EventScript_Machoke::
+	msgbox Ciudad_Trigal_Dept_StoreB1F_Text_Machoke, MSGBOX_NPC
+	end
+
+Ciudad_Trigal_Dept_StoreB1F_Text_UnseenMan: .string "Unseen man.$"
+Ciudad_Trigal_Dept_StoreB1F_Text_PassionlessMan: .string "Passionless man.$"
+Ciudad_Trigal_Dept_StoreB1F_Text_JunkMan: .string "Junk man.$"
+Ciudad_Trigal_Dept_StoreB1F_Text_Machoke: .string "Machoke: MA-CHOKE!$"
+
+.global EventScript_ElevatorButton
+EventScript_ElevatorButton::
+	msgbox Ciudad_Trigal_Dept_StoreB1F_Text_ElevatorButton, MSGBOX_SIGN
+	end
+
+Ciudad_Trigal_Dept_StoreB1F_Text_ElevatorButton: .string "Elevator button.$"

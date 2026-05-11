@@ -9,3 +9,16 @@ build/
 __pycache__/
 *.pyc
 tools/
+
+# Logs and temporary files
+*.log
+*.txt
+*.txtZone.Identifier
+build_output*
+build_validation*
+compile_error.txt
+linker_errors.txt
+missing_symbols*
+scratch/
+*.BACKUP*
+*.BACKUP_*

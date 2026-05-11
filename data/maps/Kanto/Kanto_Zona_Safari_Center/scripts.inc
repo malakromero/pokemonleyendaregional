@@ -1,0 +1,59 @@
+.global Kanto_Zona_Safari_Center_MapScripts
+Kanto_Zona_Safari_Center_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, SafariZone_Center_OnTransition
+	.byte 0
+
+.global SafariZone_Center_OnTransition
+SafariZone_Center_OnTransition::
+	setworldmapflag FLAG_WORLD_MAP_KANTO_ZONA_SAFARI_CENTRO
+	end
+
+.global SafariZone_Center_EventScript_RestCasaSign
+SafariZone_Center_EventScript_RestCasaSign::
+	msgbox SafariZone_Center_Text_RestCasa, MSGBOX_SIGN
+	end
+
+.global SafariZone_Center_EventScript_TrainerTips
+SafariZone_Center_EventScript_TrainerTips::
+	msgbox SafariZone_Center_Text_PressStartToCheckTime, MSGBOX_SIGN
+	end
+
+.global SafariZone_Center_EventScript_AreaSign
+SafariZone_Center_EventScript_AreaSign::
+	msgbox SafariZone_Center_Text_CenterArea, MSGBOX_SIGN
+	end
+
+.global SafariZone_Center_Text_RestCasa
+SafariZone_Center_Text_RestCasa::
+	.string "REST HOUSE$"
+
+.global SafariZone_Center_Text_PressStartToCheckTime
+SafariZone_Center_Text_PressStartToCheckTime::
+	.string "TRAINER TIPS\p"
+	.string "Press START to check\n"
+	.string "remaining time.$"
+
+.global SafariZone_Center_Text_CenterArea
+SafariZone_Center_Text_CenterArea::
+	.string "CENTER AREA$"
+
+
+.global Kanto_Zona_Safari_Center_EventScript_ItemNugget
+.global Kanto_Zona_Safari_Center_EventScript_ItemNugget
+Kanto_Zona_Safari_Center_EventScript_ItemNugget::
+goto SafariZone_Center_EventScript_ItemNugget
+
+.global Kanto_Zona_Safari_Center_EventScript_RestHouseSign
+.global Kanto_Zona_Safari_Center_EventScript_RestHouseSign
+Kanto_Zona_Safari_Center_EventScript_RestHouseSign::
+goto SafariZone_Center_EventScript_RestCasaSign
+
+.global Kanto_Zona_Safari_Center_EventScript_TrainerTips
+.global Kanto_Zona_Safari_Center_EventScript_TrainerTips
+Kanto_Zona_Safari_Center_EventScript_TrainerTips::
+goto SafariZone_Center_EventScript_TrainerTips
+
+.global Kanto_Zona_Safari_Center_EventScript_AreaSign
+.global Kanto_Zona_Safari_Center_EventScript_AreaSign
+Kanto_Zona_Safari_Center_EventScript_AreaSign::
+goto SafariZone_Center_EventScript_AreaSign

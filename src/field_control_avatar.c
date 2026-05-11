@@ -858,7 +858,7 @@ static bool8 UpdatePoisonStepCounter(void)
 {
     u16 *ptr;
 
-    if (gMapHeader.mapType != MAP_TYPE_SECRET_BASE)
+    if (gMapHeader.mapType != MAP_TYPE_SECRETA_BASE)
     {
         ptr = GetVarPointer(VAR_POISON_STEP_COUNTER);
         (*ptr)++;
@@ -1269,7 +1269,7 @@ static bool32 TrySetUpWalkIntoSignpostScript(struct MapPosition *position, u32 m
 
     switch (GetFacingSignpostType(metatileBehavior, playerDirection))
     {
-    case MB_POKEMON_CENTER_SIGN:
+    case MB_CENTRO_POKEMON_SIGN:
         SetUpWalkIntoSignScript(Common_EventScript_ShowPokemonCenterSign, playerDirection);
         return TRUE;
     case MB_POKEMART_SIGN:
@@ -1289,7 +1289,7 @@ static bool32 TrySetUpWalkIntoSignpostScript(struct MapPosition *position, u32 m
 static u32 GetFacingSignpostType(u16 metatileBehavior, enum Direction playerDirection)
 {
     if (MetatileBehavior_IsPokemonCenterSign(metatileBehavior) == TRUE)
-        return MB_POKEMON_CENTER_SIGN;
+        return MB_CENTRO_POKEMON_SIGN;
     if (MetatileBehavior_IsPokeMartSign(metatileBehavior) == TRUE)
         return MB_POKEMART_SIGN;
     if (MetatileBehavior_IsSignpost(metatileBehavior) == TRUE)

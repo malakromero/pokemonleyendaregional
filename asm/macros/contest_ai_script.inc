@@ -277,7 +277,7 @@
 	.4byte \destination
 	.endm
 
-@ whether the current move is the most appealing in the user's moveset
+@ whether the current move is the most appealing in the users moveset
 
 	.macro check_most_appealing_move
 	.byte 0x2D
@@ -288,7 +288,7 @@
 	.4byte \destination
 	.endm
 
-@ whether the current move is the most jamming in the user's moveset
+@ whether the current move is the most jamming in the users moveset
 
 	.macro check_most_jamming_move
 	.byte 0x2F
@@ -299,7 +299,7 @@
 	.4bye \destination
 	.endm
 
-@ number of hearts the current move's appeal would provide
+@ number of hearts the current moves appeal would provide
 
 	.macro get_num_move_hearts
 	.byte 0x31
@@ -329,7 +329,7 @@
 	.4byte \destination
 	.endm
 
-@ number of hearts the current move's jam would remove
+@ number of hearts the current moves jam would remove
 
 	.macro get_num_move_jam_hearts
 	.byte 0x36

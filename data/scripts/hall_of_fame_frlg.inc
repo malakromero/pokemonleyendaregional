@@ -1,3 +1,4 @@
+.global EventScript_SetDefeatedEliteFourFlagsVars
 EventScript_SetDefeatedEliteFourFlagsVars::
 	clearflag FLAG_HIDE_POSTGAME_GOSSIPERS
 	call EventScript_ResetEliteFour
@@ -7,20 +8,24 @@ EventScript_SetDefeatedEliteFourFlagsVars::
 	call EventScript_ResetLegendaries
 	return
 
+.global EventScript_SetReadyTryGiveNationalDexScene
 EventScript_SetReadyTryGiveNationalDexScene::
-	setvar VAR_MAP_SCENE_PALLET_TOWN_OAK, 2
+	setvar VAR_MAP_SCENE_PALETA_PUEBLO_OAK, 2
 	return
 
+.global EventScript_ResetLegendaries
 EventScript_ResetLegendaries::
 	clearflag FLAG_LUGIA_FLEW_AWAY
 	clearflag FLAG_HO_OH_FLEW_AWAY
 	clearflag FLAG_DEOXYS_FLEW_AWAY
 	return
 
+.global EventScript_ResetEliteFourEnd
 EventScript_ResetEliteFourEnd::
 	call EventScript_ResetEliteFour
 	end
 
+.global EventScript_ResetEliteFour
 EventScript_ResetEliteFour::
 	clearflag FLAG_DEFEATED_LORELEI
 	clearflag FLAG_DEFEATED_BRUNO
@@ -33,5 +38,5 @@ EventScript_ResetEliteFour::
 	cleartrainerflag TRAINER_CHAMPION_REMATCH_SQUIRTLE
 	cleartrainerflag TRAINER_CHAMPION_REMATCH_BULBASAUR
 	cleartrainerflag TRAINER_CHAMPION_REMATCH_CHARMANDER
-	setvar VAR_MAP_SCENE_POKEMON_LEAGUE, 0
+	setvar VAR_MAP_SCENE_POKEMON_LIGA, 0
 	return

@@ -1,0 +1,21 @@
+.global Four_Isla_Icefall_Cave_Back_MapScripts
+Four_Isla_Icefall_Cave_Back_MapScripts::
+	.byte 0
+
+.global Four_Isla_Icefall_Cave_Back_EventScript_Lorelei
+Four_Isla_Icefall_Cave_Back_EventScript_Lorelei::
+	lock
+	faceplayer
+	msgbox Four_Isla_Icefall_Cave_Back_Text_LoreleiPostBattle
+	release
+	end
+
+.global Four_Isla_Icefall_Cave_Back_EventScript_LoreleiRocketsScene
+Four_Isla_Icefall_Cave_Back_EventScript_LoreleiRocketsScene::
+	lockall
+	msgbox Four_Isla_Icefall_Cave_Back_Text_LoreleiRocketsScene
+	releaseall
+	end
+
+Four_Isla_Icefall_Cave_Back_Text_LoreleiPostBattle: .string "Lorelei Post.$"
+Four_Isla_Icefall_Cave_Back_Text_LoreleiRocketsScene: .string "Lorelei vs Rockets!$"

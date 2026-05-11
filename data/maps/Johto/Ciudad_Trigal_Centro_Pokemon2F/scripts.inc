@@ -1,0 +1,29 @@
+.global Ciudad_Trigal_Centro_Pokemon2F_MapScripts
+Ciudad_Trigal_Centro_Pokemon2F_MapScripts::
+	.byte 0
+
+.global Ciudad_Trigal_Centro_Pokemon2F_EventScript_UnionRoomAttendant
+Ciudad_Trigal_Centro_Pokemon2F_EventScript_UnionRoomAttendant::
+	msgbox Ciudad_Trigal_Centro_Pokemon2F_Text_UnionRoomAttendant, MSGBOX_NPC
+	end
+
+.global Ciudad_Trigal_Centro_Pokemon2F_EventScript_WirelessClubAttendant
+Ciudad_Trigal_Centro_Pokemon2F_EventScript_WirelessClubAttendant::
+	msgbox Ciudad_Trigal_Centro_Pokemon2F_Text_WirelessClubAttendant, MSGBOX_NPC
+	end
+
+Ciudad_Trigal_Centro_Pokemon2F_Text_UnionRoomAttendant: .string "Union room attendant.$"
+Ciudad_Trigal_Centro_Pokemon2F_Text_WirelessClubAttendant: .string "Wireless club attendant.$"
+
+.global Ciudad_Trigal_Centro_Pokemon2F_EventScript_DirectCornerAttendant
+Ciudad_Trigal_Centro_Pokemon2F_EventScript_DirectCornerAttendant::
+	msgbox Ciudad_Trigal_Centro_Pokemon2F_Text_DirectCornerAttendant, MSGBOX_NPC
+	end
+
+.global Ciudad_Trigal_Centro_Pokemon2F_EventScript_MysteryGiftMan
+Ciudad_Trigal_Centro_Pokemon2F_EventScript_MysteryGiftMan::
+	msgbox Ciudad_Trigal_Centro_Pokemon2F_Text_MysteryGiftMan, MSGBOX_NPC
+	end
+
+Ciudad_Trigal_Centro_Pokemon2F_Text_DirectCornerAttendant: .string "Direct corner attendant.$"
+Ciudad_Trigal_Centro_Pokemon2F_Text_MysteryGiftMan: .string "Mystery gift man.$"

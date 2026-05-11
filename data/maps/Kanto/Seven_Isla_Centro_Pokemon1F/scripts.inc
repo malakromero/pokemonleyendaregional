@@ -1,0 +1,47 @@
+.global Seven_Isla_Centro_Pokemon1F_MapScripts
+Seven_Isla_Centro_Pokemon1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Seven_Isla_Centro_Pokemon1F_OnTransition
+	map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume
+	.byte 0
+
+.global Seven_Isla_Centro_Pokemon1F_OnTransition
+Seven_Isla_Centro_Pokemon1F_OnTransition::
+	setrespawn HEAL_LOCATION_SEVEN_ISLA
+	end
+
+.global Seven_Isla_Centro_Pokemon1F_EventScript_Nurse
+Seven_Isla_Centro_Pokemon1F_EventScript_Nurse::
+	lock
+	faceplayer
+	call EventScript_PkmnCenterNurse_Frlg
+	release
+	end
+
+.global Seven_Isla_Centro_Pokemon1F_EventScript_OldMan
+Seven_Isla_Centro_Pokemon1F_EventScript_OldMan::
+	msgbox Seven_Isla_Centro_Pokemon1F_Text_EventsDependingOnConnections, MSGBOX_NPC
+	end
+
+.global Seven_Isla_Centro_Pokemon1F_EventScript_Sailor
+Seven_Isla_Centro_Pokemon1F_EventScript_Sailor::
+	msgbox Seven_Isla_Centro_Pokemon1F_Text_DidYouRideSeagallopHere, MSGBOX_NPC
+	end
+
+.global Seven_Isla_Centro_Pokemon1F_EventScript_Beauty
+Seven_Isla_Centro_Pokemon1F_EventScript_Beauty::
+	msgbox Seven_Isla_Centro_Pokemon1F_Text_CheckOutTrainerTower, MSGBOX_NPC
+	end
+
+.global Seven_Isla_Centro_Pokemon1F_EventScript_PokemonJournal
+Seven_Isla_Centro_Pokemon1F_EventScript_PokemonJournal::
+	msgbox Seven_Isla_Centro_Pokemon1F_Text_PokemonJournal, MSGBOX_SIGN
+	end
+
+Seven_Isla_Centro_Pokemon1F_Text_PokemonJournal:
+	.string "Es un POKéMON JOURNAL.$"
+
+Seven_Isla_Centro_Pokemon1F_Text_EventsDependingOnConnections: .string "On this island, different events occur.$"
+Seven_Isla_Centro_Pokemon1F_Text_DidYouRideSeagallopHere: .string "Did you ride a SEAGALLOP ferry?$"
+Seven_Isla_Centro_Pokemon1F_Text_CheckOutTrainerTower: .string "Check out TRAINER TOWER.$"
+
+

@@ -1,0 +1,76 @@
+.global Six_Isla_Water_Path_MapScripts
+Six_Isla_Water_Path_MapScripts::
+	.byte 0
+
+.global Six_Isla_Water_Path_EventScript_HornWantedSign
+Six_Isla_Water_Path_EventScript_HornWantedSign::
+	msgbox Six_Isla_WaterPath_Text_WantedUltimateHorn, MSGBOX_SIGN
+	end
+
+.global Six_Isla_Water_Path_EventScript_RouteSign
+Six_Isla_Water_Path_EventScript_RouteSign::
+	msgbox Six_Isla_WaterPath_Text_RutaSign, MSGBOX_SIGN
+	end
+
+.global Six_Isla_Water_Path_EventScript_Rose
+Six_Isla_Water_Path_EventScript_Rose::
+	trainerbattle_single TRAINER_AROMA_LADY_ROSE, Six_Isla_WaterPath_Text_RoseIntro, Six_Isla_WaterPath_Text_RoseDefeat
+	msgbox Six_Isla_WaterPath_Text_RosePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Six_Isla_Water_Path_EventScript_Edward
+Six_Isla_Water_Path_EventScript_Edward::
+	trainerbattle_single TRAINER_JUGGLER_EDWARD, Six_Isla_WaterPath_Text_EdwardIntro, Six_Isla_WaterPath_Text_EdwardDefeat
+	msgbox Six_Isla_WaterPath_Text_EdwardPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Six_Isla_Water_Path_EventScript_Samir
+Six_Isla_Water_Path_EventScript_Samir::
+	trainerbattle_single TRAINER_SWIMMER_M_SAMIR, Six_Isla_WaterPath_Text_SamirIntro, Six_Isla_WaterPath_Text_SamirDefeat
+	msgbox Six_Isla_WaterPath_Text_SamirPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Six_Isla_Water_Path_EventScript_Denise
+Six_Isla_Water_Path_EventScript_Denise::
+	trainerbattle_single TRAINER_SWIMMER_F_DENISE, Six_Isla_WaterPath_Text_DeniseIntro, Six_Isla_WaterPath_Text_DeniseDefeat
+	msgbox Six_Isla_WaterPath_Text_DenisePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Six_Isla_Water_Path_EventScript_Miu
+Six_Isla_Water_Path_EventScript_Miu::
+	trainerbattle_double TRAINER_TWINS_MIU_AND_MIA, Six_Isla_WaterPath_Text_MiuIntro, Six_Isla_WaterPath_Text_MiuDefeat, Six_Isla_WaterPath_Text_MiuNotEnoughMons
+	msgbox Six_Isla_WaterPath_Text_MiuPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Six_Isla_Water_Path_EventScript_Mia
+Six_Isla_Water_Path_EventScript_Mia::
+	trainerbattle_double TRAINER_TWINS_MIU_AND_MIA, Six_Isla_WaterPath_Text_MiaIntro, Six_Isla_WaterPath_Text_MiaDefeat, Six_Isla_WaterPath_Text_MiaNotEnoughMons
+	msgbox Six_Isla_WaterPath_Text_MiaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Six_Isla_Water_Path_EventScript_Earl
+Six_Isla_Water_Path_EventScript_Earl::
+	trainerbattle_single TRAINER_HIKER_EARL, Six_Isla_WaterPath_Text_EarlIntro, Six_Isla_WaterPath_Text_EarlDefeat
+	msgbox Six_Isla_WaterPath_Text_EarlPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Six_Isla_Water_Path_EventScript_ItemElixir
+Six_Isla_Water_Path_EventScript_ItemElixir::
+	finditem ITEM_ELIXIR
+	end
+
+.global Six_Isla_Water_Path_EventScript_ItemDragonScale
+Six_Isla_Water_Path_EventScript_ItemDragonScale::
+	finditem ITEM_DRAGON_SCALE
+	end
+
+.global Six_Isla_WaterPath_Text_EarlIntro
+Six_Isla_WaterPath_Text_EarlIntro: .string "Earl Intro.$"
+.global Six_Isla_WaterPath_Text_EarlDefeat
+Six_Isla_WaterPath_Text_EarlDefeat: .string "Earl Defeat.$"
+.global Six_Isla_WaterPath_Text_EarlPostBattle
+Six_Isla_WaterPath_Text_EarlPostBattle: .string "Earl Post.$"
+.global Six_Isla_WaterPath_Text_WantedUltimateHorn
+Six_Isla_WaterPath_Text_WantedUltimateHorn: .string "Wanted Horn.$"
+.global Six_Isla_WaterPath_Text_RutaSign
+Six_Isla_WaterPath_Text_RutaSign: .string "Water Path Sign.$"

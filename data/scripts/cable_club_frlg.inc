@@ -1,25 +1,31 @@
+.global CableClub_OnTransition_Frlg
 CableClub_OnTransition_Frlg::
 	call CableClub_EventScript_HideOrShowMysteryGiftMan_Frlg
 	end
 
+.global CableClub_EventScript_HideOrShowMysteryGiftMan_Frlg
 CableClub_EventScript_HideOrShowMysteryGiftMan_Frlg::
 	specialvar VAR_RESULT, ValidateSavedWonderCard
 	goto_if_eq VAR_RESULT, FALSE, EventScript_HideMysteryGiftMan_Frlg
 	clearflag FLAG_HIDE_MG_DELIVERYMEN
 	return
 
+.global EventScript_HideMysteryGiftMan_Frlg
 EventScript_HideMysteryGiftMan_Frlg::
 	setflag FLAG_HIDE_MG_DELIVERYMEN
 	return
 
+.global CableClub_EventScript_MysteryGiftMan_Frlg
 CableClub_EventScript_MysteryGiftMan_Frlg::
 	trywondercardscript
 
 @ Unused
+.global EventScript_MysteryGiftThankYou_Frlg
 EventScript_MysteryGiftThankYou_Frlg::
 	msgbox gText_ThankYouForAccessingMysteryGift, MSGBOX_NPC
 	end
 
+.global CableClub_OnWarp_Frlg
 CableClub_OnWarp_Frlg::
 	map_script_2 VAR_CABLE_CLUB_STATE, USING_SINGLE_BATTLE, EventScript_CheckTurnAttendant_Frlg
 	map_script_2 VAR_CABLE_CLUB_STATE, USING_DOUBLE_BATTLE, EventScript_CheckTurnAttendant_Frlg
@@ -30,12 +36,14 @@ CableClub_OnWarp_Frlg::
 	map_script_2 VAR_CABLE_CLUB_STATE, USING_MINIGAME, EventScript_CheckTurnAttendant_Frlg
 	.2byte 0
 
+.global EventScript_CheckTurnAttendant_Frlg
 EventScript_CheckTurnAttendant_Frlg::
 	goto_if_eq VAR_0x8007, 0, EventScript_CheckTurnAttendantEnd
 	turnobject VAR_0x8007, DIR_WEST
 EventScript_CheckTurnAttendantEnd:
 	end
 
+.global CableClub_OnLoad_Frlg
 CableClub_OnLoad_Frlg::
 	goto_if_eq VAR_CABLE_CLUB_STATE, USING_SINGLE_BATTLE, EventScript_OnLoadFromColosseum_Frlg
 	goto_if_eq VAR_CABLE_CLUB_STATE, USING_DOUBLE_BATTLE, EventScript_OnLoadFromColosseum_Frlg
@@ -46,28 +54,34 @@ CableClub_OnLoad_Frlg::
 	goto_if_eq VAR_CABLE_CLUB_STATE, USING_MINIGAME, EventScript_OnLoadFromGameCorner_Frlg
 	end
 
+.global EventScript_OnLoadFromColosseum_Frlg
 EventScript_OnLoadFromColosseum_Frlg::
 	call CableClub_EventScript_OpenDirectCornerBarrier_Frlg
 	end
 
+.global EventScript_OnLoadFromTradeCenter_Frlg
 EventScript_OnLoadFromTradeCenter_Frlg::
 	call CableClub_EventScript_OpenDirectCornerBarrier_Frlg
 	end
 
+.global EventScript_OnLoadFromUnionRoom_Frlg
 EventScript_OnLoadFromUnionRoom_Frlg::
 	call CableClub_EventScript_OpenUnionRoomBarrier_Frlg
 	end
 
+.global EventScript_OnLoadFromBerryCrush_Frlg
 EventScript_OnLoadFromBerryCrush_Frlg::
 	call CableClub_EventScript_OpenDirectCornerBarrier_Frlg
 	end
 
+.global EventScript_OnLoadFromGameCorner_Frlg
 EventScript_OnLoadFromGameCorner_Frlg::
 	call CableClub_EventScript_OpenGameCornerBarrier_Frlg
 	end
 
+.global CableClub_OnFrame_Frlg
 CableClub_OnFrame_Frlg::
-	map_script_2 VAR_MAP_SCENE_POKEMON_CENTER_TEALA, 1, CableClub_EventScript_Tutorial_Frlg
+	map_script_2 VAR_MAP_SCENE_POKEMON_CENTRO_TEALA, 1, CableClub_EventScript_Tutorial_Frlg
 	map_script_2 VAR_CABLE_CLUB_STATE, USING_SINGLE_BATTLE, CableClub_EventScript_ExitLinkRoom_Frlg
 	map_script_2 VAR_CABLE_CLUB_STATE, USING_DOUBLE_BATTLE, CableClub_EventScript_ExitLinkRoom_Frlg
 	map_script_2 VAR_CABLE_CLUB_STATE, USING_MULTI_BATTLE, CableClub_EventScript_ExitLinkRoom_Frlg
@@ -77,6 +91,7 @@ CableClub_OnFrame_Frlg::
 	map_script_2 VAR_CABLE_CLUB_STATE, USING_MINIGAME, CableClub_EventScript_ExitMinigameRoom_Frlg
 	.2byte 0
 
+.global CableClub_EventScript_ExitLinkRoom_Frlg
 CableClub_EventScript_ExitLinkRoom_Frlg::
 	lockall
 	call CableClub_EventScript_CloseLinkAndExitLinkRoom_Frlg
@@ -87,6 +102,7 @@ CableClub_EventScript_ExitLinkRoom_Frlg::
 	releaseall
 	end
 
+.global CableClub_EventScript_ExitMinigameRoom_Frlg
 CableClub_EventScript_ExitMinigameRoom_Frlg::
 	lockall
 	call CableClub_EventScript_CloseLinkAndExitLinkRoom_Frlg
@@ -97,6 +113,7 @@ CableClub_EventScript_ExitMinigameRoom_Frlg::
 	releaseall
 	end
 
+.global CableClub_EventScript_CloseLinkAndExitLinkRoom_Frlg
 CableClub_EventScript_CloseLinkAndExitLinkRoom_Frlg::
 	setvar VAR_CABLE_CLUB_STATE, 0
 	textcolor NPC_TEXT_COLOR_FEMALE
@@ -109,6 +126,7 @@ CableClub_EventScript_CloseLinkAndExitLinkRoom_Frlg::
 	waitmovement 0
 	return
 
+.global CableClub_EventScript_ExitTradeCenter_Frlg
 CableClub_EventScript_ExitTradeCenter_Frlg::
 	lockall
 	call CableClub_EventScript_PlayerExitTradeCenter_Frlg
@@ -119,6 +137,7 @@ CableClub_EventScript_ExitTradeCenter_Frlg::
 	releaseall
 	end
 
+.global CableClub_EventScript_PlayerExitTradeCenter_Frlg
 CableClub_EventScript_PlayerExitTradeCenter_Frlg::
 	special CloseLink
 	setvar VAR_CABLE_CLUB_STATE, 0
@@ -131,6 +150,7 @@ CableClub_EventScript_PlayerExitTradeCenter_Frlg::
 	call CableClub_EventScript_TrainerCardDataOverwritten_Frlg
 	return
 
+.global CableClub_EventScript_ExitUnionRoom_Frlg
 CableClub_EventScript_ExitUnionRoom_Frlg::
 	lockall
 	call CableClub_EventScript_PlayerExitUnionRoom_Frlg
@@ -141,6 +161,7 @@ CableClub_EventScript_ExitUnionRoom_Frlg::
 	releaseall
 	end
 
+.global CableClub_EventScript_PlayerExitUnionRoom_Frlg
 CableClub_EventScript_PlayerExitUnionRoom_Frlg::
 	setvar VAR_CABLE_CLUB_STATE, 0
 	textcolor NPC_TEXT_COLOR_FEMALE
@@ -152,6 +173,7 @@ CableClub_EventScript_PlayerExitUnionRoom_Frlg::
 	call CableClub_EventScript_TrainerCardDataOverwritten_Frlg
 	return
 
+.global CableClub_EventScript_TrainerCardDataOverwritten_Frlg
 CableClub_EventScript_TrainerCardDataOverwritten_Frlg::
 	message CableClub_Text_TrainerCardDataOverwritten_Frlg
 	waitmessage
@@ -164,11 +186,13 @@ CableClub_EventScript_TrainerCardDataOverwritten_Frlg::
 	waitmovement 0
 	return
 
+.global CableClub_EventScript_PlayerExitLinkRoom_Frlg
 CableClub_EventScript_PlayerExitLinkRoom_Frlg::
 	applymovement LOCALID_PLAYER, Movement_PlayerExitLinkRoom
 	waitmovement 0
 	return
 
+.global CableClub_EventScript_Tutorial_Frlg
 CableClub_EventScript_Tutorial_Frlg::
 	lockall
 	textcolor NPC_TEXT_COLOR_FEMALE
@@ -180,7 +204,7 @@ CableClub_EventScript_Tutorial_Frlg::
 	waitmovement 0
 	delay 30
 	msgbox CableClub_Text_ExplainWirelessClubFirstTime_Frlg
-	setvar VAR_MAP_SCENE_POKEMON_CENTER_TEALA, 2
+	setvar VAR_MAP_SCENE_POKEMON_CENTRO_TEALA, 2
 	releaseall
 	end
 
@@ -189,6 +213,7 @@ Movement_PlayerApproachCounter:
 	walk_up
 	step_end
 
+.global CableClub_EventScript_WelcomeToCableClub_Frlg
 CableClub_EventScript_WelcomeToCableClub_Frlg::
 	message CableClub_Text_WelcomeWhichCableClubService_Frlg
 	waitmessage
@@ -196,11 +221,13 @@ CableClub_EventScript_WelcomeToCableClub_Frlg::
 	goto CableClub_EventScript_SelectCableClubRoom_Frlg
 	end
 
+.global CableClub_EventScript_UnusedWelcomeToCableClub_Frlg
 CableClub_EventScript_UnusedWelcomeToCableClub_Frlg::
 	msgbox CableClub_Text_WhichService_Frlg
 	goto CableClub_EventScript_SelectCableClubRoom_Frlg
 	end
 
+.global CableClub_EventScript_SelectCableClubRoom_Frlg
 CableClub_EventScript_SelectCableClubRoom_Frlg::
 	setvar VAR_0x8004, 0
 	multichoice 0, 0, MULTI_CABLE_CLUB_NO_RECORD_MIX, FALSE
@@ -211,11 +238,13 @@ CableClub_EventScript_SelectCableClubRoom_Frlg::
 	case MULTI_B_PRESSED, CableClub_EventScript_AbortLink_Frlg
 	end
 
+.global CableClub_EventScript_Colosseum_Frlg
 CableClub_EventScript_Colosseum_Frlg::
 	copyvar VAR_0x8007, VAR_LAST_TALKED
 	goto CableClub_EventScript_SelectBattleMode_Frlg
 	end
 
+.global CableClub_EventScript_SelectBattleMode_Frlg
 CableClub_EventScript_SelectBattleMode_Frlg::
 	message CableClub_Text_PlayWhichBattleMode_Frlg
 	waitmessage
@@ -229,16 +258,19 @@ CableClub_EventScript_SelectBattleMode_Frlg::
 	case MULTI_B_PRESSED, CableClub_EventScript_AbortLink_Frlg
 	end
 
+.global CableClub_EventScript_BattleModeInfo_Frlg
 CableClub_EventScript_BattleModeInfo_Frlg::
 	msgbox CableClub_Text_ExplainBattleModes_Frlg
 	goto CableClub_EventScript_SelectBattleMode_Frlg
 	end
 
+.global CableClub_EventScript_SingleBattleMode_Frlg
 CableClub_EventScript_SingleBattleMode_Frlg::
 	setvar VAR_0x8004, USING_SINGLE_BATTLE
 	goto CableClub_EventScript_TryEnterColosseum_Frlg
 	end
 
+.global CableClub_EventScript_DoubleBattleMode_Frlg
 CableClub_EventScript_DoubleBattleMode_Frlg::
 	special HasEnoughMonsForDoubleBattle
 	goto_if_ne VAR_RESULT, PLAYER_HAS_TWO_USABLE_MONS, CableClub_EventScript_NeedTwoMonsForDoubleBattle_Frlg
@@ -246,16 +278,19 @@ CableClub_EventScript_DoubleBattleMode_Frlg::
 	goto CableClub_EventScript_TryEnterColosseum_Frlg
 	end
 
+.global CableClub_EventScript_NeedTwoMonsForDoubleBattle_Frlg
 CableClub_EventScript_NeedTwoMonsForDoubleBattle_Frlg::
 	msgbox CableClub_Text_NeedTwoMonsForDoubleBattle_Frlg
 	goto CableClub_EventScript_SelectBattleMode_Frlg
 	end
 
+.global CableClub_EventScript_MultiBattleMode_Frlg
 CableClub_EventScript_MultiBattleMode_Frlg::
 	setvar VAR_0x8004, USING_MULTI_BATTLE
 	goto CableClub_EventScript_TryEnterColosseum_Frlg
 	end
 
+.global CableClub_EventScript_TryEnterColosseum_Frlg
 CableClub_EventScript_TryEnterColosseum_Frlg::
 	call Common_EventScript_SaveGame
 	goto_if_eq VAR_RESULT, 0, CableClub_EventScript_AbortLink_Frlg
@@ -273,6 +308,7 @@ CableClub_EventScript_TryEnterColosseum_Frlg::
 	goto_if_eq VAR_RESULT, LINKUP_CONNECTION_ERROR, CableClub_EventScript_AbortLinkConnectionError_Frlg
 	end
 
+.global CableClub_EventScript_EnterColosseum_Frlg
 CableClub_EventScript_EnterColosseum_Frlg::
 	special HealPlayerParty
 	special SavePlayerParty
@@ -299,24 +335,27 @@ CableClub_EventScript_EnterColosseum_Frlg::
 	release
 	goto_if_eq VAR_0x8004, USING_MULTI_BATTLE, CableClub_EventScript_WarpTo4PColosseum_Frlg
 	special SetCableClubWarp
-	warp MAP_BATTLE_COLOSSEUM_2P, 6, 8
+	warp MAP_HOENN_BATTLE_COLOSSEUM_2_P, 6, 8
 	special DoCableClubWarp
 	waitstate
 	end
 
 @ Unused
+.global CableClub_EventScript_PlayerApproachLinkRoomRight_Frlg
 CableClub_EventScript_PlayerApproachLinkRoomRight_Frlg::
 	applymovement LOCALID_PLAYER, Movement_PlayerApproachLinkRoomRight
 	waitmovement 0
 	return
 
+.global CableClub_EventScript_WarpTo4PColosseum_Frlg
 CableClub_EventScript_WarpTo4PColosseum_Frlg::
 	special SetCableClubWarp
-	warp MAP_BATTLE_COLOSSEUM_4P, 5, 8
+	warp MAP_HOENN_BATTLE_COLOSSEUM_4_P, 5, 8
 	special DoCableClubWarp
 	waitstate
 	end
 
+.global CableClub_EventScript_AbortLinkIncorrectNumberOfBattlers_Frlg
 CableClub_EventScript_AbortLinkIncorrectNumberOfBattlers_Frlg::
 	switch VAR_0x8004
 	case USING_SINGLE_BATTLE, CableClub_EventScript_AbortLinkWrongNumberForSingleBattle_Frlg
@@ -325,30 +364,35 @@ CableClub_EventScript_AbortLinkIncorrectNumberOfBattlers_Frlg::
 	goto CableClub_EventScript_AbortLinkIncorrectNumberOfParticipants_Frlg
 	end
 
+.global CableClub_EventScript_AbortLinkNeedFourPlayers_Frlg
 CableClub_EventScript_AbortLinkNeedFourPlayers_Frlg::
 	special CloseLink
 	msgbox CableClub_Text_NeedFourPlayers_Frlg
 	goto CableClub_EventScript_ConfirmNumberAndRestart_Frlg
 	end
 
+.global CableClub_EventScript_AbortLinkWrongNumberForDoubleBattle_Frlg
 CableClub_EventScript_AbortLinkWrongNumberForDoubleBattle_Frlg::
 	special CloseLink
 	msgbox CableClub_Text_CantDoubleBattleWithXPlayers_Frlg
 	goto CableClub_EventScript_ConfirmNumberAndRestart_Frlg
 	end
 
+.global CableClub_EventScript_AbortLinkWrongNumberForSingleBattle_Frlg
 CableClub_EventScript_AbortLinkWrongNumberForSingleBattle_Frlg::
 	special CloseLink
 	msgbox CableClub_Text_CantSingleBattleWithXPlayers_Frlg
 	goto CableClub_EventScript_ConfirmNumberAndRestart_Frlg
 	end
 
+.global CableClub_EventScript_ConfirmNumberAndRestart_Frlg
 CableClub_EventScript_ConfirmNumberAndRestart_Frlg::
 	special CloseLink  @ Redundant
 	msgbox CableClub_Text_PleaseConfirmNumberAndRestart_Frlg
 	release
 	end
 
+.global CableClub_EventScript_TradeCenter_Frlg
 CableClub_EventScript_TradeCenter_Frlg::
 	copyvar VAR_0x8007, VAR_LAST_TALKED
 	call CableClub_EventScript_CheckPartyTradeRequirements_Frlg
@@ -371,6 +415,7 @@ CableClub_EventScript_TradeCenter_Frlg::
 	goto_if_eq VAR_RESULT, LINKUP_PARTNER_NOT_READY, CableClub_EventScript_AbortLinkOtherTrainerNotReady_Frlg
 	end
 
+.global CableClub_EventScript_EnterTradeCenter_Frlg
 CableClub_EventScript_EnterTradeCenter_Frlg::
 	setvar VAR_0x8004, USING_TRADE_CENTER
 	copyvar VAR_CABLE_CLUB_STATE, VAR_0x8004
@@ -394,11 +439,12 @@ CableClub_EventScript_EnterTradeCenter_Frlg::
 	waitdooranim
 	release
 	special SetCableClubWarp
-	setwarp MAP_TRADE_CENTER_FRLG, 5, 8
+	setwarp MAP_HOENN_TRADE_CENTRO, 5, 8
 	special DoCableClubWarp
 	waitstate
 	end
 
+.global CableClub_EventScript_CheckPartyTradeRequirements_Frlg
 CableClub_EventScript_CheckPartyTradeRequirements_Frlg::
 	specialvar VAR_RESULT, CalculatePlayerPartyCount
 	goto_if_lt VAR_RESULT, 2, CableClub_EventScript_NeedTwoMonsToTrade_Frlg
@@ -407,56 +453,66 @@ CableClub_EventScript_CheckPartyTradeRequirements_Frlg::
 	setvar VAR_RESULT, TRUE
 	return
 
+.global CableClub_EventScript_NeedTwoMonsToTrade_Frlg
 CableClub_EventScript_NeedTwoMonsToTrade_Frlg::
 	msgbox CableClub_Text_NeedTwoMonsToTrade_Frlg
 	setvar VAR_RESULT, FALSE
 	return
 
+.global CableClub_EventScript_CantTradeEnigmaBerry_Frlg
 CableClub_EventScript_CantTradeEnigmaBerry_Frlg::
 	msgbox CableClub_Text_CantTradeEnigmaBerry_Frlg
 	setvar VAR_RESULT, FALSE
 	return
 
 @ Record Corner is nopped in FRLG
+.global CableClub_EventScript_RecordCorner_Frlg
 CableClub_EventScript_RecordCorner_Frlg::
 	end
 
+.global CableClub_EventScript_AbortLinkPlayerNotReady_Frlg
 CableClub_EventScript_AbortLinkPlayerNotReady_Frlg::
 	special CloseLink
 	msgbox CableClub_Text_NotSetUpForFarAwayRegion_Frlg
 	release
 	end
 
+.global CableClub_EventScript_AbortLinkOtherTrainerNotReady_Frlg
 CableClub_EventScript_AbortLinkOtherTrainerNotReady_Frlg::
 	special CloseLink
 	msgbox CableClub_Text_OtherTrainerNotReady_Frlg
 	release
 	end
 
+.global CableClub_EventScript_AbortLinkConnectionError_Frlg
 CableClub_EventScript_AbortLinkConnectionError_Frlg::
 	special CloseLink
 	msgbox CableClub_Text_LinkErrorPleaseReset_Frlg
 	release
 	end
 
+.global CableClub_EventScript_AbortLinkSomeoneNotReady_Frlg
 CableClub_EventScript_AbortLinkSomeoneNotReady_Frlg::
 	special CloseLink
 	msgbox CableClub_Text_SomeoneIsNotReadyToLink_Frlg
 	release
 	end
 
+.global CableClub_EventScript_AbortLinkDifferentSelections_Frlg
 CableClub_EventScript_AbortLinkDifferentSelections_Frlg::
 	special CloseLink
 	msgbox CableClub_Text_PlayersMadeDifferentSelections_Frlg
 	release
 	end
 
+.global CableClub_EventScript_AbortLink_Frlg
 CableClub_EventScript_AbortLink_Frlg::
 	special CloseLink
 	msgbox CableClub_Text_PleaseVisitAgain_Frlg
 	release
 	end
 
+.global CableClub_EventScript_AbortMinigame_Frlg
 CableClub_EventScript_AbortMinigame_Frlg::
 	special CloseLink
 	msgbox CableClub_Text_ComeAgain_Frlg
@@ -464,77 +520,92 @@ CableClub_EventScript_AbortMinigame_Frlg::
 	end
 
 @ Unused
+.global CableClub_EventScript_CableClubWarp_Frlg
 CableClub_EventScript_CableClubWarp_Frlg::
 	special SetCableClubWarp
 	special DoCableClubWarp
 	waitstate
 	end
 
+.global CableClub_EventScript_AbortLinkIncorrectNumberOfParticipants_Frlg
 CableClub_EventScript_AbortLinkIncorrectNumberOfParticipants_Frlg::
 	special CloseLink
 	msgbox CableClub_Text_IncorrectNumberOfParticipants_Frlg
 	release
 	end
 
+.global CableClub_EventScript_AbortLinkPlayerHasBadEgg_Frlg
 CableClub_EventScript_AbortLinkPlayerHasBadEgg_Frlg::
 	special CloseLink
 	msgbox CableClub_Text_YouHaveAMonThatCantBeTaken_Frlg
 	release
 	end
 
+.global CableClub_EventScript_WirelessClubAdjustements_Frlg
 CableClub_EventScript_WirelessClubAdjustements_Frlg::
 	msgbox Text_WirelessClubUndergoingAdjustments
 	release
 	end
 
+.global CableClub_EventScript_NotReadyYet_Frlg
 CableClub_EventScript_NotReadyYet_Frlg::
 	msgbox Text_AppearsToBeUndergoingAdjustments
 	releaseall
 	end
 
+.global Movement_AttendantFaceDown_Frlg
 Movement_AttendantFaceDown_Frlg::
 	face_down
 	step_end
 
 @ Unused
+.global Movement_AttendantFaceRight_Frlg
 Movement_AttendantFaceRight_Frlg::
 	face_right
 	step_end
 
+.global Movement_AttendantFaceLeft_Frlg
 Movement_AttendantFaceLeft_Frlg::
 	face_left
 	step_end
 
+.global Movement_PlayerExitLinkRoom_Frlg
 Movement_PlayerExitLinkRoom_Frlg::
 	walk_down
 	walk_down
 	step_end
 
+.global Movement_PlayerApproachLinkRoomRight_Frlg
 Movement_PlayerApproachLinkRoomRight_Frlg::
 	walk_right
 	walk_up
 	walk_up
 	step_end
 
+.global Movement_PlayerApproachLinkRoomLeft_Frlg
 Movement_PlayerApproachLinkRoomLeft_Frlg::
 	walk_left
 	walk_up
 	walk_up
 	step_end
 
+.global Movement_PlayerEnterLinkRoom_Frlg
 Movement_PlayerEnterLinkRoom_Frlg::
 	walk_up
 	step_end
 
 @ Unused
+.global Movement_PlayerFaceAttendantLeft_Frlg
 Movement_PlayerFaceAttendantLeft_Frlg::
 	face_left
 	step_end
 
+.global Movement_PlayerFaceAttendantRight_Frlg
 Movement_PlayerFaceAttendantRight_Frlg::
 	face_right
 	step_end
 
+.global Movement_PlayerEnterMinigameRoom_Frlg
 Movement_PlayerEnterMinigameRoom_Frlg::
 	walk_left
 	walk_up
@@ -542,6 +613,7 @@ Movement_PlayerEnterMinigameRoom_Frlg::
 	walk_up
 	step_end
 
+.global CableClub_EventScript_ShowBattleRecords_Frlg
 CableClub_EventScript_ShowBattleRecords_Frlg::
 	lockall
 	fadescreen FADE_TO_BLACK
@@ -551,6 +623,7 @@ CableClub_EventScript_ShowBattleRecords_Frlg::
 	releaseall
 	end
 
+.global BattleColosseum_2P_EventScript_PlayerSpot0
 BattleColosseum_2P_EventScript_PlayerSpot0::
 	setvar VAR_0x8005, 0
 	textcolor NPC_TEXT_COLOR_NEUTRAL
@@ -558,6 +631,7 @@ BattleColosseum_2P_EventScript_PlayerSpot0::
 	waitstate
 	end
 
+.global BattleColosseum_2P_EventScript_PlayerSpot1
 BattleColosseum_2P_EventScript_PlayerSpot1::
 	setvar VAR_0x8005, 1
 	textcolor NPC_TEXT_COLOR_NEUTRAL
@@ -565,6 +639,7 @@ BattleColosseum_2P_EventScript_PlayerSpot1::
 	waitstate
 	end
 
+.global BattleColosseum_4P_EventScript_PlayerSpot0
 BattleColosseum_4P_EventScript_PlayerSpot0::
 	fadescreen FADE_TO_BLACK
 	special ChooseHalfPartyForBattle
@@ -576,6 +651,7 @@ BattleColosseum_4P_EventScript_PlayerSpot0::
 	waitstate
 	end
 
+.global BattleColosseum_4P_EventScript_PlayerSpot1
 BattleColosseum_4P_EventScript_PlayerSpot1::
 	fadescreen FADE_TO_BLACK
 	special ChooseHalfPartyForBattle
@@ -587,6 +663,7 @@ BattleColosseum_4P_EventScript_PlayerSpot1::
 	waitstate
 	end
 
+.global BattleColosseum_4P_EventScript_PlayerSpot2
 BattleColosseum_4P_EventScript_PlayerSpot2::
 	fadescreen FADE_TO_BLACK
 	special ChooseHalfPartyForBattle
@@ -598,6 +675,7 @@ BattleColosseum_4P_EventScript_PlayerSpot2::
 	waitstate
 	end
 
+.global BattleColosseum_4P_EventScript_PlayerSpot3
 BattleColosseum_4P_EventScript_PlayerSpot3::
 	fadescreen FADE_TO_BLACK
 	special ChooseHalfPartyForBattle
@@ -609,9 +687,11 @@ BattleColosseum_4P_EventScript_PlayerSpot3::
 	waitstate
 	end
 
+.global BattleColosseum_4P_EventScript_CancelSpotTrigger_Frlg
 BattleColosseum_4P_EventScript_CancelSpotTrigger_Frlg::
 	end
 
+.global TradeCenter_EventScript_Chair0
 TradeCenter_EventScript_Chair0::
 	setvar VAR_0x8005, 0
 	textcolor NPC_TEXT_COLOR_NEUTRAL
@@ -619,6 +699,7 @@ TradeCenter_EventScript_Chair0::
 	waitstate
 	end
 
+.global TradeCenter_EventScript_Chair1
 TradeCenter_EventScript_Chair1::
 	setvar VAR_0x8005, 1
 	textcolor NPC_TEXT_COLOR_NEUTRAL
@@ -627,6 +708,7 @@ TradeCenter_EventScript_Chair1::
 	end
 
 @ Unused
+.global TradeCenter_EventScript_Chair2_Frlg
 TradeCenter_EventScript_Chair2_Frlg::
 	setvar VAR_0x8005, 2
 	textcolor NPC_TEXT_COLOR_NEUTRAL
@@ -635,6 +717,7 @@ TradeCenter_EventScript_Chair2_Frlg::
 	end
 
 @ Unused
+.global TradeCenter_EventScript_Chair3_Frlg
 TradeCenter_EventScript_Chair3_Frlg::
 	setvar VAR_0x8005, 3
 	textcolor NPC_TEXT_COLOR_NEUTRAL
@@ -644,12 +727,17 @@ TradeCenter_EventScript_Chair3_Frlg::
 
 @ Nop in FRLG
 @ Separate labels to match GetDirectionForEventScript
+.global RecordCorner_EventScript_Spot0
 RecordCorner_EventScript_Spot0::
+.global RecordCorner_EventScript_Spot1
 RecordCorner_EventScript_Spot1::
+.global RecordCorner_EventScript_Spot2
 RecordCorner_EventScript_Spot2::
+.global RecordCorner_EventScript_Spot3
 RecordCorner_EventScript_Spot3::
 	end
 
+.global CableClub_EventScript_ReadTrainerCard_Frlg
 CableClub_EventScript_ReadTrainerCard_Frlg::
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	msgbox Text_LookedAtPlayersTrainerCard_Frlg
@@ -658,6 +746,7 @@ CableClub_EventScript_ReadTrainerCard_Frlg::
 	waitstate
 	end
 
+.global CableClub_EventScript_ReadTrainerCardColored_Frlg
 CableClub_EventScript_ReadTrainerCardColored_Frlg::
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	msgbox Text_LookedAtPlayersTrainerCardColored_Frlg
@@ -666,12 +755,14 @@ CableClub_EventScript_ReadTrainerCardColored_Frlg::
 	waitstate
 	end
 
+.global CableClub_EventScript_TooBusyToNotice_Frlg
 CableClub_EventScript_TooBusyToNotice_Frlg::
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	msgbox Text_TrainerTooBusyToNotice_Frlg
 	closemessage
 	end
 
+.global BattleColosseum_2P_EventScript_Attendant_Frlg
 BattleColosseum_2P_EventScript_Attendant_Frlg::
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	special Script_FacePlayer
@@ -680,6 +771,7 @@ BattleColosseum_2P_EventScript_Attendant_Frlg::
 	closemessage
 	end
 
+.global TradeCenter_EventScript_Attendant_Frlg
 TradeCenter_EventScript_Attendant_Frlg::
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	special Script_FacePlayer
@@ -689,9 +781,11 @@ TradeCenter_EventScript_Attendant_Frlg::
 	end
 
 @ Nop in FRLG
+.global RecordCorner_EventScript_Attendant_Frlg
 RecordCorner_EventScript_Attendant_Frlg::
 	end
 
+.global TradeCenter_ConfirmLeaveRoom_Frlg
 TradeCenter_ConfirmLeaveRoom_Frlg::
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	msgbox Text_TerminateLinkIfYouLeaveRoom_Frlg, MSGBOX_YESNO
@@ -700,6 +794,7 @@ TradeCenter_ConfirmLeaveRoom_Frlg::
 	releaseall
 	end
 
+.global TradeCenter_TerminateLink_Frlg
 TradeCenter_TerminateLink_Frlg::
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	messageautoscroll Text_TerminateLinkConfirmation
@@ -707,12 +802,14 @@ TradeCenter_TerminateLink_Frlg::
 	special ExitLinkRoom
 	end
 
+.global CableClub_EventScript_DoLinkRoomExit_Frlg
 CableClub_EventScript_DoLinkRoomExit_Frlg::
 	special CleanupLinkRoomState
 	special ReturnFromLinkRoom
 	waitstate
 	end
 
+.global CableClub_EventScript_UnionRoomAttendant_Frlg
 CableClub_EventScript_UnionRoomAttendant_Frlg::
 	lock
 	faceplayer
@@ -727,6 +824,7 @@ CableClub_EventScript_UnionRoomAttendant_Frlg::
 	goto CableClub_EventScript_AskEnterUnionRoom_Frlg
 	end
 
+.global CableClub_EventScript_AskEnterUnionRoom_Frlg
 CableClub_EventScript_AskEnterUnionRoom_Frlg::
 	multichoice 18, 6, MULTI_YESNOINFO, FALSE
 	switch VAR_RESULT
@@ -736,12 +834,14 @@ CableClub_EventScript_AskEnterUnionRoom_Frlg::
 	case MULTI_B_PRESSED, CableClub_EventScript_AbortLink_Frlg
 	end
 
+.global CableClub_EventScript_UnionRoomInfo_Frlg
 CableClub_EventScript_UnionRoomInfo_Frlg::
 	message CableClub_Text_UnionRoomInfo_Frlg
 	waitmessage
 	goto CableClub_EventScript_AskEnterUnionRoom_Frlg
 	end
 
+.global CableClub_EventScript_EnterUnionRoom_Frlg
 CableClub_EventScript_EnterUnionRoom_Frlg::
 	call CableClub_EventScript_CheckPartyUnionRoomRequirements_Frlg
 	goto_if_eq VAR_RESULT, FALSE, CableClub_EventScript_AbortLink_Frlg
@@ -769,12 +869,13 @@ CableClub_EventScript_EnterUnionRoom_Frlg::
 	waitdooranim
 	special Script_ResetUnionRoomTrade
 	special SetCableClubWarp
-	warpspinenter MAP_UNION_ROOM_FRLG, 7, 11
+	warpspinenter MAP_KANTO_UNION_SALA, 7, 11
 	waitstate
 	special RunUnionRoom
 	waitstate
 	end
 
+.global CableClub_EventScript_CheckPartyUnionRoomRequirements_Frlg
 CableClub_EventScript_CheckPartyUnionRoomRequirements_Frlg::
 	specialvar VAR_RESULT, CountPartyNonEggMons
 	goto_if_lt VAR_RESULT, 2, CableClub_EventScript_NeedTwoMonsForUnionRoom_Frlg
@@ -783,21 +884,25 @@ CableClub_EventScript_CheckPartyUnionRoomRequirements_Frlg::
 	setvar VAR_RESULT, TRUE
 	return
 
+.global CableClub_EventScript_NeedTwoMonsForUnionRoom_Frlg
 CableClub_EventScript_NeedTwoMonsForUnionRoom_Frlg::
 	msgbox CableClub_Text_NeedTwoMonsForUnionRoom_Frlg
 	goto EventScript_SetResultFalse
 	end
 
+.global CableClub_EventScript_NoEnigmaBerryInUnionRoom_Frlg
 CableClub_EventScript_NoEnigmaBerryInUnionRoom_Frlg::
 	msgbox CableClub_Text_NoEnigmaBerryInUnionRoom_Frlg
 	goto EventScript_SetResultFalse
 	end
 
+.global CableClub_EventScript_UnionRoomAdapterNotConnected_Frlg
 CableClub_EventScript_UnionRoomAdapterNotConnected_Frlg::
 	msgbox CableClub_Text_UnionRoomAdapterNotConnected_Frlg
 	release
 	return
 
+.global CableClub_EventScript_WirelessClubAttendant_Frlg
 CableClub_EventScript_WirelessClubAttendant_Frlg::
 	lock
 	faceplayer
@@ -808,11 +913,13 @@ CableClub_EventScript_WirelessClubAttendant_Frlg::
 	release
 	return
 
+.global CableClub_EventScript_DontAskAboutLinking_Frlg
 CableClub_EventScript_DontAskAboutLinking_Frlg::
 	msgbox CableClub_Text_HopeYouEnjoyWirelessSystem_Frlg
 	release
 	return
 
+.global CableClub_EventScript_DirectCornerAttendant_Frlg
 CableClub_EventScript_DirectCornerAttendant_Frlg::
 	lock
 	faceplayer
@@ -827,6 +934,7 @@ CableClub_EventScript_DirectCornerAttendant_Frlg::
 	goto CableClub_EventScript_DirectCornerSelectService_Frlg
 	end
 
+.global CableClub_EventScript_DirectCornerSelectService_Frlg
 CableClub_EventScript_DirectCornerSelectService_Frlg::
 	goto_if_unset FLAG_GOT_POWDER_JAR, CableClub_EventScript_DirectCornerNoBerry_Frlg
 	multichoice 0, 0, MULTI_WIRELESS_NO_RECORD, FALSE
@@ -838,6 +946,7 @@ CableClub_EventScript_DirectCornerSelectService_Frlg::
 	case MULTI_B_PRESSED, CableClub_EventScript_AbortLink_Frlg
 	end
 
+.global CableClub_EventScript_DirectCornerNoBerry_Frlg
 CableClub_EventScript_DirectCornerNoBerry_Frlg::
 	multichoice 0, 0, MULTI_WIRELESS_NO_RECORD_BERRY, FALSE
 	switch VAR_RESULT
@@ -847,6 +956,7 @@ CableClub_EventScript_DirectCornerNoBerry_Frlg::
 	case MULTI_B_PRESSED, CableClub_EventScript_AbortLink_Frlg
 	end
 
+.global CableClub_EventScript_WirelessTrade_Frlg
 CableClub_EventScript_WirelessTrade_Frlg::
 	msgbox CableClub_Text_TradePokemon_Frlg, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, CableClub_EventScript_AbortLink_Frlg
@@ -856,6 +966,7 @@ CableClub_EventScript_WirelessTrade_Frlg::
 	goto CableClub_EventScript_SaveAndChooseLinkLeader_Frlg
 	end
 
+.global CableClub_EventScript_WirelessBattleSelect_Frlg
 CableClub_EventScript_WirelessBattleSelect_Frlg::
 	message CableClub_Text_PlayWhichBattleMode_Frlg
 	waitmessage
@@ -869,11 +980,13 @@ CableClub_EventScript_WirelessBattleSelect_Frlg::
 	case MULTI_B_PRESSED, CableClub_EventScript_AbortLink_Frlg
 	end
 
+.global CableClub_EventScript_WirelessSingleBattle_Frlg
 CableClub_EventScript_WirelessSingleBattle_Frlg::
 	setvar VAR_0x8004, LINK_GROUP_SINGLE_BATTLE
 	goto CableClub_EventScript_SaveAndChooseLinkLeader_Frlg
 	end
 
+.global CableClub_EventScript_WirelessDoubleBattle_Frlg
 CableClub_EventScript_WirelessDoubleBattle_Frlg::
 	special HasEnoughMonsForDoubleBattle
 	goto_if_ne VAR_RESULT, PLAYER_HAS_TWO_USABLE_MONS, CableClub_EventScript_TwoMonsNeededForWirelessDoubleBattle_Frlg
@@ -881,21 +994,25 @@ CableClub_EventScript_WirelessDoubleBattle_Frlg::
 	goto CableClub_EventScript_SaveAndChooseLinkLeader_Frlg
 	end
 
+.global CableClub_EventScript_TwoMonsNeededForWirelessDoubleBattle_Frlg
 CableClub_EventScript_TwoMonsNeededForWirelessDoubleBattle_Frlg::
 	msgbox CableClub_Text_NeedTwoMonsForDoubleBattle_Frlg
 	goto CableClub_EventScript_WirelessBattleSelect_Frlg
 	end
 
+.global CableClub_EventScript_WirelessMultiBattle_Frlg
 CableClub_EventScript_WirelessMultiBattle_Frlg::
 	setvar VAR_0x8004, LINK_GROUP_MULTI_BATTLE
 	goto CableClub_EventScript_SaveAndChooseLinkLeader_Frlg
 	end
 
+.global CableClub_EventScript_WirelessBattleInfo_Frlg
 CableClub_EventScript_WirelessBattleInfo_Frlg::
 	msgbox CableClub_Text_ExplainBattleModes_Frlg
 	goto CableClub_EventScript_WirelessBattleSelect_Frlg
 	end
 
+.global CableClub_EventScript_WirelessBerryCrush_Frlg
 CableClub_EventScript_WirelessBerryCrush_Frlg::
 	msgbox CableClub_Text_UseBerryCrush_Frlg, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, CableClub_EventScript_AbortLink_Frlg
@@ -905,11 +1022,13 @@ CableClub_EventScript_WirelessBerryCrush_Frlg::
 	goto CableClub_EventScript_SaveAndChooseLinkLeader_Frlg
 	end
 
+.global CableClub_EventScript_NeedBerryForBerryCrush_Frlg
 CableClub_EventScript_NeedBerryForBerryCrush_Frlg::
 	msgbox CableClub_Text_NeedBerryForBerryCrush_Frlg
 	goto CableClub_EventScript_DirectCornerSelectService_Frlg
 	end
 
+.global CableClub_EventScript_SaveAndChooseLinkLeader_Frlg
 CableClub_EventScript_SaveAndChooseLinkLeader_Frlg::
 	call Common_EventScript_SaveGame
 	goto_if_eq VAR_RESULT, 0, CableClub_EventScript_AbortLink_Frlg
@@ -921,6 +1040,7 @@ CableClub_EventScript_SaveAndChooseLinkLeader_Frlg::
 	case LINK_GROUP_BERRY_CRUSH, CableClub_EventScript_ChooseLinkLeader_Frlg
 	end
 
+.global CableClub_EventScript_ChooseLinkLeaderFrom2_Frlg
 CableClub_EventScript_ChooseLinkLeaderFrom2_Frlg::
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	message CableClub_Text_ChooseGroupLeaderOfTwo_Frlg
@@ -934,6 +1054,7 @@ CableClub_EventScript_ChooseLinkLeaderFrom2_Frlg::
 	case MULTI_B_PRESSED, CableClub_EventScript_AbortLink_Frlg
 	end
 
+.global CableClub_EventScript_TryLeadGroup2Players_Frlg
 CableClub_EventScript_TryLeadGroup2Players_Frlg::
 	call CableClub_EventScript_TryBecomeLinkLeader_Frlg
 	goto_if_eq VAR_RESULT, LINKUP_SUCCESS, CableClub_EventScript_EnterWirelessLinkRoom_Frlg
@@ -942,6 +1063,7 @@ CableClub_EventScript_TryLeadGroup2Players_Frlg::
 	release
 	return
 
+.global CableClub_EventScript_TryJoinGroup2Players_Frlg
 CableClub_EventScript_TryJoinGroup2Players_Frlg::
 	call CableClub_EventScript_TryJoinLinkGroup_Frlg
 	goto_if_eq VAR_RESULT, LINKUP_SUCCESS, CableClub_EventScript_EnterWirelessLinkRoom_Frlg
@@ -950,6 +1072,7 @@ CableClub_EventScript_TryJoinGroup2Players_Frlg::
 	release
 	return
 
+.global CableClub_EventScript_ChooseLinkLeaderFrom4_Frlg
 CableClub_EventScript_ChooseLinkLeaderFrom4_Frlg::
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	message CableClub_Text_ChooseGroupLeaderOfFour_Frlg
@@ -963,6 +1086,7 @@ CableClub_EventScript_ChooseLinkLeaderFrom4_Frlg::
 	case MULTI_B_PRESSED, CableClub_EventScript_AbortLink_Frlg
 	end
 
+.global CableClub_EventScript_TryLeadGroup4Players_Frlg
 CableClub_EventScript_TryLeadGroup4Players_Frlg::
 	call CableClub_EventScript_TryBecomeLinkLeader_Frlg
 	goto_if_eq VAR_RESULT, LINKUP_SUCCESS, CableClub_EventScript_EnterWirelessLinkRoom_Frlg
@@ -971,6 +1095,7 @@ CableClub_EventScript_TryLeadGroup4Players_Frlg::
 	release
 	return
 
+.global CableClub_EventScript_TryJoinGroup4Players_Frlg
 CableClub_EventScript_TryJoinGroup4Players_Frlg::
 	call CableClub_EventScript_TryJoinLinkGroup_Frlg
 	goto_if_eq VAR_RESULT, LINKUP_SUCCESS, CableClub_EventScript_EnterWirelessLinkRoom_Frlg
@@ -979,6 +1104,7 @@ CableClub_EventScript_TryJoinGroup4Players_Frlg::
 	release
 	return
 
+.global CableClub_EventScript_ChooseLinkLeader_Frlg
 CableClub_EventScript_ChooseLinkLeader_Frlg::
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	message CableClub_Text_ChooseGroupLeader_Frlg
@@ -992,6 +1118,7 @@ CableClub_EventScript_ChooseLinkLeader_Frlg::
 	case MULTI_B_PRESSED, CableClub_EventScript_AbortLink_Frlg
 	end
 
+.global CableClub_EventScript_TryLeadGroupXPlayers_Frlg
 CableClub_EventScript_TryLeadGroupXPlayers_Frlg::
 	call CableClub_EventScript_TryBecomeLinkLeader_Frlg
 	goto_if_eq VAR_RESULT, LINKUP_SUCCESS, CableClub_EventScript_EnterWirelessLinkRoom_Frlg
@@ -1000,6 +1127,7 @@ CableClub_EventScript_TryLeadGroupXPlayers_Frlg::
 	release
 	return
 
+.global CableClub_EventScript_TryJoinGroupXPlayers_Frlg
 CableClub_EventScript_TryJoinGroupXPlayers_Frlg::
 	call CableClub_EventScript_TryJoinLinkGroup_Frlg
 	goto_if_eq VAR_RESULT, LINKUP_SUCCESS, CableClub_EventScript_EnterWirelessLinkRoom_Frlg
@@ -1008,16 +1136,19 @@ CableClub_EventScript_TryJoinGroupXPlayers_Frlg::
 	release
 	return
 
+.global CableClub_EventScript_TryBecomeLinkLeader_Frlg
 CableClub_EventScript_TryBecomeLinkLeader_Frlg::
 	special TryBecomeLinkLeader
 	waitstate
 	return
 
+.global CableClub_EventScript_TryJoinLinkGroup_Frlg
 CableClub_EventScript_TryJoinLinkGroup_Frlg::
 	special TryJoinLinkGroup
 	waitstate
 	return
 
+.global CableClub_EventScript_EnterWirelessLinkRoom_Frlg
 CableClub_EventScript_EnterWirelessLinkRoom_Frlg::
 	messageautoscroll CableClub_Text_DirectYouToYourRoom_Frlg
 	waitmessage
@@ -1044,6 +1175,7 @@ CableClub_EventScript_EnterWirelessLinkRoom_Frlg::
 	waitstate
 	end
 
+.global CableClub_EventScript_ShowWirelessCommunicationScreen_Frlg
 CableClub_EventScript_ShowWirelessCommunicationScreen_Frlg::
 	lockall
 	goto_if_unset FLAG_SYS_POKEDEX_GET, CableClub_EventScript_NotReadyYet_Frlg
@@ -1056,39 +1188,48 @@ CableClub_EventScript_ShowWirelessCommunicationScreen_Frlg::
 	releaseall
 	end
 
+.global CableClub_EventScript_AdapterNotConnected_Frlg
 CableClub_EventScript_AdapterNotConnected_Frlg::
 	msgbox CableClub_Text_AdapterNotConnected_Frlg
 	releaseall
 	end
 
+.global CableClub_EventScript_OpenUnionRoomBarrier_Frlg
 CableClub_EventScript_OpenUnionRoomBarrier_Frlg::
 	setmetatile 5, 3, METATILE_PokemonCenterFrlg_Floor_ShadeLeft, 0
 	return
 
+.global CableClub_EventScript_CloseUnionRoomBarrier_Frlg
 CableClub_EventScript_CloseUnionRoomBarrier_Frlg::
 	setmetatile 5, 3, METATILE_PokemonCenterFrlg_CounterBarrier, 1
 	return
 
+.global CableClub_EventScript_OpenDirectCornerBarrier_Frlg
 CableClub_EventScript_OpenDirectCornerBarrier_Frlg::
 	setmetatile 9, 3, METATILE_PokemonCenterFrlg_Floor_ShadeLeft, 0
 	return
 
+.global CableClub_EventScript_CloseDirectCornerBarrier_Frlg
 CableClub_EventScript_CloseDirectCornerBarrier_Frlg::
 	setmetatile 9, 3, METATILE_PokemonCenterFrlg_CounterBarrier, 1
 	return
 
+.global CableClub_EventScript_OpenGameCornerBarrier_Frlg
 CableClub_EventScript_OpenGameCornerBarrier_Frlg::
 	setmetatile 5, 3, METATILE_GameCorner_CheckeredFloor_ShadeLeft, 0
 	return
 
+.global CableClub_EventScript_CloseGameCornerBarrier_Frlg
 CableClub_EventScript_CloseGameCornerBarrier_Frlg::
 	setmetatile 5, 3, METATILE_GameCorner_CounterBarrier, 1
 	return
 
+.global CableClub_OnResume_Frlg
 CableClub_OnResume_Frlg::
 	special InitUnionRoom
 	end
 
+.global JoyfulGameCorner_EventScript_InfoMan2_Frlg
 JoyfulGameCorner_EventScript_InfoMan2_Frlg::
 	lock
 	faceplayer
@@ -1102,21 +1243,25 @@ JoyfulGameCorner_EventScript_InfoMan2_Frlg::
 	case MULTI_B_PRESSED, CableClub_EventScript_MinigameInfoExit_Frlg
 	end
 
+.global CableClub_EventScript_PokemonJumpInfo_Frlg
 CableClub_EventScript_PokemonJumpInfo_Frlg::
 	msgbox Text_PokemonJumpInfo_Frlg
 	release
 	end
 
+.global CableClub_EventScript_DodrioBerryPickingInfo_Frlg
 CableClub_EventScript_DodrioBerryPickingInfo_Frlg::
 	msgbox Text_DodrioBerryPickingInfo_Frlg
 	release
 	end
 
+.global CableClub_EventScript_MinigameInfoExit_Frlg
 CableClub_EventScript_MinigameInfoExit_Frlg::
 	msgbox Text_TalkToManToPlay_Frlg
 	release
 	end
 
+.global JoyfulGameCorner_EventScript_MinigameAttendant_Frlg
 JoyfulGameCorner_EventScript_MinigameAttendant_Frlg::
 	lock
 	faceplayer
@@ -1135,6 +1280,7 @@ JoyfulGameCorner_EventScript_MinigameAttendant_Frlg::
 	case MULTI_B_PRESSED, CableClub_EventScript_AbortMinigame_Frlg
 	end
 
+.global CableClub_EventScript_PlayPokemonJump_Frlg
 CableClub_EventScript_PlayPokemonJump_Frlg::
 	setvar VAR_0x8005, 0
 	special IsPokemonJumpSpeciesInParty
@@ -1150,6 +1296,7 @@ CableClub_EventScript_PlayPokemonJump_Frlg::
 	goto CableClub_EventScript_ChooseLinkLeaderMinigame_Frlg
 	end
 
+.global CableClub_EventScript_PlayDodrioBerryPicking_Frlg
 CableClub_EventScript_PlayDodrioBerryPicking_Frlg::
 	setvar VAR_0x8005, 1
 	special IsDodrioInParty
@@ -1165,6 +1312,7 @@ CableClub_EventScript_PlayDodrioBerryPicking_Frlg::
 	goto CableClub_EventScript_ChooseLinkLeaderMinigame_Frlg
 	end
 
+.global CableClub_EventScript_ChooseLinkLeaderMinigame_Frlg
 CableClub_EventScript_ChooseLinkLeaderMinigame_Frlg::
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	message CableClub_Text_ChooseGroupLeader_Frlg
@@ -1178,6 +1326,7 @@ CableClub_EventScript_ChooseLinkLeaderMinigame_Frlg::
 	case MULTI_B_PRESSED, CableClub_EventScript_AbortMinigame_Frlg
 	end
 
+.global CableClub_EventScript_TryBecomeMinigameLinkLeader_Frlg
 CableClub_EventScript_TryBecomeMinigameLinkLeader_Frlg::
 	call CableClub_EventScript_TryBecomeLinkLeader_Frlg
 	goto_if_eq VAR_RESULT, LINKUP_SUCCESS, CableClub_EventScript_EnterMinigame_Frlg
@@ -1186,6 +1335,7 @@ CableClub_EventScript_TryBecomeMinigameLinkLeader_Frlg::
 	release
 	return
 
+.global CableClub_EventScript_TryJoinMinigameLinkGroup_Frlg
 CableClub_EventScript_TryJoinMinigameLinkGroup_Frlg::
 	call CableClub_EventScript_TryJoinLinkGroup_Frlg
 	goto_if_eq VAR_RESULT, LINKUP_SUCCESS, CableClub_EventScript_EnterMinigame_Frlg
@@ -1194,6 +1344,7 @@ CableClub_EventScript_TryJoinMinigameLinkGroup_Frlg::
 	release
 	return
 
+.global CableClub_EventScript_EnterMinigame_Frlg
 CableClub_EventScript_EnterMinigame_Frlg::
 	messageautoscroll Text_AllGoodToGo_Frlg
 	waitmessage
@@ -1214,11 +1365,13 @@ CableClub_EventScript_EnterMinigame_Frlg::
 	waitstate
 	end
 
+.global CableClub_EventScript_AdapterNotConnectedMinigame_Frlg
 CableClub_EventScript_AdapterNotConnectedMinigame_Frlg::
 	msgbox Text_AdapterNotConnectedMinigame_Frlg
 	release
 	end
 
+.global CableClub_EventScript_NoEligiblePkmn_Frlg
 CableClub_EventScript_NoEligiblePkmn_Frlg::
 	msgbox EventScript_ExplainPokemonJumpRequirements_Frlg, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, CableClub_EventScript_AbortMinigame_Frlg
@@ -1227,237 +1380,293 @@ CableClub_EventScript_NoEligiblePkmn_Frlg::
 	goto CableClub_EventScript_AbortMinigame_Frlg
 	end
 
+.global CableClub_EventScript_ExplainPokemonJumpRequirements_Frlg
 CableClub_EventScript_ExplainPokemonJumpRequirements_Frlg::
 	msgbox Text_ShortJumpingPokemonAllowed_Frlg
 	return
 
+.global CableClub_EventScript_ExplainDodrioBerryPickingRequirements_Frlg
 CableClub_EventScript_ExplainDodrioBerryPickingRequirements_Frlg::
 	msgbox Text_OnlyDodrioAllowed_Frlg
 	return
 
-TwoIsland_JoyfulGameCorner_EventScript_ShowPokemonJumpRecords::
+.global Two_Isla_JoyfulGameCorner_EventScript_ShowPokemonJumpRecords
+Two_Isla_JoyfulGameCorner_EventScript_ShowPokemonJumpRecords::
 	lockall
 	special ShowPokemonJumpRecords
 	waitstate
 	releaseall
 	end
 
-TwoIsland_JoyfulGameCorner_EventScript_ShowDodrioBerryPickingRecords::
+.global Two_Isla_JoyfulGameCorner_EventScript_ShowDodrioBerryPickingRecords
+Two_Isla_JoyfulGameCorner_EventScript_ShowDodrioBerryPickingRecords::
 	lockall
 	special ShowDodrioBerryPickingRecords
 	waitstate
 	releaseall
 	end
 
+.global CableClub_Text_WelcomeWhichCableClubService_Frlg
 CableClub_Text_WelcomeWhichCableClubService_Frlg::
 	.string "Welcome to the POKéMON CABLE\n"
 	.string "CLUB.\p"
 	.string "Which of our services do you wish\n"
 	.string "to use?$"
 
+.global CableClub_Text_WhichService_Frlg
 CableClub_Text_WhichService_Frlg::
 	.string "Which of our services do you wish\n"
 	.string "to use?$"
 
+.global CableClub_Text_TradeMonsUsingLinkCable_Frlg
 CableClub_Text_TradeMonsUsingLinkCable_Frlg::
 	.string "Trade POKéMON with another player\n"
 	.string "using a GBA Game Link cable.$"
 
+.global CableClub_Text_BattleUsingLinkCable_Frlg
 CableClub_Text_BattleUsingLinkCable_Frlg::
 	.string "You may battle another TRAINER\n"
 	.string "using a GBA Game Link cable.$"
 
 @ Unused, translated in Emerald
+.global CableClub_Text_CloseThisMenu_Frlg
 CableClub_Text_CloseThisMenu_Frlg::
 	.string "おわります$"
 
+.global CableClub_Text_NeedTwoMonsForDoubleBattle_Frlg
 CableClub_Text_NeedTwoMonsForDoubleBattle_Frlg::
 	.string "For a DOUBLE BATTLE, you must\n"
 	.string "have at least two POKéMON.$"
 
+.global CableClub_Text_NeedTwoMonsToTrade_Frlg
 CableClub_Text_NeedTwoMonsToTrade_Frlg::
 	.string "For trading, you must have at\n"
 	.string "least two POKéMON with you.$"
 
+.global CableClub_Text_CantTradeEnigmaBerry_Frlg
 CableClub_Text_CantTradeEnigmaBerry_Frlg::
 	.string "A POKéMON holding the {STR_VAR_1}\n"
 	.string "BERRY can't be traded.$"
 
+.global CableClub_Text_PleaseWaitBCancel_Frlg
 CableClub_Text_PleaseWaitBCancel_Frlg::
 	.string "Please wait.\n"
 	.string "… … B Button: Cancel$"
 
+.global CableClub_Text_WhenAllPlayersReadyAConfirmBCancel_Frlg
 CableClub_Text_WhenAllPlayersReadyAConfirmBCancel_Frlg::
 	.string "When all players are ready…\n"
 	.string "A Button: Confirm\l"
 	.string "B Button: Cancel$"
 
+.global CableClub_Text_StartLinkWithXPlayersAConfirmBCancel_Frlg
 CableClub_Text_StartLinkWithXPlayersAConfirmBCancel_Frlg::
 	.string "Start link with {STR_VAR_1} players.\n"
 	.string "A Button: Confirm\l"
 	.string "B Button: Cancel$"
 
+.global CableClub_Text_AwaitingLinkupBCancel_Frlg
 CableClub_Text_AwaitingLinkupBCancel_Frlg::
 	.string "Awaiting linkup…\n"
 	.string "… … B Button: Cancel$"
 
 @ Unused, translated in Emerald
+.global CableClub_Text_OkayToSaveProgress_Frlg
 CableClub_Text_OkayToSaveProgress_Frlg::
 	.string "はじめる　まえに　レポートを\n"
 	.string "かきますが　よろしいですか？$"
 
+.global CableClub_Text_PleaseEnter_Frlg
 CableClub_Text_PleaseEnter_Frlg::
 	.string "Please enter.$"
 
+.global CableClub_Text_DirectYouToYourRoom_Frlg
 CableClub_Text_DirectYouToYourRoom_Frlg::
 	.string "I'll direct you to your room now.$"
 
+.global CableClub_Text_SomeoneIsNotReadyToLink_Frlg
 CableClub_Text_SomeoneIsNotReadyToLink_Frlg::
 	.string "Someone is not ready to link.\p"
 	.string "Please come back after everyone\n"
 	.string "has made preparations.$"
 
+.global CableClub_Text_LinkErrorPleaseReset_Frlg
 CableClub_Text_LinkErrorPleaseReset_Frlg::
 	.string "Sorry, we have a link error…\n"
 	.string "Please reset and try again.$"
 
+.global CableClub_Text_PlayersMadeDifferentSelections_Frlg
 CableClub_Text_PlayersMadeDifferentSelections_Frlg::
 	.string "The link partners appear to have\n"
 	.string "made different selections.$"
 
+.global CableClub_Text_PleaseVisitAgain_Frlg
 CableClub_Text_PleaseVisitAgain_Frlg::
 	.string "Please do visit again.$"
 
+.global CableClub_Text_IncorrectNumberOfParticipants_Frlg
 CableClub_Text_IncorrectNumberOfParticipants_Frlg::
 	.string "The number of participants is\n"
 	.string "incorrect.$"
 
+.global CableClub_Text_CantSingleBattleWithXPlayers_Frlg
 CableClub_Text_CantSingleBattleWithXPlayers_Frlg::
 	.string "The SINGLE BATTLE Mode can't be\n"
 	.string "played by {STR_VAR_1} players.$"
 
+.global CableClub_Text_CantDoubleBattleWithXPlayers_Frlg
 CableClub_Text_CantDoubleBattleWithXPlayers_Frlg::
 	.string "The DOUBLE BATTLE Mode can't be\n"
 	.string "played by {STR_VAR_1} players.$"
 
+.global CableClub_Text_NeedFourPlayers_Frlg
 CableClub_Text_NeedFourPlayers_Frlg::
 	.string "There must be four players to play\n"
 	.string "this Battle Mode.$"
 
+.global CableClub_Text_PleaseConfirmNumberAndRestart_Frlg
 CableClub_Text_PleaseConfirmNumberAndRestart_Frlg::
 	.string "Please confirm the number of\n"
 	.string "players and start again.$"
 
+.global Text_TerminateLinkIfYouLeaveRoom_Frlg
 Text_TerminateLinkIfYouLeaveRoom_Frlg::
 	.string "The link will be terminated if you\n"
 	.string "leave the room. Is that okay?$"
 
+.global Text_TerminateLinkConfirmation_Frlg
 Text_TerminateLinkConfirmation_Frlg::
 	.string "Terminating link…\n"
 	.string "You will be escorted out of\l"
 	.string "the room. Please wait.$"
 
+.global Text_TrainerTooBusyToNotice_Frlg
 Text_TrainerTooBusyToNotice_Frlg::
 	.string "This TRAINER is too busy to\n"
 	.string "notice…$"
 
+.global Text_LookedAtPlayersTrainerCard_Frlg
 Text_LookedAtPlayersTrainerCard_Frlg::
 	.string "Score! Got to look at {STR_VAR_1}'s\n"
 	.string "TRAINER CARD!$"
 
+.global Text_LookedAtPlayersTrainerCardColored_Frlg
 Text_LookedAtPlayersTrainerCardColored_Frlg::
 	.string "Score! Got to look at {STR_VAR_1}'s\n"
 	.string "TRAINER CARD!\p"
 	.string "It's a {STR_VAR_2} card!$"
 
+.global Text_TakeSeatStartBattle_Frlg
 Text_TakeSeatStartBattle_Frlg::
 	.string "Please take your seat and start\n"
 	.string "your battle.$"
 
+.global Text_TakeSeatStartTrade_Frlg
 Text_TakeSeatStartTrade_Frlg::
 	.string "Please take your seat and start\n"
 	.string "your trade.$"
 
 @ Unused, leftover from RS
+.global RecordCorner_Text_ThanksForComing_Frlg
 RecordCorner_Text_ThanksForComing_Frlg::
 	.string "ごりよう　ありがとう　ございました$"
 
+.global CableClub_Text_TrainerCardDataOverwritten_Frlg
 CableClub_Text_TrainerCardDataOverwritten_Frlg::
 	.string "The TRAINER CARD data will\n"
 	.string "be overwritten.$"
 
+.global CableClub_Text_HopeToSeeYouAgain_Frlg
 CableClub_Text_HopeToSeeYouAgain_Frlg::
 	.string "I hope to see you again!$"
 
+.global CableClub_Text_NotSetUpForFarAwayRegion_Frlg
 CableClub_Text_NotSetUpForFarAwayRegion_Frlg::
 	.string "I'm awfully sorry.\p"
 	.string "We're not set up to conduct trades\n"
 	.string "with TRAINERS far away in another\l"
 	.string "region yet…$"
 
+.global CableClub_Text_OtherTrainerNotReady_Frlg
 CableClub_Text_OtherTrainerNotReady_Frlg::
 	.string "The other TRAINER is not ready.$"
 
+.global CableClub_Text_YouHaveAMonThatCantBeTaken_Frlg
 CableClub_Text_YouHaveAMonThatCantBeTaken_Frlg::
 	.string "You have at least one POKéMON\n"
 	.string "that can't be taken.$"
 
+.global CableClub_Text_AdapterNotConnected_Frlg
 CableClub_Text_AdapterNotConnected_Frlg::
 	.string "The Wireless Adapter is not\n"
 	.string "connected properly.$"
 
+.global CableClub_Text_ParticipantsStepUpToCounter_Frlg
 CableClub_Text_ParticipantsStepUpToCounter_Frlg::
 	.string "Participants are asked to step up\n"
 	.string "to the reception counter.$"
 
 @ Unused, translated in Emerald
+.global CableClub_Text_Hello_Frlg
 CableClub_Text_Hello_Frlg::
 	.string "こんにちは！$"
 
 @ Unused, translated in Emerald
+.global CableClub_Text_PleaseWait_Frlg
 CableClub_Text_PleaseWait_Frlg::
 	.string "しょうしょう　おまちください$"
 
+.global CableClub_Text_YouMayTradeHere_Frlg
 CableClub_Text_YouMayTradeHere_Frlg::
 	.string "You may trade your POKéMON here\n"
 	.string "with another TRAINER.$"
 
+.global CableClub_Text_YouMayBattleHere_Frlg
 CableClub_Text_YouMayBattleHere_Frlg::
 	.string "You may battle with your friends\n"
 	.string "here.$"
 
+.global CableClub_Text_CanMakeBerryPowder_Frlg
 CableClub_Text_CanMakeBerryPowder_Frlg::
 	.string "Two to five TRAINERS can make\n"
 	.string "BERRY POWDER together.$"
 
 @ Unused, Record Mix nopped
+.global CableClub_Text_CanMixRecords_Frlg
 CableClub_Text_CanMixRecords_Frlg::
 	.string "ワイヤレス　クラブでの\n"
 	.string "あそびかたを　せつめいします$"
 
+.global CableClub_Text_CancelSelectedItem_Frlg
 CableClub_Text_CancelSelectedItem_Frlg::
 	.string "Cancels the selected MENU item.$"
 
 @ Unused, translated in Emerald
+.global CableClub_Text_WhichBattleMode_Frlg
 CableClub_Text_WhichBattleMode_Frlg::
 	.string "どちらの　しょうぶに　しますか？$"
 
 @ Unused, translated in Emerald
+.global CableClub_Text_ReturnsToPreviousStep_Frlg
 CableClub_Text_ReturnsToPreviousStep_Frlg::
 	.string "ひとつ　まえに　もどります$"
 
+.global CableClub_Text_NeedBerryForBerryCrush_Frlg
 CableClub_Text_NeedBerryForBerryCrush_Frlg::
 	.string "To use the BERRY CRUSH service,\n"
 	.string "you must have at least one BERRY.$"
 
+.global CableClub_Text_NeedTwoMonsForUnionRoom_Frlg
 CableClub_Text_NeedTwoMonsForUnionRoom_Frlg::
 	.string "To enter the UNION ROOM, you must\n"
 	.string "have at least two POKéMON.$"
 
+.global CableClub_Text_NoEnigmaBerryInUnionRoom_Frlg
 CableClub_Text_NoEnigmaBerryInUnionRoom_Frlg::
 	.string "No POKéMON holding the {STR_VAR_1}\n"
 	.string "BERRY may enter the UNION ROOM.$"
 
+.global CableClub_Text_UnionRoomAdapterNotConnected_Frlg
 CableClub_Text_UnionRoomAdapterNotConnected_Frlg::
 	.string "This is the POKéMON WIRELESS CLUB\n"
 	.string "UNION ROOM.\p"
@@ -1465,16 +1674,19 @@ CableClub_Text_UnionRoomAdapterNotConnected_Frlg::
 	.string "Adapter is not connected properly.\p"
 	.string "Please do come again.$"
 
+.global Text_PlayerIsPlayingRightNowGoForIt_Frlg
 Text_PlayerIsPlayingRightNowGoForIt_Frlg::
 	.string "It appears as if {STR_VAR_1} is playing\n"
 	.string "right now.\l"
 	.string "Go for it!$"
 
+.global Text_DescribeWhichGame_Frlg
 Text_DescribeWhichGame_Frlg::
 	.string "I can explain game rules to you,\n"
 	.string "if you'd like.\p"
 	.string "Which game should I describe?$"
 
+.global Text_PokemonJumpInfo_Frlg
 Text_PokemonJumpInfo_Frlg::
 	.string "“POKéMON JUMP”\p"
 	.string "Make your POKéMON skip the\n"
@@ -1488,6 +1700,7 @@ Text_PokemonJumpInfo_Frlg::
 	.string "Good things happen if everyone\n"
 	.string "jumps in time.$"
 
+.global Text_DodrioBerryPickingInfo_Frlg
 Text_DodrioBerryPickingInfo_Frlg::
 	.string "“DODRIO BERRY-PICKING”\p"
 	.string "Command DODRIO's three heads to\n"
@@ -1497,47 +1710,57 @@ Text_DodrioBerryPickingInfo_Frlg::
 	.string "To play this game, you must have\n"
 	.string "a DODRIO.$"
 
+.global Text_TalkToManToPlay_Frlg
 Text_TalkToManToPlay_Frlg::
 	.string "If you want to play a game,\n"
 	.string "please tell the man beside me.$"
 
+.global Text_WelcomeCanYouWait_Frlg
 Text_WelcomeCanYouWait_Frlg::
 	.string "Hi, welcome!\n"
 	.string "You can play games over the\l"
 	.string "Wireless Communication System.\p"
 	.string "Can you wait just a little bit?$"
 
+.global CableClub_Text_ComeAgain_Frlg
 CableClub_Text_ComeAgain_Frlg::
 	.string "All right, come again!$"
 
+.global Text_AdapterNotConnectedMinigame_Frlg
 Text_AdapterNotConnectedMinigame_Frlg::
 	.string "The Wireless Adapter isn't\n"
 	.string "connected.\p"
 	.string "Come back when it's hooked up!$"
 
+.global Text_PlayWhichGame_Frlg
 Text_PlayWhichGame_Frlg::
 	.string "All right, which game did you want\n"
 	.string "to play?$"
 
+.global Text_EnterWhichPokemon_Frlg
 Text_EnterWhichPokemon_Frlg::
 	.string "Which POKéMON would you like to\n"
 	.string "enter?$"
 
+.global Text_AllGoodToGo_Frlg
 Text_AllGoodToGo_Frlg::
 	.string "Okay, you're all good to go.\n"
 	.string "Don't let the others beat you!$"
 
 @ Unused, translated in Emerald
+.global Text_LeavingDoComeAgain_Frlg
 Text_LeavingDoComeAgain_Frlg::
 	.string "きょうは　けえるのか？\n"
 	.string "またこいよ！$"
 
+.global EventScript_ExplainPokemonJumpRequirements_Frlg
 EventScript_ExplainPokemonJumpRequirements_Frlg::
 	.string "It doesn't look like you have any\n"
 	.string "POKéMON that you can enter…\p"
 	.string "Would you like me to explain what\n"
 	.string "kinds of POKéMON can enter?$"
 
+.global Text_ShortJumpingPokemonAllowed_Frlg
 Text_ShortJumpingPokemonAllowed_Frlg::
 	.string "“POKéMON JUMP” is open to POKéMON\n"
 	.string "around 28 inches or less.\p"
@@ -1547,6 +1770,7 @@ Text_ShortJumpingPokemonAllowed_Frlg::
 	.string "swim, burrow, or fly.\p"
 	.string "That's all you need to know.$"
 
+.global Text_OnlyDodrioAllowed_Frlg
 Text_OnlyDodrioAllowed_Frlg::
 	.string "“DODRIO BERRY-PICKING”…\n"
 	.string "Well, the name says it all.\p"
@@ -1554,10 +1778,12 @@ Text_OnlyDodrioAllowed_Frlg::
 	.string "this game.$"
 
 @ Unused, translated in Emerald
+.global Text_RetryFromStartPlease_Frlg
 Text_RetryFromStartPlease_Frlg::
 	.string "もういちど　はじめから\n"
 	.string "やりなおして　みて　くれ$"
 
+.global CableClub_Text_WelcomeWhichDirectCornerRoom_Frlg
 CableClub_Text_WelcomeWhichDirectCornerRoom_Frlg::
 	.string "Welcome to the POKéMON WIRELESS\n"
 	.string "CLUB DIRECT CORNER.\p"
@@ -1566,17 +1792,21 @@ CableClub_Text_WelcomeWhichDirectCornerRoom_Frlg::
 	.string "Which room would you like to\n"
 	.string "enter?$"
 
+.global CableClub_Text_TradePokemon_Frlg
 CableClub_Text_TradePokemon_Frlg::
 	.string "Would you like to trade POKéMON?$"
 
+.global CableClub_Text_PlayWhichBattleMode_Frlg
 CableClub_Text_PlayWhichBattleMode_Frlg::
 	.string "Which Battle Mode would you like\n"
 	.string "to play?$"
 
+.global CableClub_Text_UseBerryCrush_Frlg
 CableClub_Text_UseBerryCrush_Frlg::
 	.string "Would you like to use the\n"
 	.string "BERRY CRUSH System?$"
 
+.global CableClub_Text_ExplainBattleModes_Frlg
 CableClub_Text_ExplainBattleModes_Frlg::
 	.string "There are three Battle Modes.\p"
 	.string "SINGLE BATTLE is for two TRAINERS\n"
@@ -1592,24 +1822,28 @@ CableClub_Text_ExplainBattleModes_Frlg::
 	.string "Each TRAINER can have one POKéMON\n"
 	.string "in battle at a time.$"
 
+.global CableClub_Text_ChooseGroupLeaderOfTwo_Frlg
 CableClub_Text_ChooseGroupLeaderOfTwo_Frlg::
 	.string "Please decide which of you two\n"
 	.string "will become the LEADER.\p"
 	.string "The other player must then choose\n"
 	.string "“JOIN GROUP.”$"
 
+.global CableClub_Text_ChooseGroupLeaderOfFour_Frlg
 CableClub_Text_ChooseGroupLeaderOfFour_Frlg::
 	.string "Please decide which of you four\n"
 	.string "will become the GROUP LEADER.\p"
 	.string "The other players must then choose\n"
 	.string "“JOIN GROUP.”$"
 
+.global CableClub_Text_ChooseGroupLeader_Frlg
 CableClub_Text_ChooseGroupLeader_Frlg::
 	.string "Please decide which of you will\n"
 	.string "become the GROUP LEADER.\p"
 	.string "The other players must then choose\n"
 	.string "“JOIN GROUP.”$"
 
+.global CableClub_Text_WelcomeUnionRoomEnter_Frlg
 CableClub_Text_WelcomeUnionRoomEnter_Frlg::
 	.string "Welcome to the POKéMON WIRELESS\n"
 	.string "CLUB UNION ROOM.\p"
@@ -1618,6 +1852,7 @@ CableClub_Text_WelcomeUnionRoomEnter_Frlg::
 	.string "whom you may not even know.\p"
 	.string "Would you like to enter the ROOM?$"
 
+.global CableClub_Text_UnionRoomInfo_Frlg
 CableClub_Text_UnionRoomInfo_Frlg::
 	.string "The TRAINERS in the UNION ROOM\n"
 	.string "will be those players around you\l"
@@ -1632,10 +1867,12 @@ CableClub_Text_UnionRoomInfo_Frlg::
 	.string "trade.\p"
 	.string "Would you like to enter the ROOM?$"
 
+.global CableClub_Text_EnjoyUnionRoom_Frlg
 CableClub_Text_EnjoyUnionRoom_Frlg::
 	.string "I hope you enjoy your time in\n"
 	.string "the UNION ROOM.$"
 
+.global CableClub_Text_FirstTimeRightThisWay_Frlg
 CableClub_Text_FirstTimeRightThisWay_Frlg::
 	.string "Hello!\n"
 	.string "My name is TEALA.\p"
@@ -1647,6 +1884,7 @@ CableClub_Text_FirstTimeRightThisWay_Frlg::
 	.string "floor of our POKéMON CENTER.\p"
 	.string "Right this way, please.$"
 
+.global CableClub_Text_ExplainWirelessClubFirstTime_Frlg
 CableClub_Text_ExplainWirelessClubFirstTime_Frlg::
 	.string "On the top floor, there are two\n"
 	.string "rooms.\p"
@@ -1669,6 +1907,7 @@ CableClub_Text_ExplainWirelessClubFirstTime_Frlg::
 	.string "I hope you enjoy the Wireless \n"
 	.string "Communication System.$"
 
+.global CableClub_Text_AskAboutLinking_Frlg
 CableClub_Text_AskAboutLinking_Frlg::
 	.string "Hello, {PLAYER}!\p"
 	.string "It's me, TEALA, the POKéMON\n"
@@ -1676,6 +1915,7 @@ CableClub_Text_AskAboutLinking_Frlg::
 	.string "Is there something you needed to\n"
 	.string "ask me about linking?$"
 
+.global CableClub_Text_ExplainWirelessClub_Frlg
 CableClub_Text_ExplainWirelessClub_Frlg::
 	.string "Let me explain how the POKéMON\n"
 	.string "WIRELESS CLUB works.\p"
@@ -1705,15 +1945,18 @@ CableClub_Text_ExplainWirelessClub_Frlg::
 	.string "I hope you enjoy the Wireless \n"
 	.string "Communication System.$"
 
+.global CableClub_Text_HopeYouEnjoyWirelessSystem_Frlg
 CableClub_Text_HopeYouEnjoyWirelessSystem_Frlg::
 	.string "I hope you enjoy the Wireless\n"
 	.string "Communication System.$"
 
+.global Text_WirelessClubUndergoingAdjustments
 Text_WirelessClubUndergoingAdjustments::
 	.string "I'm terribly sorry.\n"
 	.string "The POKéMON WIRELESS CLUB is\l"
 	.string "undergoing adjustments now.$"
 
+.global Text_AppearsToBeUndergoingAdjustments
 Text_AppearsToBeUndergoingAdjustments::
 	.string "It appears to be undergoing\n"
 	.string "adjustments…$"

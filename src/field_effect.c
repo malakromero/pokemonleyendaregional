@@ -354,14 +354,19 @@ static const struct OamData sOam_16x16 =
     .paletteNum = 0,
 };
 
-static const struct SpriteFrameImage sPicTable_NewGameBirch[] =
+extern const u32 gTrainerFrontPic_Malak[];
+extern const u16 gTrainerPalette_Malak[];
+
+static const struct CompressedSpriteSheet sSpriteSheet_NewGameBirch =
 {
-    obj_frame_tiles(sNewGameBirch_Gfx)
+    .data = gTrainerFrontPic_Malak,
+    .size = 0x800,
+    .tag = 0x1006
 };
 
 static const struct SpritePalette sSpritePalette_NewGameBirch =
 {
-    .data = sNewGameBirch_Pal,
+    .data = gTrainerPalette_Malak,
     .tag = 0x1006
 };
 
@@ -378,11 +383,13 @@ static const union AnimCmd *const sAnimTable_NewGameBirch[] =
 
 static const struct SpriteTemplate sSpriteTemplate_NewGameBirch =
 {
-    .tileTag = TAG_NONE,
+    .tileTag = 0x1006,
     .paletteTag = 0x1006,
     .oam = &sOam_64x64,
     .anims = sAnimTable_NewGameBirch,
-    .images = sPicTable_NewGameBirch,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
 };
 
 const struct SpritePalette gSpritePalette_PokeballGlow =
@@ -1011,6 +1018,7 @@ static void UNUSED LoadTrainerGfx_TrainerCard(u8 gender, u16 palOffset, u8 *dest
 
 u8 AddNewGameBirchObject(s16 x, s16 y, u8 subpriority)
 {
+    LoadCompressedSpriteSheetUsingHeap(&sSpriteSheet_NewGameBirch);
     LoadSpritePalette(&sSpritePalette_NewGameBirch);
     return CreateSprite(&sSpriteTemplate_NewGameBirch, x, y, subpriority);
 }
@@ -1576,7 +1584,7 @@ static void Task_FlyIntoMap(u8 taskId)
     {
         if (!FieldEffectActiveListContains(FLDEFF_FLY_IN))
         {
-            if (FNPC_NPC_FOLLOWER_SHOW_AFTER_LEAVE_ROUTE)
+            if (FNPC_NPC_FOLLOWER_SHOW_AFTER_LEAVE_RUTA)
                 FollowerNPCReappearAfterLeaveMap(follower, player);
 
             taskState++;
@@ -1586,7 +1594,7 @@ static void Task_FlyIntoMap(u8 taskId)
     {
         if (PlayerHasFollowerNPC() && ObjectEventClearHeldMovementIfFinished(follower))
         {
-            if (FNPC_NPC_FOLLOWER_SHOW_AFTER_LEAVE_ROUTE)
+            if (FNPC_NPC_FOLLOWER_SHOW_AFTER_LEAVE_RUTA)
                 FollowerNPCFaceAfterLeaveMap();
             taskState++;
         }
@@ -2631,7 +2639,7 @@ static void EscapeRopeWarpInEffect_Spin(struct Task *task)
 
     if (task->data[3] == 1)
     {
-        if (FNPC_NPC_FOLLOWER_SHOW_AFTER_LEAVE_ROUTE)
+        if (FNPC_NPC_FOLLOWER_SHOW_AFTER_LEAVE_RUTA)
             FollowerNPCReappearAfterLeaveMap(follower, player);
 
         task->data[3]++;
@@ -2640,7 +2648,7 @@ static void EscapeRopeWarpInEffect_Spin(struct Task *task)
     {
         if (PlayerHasFollowerNPC() && ObjectEventClearHeldMovementIfFinished(follower))
         {
-            if (FNPC_NPC_FOLLOWER_SHOW_AFTER_LEAVE_ROUTE)
+            if (FNPC_NPC_FOLLOWER_SHOW_AFTER_LEAVE_RUTA)
                 FollowerNPCFaceAfterLeaveMap();
 
             task->data[3]++;
@@ -2859,7 +2867,7 @@ static void TeleportWarpInFieldEffect_SpinGround(struct Task *task)
         task->data[1] = 8;
         if ((++task->data[2]) > 4 && task->data[14] == player->facingDirection)
         {
-            if (FNPC_NPC_FOLLOWER_SHOW_AFTER_LEAVE_ROUTE)
+            if (FNPC_NPC_FOLLOWER_SHOW_AFTER_LEAVE_RUTA)
                 FollowerNPCReappearAfterLeaveMap(follower, player);
 
             task->data[3] = 1;
@@ -2869,7 +2877,7 @@ static void TeleportWarpInFieldEffect_SpinGround(struct Task *task)
     {
         if (PlayerHasFollowerNPC() && ObjectEventClearHeldMovementIfFinished(follower))
         {
-            if (FNPC_NPC_FOLLOWER_SHOW_AFTER_LEAVE_ROUTE)
+            if (FNPC_NPC_FOLLOWER_SHOW_AFTER_LEAVE_RUTA)
                 FollowerNPCFaceAfterLeaveMap();
 
             task->data[3]++;

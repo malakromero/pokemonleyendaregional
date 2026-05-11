@@ -1,0 +1,69 @@
+.global Kanto_Zona_Safari_East_MapScripts
+Kanto_Zona_Safari_East_MapScripts::
+	.byte 0
+
+.global SafariZone_East_EventScript_RestCasaSign
+SafariZone_East_EventScript_RestCasaSign::
+	msgbox SafariZone_East_Text_RestCasa, MSGBOX_SIGN
+	end
+
+.global SafariZone_East_EventScript_TrainerTips
+SafariZone_East_EventScript_TrainerTips::
+	msgbox SafariZone_East_Text_TimeDeclinesOnlyWhileYouWalk, MSGBOX_SIGN
+	end
+
+.global SafariZone_East_EventScript_AreaSign
+SafariZone_East_EventScript_AreaSign::
+	msgbox SafariZone_East_Text_AreaSign, MSGBOX_SIGN
+	end
+
+.global SafariZone_East_Text_RestCasa
+SafariZone_East_Text_RestCasa::
+	.string "REST HOUSE$"
+
+.global SafariZone_East_Text_TimeDeclinesOnlyWhileYouWalk
+SafariZone_East_Text_TimeDeclinesOnlyWhileYouWalk::
+	.string "TRAINER TIPS\p"
+	.string "The remaining time declines only\n"
+	.string "while you walk.$"
+
+.global SafariZone_East_Text_AreaSign
+SafariZone_East_Text_AreaSign::
+	.string "AREA 1\n"
+	.string "WEST: CENTER AREA$"
+
+
+.global Kanto_Zona_Safari_East_EventScript_AreaSign
+.global Kanto_Zona_Safari_East_EventScript_AreaSign
+Kanto_Zona_Safari_East_EventScript_AreaSign::
+goto SafariZone_East_EventScript_AreaSign
+
+.global Kanto_Zona_Safari_East_EventScript_ItemFullRestore
+.global Kanto_Zona_Safari_East_EventScript_ItemFullRestore
+Kanto_Zona_Safari_East_EventScript_ItemFullRestore::
+goto SafariZone_East_EventScript_ItemFullRestore
+
+.global Kanto_Zona_Safari_East_EventScript_ItemLeafStone
+.global Kanto_Zona_Safari_East_EventScript_ItemLeafStone
+Kanto_Zona_Safari_East_EventScript_ItemLeafStone::
+goto SafariZone_East_EventScript_ItemLeafStone
+
+.global Kanto_Zona_Safari_East_EventScript_ItemMaxPotion
+.global Kanto_Zona_Safari_East_EventScript_ItemMaxPotion
+Kanto_Zona_Safari_East_EventScript_ItemMaxPotion::
+goto SafariZone_East_EventScript_ItemMaxPotion
+
+.global Kanto_Zona_Safari_East_EventScript_ItemTM11
+.global Kanto_Zona_Safari_East_EventScript_ItemTM11
+Kanto_Zona_Safari_East_EventScript_ItemTM11::
+goto SafariZone_East_EventScript_ItemTM11
+
+.global Kanto_Zona_Safari_East_EventScript_RestHouseSign
+.global Kanto_Zona_Safari_East_EventScript_RestHouseSign
+Kanto_Zona_Safari_East_EventScript_RestHouseSign::
+goto SafariZone_East_EventScript_RestCasaSign
+
+.global Kanto_Zona_Safari_East_EventScript_TrainerTips
+.global Kanto_Zona_Safari_East_EventScript_TrainerTips
+Kanto_Zona_Safari_East_EventScript_TrainerTips::
+goto SafariZone_East_EventScript_TrainerTips

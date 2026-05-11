@@ -1,0 +1,174 @@
+.global Ruta_18East_Entrada1F_MapScripts
+Ruta_18East_Entrada1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Ruta18_EastEntrance_1F_OnTransition
+	.byte 0
+
+.global Ruta18_EastEntrance_1F_OnTransition
+Ruta18_EastEntrance_1F_OnTransition::
+	clearflag FLAG_SYS_ON_CYCLING_ROAD
+	call_if_set FLAG_GOT_BICYCLE, Ruta18_EastEntrance_1F_EventScript_DisableNeedBikeTrigger
+	end
+
+.global Ruta18_EastEntrance_1F_EventScript_DisableNeedBikeTrigger
+Ruta18_EastEntrance_1F_EventScript_DisableNeedBikeTrigger::
+	setvar VAR_TEMP_1, 1
+	return
+
+.global Ruta18_EastEntrance_1F_EventScript_Guard
+Ruta18_EastEntrance_1F_EventScript_Guard::
+	msgbox Ruta18_EastEntrance_1F_Text_CyclingRoadAllUphillFromHere, MSGBOX_NPC
+	end
+
+.global Ruta18_EastEntrance_1F_EventScript_NeedBikeTriggerTop
+Ruta18_EastEntrance_1F_EventScript_NeedBikeTriggerTop::
+	lockall
+	setvar VAR_0x8008, 0
+	goto Ruta18_EastEntrance_1F_EventScript_NeedBikeTrigger
+	end
+
+.global Ruta18_EastEntrance_1F_EventScript_NeedBikeTriggerMidTop
+Ruta18_EastEntrance_1F_EventScript_NeedBikeTriggerMidTop::
+	lockall
+	setvar VAR_0x8008, 1
+	goto Ruta18_EastEntrance_1F_EventScript_NeedBikeTrigger
+	end
+
+.global Ruta18_EastEntrance_1F_EventScript_NeedBikeTriggerMid
+Ruta18_EastEntrance_1F_EventScript_NeedBikeTriggerMid::
+	lockall
+	setvar VAR_0x8008, 2
+	goto Ruta18_EastEntrance_1F_EventScript_NeedBikeTrigger
+	end
+
+.global Ruta18_EastEntrance_1F_EventScript_NeedBikeTriggerMidBottom
+Ruta18_EastEntrance_1F_EventScript_NeedBikeTriggerMidBottom::
+	lockall
+	setvar VAR_0x8008, 3
+	goto Ruta18_EastEntrance_1F_EventScript_NeedBikeTrigger
+	end
+
+.global Ruta18_EastEntrance_1F_EventScript_NeedBikeTriggerBottom
+Ruta18_EastEntrance_1F_EventScript_NeedBikeTriggerBottom::
+	lockall
+	setvar VAR_0x8008, 4
+	goto Ruta18_EastEntrance_1F_EventScript_NeedBikeTrigger
+	end
+
+.global Ruta18_EastEntrance_1F_EventScript_NeedBikeTrigger
+Ruta18_EastEntrance_1F_EventScript_NeedBikeTrigger::
+	textcolor NPC_TEXT_COLOR_MALE
+	msgbox Ruta18_EastEntrance_1F_Text_ExcuseMe
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	delay 20
+	call_if_eq VAR_0x8008, 1, Ruta18_EastEntrance_1F_EventScript_PlayerWalkToCounterMidTop
+	call_if_eq VAR_0x8008, 2, Ruta18_EastEntrance_1F_EventScript_PlayerWalkToCounterMid
+	call_if_eq VAR_0x8008, 3, Ruta18_EastEntrance_1F_EventScript_PlayerWalkToCounterMidBottom
+	call_if_eq VAR_0x8008, 4, Ruta18_EastEntrance_1F_EventScript_PlayerWalkToCounterBottom
+	msgbox Ruta18_EastEntrance_1F_Text_NeedBicycleForCyclingRoad
+	closemessage
+	applymovement LOCALID_PLAYER, Ruta18_EastEntrance_1F_Movement_WalkRight
+	waitmovement 0
+	releaseall
+	end
+
+.global Ruta18_EastEntrance_1F_EventScript_PlayerWalkToCounterMidTop
+Ruta18_EastEntrance_1F_EventScript_PlayerWalkToCounterMidTop::
+	applymovement LOCALID_PLAYER, Ruta18_EastEntrance_1F_Movement_WalkUp
+	waitmovement 0
+	return
+
+.global Ruta18_EastEntrance_1F_EventScript_PlayerWalkToCounterMid
+Ruta18_EastEntrance_1F_EventScript_PlayerWalkToCounterMid::
+	applymovement LOCALID_PLAYER, Ruta18_EastEntrance_1F_Movement_WalkUp2
+	waitmovement 0
+	return
+
+.global Ruta18_EastEntrance_1F_EventScript_PlayerWalkToCounterMidBottom
+Ruta18_EastEntrance_1F_EventScript_PlayerWalkToCounterMidBottom::
+	applymovement LOCALID_PLAYER, Ruta18_EastEntrance_1F_Movement_WalkUp3
+	waitmovement 0
+	return
+
+.global Ruta18_EastEntrance_1F_EventScript_PlayerWalkToCounterBottom
+Ruta18_EastEntrance_1F_EventScript_PlayerWalkToCounterBottom::
+	applymovement LOCALID_PLAYER, Ruta18_EastEntrance_1F_Movement_WalkUp4
+	waitmovement 0
+	return
+
+.global Ruta18_EastEntrance_1F_Movement_WalkUp
+Ruta18_EastEntrance_1F_Movement_WalkUp::
+	walk_up
+	step_end
+
+.global Ruta18_EastEntrance_1F_Movement_WalkUp2
+Ruta18_EastEntrance_1F_Movement_WalkUp2::
+	walk_up
+	walk_up
+	step_end
+
+.global Ruta18_EastEntrance_1F_Movement_WalkUp3
+Ruta18_EastEntrance_1F_Movement_WalkUp3::
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+.global Ruta18_EastEntrance_1F_Movement_WalkUp4
+Ruta18_EastEntrance_1F_Movement_WalkUp4::
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+.global Ruta18_EastEntrance_1F_Movement_WalkRight
+Ruta18_EastEntrance_1F_Movement_WalkRight::
+	walk_right
+	step_end
+
+.global Ruta18_EastEntrance_1F_Text_NeedBicycleForCyclingRoad
+Ruta18_EastEntrance_1F_Text_NeedBicycleForCyclingRoad::
+	.string "You need a BICYCLE to go out on\n"
+	.string "CYCLING ROAD!$"
+
+.global Ruta18_EastEntrance_1F_Text_CyclingRoadAllUphillFromHere
+Ruta18_EastEntrance_1F_Text_CyclingRoadAllUphillFromHere::
+	.string "CYCLING ROAD is all uphill from\n"
+	.string "here.$"
+
+.global Ruta18_EastEntrance_1F_Text_ExcuseMe
+Ruta18_EastEntrance_1F_Text_ExcuseMe::
+	.string "Excuse me!$"
+
+
+.global Ruta_18East_Entrada1F_EventScript_Guard
+.global Ruta_18East_Entrada1F_EventScript_Guard
+Ruta_18East_Entrada1F_EventScript_Guard::
+	goto Ruta18_EastEntrance_1F_EventScript_Guard
+
+.global Ruta_18East_Entrada1F_EventScript_NeedBikeTriggerTop
+.global Ruta_18East_Entrada1F_EventScript_NeedBikeTriggerTop
+Ruta_18East_Entrada1F_EventScript_NeedBikeTriggerTop::
+	goto Ruta18_EastEntrance_1F_EventScript_NeedBikeTriggerTop
+
+.global Ruta_18East_Entrada1F_EventScript_NeedBikeTriggerMidTop
+.global Ruta_18East_Entrada1F_EventScript_NeedBikeTriggerMidTop
+Ruta_18East_Entrada1F_EventScript_NeedBikeTriggerMidTop::
+	goto Ruta18_EastEntrance_1F_EventScript_NeedBikeTriggerMidTop
+
+.global Ruta_18East_Entrada1F_EventScript_NeedBikeTriggerMid
+.global Ruta_18East_Entrada1F_EventScript_NeedBikeTriggerMid
+Ruta_18East_Entrada1F_EventScript_NeedBikeTriggerMid::
+	goto Ruta18_EastEntrance_1F_EventScript_NeedBikeTriggerMid
+
+.global Ruta_18East_Entrada1F_EventScript_NeedBikeTriggerMidBottom
+.global Ruta_18East_Entrada1F_EventScript_NeedBikeTriggerMidBottom
+Ruta_18East_Entrada1F_EventScript_NeedBikeTriggerMidBottom::
+	goto Ruta18_EastEntrance_1F_EventScript_NeedBikeTriggerMidBottom
+
+.global Ruta_18East_Entrada1F_EventScript_NeedBikeTriggerBottom
+.global Ruta_18East_Entrada1F_EventScript_NeedBikeTriggerBottom
+Ruta_18East_Entrada1F_EventScript_NeedBikeTriggerBottom::
+	goto Ruta18_EastEntrance_1F_EventScript_NeedBikeTriggerBottom

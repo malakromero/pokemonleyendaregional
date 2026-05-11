@@ -23,5 +23,14 @@
 
 	.set OBJ_IMAGE_ANIM_H_FLIP, 1 << 6
 	.set OBJ_IMAGE_ANIM_V_FLIP, 1 << 7
+ 
 
-#endif @ GUARD_CONSTANTS_GLOBAL_INC
+@	.set GEN_3, 3
+@	.set GEN_4, 4
+@	.set GEN_5, 5
+@	.set GEN_6, 6
+@	.set GEN_7, 7
+@	.set GEN_8, 8
+@	.set GEN_9, 9
+
+#endif // GUARD_CONSTANTS_GLOBAL_INC

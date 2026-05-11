@@ -1,0 +1,891 @@
+.global Ciudad_Azulona_Game_Corner_MapScripts
+Ciudad_Azulona_Game_Corner_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, Ciudad_Azulona_GameCorner_OnLoad
+	.byte 0
+
+.global Ciudad_Azulona_GameCorner_OnLoad
+Ciudad_Azulona_GameCorner_OnLoad::
+	call_if_unset FLAG_OPENED_ROCKET_HIDEOUT, Ciudad_Azulona_GameCorner_EventScript_HideRocketHideout
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_HideRocketHideout
+Ciudad_Azulona_GameCorner_EventScript_HideRocketHideout::
+	setmetatile 15, 2, METATILE_GameCorner_Floor_ShadeFull, 0
+	setmetatile 16, 2, METATILE_GameCorner_Floor_ShadeFull, 0
+	setmetatile 17, 2, METATILE_GameCorner_Floor_ShadeFull, 0
+	setmetatile 16, 3, METATILE_GameCorner_PurpleWall_Floor, 1
+	setmetatile 17, 3, METATILE_GameCorner_PurpleWall_Floor, 1
+	return
+
+.global Ciudad_Azulona_GameCorner_EventScript_InfoClerk
+Ciudad_Azulona_GameCorner_EventScript_InfoClerk::
+	msgbox Ciudad_Azulona_GameCorner_Text_CanExchangeCoinsNextDoor, MSGBOX_NPC
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_CoinsClerk
+Ciudad_Azulona_GameCorner_EventScript_CoinsClerk::
+	lock
+	faceplayer
+	showmoneybox 0, 0
+	showcoinsbox 1, 6
+	message Ciudad_Azulona_GameCorner_Text_WelcomeBuySomeCoins
+	waitmessage
+	multichoice 13, 0, MULTI_GAME_CORNER_COIN_PURCHASE_COUNTER, FALSE
+	copyvar VAR_0x8009, VAR_RESULT
+	switch VAR_RESULT
+	case 0, Ciudad_Azulona_GameCorner_EventScript_BuyCoins
+	case 1, Ciudad_Azulona_GameCorner_EventScript_BuyCoins
+	case 2, Ciudad_Azulona_GameCorner_EventScript_ClerkDeclineBuy
+	case 127, Ciudad_Azulona_GameCorner_EventScript_ClerkDeclineBuy
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_BuyCoins
+Ciudad_Azulona_GameCorner_EventScript_BuyCoins::
+	goto_if_unset FLAG_GOT_COIN_CASE, Ciudad_Azulona_GameCorner_EventScript_ClerkNoCoinCase
+	goto_if_eq VAR_0x8009, 0, Ciudad_Azulona_GameCorner_EventScript_Buy50Coins
+	goto_if_eq VAR_0x8009, 1, Ciudad_Azulona_GameCorner_EventScript_Buy500Coins
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_Buy500Coins
+Ciudad_Azulona_GameCorner_EventScript_Buy500Coins::
+	checkcoins VAR_TEMP_1
+	goto_if_ge VAR_TEMP_1, (MAX_COINS + 1) - 500, Ciudad_Azulona_GameCorner_EventScript_ClerkNoRoomForCoins
+	checkmoney 10000
+	goto_if_eq VAR_RESULT, FALSE, Ciudad_Azulona_GameCorner_EventScript_ClerkNotEnoughMoney
+	addcoins 500
+	removemoney 10000
+	goto Ciudad_Azulona_GameCorner_EventScript_BoughtCoins
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_Buy50Coins
+Ciudad_Azulona_GameCorner_EventScript_Buy50Coins::
+	checkcoins VAR_TEMP_1
+	goto_if_ge VAR_TEMP_1, (MAX_COINS + 1) - 50, Ciudad_Azulona_GameCorner_EventScript_ClerkNoRoomForCoins
+	checkmoney 1000
+	goto_if_eq VAR_RESULT, FALSE, Ciudad_Azulona_GameCorner_EventScript_ClerkNotEnoughMoney
+	addcoins 50
+	removemoney 1000
+	goto Ciudad_Azulona_GameCorner_EventScript_BoughtCoins
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_BoughtCoins
+Ciudad_Azulona_GameCorner_EventScript_BoughtCoins::
+	updatemoneybox
+	updatecoinsbox 0, 5
+	playse SE_SHOP
+	msgbox Ciudad_Azulona_GameCorner_Text_HereAreYourCoins
+	goto Ciudad_Azulona_GameCorner_EventScript_ClerkEnd
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_ClerkEnd
+Ciudad_Azulona_GameCorner_EventScript_ClerkEnd::
+	hidemoneybox
+	hidecoinsbox 0, 5
+	release
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_ClerkDeclineBuy
+Ciudad_Azulona_GameCorner_EventScript_ClerkDeclineBuy::
+	msgbox Ciudad_Azulona_GameCorner_Text_ComePlaySometime
+	goto Ciudad_Azulona_GameCorner_EventScript_ClerkEnd
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_ClerkNoCoinCase
+Ciudad_Azulona_GameCorner_EventScript_ClerkNoCoinCase::
+	msgbox Ciudad_Azulona_GameCorner_Text_SorryDontHaveCoinCase
+	goto Ciudad_Azulona_GameCorner_EventScript_ClerkEnd
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_ClerkNoRoomForCoins
+Ciudad_Azulona_GameCorner_EventScript_ClerkNoRoomForCoins::
+	msgbox Ciudad_Azulona_GameCorner_Text_CoinCaseIsFull
+	goto Ciudad_Azulona_GameCorner_EventScript_ClerkEnd
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_ClerkNotEnoughMoney
+Ciudad_Azulona_GameCorner_EventScript_ClerkNotEnoughMoney::
+	msgbox Ciudad_Azulona_GameCorner_Text_CantAffordCoins
+	goto Ciudad_Azulona_GameCorner_EventScript_ClerkEnd
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_BaldingMan
+Ciudad_Azulona_GameCorner_EventScript_BaldingMan::
+	lock
+	faceplayer
+	msgbox Ciudad_Azulona_GameCorner_Text_RumoredTeamRocketRunsThisPlace
+	goto Ciudad_Azulona_GameCorner_EventScript_FaceSlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_FaceSlotMachine
+Ciudad_Azulona_GameCorner_EventScript_FaceSlotMachine::
+	closemessage
+	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
+	waitmovement 0
+	release
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_Woman1
+Ciudad_Azulona_GameCorner_EventScript_Woman1::
+	lock
+	faceplayer
+	msgbox Ciudad_Azulona_GameCorner_Text_ThinkMachinesHaveDifferentOdds
+	goto Ciudad_Azulona_GameCorner_EventScript_FaceSlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_Fisher
+Ciudad_Azulona_GameCorner_EventScript_Fisher::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_10_COINS_FROM_GAMBLER, Ciudad_Azulona_GameCorner_EventScript_FisherAlreadyGotCoins
+	msgbox Ciudad_Azulona_GameCorner_Text_DoYouWantToPlay
+	goto_if_unset FLAG_GOT_COIN_CASE, Ciudad_Azulona_GameCorner_EventScript_GamblerNoCoinCase
+	checkcoins VAR_TEMP_1
+	goto_if_ge VAR_TEMP_1, (MAX_COINS + 1) - 10, Ciudad_Azulona_GameCorner_EventScript_FisherNoRoomForCoins
+	addcoins 10
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	msgbox Ciudad_Azulona_GameCorner_Text_Received10CoinsFromMan
+	playse SE_SHOP
+	waitse
+	setflag FLAG_GOT_10_COINS_FROM_GAMBLER
+	goto Ciudad_Azulona_GameCorner_EventScript_FaceSlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_FisherNoRoomForCoins
+Ciudad_Azulona_GameCorner_EventScript_FisherNoRoomForCoins::
+	msgbox Ciudad_Azulona_GameCorner_Text_DontNeedMyCoins
+	goto Ciudad_Azulona_GameCorner_EventScript_FaceSlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_GamblerNoCoinCase
+Ciudad_Azulona_GameCorner_EventScript_GamblerNoCoinCase::
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	msgbox Ciudad_Azulona_GameCorner_Text_DontHaveCoinCase
+	goto Ciudad_Azulona_GameCorner_EventScript_FaceSlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_FisherAlreadyGotCoins
+Ciudad_Azulona_GameCorner_EventScript_FisherAlreadyGotCoins::
+	msgbox Ciudad_Azulona_GameCorner_Text_WinsComeAndGo
+	goto Ciudad_Azulona_GameCorner_EventScript_FaceSlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_GimnasioGuy
+Ciudad_Azulona_GameCorner_EventScript_GimnasioGuy::
+	lock
+	faceplayer
+	goto_if_set FLAG_DEFEATED_ERIKA, Ciudad_Azulona_GameCorner_EventScript_GimnasioGuyPostVictory
+	msgbox Ciudad_Azulona_GameCorner_Text_GimnasioGuyAdvice
+	goto Ciudad_Azulona_GameCorner_EventScript_FaceSlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_GimnasioGuyPostVictory
+Ciudad_Azulona_GameCorner_EventScript_GimnasioGuyPostVictory::
+	msgbox Ciudad_Azulona_GameCorner_Text_RareMonsForCoins
+	goto Ciudad_Azulona_GameCorner_EventScript_FaceSlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_Woman2
+Ciudad_Azulona_GameCorner_EventScript_Woman2::
+	lock
+	faceplayer
+	msgbox Ciudad_Azulona_GameCorner_Text_WinOrLoseItsOnlyLuck
+	goto Ciudad_Azulona_GameCorner_EventScript_FaceSlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_OldMan
+Ciudad_Azulona_GameCorner_EventScript_OldMan::
+	lock
+	faceplayer
+	msgbox Ciudad_Azulona_GameCorner_Text_SoEasyToGetHooked
+	goto Ciudad_Azulona_GameCorner_EventScript_FaceSlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_Scientist
+Ciudad_Azulona_GameCorner_EventScript_Scientist::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_20_COINS_FROM_GAMBLER, Ciudad_Azulona_GameCorner_EventScript_ScientistAlreadyGotCoins
+	msgbox Ciudad_Azulona_GameCorner_Text_WantSomeCoins
+	goto_if_unset FLAG_GOT_COIN_CASE, Ciudad_Azulona_GameCorner_EventScript_GamblerNoCoinCase
+	checkcoins VAR_TEMP_1
+	goto_if_ge VAR_TEMP_1, (MAX_COINS + 1) - 20, Ciudad_Azulona_GameCorner_EventScript_ScientistNoRoomForCoins
+	addcoins 20
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	msgbox Ciudad_Azulona_GameCorner_Text_Received20CoinsFromNiceGuy
+	playse SE_SHOP
+	waitse
+	setflag FLAG_GOT_20_COINS_FROM_GAMBLER
+	goto Ciudad_Azulona_GameCorner_EventScript_FaceSlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_ScientistNoRoomForCoins
+Ciudad_Azulona_GameCorner_EventScript_ScientistNoRoomForCoins::
+	msgbox Ciudad_Azulona_GameCorner_Text_YouHaveLotsOfCoins
+	goto Ciudad_Azulona_GameCorner_EventScript_FaceSlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_ScientistAlreadyGotCoins
+Ciudad_Azulona_GameCorner_EventScript_ScientistAlreadyGotCoins::
+	msgbox Ciudad_Azulona_GameCorner_Text_NeedMoreCoinsForMonIWant
+	goto Ciudad_Azulona_GameCorner_EventScript_FaceSlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_Gentleman
+Ciudad_Azulona_GameCorner_EventScript_Gentleman::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_20_COINS_FROM_GAMBLER_2, Ciudad_Azulona_GameCorner_EventScript_GentlemanAlreadyGotCoins
+	msgbox Ciudad_Azulona_GameCorner_Text_HereAreSomeCoinsShoo
+	goto_if_unset FLAG_GOT_COIN_CASE, Ciudad_Azulona_GameCorner_EventScript_GamblerNoCoinCase
+	checkcoins VAR_TEMP_1
+	goto_if_ge VAR_TEMP_1, (MAX_COINS + 1) - 20, Ciudad_Azulona_GameCorner_EventScript_GentlemanNoRoomForCoins
+	addcoins 20
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	msgbox Ciudad_Azulona_GameCorner_Text_Received20CoinsFromMan
+	playse SE_SHOP
+	waitse
+	setflag FLAG_GOT_20_COINS_FROM_GAMBLER_2
+	goto Ciudad_Azulona_GameCorner_EventScript_FaceSlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_GentlemanNoRoomForCoins
+Ciudad_Azulona_GameCorner_EventScript_GentlemanNoRoomForCoins::
+	msgbox Ciudad_Azulona_GameCorner_Text_YouveGotPlentyCoins
+	goto Ciudad_Azulona_GameCorner_EventScript_FaceSlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_GentlemanAlreadyGotCoins
+Ciudad_Azulona_GameCorner_EventScript_GentlemanAlreadyGotCoins::
+	msgbox Ciudad_Azulona_GameCorner_Text_WatchReelsClosely
+	goto Ciudad_Azulona_GameCorner_EventScript_FaceSlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_SlotMachine0
+Ciudad_Azulona_GameCorner_EventScript_SlotMachine0::
+	lockall
+	setvar VAR_0x8004, 0
+	goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_DontPlaySlotMachine
+Ciudad_Azulona_GameCorner_EventScript_DontPlaySlotMachine::
+	releaseall
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_SlotMachine
+Ciudad_Azulona_GameCorner_EventScript_SlotMachine::
+	goto_if_unset FLAG_GOT_COIN_CASE, Ciudad_Azulona_GameCorner_EventScript_SlotMachineNoCoinCase
+	msgbox Ciudad_Azulona_GameCorner_Text_SlotMachineWantToPlay, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Ciudad_Azulona_GameCorner_EventScript_DontPlaySlotMachine
+	setfieldeffectargument 0, LOCALID_PLAYER
+#ifdef BUGFIX
+	setfieldeffectargument 1, MAP_NUM(MAP_KANTO_CIUDAD_AZULONA_GAME_CORNER)
+	setfieldeffectargument 2, MAP_GROUP(MAP_KANTO_CIUDAD_AZULONA_GAME_CORNER)
+#else
+	@ Map num/group were provided in the wrong order
+	setfieldeffectargument 1, MAP_GROUP(MAP_KANTO_CIUDAD_AZULONA_GAME_CORNER)
+	setfieldeffectargument 2, MAP_NUM(MAP_KANTO_CIUDAD_AZULONA_GAME_CORNER)
+#endif
+	dofieldeffect FLDEFF_SMILEY_FACE_ICON
+	waitfieldeffect FLDEFF_SMILEY_FACE_ICON
+	specialvar VAR_RESULT, GetRandomSlotMachineId
+	playslotmachine VAR_RESULT
+	releaseall
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_SlotMachine1
+Ciudad_Azulona_GameCorner_EventScript_SlotMachine1::
+	lockall
+	setvar VAR_0x8004, 1
+	goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_SlotMachine2
+Ciudad_Azulona_GameCorner_EventScript_SlotMachine2::
+	lockall
+	setvar VAR_0x8004, 2
+	goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_SlotMachine3
+Ciudad_Azulona_GameCorner_EventScript_SlotMachine3::
+	lockall
+	setvar VAR_0x8004, 3
+	goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_SlotMachine4
+Ciudad_Azulona_GameCorner_EventScript_SlotMachine4::
+	lockall
+	setvar VAR_0x8004, 4
+	goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_SlotMachine5
+Ciudad_Azulona_GameCorner_EventScript_SlotMachine5::
+	lockall
+	setvar VAR_0x8004, 5
+	goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_SlotMachine6
+Ciudad_Azulona_GameCorner_EventScript_SlotMachine6::
+	lockall
+	setvar VAR_0x8004, 6
+	goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_SlotMachine7
+Ciudad_Azulona_GameCorner_EventScript_SlotMachine7::
+	lockall
+	setvar VAR_0x8004, 7
+	goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_SlotMachine8
+Ciudad_Azulona_GameCorner_EventScript_SlotMachine8::
+	lockall
+	setvar VAR_0x8004, 8
+	goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_SlotMachine9
+Ciudad_Azulona_GameCorner_EventScript_SlotMachine9::
+	lockall
+	setvar VAR_0x8004, 9
+	goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_SlotMachine10
+Ciudad_Azulona_GameCorner_EventScript_SlotMachine10::
+	lockall
+	setvar VAR_0x8004, 10
+	goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_SlotMachine11
+Ciudad_Azulona_GameCorner_EventScript_SlotMachine11::
+	lockall
+	setvar VAR_0x8004, 11
+	goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_SlotMachine12
+Ciudad_Azulona_GameCorner_EventScript_SlotMachine12::
+	lockall
+	setvar VAR_0x8004, 12
+	goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_SlotMachine13
+Ciudad_Azulona_GameCorner_EventScript_SlotMachine13::
+	lockall
+	setvar VAR_0x8004, 13
+	goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_SlotMachine14
+Ciudad_Azulona_GameCorner_EventScript_SlotMachine14::
+	lockall
+	setvar VAR_0x8004, 14
+	goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_SlotMachine15
+Ciudad_Azulona_GameCorner_EventScript_SlotMachine15::
+	lockall
+	setvar VAR_0x8004, 15
+	goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_SlotMachine16
+Ciudad_Azulona_GameCorner_EventScript_SlotMachine16::
+	lockall
+	setvar VAR_0x8004, 16
+	goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_SlotMachine17
+Ciudad_Azulona_GameCorner_EventScript_SlotMachine17::
+	lockall
+	setvar VAR_0x8004, 17
+	goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_SlotMachine18
+Ciudad_Azulona_GameCorner_EventScript_SlotMachine18::
+	lockall
+	setvar VAR_0x8004, 18
+	goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_SlotMachine19
+Ciudad_Azulona_GameCorner_EventScript_SlotMachine19::
+	lockall
+	setvar VAR_0x8004, 19
+	goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_SlotMachine20
+Ciudad_Azulona_GameCorner_EventScript_SlotMachine20::
+	lockall
+	setvar VAR_0x8004, 20
+	goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_SlotMachine21
+Ciudad_Azulona_GameCorner_EventScript_SlotMachine21::
+	lockall
+	setvar VAR_0x8004, 21
+	goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_SlotMachineNoCoinCase
+Ciudad_Azulona_GameCorner_EventScript_SlotMachineNoCoinCase::
+	msgbox Ciudad_Azulona_GameCorner_Text_CoinCaseIsRequired
+	releaseall
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_Poster
+Ciudad_Azulona_GameCorner_EventScript_Poster::
+	lockall
+	msgbox Ciudad_Azulona_GameCorner_Text_SwitchBehindPosterPushIt
+	call_if_unset FLAG_OPENED_ROCKET_HIDEOUT, Ciudad_Azulona_GameCorner_EventScript_OpenRocketHideout
+	releaseall
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_OpenRocketHideout
+Ciudad_Azulona_GameCorner_EventScript_OpenRocketHideout::
+	playse SE_UNLOCK
+	setmetatile 15, 2, METATILE_GameCorner_Floor_StairsTop, 0
+	setmetatile 16, 2, METATILE_GameCorner_StairsTop, 1
+	setmetatile 17, 2, METATILE_GameCorner_StairsBottom, 1
+	setmetatile 16, 3, METATILE_GameCorner_PurpleWall_StairsTop, 1
+	setmetatile 17, 3, METATILE_GameCorner_PurpleWall_stairsBottom, 1
+	special DrawWholeMapView
+	setflag FLAG_OPENED_ROCKET_HIDEOUT
+	return
+
+.global Ciudad_Azulona_GameCorner_EventScript_RocketGrunt
+Ciudad_Azulona_GameCorner_EventScript_RocketGrunt::
+	trainerbattle_single TRAINER_TEAM_ROCKET_GRUNT_7, Ciudad_Azulona_GameCorner_Text_GruntIntro, Ciudad_Azulona_GameCorner_Text_GruntDefeat, Ciudad_Azulona_GameCorner_Text_DefeatedGrunt
+	msgbox Ciudad_Azulona_GameCorner_Text_GruntPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Ciudad_Azulona_GameCorner_Text_DefeatedGrunt
+Ciudad_Azulona_GameCorner_Text_DefeatedGrunt::
+	msgbox Ciudad_Azulona_GameCorner_Text_GruntPostBattle
+	closemessage
+	call_if_eq VAR_FACING, DIR_WEST, Ciudad_Azulona_GameCorner_Text_GruntExitWest
+	call_if_ne VAR_FACING, DIR_WEST, Ciudad_Azulona_GameCorner_Text_GruntExit
+	removeobject LOCALID_GAME_CORNER_GRUNT
+	release
+	end
+
+.global Ciudad_Azulona_GameCorner_Text_GruntExitWest
+Ciudad_Azulona_GameCorner_Text_GruntExitWest::
+	applymovement LOCALID_GAME_CORNER_GRUNT, Ciudad_Azulona_GameCorner_Movement_GruntExitWest
+	waitmovement 0
+	return
+
+.global Ciudad_Azulona_GameCorner_Text_GruntExit
+Ciudad_Azulona_GameCorner_Text_GruntExit::
+	applymovement LOCALID_GAME_CORNER_GRUNT, Ciudad_Azulona_GameCorner_Movement_GruntExit
+	waitmovement 0
+	return
+
+.global Ciudad_Azulona_GameCorner_Movement_GruntExitWest
+Ciudad_Azulona_GameCorner_Movement_GruntExitWest::
+	walk_down
+	walk_right
+	walk_right
+	walk_up
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+.global Ciudad_Azulona_GameCorner_Movement_GruntExit
+Ciudad_Azulona_GameCorner_Movement_GruntExit::
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+.global Ciudad_Azulona_GameCorner_EventScript_UnusableSlotMachine1
+Ciudad_Azulona_GameCorner_EventScript_UnusableSlotMachine1::
+	msgbox Ciudad_Azulona_GameCorner_Text_OutOfOrder, MSGBOX_SIGN
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_UnusableSlotMachine2
+Ciudad_Azulona_GameCorner_EventScript_UnusableSlotMachine2::
+	msgbox Ciudad_Azulona_GameCorner_Text_OutToLunch, MSGBOX_SIGN
+	end
+
+.global Ciudad_Azulona_GameCorner_EventScript_UnusableSlotMachine3
+Ciudad_Azulona_GameCorner_EventScript_UnusableSlotMachine3::
+	msgbox Ciudad_Azulona_GameCorner_Text_SomeonesKeys, MSGBOX_SIGN
+	end
+
+.global Ciudad_Azulona_GameCorner_Text_CanExchangeCoinsNextDoor
+Ciudad_Azulona_GameCorner_Text_CanExchangeCoinsNextDoor::
+	.string "Welcome!\p"
+	.string "You can exchange your COINS for\n"
+	.string "fabulous prizes next door.$"
+
+.global Ciudad_Azulona_GameCorner_Text_WelcomeBuySomeCoins
+Ciudad_Azulona_GameCorner_Text_WelcomeBuySomeCoins::
+	.string "Welcome to ROCKET GAME CORNER!\p"
+	.string "Do you need some game COINS?\n"
+	.string "Would you like to buy some?$"
+
+.global Ciudad_Azulona_GameCorner_Text_ComePlaySometime
+Ciudad_Azulona_GameCorner_Text_ComePlaySometime::
+	.string "No?\n"
+	.string "Please come play sometime!$"
+
+.global Ciudad_Azulona_GameCorner_Text_SorryDontHaveCoinCase
+Ciudad_Azulona_GameCorner_Text_SorryDontHaveCoinCase::
+	.string "Oh, I'm sorry.\n"
+	.string "You don't have a COIN CASE.$"
+
+.global Ciudad_Azulona_GameCorner_Text_CoinCaseIsFull
+Ciudad_Azulona_GameCorner_Text_CoinCaseIsFull::
+	.string "Whoops!\n"
+	.string "Your COIN CASE is full.$"
+
+.global Ciudad_Azulona_GameCorner_Text_CantAffordCoins
+Ciudad_Azulona_GameCorner_Text_CantAffordCoins::
+	.string "You can't afford the COINS.$"
+
+.global Ciudad_Azulona_GameCorner_Text_HereAreYourCoins
+Ciudad_Azulona_GameCorner_Text_HereAreYourCoins::
+	.string "Thank you.\n"
+	.string "Here are your COINS!$"
+
+.global Ciudad_Azulona_GameCorner_Text_RumoredTeamRocketRunsThisPlace
+Ciudad_Azulona_GameCorner_Text_RumoredTeamRocketRunsThisPlace::
+	.string "Keep this quiet.\p"
+	.string "It's rumored that this place is run\n"
+	.string "by TEAM ROCKET.$"
+
+.global Ciudad_Azulona_GameCorner_Text_ThinkMachinesHaveDifferentOdds
+Ciudad_Azulona_GameCorner_Text_ThinkMachinesHaveDifferentOdds::
+	.string "I think these machines have\n"
+	.string "different odds.$"
+
+.global Ciudad_Azulona_GameCorner_Text_DoYouWantToPlay
+Ciudad_Azulona_GameCorner_Text_DoYouWantToPlay::
+	.string "Kid, do you want to play?$"
+
+.global Ciudad_Azulona_GameCorner_Text_Received10CoinsFromMan
+Ciudad_Azulona_GameCorner_Text_Received10CoinsFromMan::
+	.string "{PLAYER} received 10 COINS\n"
+	.string "from the man.$"
+
+.global Ciudad_Azulona_GameCorner_Text_DontNeedMyCoins
+Ciudad_Azulona_GameCorner_Text_DontNeedMyCoins::
+	.string "You don't need my COINS!$"
+
+.global Ciudad_Azulona_GameCorner_Text_WinsComeAndGo
+Ciudad_Azulona_GameCorner_Text_WinsComeAndGo::
+	.string "Wins seem to come and go.\n"
+	.string "Nothing's a sure thing.$"
+
+.global Ciudad_Azulona_GameCorner_Text_WinOrLoseItsOnlyLuck
+Ciudad_Azulona_GameCorner_Text_WinOrLoseItsOnlyLuck::
+	.string "These slot games…\n"
+	.string "Win or lose, it's only by luck.$"
+
+.global Ciudad_Azulona_GameCorner_Text_GimnasioGuyAdvice
+Ciudad_Azulona_GameCorner_Text_GimnasioGuyAdvice::
+	.string "Hey!\p"
+	.string "You have better things to do,\n"
+	.string "champ in the making!\p"
+	.string "CELADON GYM's LEADER is ERIKA.\p"
+	.string "She is a user of GRASS-type\n"
+	.string "POKéMON, and at one with nature.\p"
+	.string "She might appear docile because of\n"
+	.string "her flower arranging…\p"
+	.string "But she's not one to be taken\n"
+	.string "lightly!$"
+
+.global Ciudad_Azulona_GameCorner_Text_RareMonsForCoins
+Ciudad_Azulona_GameCorner_Text_RareMonsForCoins::
+	.string "They offer rare POKéMON that can\n"
+	.string "be exchanged for your COINS.\p"
+	.string "But, I just can't seem to win!$"
+
+.global Ciudad_Azulona_GameCorner_Text_SoEasyToGetHooked
+Ciudad_Azulona_GameCorner_Text_SoEasyToGetHooked::
+	.string "Games are scary!\n"
+	.string "It's so easy to get hooked!$"
+
+.global Ciudad_Azulona_GameCorner_Text_WantSomeCoins
+Ciudad_Azulona_GameCorner_Text_WantSomeCoins::
+	.string "What's up?\n"
+	.string "Want some COINS?$"
+
+.global Ciudad_Azulona_GameCorner_Text_Received20CoinsFromNiceGuy
+Ciudad_Azulona_GameCorner_Text_Received20CoinsFromNiceGuy::
+	.string "{PLAYER} received 20 COINS\n"
+	.string "from the nice guy.$"
+
+.global Ciudad_Azulona_GameCorner_Text_YouHaveLotsOfCoins
+Ciudad_Azulona_GameCorner_Text_YouHaveLotsOfCoins::
+	.string "You have lots of COINS!$"
+
+.global Ciudad_Azulona_GameCorner_Text_NeedMoreCoinsForMonIWant
+Ciudad_Azulona_GameCorner_Text_NeedMoreCoinsForMonIWant::
+	.string "Darn! I need more COINS for the\n"
+	.string "POKéMON I want!$"
+
+.global Ciudad_Azulona_GameCorner_Text_HereAreSomeCoinsShoo
+Ciudad_Azulona_GameCorner_Text_HereAreSomeCoinsShoo::
+	.string "Hey, what? You're throwing me off!\n"
+	.string "Here are some COINS, so shoo!$"
+
+.global Ciudad_Azulona_GameCorner_Text_Received20CoinsFromMan
+Ciudad_Azulona_GameCorner_Text_Received20CoinsFromMan::
+	.string "{PLAYER} received 20 COINS\n"
+	.string "from the man.$"
+
+.global Ciudad_Azulona_GameCorner_Text_YouveGotPlentyCoins
+Ciudad_Azulona_GameCorner_Text_YouveGotPlentyCoins::
+	.string "You've got plenty of your own\n"
+	.string "COINS!$"
+
+.global Ciudad_Azulona_GameCorner_Text_WatchReelsClosely
+Ciudad_Azulona_GameCorner_Text_WatchReelsClosely::
+	.string "The trick is to watch the reels\n"
+	.string "closely.$"
+
+.global Ciudad_Azulona_GameCorner_Text_GruntIntro
+Ciudad_Azulona_GameCorner_Text_GruntIntro::
+	.string "I'm guarding this poster!\n"
+	.string "Go away, or else!$"
+
+.global Ciudad_Azulona_GameCorner_Text_GruntDefeat
+Ciudad_Azulona_GameCorner_Text_GruntDefeat::
+	.string "Dang!$"
+
+.global Ciudad_Azulona_GameCorner_Text_GruntPostBattle
+Ciudad_Azulona_GameCorner_Text_GruntPostBattle::
+	.string "The TEAM ROCKET HIDEOUT might\n"
+	.string "be discovered!\p"
+	.string "I better tell BOSS!$"
+
+.global Ciudad_Azulona_GameCorner_Text_SwitchBehindPosterPushIt
+Ciudad_Azulona_GameCorner_Text_SwitchBehindPosterPushIt::
+	.string "Hey!\p"
+	.string "A switch behind the poster!?\n"
+	.string "Let's push it!$"
+
+.global Ciudad_Azulona_GameCorner_Text_CoinCaseIsRequired
+Ciudad_Azulona_GameCorner_Text_CoinCaseIsRequired::
+	.string "A COIN CASE is required…$"
+
+.global Ciudad_Azulona_GameCorner_Text_DontHaveCoinCase
+Ciudad_Azulona_GameCorner_Text_DontHaveCoinCase::
+	.string "Oops!\n"
+	.string "Don't have the COIN CASE!$"
+
+.global Ciudad_Azulona_GameCorner_Text_SlotMachineWantToPlay
+Ciudad_Azulona_GameCorner_Text_SlotMachineWantToPlay::
+	.string "A slot machine!\n"
+	.string "Want to play?$"
+
+.global Ciudad_Azulona_GameCorner_Text_OutOfOrder
+Ciudad_Azulona_GameCorner_Text_OutOfOrder::
+	.string "OUT OF ORDER\n"
+	.string "This is broken.$"
+
+.global Ciudad_Azulona_GameCorner_Text_OutToLunch
+Ciudad_Azulona_GameCorner_Text_OutToLunch::
+	.string "OUT TO LUNCH\n"
+	.string "This is reserved.$"
+
+.global Ciudad_Azulona_GameCorner_Text_SomeonesKeys
+Ciudad_Azulona_GameCorner_Text_SomeonesKeys::
+	.string "Someone's keys!\n"
+	.string "They'll be back.$"
+
+
+.global Ciudad_Azulona_Game_Corner_EventScript_BaldingMan
+.global Ciudad_Azulona_Game_Corner_EventScript_BaldingMan
+Ciudad_Azulona_Game_Corner_EventScript_BaldingMan::
+goto Ciudad_Azulona_GameCorner_EventScript_BaldingMan
+
+.global Ciudad_Azulona_Game_Corner_EventScript_CoinsClerk
+.global Ciudad_Azulona_Game_Corner_EventScript_CoinsClerk
+Ciudad_Azulona_Game_Corner_EventScript_CoinsClerk::
+goto Ciudad_Azulona_GameCorner_EventScript_CoinsClerk
+
+.global Ciudad_Azulona_Game_Corner_EventScript_Fisher
+.global Ciudad_Azulona_Game_Corner_EventScript_Fisher
+Ciudad_Azulona_Game_Corner_EventScript_Fisher::
+goto Ciudad_Azulona_GameCorner_EventScript_Fisher
+
+.global Ciudad_Azulona_Game_Corner_EventScript_Gentleman
+.global Ciudad_Azulona_Game_Corner_EventScript_Gentleman
+Ciudad_Azulona_Game_Corner_EventScript_Gentleman::
+goto Ciudad_Azulona_GameCorner_EventScript_Gentleman
+
+.global Ciudad_Azulona_Game_Corner_EventScript_GymGuy
+.global Ciudad_Azulona_Game_Corner_EventScript_GymGuy
+Ciudad_Azulona_Game_Corner_EventScript_GymGuy::
+goto Ciudad_Azulona_GameCorner_EventScript_GimnasioGuy
+
+.global Ciudad_Azulona_Game_Corner_EventScript_InfoClerk
+.global Ciudad_Azulona_Game_Corner_EventScript_InfoClerk
+Ciudad_Azulona_Game_Corner_EventScript_InfoClerk::
+goto Ciudad_Azulona_GameCorner_EventScript_InfoClerk
+
+.global Ciudad_Azulona_Game_Corner_EventScript_OldMan
+.global Ciudad_Azulona_Game_Corner_EventScript_OldMan
+Ciudad_Azulona_Game_Corner_EventScript_OldMan::
+goto Ciudad_Azulona_GameCorner_EventScript_OldMan
+
+.global Ciudad_Azulona_Game_Corner_EventScript_PhotoPrinter
+.global Ciudad_Azulona_Game_Corner_EventScript_PhotoPrinter
+Ciudad_Azulona_Game_Corner_EventScript_PhotoPrinter::
+goto Ciudad_Azulona_GameCorner_EventScript_PhotoPrinter
+
+.global Ciudad_Azulona_Game_Corner_EventScript_Poster
+.global Ciudad_Azulona_Game_Corner_EventScript_Poster
+Ciudad_Azulona_Game_Corner_EventScript_Poster::
+goto Ciudad_Azulona_GameCorner_EventScript_Poster
+
+.global Ciudad_Azulona_Game_Corner_EventScript_RocketGrunt
+.global Ciudad_Azulona_Game_Corner_EventScript_RocketGrunt
+Ciudad_Azulona_Game_Corner_EventScript_RocketGrunt::
+goto Ciudad_Azulona_GameCorner_EventScript_RocketGrunt
+
+.global Ciudad_Azulona_Game_Corner_EventScript_Scientist
+.global Ciudad_Azulona_Game_Corner_EventScript_Scientist
+Ciudad_Azulona_Game_Corner_EventScript_Scientist::
+goto Ciudad_Azulona_GameCorner_EventScript_Scientist
+
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine0
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine0
+Ciudad_Azulona_Game_Corner_EventScript_SlotMachine0::
+goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine0
+
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine1
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine1
+Ciudad_Azulona_Game_Corner_EventScript_SlotMachine1::
+goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine1
+
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine2
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine2
+Ciudad_Azulona_Game_Corner_EventScript_SlotMachine2::
+goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine2
+
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine3
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine3
+Ciudad_Azulona_Game_Corner_EventScript_SlotMachine3::
+goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine3
+
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine5
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine5
+Ciudad_Azulona_Game_Corner_EventScript_SlotMachine5::
+goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine5
+
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine6
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine6
+Ciudad_Azulona_Game_Corner_EventScript_SlotMachine6::
+goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine6
+
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine7
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine7
+Ciudad_Azulona_Game_Corner_EventScript_SlotMachine7::
+goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine7
+
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine8
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine8
+Ciudad_Azulona_Game_Corner_EventScript_SlotMachine8::
+goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine8
+
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine9
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine9
+Ciudad_Azulona_Game_Corner_EventScript_SlotMachine9::
+goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine9
+
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine10
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine10
+Ciudad_Azulona_Game_Corner_EventScript_SlotMachine10::
+goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine10
+
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine11
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine11
+Ciudad_Azulona_Game_Corner_EventScript_SlotMachine11::
+goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine11
+
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine12
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine12
+Ciudad_Azulona_Game_Corner_EventScript_SlotMachine12::
+goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine12
+
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine13
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine13
+Ciudad_Azulona_Game_Corner_EventScript_SlotMachine13::
+goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine13
+
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine14
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine14
+Ciudad_Azulona_Game_Corner_EventScript_SlotMachine14::
+goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine14
+
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine16
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine16
+Ciudad_Azulona_Game_Corner_EventScript_SlotMachine16::
+goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine16
+
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine17
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine17
+Ciudad_Azulona_Game_Corner_EventScript_SlotMachine17::
+goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine17
+
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine19
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine19
+Ciudad_Azulona_Game_Corner_EventScript_SlotMachine19::
+goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine19
+
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine20
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine20
+Ciudad_Azulona_Game_Corner_EventScript_SlotMachine20::
+goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine20
+
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine21
+.global Ciudad_Azulona_Game_Corner_EventScript_SlotMachine21
+Ciudad_Azulona_Game_Corner_EventScript_SlotMachine21::
+goto Ciudad_Azulona_GameCorner_EventScript_SlotMachine21
+
+.global Ciudad_Azulona_Game_Corner_EventScript_UnusableSlotMachine1
+.global Ciudad_Azulona_Game_Corner_EventScript_UnusableSlotMachine1
+Ciudad_Azulona_Game_Corner_EventScript_UnusableSlotMachine1::
+goto Ciudad_Azulona_GameCorner_EventScript_UnusableSlotMachine1
+
+.global Ciudad_Azulona_Game_Corner_EventScript_UnusableSlotMachine2
+.global Ciudad_Azulona_Game_Corner_EventScript_UnusableSlotMachine2
+Ciudad_Azulona_Game_Corner_EventScript_UnusableSlotMachine2::
+goto Ciudad_Azulona_GameCorner_EventScript_UnusableSlotMachine2
+
+.global Ciudad_Azulona_Game_Corner_EventScript_UnusableSlotMachine3
+.global Ciudad_Azulona_Game_Corner_EventScript_UnusableSlotMachine3
+Ciudad_Azulona_Game_Corner_EventScript_UnusableSlotMachine3::
+goto Ciudad_Azulona_GameCorner_EventScript_UnusableSlotMachine3
+
+.global Ciudad_Azulona_Game_Corner_EventScript_Woman1
+.global Ciudad_Azulona_Game_Corner_EventScript_Woman1
+Ciudad_Azulona_Game_Corner_EventScript_Woman1::
+goto Ciudad_Azulona_GameCorner_EventScript_Woman1
+
+.global Ciudad_Azulona_Game_Corner_EventScript_Woman2
+.global Ciudad_Azulona_Game_Corner_EventScript_Woman2
+Ciudad_Azulona_Game_Corner_EventScript_Woman2::
+goto Ciudad_Azulona_GameCorner_EventScript_Woman2

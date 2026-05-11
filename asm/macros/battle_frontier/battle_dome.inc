@@ -119,7 +119,7 @@
 	special CallBattleDomeFunction
 	.endm
 
-	@ Compares the initial tournament ranking (seed) of the player to opponent A. Returns 1 if the player's seed is better, 2 if the opponent's seed is better.
+	@ Compares the initial tournament ranking (seed) of the player to opponent A. Returns 1 if the players seed is better, 2 if the opponents seed is better.
 	.macro dome_compareseeds
 	setvar VAR_0x8004, BATTLE_DOME_FUNC_COMPARE_SEEDS
 	special CallBattleDomeFunction

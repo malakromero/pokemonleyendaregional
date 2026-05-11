@@ -1,0 +1,124 @@
+.global Mt_Ember_Ruby_Path_B4F_MapScripts
+Mt_Ember_Ruby_Path_B4F_MapScripts::
+	.byte 0
+
+.global MtEmber_RubyPath_B4F_EventScript_BrailleABC
+MtEmber_RubyPath_B4F_EventScript_BrailleABC::
+	lockall
+	braillemsgbox Braille_Text_ABC
+	releaseall
+	end
+
+.global MtEmber_RubyPath_B4F_EventScript_BrailleGHI
+MtEmber_RubyPath_B4F_EventScript_BrailleGHI::
+	lockall
+	braillemsgbox Braille_Text_GHI
+	releaseall
+	end
+
+.global MtEmber_RubyPath_B4F_EventScript_BrailleMNO
+MtEmber_RubyPath_B4F_EventScript_BrailleMNO::
+	lockall
+	braillemsgbox Braille_Text_MNO
+	releaseall
+	end
+
+.global MtEmber_RubyPath_B4F_EventScript_BrailleTUV
+MtEmber_RubyPath_B4F_EventScript_BrailleTUV::
+	lockall
+	braillemsgbox Braille_Text_TUV
+	releaseall
+	end
+
+.global MtEmber_RubyPath_B4F_EventScript_BrailleDEF
+MtEmber_RubyPath_B4F_EventScript_BrailleDEF::
+	lockall
+	braillemsgbox Braille_Text_DEF
+	releaseall
+	end
+
+.global MtEmber_RubyPath_B4F_EventScript_BrailleJKL
+MtEmber_RubyPath_B4F_EventScript_BrailleJKL::
+	lockall
+	braillemsgbox Braille_Text_JKL
+	releaseall
+	end
+
+.global MtEmber_RubyPath_B4F_EventScript_BraillePQRS
+MtEmber_RubyPath_B4F_EventScript_BraillePQRS::
+	lockall
+	braillemsgbox Braille_Text_PQRS
+	releaseall
+	end
+
+.global MtEmber_RubyPath_B4F_EventScript_BrailleWXYZ
+MtEmber_RubyPath_B4F_EventScript_BrailleWXYZ::
+	lockall
+	braillemsgbox Braille_Text_WXYZ
+	releaseall
+	end
+
+.global MtEmber_RubyPath_B4F_EventScript_BraillePeriod
+MtEmber_RubyPath_B4F_EventScript_BraillePeriod::
+	lockall
+	braillemsgbox Braille_Text_Period
+	releaseall
+	end
+
+.global MtEmber_RubyPath_B4F_EventScript_BrailleComma
+MtEmber_RubyPath_B4F_EventScript_BrailleComma::
+	lockall
+	braillemsgbox Braille_Text_Comma
+	releaseall
+	end
+
+	.global Mt_Ember_Ruby_Path_B4F_EventScript_BrailleABC
+.global Mt_Ember_Ruby_Path_B4F_EventScript_BrailleABC
+Mt_Ember_Ruby_Path_B4F_EventScript_BrailleABC::
+	goto MtEmber_RubyPath_B4F_EventScript_BrailleABC
+
+	.global Mt_Ember_Ruby_Path_B4F_EventScript_BrailleDEF
+.global Mt_Ember_Ruby_Path_B4F_EventScript_BrailleDEF
+Mt_Ember_Ruby_Path_B4F_EventScript_BrailleDEF::
+	goto MtEmber_RubyPath_B4F_EventScript_BrailleDEF
+
+	.global Mt_Ember_Ruby_Path_B4F_EventScript_BrailleGHI
+.global Mt_Ember_Ruby_Path_B4F_EventScript_BrailleGHI
+Mt_Ember_Ruby_Path_B4F_EventScript_BrailleGHI::
+	goto MtEmber_RubyPath_B4F_EventScript_BrailleGHI
+
+	.global Mt_Ember_Ruby_Path_B4F_EventScript_BrailleJKL
+.global Mt_Ember_Ruby_Path_B4F_EventScript_BrailleJKL
+Mt_Ember_Ruby_Path_B4F_EventScript_BrailleJKL::
+	goto MtEmber_RubyPath_B4F_EventScript_BrailleJKL
+
+	.global Mt_Ember_Ruby_Path_B4F_EventScript_BrailleMNO
+.global Mt_Ember_Ruby_Path_B4F_EventScript_BrailleMNO
+Mt_Ember_Ruby_Path_B4F_EventScript_BrailleMNO::
+	goto MtEmber_RubyPath_B4F_EventScript_BrailleMNO
+
+	.global Mt_Ember_Ruby_Path_B4F_EventScript_BraillePQRS
+.global Mt_Ember_Ruby_Path_B4F_EventScript_BraillePQRS
+Mt_Ember_Ruby_Path_B4F_EventScript_BraillePQRS::
+	goto MtEmber_RubyPath_B4F_EventScript_BraillePQRS
+
+	.global Mt_Ember_Ruby_Path_B4F_EventScript_BrailleTUV
+.global Mt_Ember_Ruby_Path_B4F_EventScript_BrailleTUV
+Mt_Ember_Ruby_Path_B4F_EventScript_BrailleTUV::
+	goto MtEmber_RubyPath_B4F_EventScript_BrailleTUV
+
+	.global Mt_Ember_Ruby_Path_B4F_EventScript_BrailleWXYZ
+.global Mt_Ember_Ruby_Path_B4F_EventScript_BrailleWXYZ
+Mt_Ember_Ruby_Path_B4F_EventScript_BrailleWXYZ::
+	goto MtEmber_RubyPath_B4F_EventScript_BrailleWXYZ
+
+	.global Mt_Ember_Ruby_Path_B4F_EventScript_BraillePeriod
+.global Mt_Ember_Ruby_Path_B4F_EventScript_BraillePeriod
+Mt_Ember_Ruby_Path_B4F_EventScript_BraillePeriod::
+	goto MtEmber_RubyPath_B4F_EventScript_BraillePeriod
+
+	.global Mt_Ember_Ruby_Path_B4F_EventScript_BrailleComma
+.global Mt_Ember_Ruby_Path_B4F_EventScript_BrailleComma
+Mt_Ember_Ruby_Path_B4F_EventScript_BrailleComma::
+	goto MtEmber_RubyPath_B4F_EventScript_BrailleComma
+

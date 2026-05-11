@@ -1,0 +1,2 @@
+.global LilycoveCity_ContestLobby_EventScript_SetPlayerGfx
+LilycoveCity_ContestLobby_EventScript_SetPlayerGfx = Ciudad_Calagua_Contest_Lobby_EventScript_SetPlayerGfx

@@ -1,0 +1,126 @@
+.global Five_Isla_Resort_Gorgeous_MapScripts
+Five_Isla_Resort_Gorgeous_MapScripts::
+	map_script MAP_SCRIPT_ON_WARP_INTO_TABLE, Five_Isla_Resort_Gorgeous_OnWarp
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Five_Isla_Resort_Gorgeous_OnFrame
+	.byte 0
+
+.global Five_Isla_Resort_Gorgeous_OnWarp
+Five_Isla_Resort_Gorgeous_OnWarp::
+	map_script_2 VAR_MAP_SCENE_FIVE_ISLA_RESORT_GORGEOUS, 1, Five_Isla_Resort_Gorgeous_EventScript_TurnPlayerNorth
+	.2byte 0
+
+.global Five_Isla_Resort_Gorgeous_EventScript_TurnPlayerNorth
+Five_Isla_Resort_Gorgeous_EventScript_TurnPlayerNorth::
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	end
+
+.global Five_Isla_Resort_Gorgeous_OnFrame
+Five_Isla_Resort_Gorgeous_OnFrame::
+	map_script_2 VAR_MAP_SCENE_FIVE_ISLA_RESORT_GORGEOUS, 1, Five_Isla_Resort_Gorgeous_EventScript_SelphyReturnHomeScene
+	.2byte 0
+
+.global Five_Isla_Resort_Gorgeous_EventScript_SelphyReturnHomeScene
+Five_Isla_Resort_Gorgeous_EventScript_SelphyReturnHomeScene::
+	lockall
+	msgbox Five_Isla_ResortGorgeous_Text_SelphyThanksYouMayGoNow
+	closemessage
+	applymovement LOCALID_RESORT_GORGEOUS_SELPHY, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	opendoor 39, 8
+	waitdooranim
+	applymovement LOCALID_RESORT_GORGEOUS_SELPHY, Five_Isla_Resort_Gorgeous_Movement_SelphyEnterHome
+	waitmovement 0
+	closedoor 39, 8
+	waitdooranim
+	removeobject LOCALID_RESORT_GORGEOUS_SELPHY
+	clearflag FLAG_HIDE_RESORT_GORGEOUS_INSIDE_SELPHY
+	setvar VAR_MAP_SCENE_FIVE_ISLA_RESORT_GORGEOUS, 2
+	releaseall
+	end
+
+Five_Isla_Resort_Gorgeous_Movement_SelphyEnterHome:
+	walk_up
+	set_invisible
+	step_end
+
+.global Five_Isla_Resort_Gorgeous_EventScript_SelphysHouseSign
+Five_Isla_Resort_Gorgeous_EventScript_SelphysHouseSign::
+	msgbox Five_Isla_ResortGorgeous_Text_SelphysCasa, MSGBOX_SIGN
+	end
+
+.global Five_Isla_Resort_Gorgeous_EventScript_Daisy
+Five_Isla_Resort_Gorgeous_EventScript_Daisy::
+	trainerbattle_single TRAINER_PAINTER_DAISY, Five_Isla_ResortGorgeous_Text_DaisyIntro, Five_Isla_ResortGorgeous_Text_DaisyDefeat
+	msgbox Five_Isla_ResortGorgeous_Text_DaisyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Five_Isla_Resort_Gorgeous_EventScript_Celina
+Five_Isla_Resort_Gorgeous_EventScript_Celina::
+	trainerbattle_single TRAINER_PAINTER_CELINA, Five_Isla_ResortGorgeous_Text_CelinaIntro, Five_Isla_ResortGorgeous_Text_CelinaDefeat
+	msgbox Five_Isla_ResortGorgeous_Text_CelinaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Five_Isla_Resort_Gorgeous_EventScript_Rayna
+Five_Isla_Resort_Gorgeous_EventScript_Rayna::
+	trainerbattle_single TRAINER_PAINTER_RAYNA, Five_Isla_ResortGorgeous_Text_RaynaIntro, Five_Isla_ResortGorgeous_Text_RaynaDefeat
+	msgbox Five_Isla_ResortGorgeous_Text_RaynaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Five_Isla_Resort_Gorgeous_EventScript_Jacki
+Five_Isla_Resort_Gorgeous_EventScript_Jacki::
+	trainerbattle_single TRAINER_LADY_JACKI, Five_Isla_ResortGorgeous_Text_JackiIntro, Five_Isla_ResortGorgeous_Text_JackiDefeat
+	msgbox Five_Isla_ResortGorgeous_Text_JackiPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Five_Isla_Resort_Gorgeous_EventScript_Gillian
+Five_Isla_Resort_Gorgeous_EventScript_Gillian::
+	trainerbattle_single TRAINER_LADY_GILLIAN, Five_Isla_ResortGorgeous_Text_GillianIntro, Five_Isla_ResortGorgeous_Text_GillianDefeat
+	msgbox Five_Isla_ResortGorgeous_Text_GillianPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Five_Isla_Resort_Gorgeous_EventScript_Destin
+Five_Isla_Resort_Gorgeous_EventScript_Destin::
+	trainerbattle_single TRAINER_YOUNGSTER_DESTIN, Five_Isla_ResortGorgeous_Text_DestinIntro, Five_Isla_ResortGorgeous_Text_DestinDefeat
+	msgbox Five_Isla_ResortGorgeous_Text_DestinPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Five_Isla_Resort_Gorgeous_EventScript_Toby
+Five_Isla_Resort_Gorgeous_EventScript_Toby::
+	trainerbattle_single TRAINER_GENTLEMAN_TOBY, Five_Isla_ResortGorgeous_Text_TobyIntro, Five_Isla_ResortGorgeous_Text_TobyDefeat
+	msgbox Five_Isla_ResortGorgeous_Text_TobyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Five_Isla_ResortGorgeous_Text_RaynaIntro
+Five_Isla_ResortGorgeous_Text_RaynaIntro: .string "Rayna Intro.$"
+.global Five_Isla_ResortGorgeous_Text_RaynaDefeat
+Five_Isla_ResortGorgeous_Text_RaynaDefeat: .string "Rayna Defeat.$"
+.global Five_Isla_ResortGorgeous_Text_RaynaPostBattle
+Five_Isla_ResortGorgeous_Text_RaynaPostBattle: .string "Rayna Post.$"
+.global Five_Isla_ResortGorgeous_Text_JackiIntro
+Five_Isla_ResortGorgeous_Text_JackiIntro: .string "Jacki Intro.$"
+.global Five_Isla_ResortGorgeous_Text_JackiDefeat
+Five_Isla_ResortGorgeous_Text_JackiDefeat: .string "Jacki Defeat.$"
+.global Five_Isla_ResortGorgeous_Text_JackiPostBattle
+Five_Isla_ResortGorgeous_Text_JackiPostBattle: .string "Jacki Post.$"
+.global Five_Isla_ResortGorgeous_Text_GillianIntro
+Five_Isla_ResortGorgeous_Text_GillianIntro: .string "Gillian Intro.$"
+.global Five_Isla_ResortGorgeous_Text_GillianDefeat
+Five_Isla_ResortGorgeous_Text_GillianDefeat: .string "Gillian Defeat.$"
+.global Five_Isla_ResortGorgeous_Text_GillianPostBattle
+Five_Isla_ResortGorgeous_Text_GillianPostBattle: .string "Gillian Post.$"
+.global Five_Isla_ResortGorgeous_Text_DestinIntro
+Five_Isla_ResortGorgeous_Text_DestinIntro: .string "Destin Intro.$"
+.global Five_Isla_ResortGorgeous_Text_DestinDefeat
+Five_Isla_ResortGorgeous_Text_DestinDefeat: .string "Destin Defeat.$"
+.global Five_Isla_ResortGorgeous_Text_DestinPostBattle
+Five_Isla_ResortGorgeous_Text_DestinPostBattle: .string "Destin Post.$"
+.global Five_Isla_ResortGorgeous_Text_TobyIntro
+Five_Isla_ResortGorgeous_Text_TobyIntro: .string "Toby Intro.$"
+.global Five_Isla_ResortGorgeous_Text_TobyDefeat
+Five_Isla_ResortGorgeous_Text_TobyDefeat: .string "Toby Defeat.$"
+.global Five_Isla_ResortGorgeous_Text_TobyPostBattle
+Five_Isla_ResortGorgeous_Text_TobyPostBattle: .string "Toby Post.$"
+.global Five_Isla_ResortGorgeous_Text_SelphyThanksYouMayGoNow
+Five_Isla_ResortGorgeous_Text_SelphyThanksYouMayGoNow: .string "Selphy thanks.$"
+.global Five_Isla_ResortGorgeous_Text_SelphysCasa
+Five_Isla_ResortGorgeous_Text_SelphysCasa: .string "Selphy's House.$"

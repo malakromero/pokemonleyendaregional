@@ -402,7 +402,7 @@ void Overworld_ResetStateAfterFly(void)
     FlagClear(FLAG_SYS_CYCLING_ROAD);
     FlagClear(FLAG_SYS_CRUISE_MODE);
     FlagClear(FLAG_SYS_SAFARI_MODE);
-    VarSet(VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 0);
+    VarSet(VAR_MAP_SCENE_FUCSIA_CIUDAD_ZONA_SAFARI_ENTRADA, 0);
     FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_SYS_USE_FLASH);
 }
@@ -413,7 +413,7 @@ void Overworld_ResetStateAfterTeleport(void)
     FlagClear(FLAG_SYS_CYCLING_ROAD);
     FlagClear(FLAG_SYS_CRUISE_MODE);
     FlagClear(FLAG_SYS_SAFARI_MODE);
-    VarSet(VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 0);
+    VarSet(VAR_MAP_SCENE_FUCSIA_CIUDAD_ZONA_SAFARI_ENTRADA, 0);
     FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_SYS_USE_FLASH);
     RunScriptImmediately(EventScript_ResetMrBriney);
@@ -425,7 +425,7 @@ void Overworld_ResetStateAfterDigEscRope(void)
     FlagClear(FLAG_SYS_CYCLING_ROAD);
     FlagClear(FLAG_SYS_CRUISE_MODE);
     FlagClear(FLAG_SYS_SAFARI_MODE);
-    VarSet(VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 0);
+    VarSet(VAR_MAP_SCENE_FUCSIA_CIUDAD_ZONA_SAFARI_ENTRADA, 0);
     FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_SYS_USE_FLASH);
 }
@@ -460,7 +460,7 @@ static void Overworld_ResetStateAfterWhiteOut(void)
     FlagClear(FLAG_SYS_CYCLING_ROAD);
     FlagClear(FLAG_SYS_CRUISE_MODE);
     FlagClear(FLAG_SYS_SAFARI_MODE);
-    VarSet(VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 0);
+    VarSet(VAR_MAP_SCENE_FUCSIA_CIUDAD_ZONA_SAFARI_ENTRADA, 0);
     FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_SYS_USE_FLASH);
     if (B_RESET_FLAGS_VARS_AFTER_WHITEOUT == TRUE)
@@ -478,7 +478,7 @@ static void Overworld_ResetStateAfterWhiteOut(void)
 static void UpdateMiscOverworldStates(void)
 {
     FlagClear(FLAG_SYS_SAFARI_MODE);
-    VarSet(VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 0);
+    VarSet(VAR_MAP_SCENE_FUCSIA_CIUDAD_ZONA_SAFARI_ENTRADA, 0);
     ChooseAmbientCrySpecies();
     ResetCyclingRoadChallengeData();
     UpdateLocationHistoryForRoamer();
@@ -1045,10 +1045,10 @@ bool8 MetatileBehavior_IsSurfableInSeafoamIslands(u16 metatileBehavior)
 {
     if (MetatileBehavior_IsSurfableWaterOrUnderwater(metatileBehavior) != TRUE)
         return FALSE;
-    if ((gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SEAFOAM_ISLANDS_B3F)
-          && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SEAFOAM_ISLANDS_B3F))
-     || (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SEAFOAM_ISLANDS_B4F)
-          && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SEAFOAM_ISLANDS_B4F)))
+    if ((gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_KANTO_ISLAS_ESPUMA_B_3_F)
+          && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_KANTO_ISLAS_ESPUMA_B_3_F))
+     || (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_KANTO_ISLAS_ESPUMA_B_4_F)
+          && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_KANTO_ISLAS_ESPUMA_B_4_F)))
     {
         return TRUE;
     }
@@ -1058,7 +1058,7 @@ bool8 MetatileBehavior_IsSurfableInSeafoamIslands(u16 metatileBehavior)
 
 static enum Direction GetAdjustedInitialDirection(struct InitialPlayerAvatarState *playerStruct, u8 transitionFlags, u16 metatileBehavior, enum MapType mapType)
 {
-    if (FlagGet(FLAG_SYS_CRUISE_MODE) && mapType == MAP_TYPE_OCEAN_ROUTE)
+    if (FlagGet(FLAG_SYS_CRUISE_MODE) && mapType == MAP_TYPE_OCEAN_RUTA)
         return DIR_EAST;
     else if (MetatileBehavior_IsDeepSouthWarp(metatileBehavior) == TRUE)
         return DIR_NORTH;
@@ -1149,24 +1149,24 @@ static bool16 ShouldLegendaryMusicPlayAtLocation(struct WarpData *warp)
     {
         switch (warp->mapNum)
         {
-        case MAP_NUM(MAP_LILYCOVE_CITY):
-        case MAP_NUM(MAP_MOSSDEEP_CITY):
-        case MAP_NUM(MAP_SOOTOPOLIS_CITY):
-        case MAP_NUM(MAP_EVER_GRANDE_CITY):
-        case MAP_NUM(MAP_ROUTE124):
-        case MAP_NUM(MAP_ROUTE125):
-        case MAP_NUM(MAP_ROUTE126):
-        case MAP_NUM(MAP_ROUTE127):
-        case MAP_NUM(MAP_ROUTE128):
+        case MAP_NUM(MAP_HOENN_CIUDAD_CALAGUA):
+        case MAP_NUM(MAP_HOENN_CIUDAD_ALGARIA):
+        case MAP_NUM(MAP_HOENN_CIUDAD_ARRECIPOLIS):
+        case MAP_NUM(MAP_HOENN_CIUDAD_COLOSALIA):
+        case MAP_NUM(MAP_HOENN_RUTA_124):
+        case MAP_NUM(MAP_HOENN_RUTA_125):
+        case MAP_NUM(MAP_HOENN_RUTA_126):
+        case MAP_NUM(MAP_HOENN_RUTA_127):
+        case MAP_NUM(MAP_HOENN_RUTA_128):
             return TRUE;
         default:
             if (VarGet(VAR_SOOTOPOLIS_CITY_STATE) < 4)
                 return FALSE;
             switch (warp->mapNum)
             {
-            case MAP_NUM(MAP_ROUTE129):
-            case MAP_NUM(MAP_ROUTE130):
-            case MAP_NUM(MAP_ROUTE131):
+            case MAP_NUM(MAP_HOENN_RUTA_129):
+            case MAP_NUM(MAP_HOENN_RUTA_130):
+            case MAP_NUM(MAP_HOENN_RUTA_131):
                 return TRUE;
             }
         }
@@ -1178,9 +1178,9 @@ static bool16 NoMusicInSootopolisWithLegendaries(struct WarpData *warp)
 {
     if (VarGet(VAR_SKY_PILLAR_STATE) != 1)
         return FALSE;
-    else if (warp->mapGroup != MAP_GROUP(MAP_SOOTOPOLIS_CITY))
+    else if (warp->mapGroup != MAP_GROUP(MAP_HOENN_CIUDAD_ARRECIPOLIS))
         return FALSE;
-    else if (warp->mapNum == MAP_NUM(MAP_SOOTOPOLIS_CITY))
+    else if (warp->mapNum == MAP_NUM(MAP_HOENN_CIUDAD_ARRECIPOLIS))
         return TRUE;
     else
         return FALSE;
@@ -1190,10 +1190,10 @@ static bool16 IsInfiltratedWeatherInstitute(struct WarpData *warp)
 {
     if (VarGet(VAR_WEATHER_INSTITUTE_STATE))
         return FALSE;
-    else if (warp->mapGroup != MAP_GROUP(MAP_ROUTE119_WEATHER_INSTITUTE_1F))
+    else if (warp->mapGroup != MAP_GROUP(MAP_HOENN_RUTA_119_WEATHER_INSTITUTE_1_F))
         return FALSE;
-    else if (warp->mapNum == MAP_NUM(MAP_ROUTE119_WEATHER_INSTITUTE_1F)
-     || warp->mapNum == MAP_NUM(MAP_ROUTE119_WEATHER_INSTITUTE_2F))
+    else if (warp->mapNum == MAP_NUM(MAP_HOENN_RUTA_119_WEATHER_INSTITUTE_1_F)
+     || warp->mapNum == MAP_NUM(MAP_HOENN_RUTA_119_WEATHER_INSTITUTE_2_F))
         return TRUE;
     else
         return FALSE;
@@ -1205,10 +1205,10 @@ static bool16 IsInfiltratedSpaceCenter(struct WarpData *warp)
         return FALSE;
     else if (VarGet(VAR_MOSSDEEP_CITY_STATE) > 2)
         return FALSE;
-    else if (warp->mapGroup != MAP_GROUP(MAP_MOSSDEEP_CITY_SPACE_CENTER_1F))
+    else if (warp->mapGroup != MAP_GROUP(MAP_HOENN_CIUDAD_ALGARIA_SPACE_CENTRO_1_F))
         return FALSE;
-    else if (warp->mapNum == MAP_NUM(MAP_MOSSDEEP_CITY_SPACE_CENTER_1F)
-     || warp->mapNum == MAP_NUM(MAP_MOSSDEEP_CITY_SPACE_CENTER_2F))
+    else if (warp->mapNum == MAP_NUM(MAP_HOENN_CIUDAD_ALGARIA_SPACE_CENTRO_1_F)
+     || warp->mapNum == MAP_NUM(MAP_HOENN_CIUDAD_ALGARIA_SPACE_CENTRO_2_F))
         return TRUE;
     return FALSE;
 }
@@ -1232,39 +1232,39 @@ u16 GetCurrLocationDefaultMusic(void)
     u16 music;
 
     // Play the desert music only when the sandstorm is active on Route 111.
-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ROUTE111)
-     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ROUTE111)
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_HOENN_RUTA_111)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_HOENN_RUTA_111)
      && GetSavedWeather() == WEATHER_SANDSTORM)
         return MUS_DESERT;
 
     music = GetLocationMusic(&gSaveBlock1Ptr->location);
-    if (music != MUS_ROUTE118)
+    if (music != MUS_RUTA118)
     {
         return music;
     }
     else
     {
         if (gSaveBlock1Ptr->pos.x < 24)
-            return MUS_ROUTE110;
+            return MUS_RUTA110;
         else
-            return MUS_ROUTE119;
+            return MUS_RUTA119;
     }
 }
 
 u16 GetWarpDestinationMusic(void)
 {
     u16 music = GetLocationMusic(&sWarpDestination);
-    if (music != MUS_ROUTE118)
+    if (music != MUS_RUTA118)
     {
         return music;
     }
     else
     {
-        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MAUVILLE_CITY)
-         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MAUVILLE_CITY))
-            return MUS_ROUTE110;
+        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_HOENN_CIUDAD_MALVALONA)
+         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_HOENN_CIUDAD_MALVALONA))
+            return MUS_RUTA110;
         else
-            return MUS_ROUTE119;
+            return MUS_RUTA119;
     }
 }
 
@@ -1371,10 +1371,10 @@ void TryFadeOutOldMapMusic(void)
     {
         if (currentMusic == MUS_SURF
             && VarGet(VAR_SKY_PILLAR_STATE) == 2
-            && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SOOTOPOLIS_CITY)
-            && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SOOTOPOLIS_CITY)
-            && sWarpDestination.mapGroup == MAP_GROUP(MAP_SOOTOPOLIS_CITY)
-            && sWarpDestination.mapNum == MAP_NUM(MAP_SOOTOPOLIS_CITY)
+            && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_HOENN_CIUDAD_ARRECIPOLIS)
+            && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_HOENN_CIUDAD_ARRECIPOLIS)
+            && sWarpDestination.mapGroup == MAP_GROUP(MAP_HOENN_CIUDAD_ARRECIPOLIS)
+            && sWarpDestination.mapNum == MAP_NUM(MAP_HOENN_CIUDAD_ARRECIPOLIS)
             && sWarpDestination.x == 29
             && sWarpDestination.y == 53)
             return;
@@ -1475,8 +1475,8 @@ void UpdateAmbientCry(s16 *state, u16 *delayCounter)
 
 static void ChooseAmbientCrySpecies(void)
 {
-    if ((gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ROUTE130)
-     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ROUTE130))
+    if ((gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_HOENN_RUTA_130)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_HOENN_RUTA_130))
      && !IsMirageIslandPresent())
     {
         // Only play water Pokémon cries on this route
@@ -1512,11 +1512,11 @@ enum MapType GetLastUsedWarpMapType(void)
 
 bool8 IsMapTypeOutdoors(enum MapType mapType)
 {
-    if (mapType == MAP_TYPE_ROUTE
-     || mapType == MAP_TYPE_TOWN
+    if (mapType == MAP_TYPE_RUTA
+     || mapType == MAP_TYPE_PUEBLO
      || mapType == MAP_TYPE_UNDERWATER
-     || mapType == MAP_TYPE_CITY
-     || mapType == MAP_TYPE_OCEAN_ROUTE)
+     || mapType == MAP_TYPE_CIUDAD
+     || mapType == MAP_TYPE_OCEAN_RUTA)
         return TRUE;
     else
         return FALSE;
@@ -1524,10 +1524,10 @@ bool8 IsMapTypeOutdoors(enum MapType mapType)
 
 bool8 Overworld_MapTypeAllowsTeleportAndFly(enum MapType mapType)
 {
-    if (mapType == MAP_TYPE_ROUTE
-     || mapType == MAP_TYPE_TOWN
-     || mapType == MAP_TYPE_OCEAN_ROUTE
-     || mapType == MAP_TYPE_CITY)
+    if (mapType == MAP_TYPE_RUTA
+     || mapType == MAP_TYPE_PUEBLO
+     || mapType == MAP_TYPE_OCEAN_RUTA
+     || mapType == MAP_TYPE_CIUDAD)
         return TRUE;
     else
         return FALSE;
@@ -1536,7 +1536,7 @@ bool8 Overworld_MapTypeAllowsTeleportAndFly(enum MapType mapType)
 bool8 IsMapTypeIndoors(enum MapType mapType)
 {
     if (mapType == MAP_TYPE_INDOOR
-     || mapType == MAP_TYPE_SECRET_BASE)
+     || mapType == MAP_TYPE_SECRETA_BASE)
         return TRUE;
     else
         return FALSE;
@@ -1720,10 +1720,10 @@ void UpdateTimeOfDay(void)
 bool32 MapHasNaturalLight(enum MapType mapType)
 {
     return (OW_ENABLE_DNS
-         && (mapType == MAP_TYPE_TOWN
-          || mapType == MAP_TYPE_CITY
-          || mapType == MAP_TYPE_ROUTE
-          || mapType == MAP_TYPE_OCEAN_ROUTE));
+         && (mapType == MAP_TYPE_PUEBLO
+          || mapType == MAP_TYPE_CIUDAD
+          || mapType == MAP_TYPE_RUTA
+          || mapType == MAP_TYPE_OCEAN_RUTA));
 }
 
 bool32 CurrentMapHasShadows(void)

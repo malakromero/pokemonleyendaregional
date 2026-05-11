@@ -1,0 +1,8 @@
+.global Ruins_Of_Alph_Ho_Oh_Chamber_MapScripts
+Ruins_Of_Alph_Ho_Oh_Chamber_MapScripts::
+	.byte 0
+
+.global Ruins_Of_Alph_Ho_Oh_Chamber_EventScript_ItemTM13
+Ruins_Of_Alph_Ho_Oh_Chamber_EventScript_ItemTM13::
+	finditem ITEM_TM13
+	end

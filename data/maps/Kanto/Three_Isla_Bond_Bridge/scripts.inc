@@ -1,0 +1,82 @@
+.global Three_Isla_Bond_Bridge_MapScripts
+Three_Isla_Bond_Bridge_MapScripts::
+	.byte 0
+
+.global Three_Isla_Bond_Bridge_EventScript_Nikki
+Three_Isla_Bond_Bridge_EventScript_Nikki::
+	trainerbattle_single TRAINER_AROMA_LADY_NIKKI, Three_Isla_BondBridge_Text_NikkiIntro, Three_Isla_BondBridge_Text_NikkiDefeat
+	msgbox Three_Isla_BondBridge_Text_NikkiPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Three_Isla_Bond_Bridge_EventScript_Violet
+Three_Isla_Bond_Bridge_EventScript_Violet::
+	trainerbattle_single TRAINER_AROMA_LADY_VIOLET, Three_Isla_BondBridge_Text_VioletIntro, Three_Isla_BondBridge_Text_VioletDefeat
+	msgbox Three_Isla_BondBridge_Text_VioletPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Three_Isla_Bond_Bridge_EventScript_Amira
+Three_Isla_Bond_Bridge_EventScript_Amira::
+	trainerbattle_single TRAINER_TUBER_AMIRA, Three_Isla_BondBridge_Text_AmiraIntro, Three_Isla_BondBridge_Text_AmiraDefeat
+	msgbox Three_Isla_BondBridge_Text_AmiraPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Three_Isla_Bond_Bridge_EventScript_Alexis
+Three_Isla_Bond_Bridge_EventScript_Alexis::
+	trainerbattle_single TRAINER_TUBER_ALEXIS, Three_Isla_BondBridge_Text_AlexisIntro, Three_Isla_BondBridge_Text_AlexisDefeat
+	msgbox Three_Isla_BondBridge_Text_AlexisPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Three_Isla_Bond_Bridge_EventScript_BerryForestSign
+Three_Isla_Bond_Bridge_EventScript_BerryForestSign::
+	msgbox Three_Isla_BondBridge_Text_BerryForestAhead, MSGBOX_SIGN
+	end
+
+.global Three_Isla_Bond_Bridge_EventScript_BondBridgeSign
+Three_Isla_Bond_Bridge_EventScript_BondBridgeSign::
+	msgbox Three_Isla_BondBridge_Text_BondBridgeSign, MSGBOX_SIGN
+	end
+
+.global Three_Isla_Bond_Bridge_EventScript_Tisha
+Three_Isla_Bond_Bridge_EventScript_Tisha::
+	trainerbattle_single TRAINER_SWIMMER_F_TISHA, Three_Isla_BondBridge_Text_TishaIntro, Three_Isla_BondBridge_Text_TishaDefeat
+	msgbox Three_Isla_BondBridge_Text_TishaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Three_Isla_Bond_Bridge_EventScript_Joy
+Three_Isla_Bond_Bridge_EventScript_Joy::
+	trainerbattle_double TRAINER_TWINS_JOY_AND_MEG, Three_Isla_BondBridge_Text_JoyIntro, Three_Isla_BondBridge_Text_JoyDefeat, Three_Isla_BondBridge_Text_JoyNotEnoughMons
+	msgbox Three_Isla_BondBridge_Text_JoyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Three_Isla_Bond_Bridge_EventScript_Meg
+Three_Isla_Bond_Bridge_EventScript_Meg::
+	trainerbattle_double TRAINER_TWINS_JOY_AND_MEG, Three_Isla_BondBridge_Text_MegIntro, Three_Isla_BondBridge_Text_MegDefeat, Three_Isla_BondBridge_Text_MegNotEnoughMons
+	msgbox Three_Isla_BondBridge_Text_MegPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Three_Isla_BondBridge_Text_TishaIntro
+Three_Isla_BondBridge_Text_TishaIntro: .string "Tisha Intro.$"
+.global Three_Isla_BondBridge_Text_TishaDefeat
+Three_Isla_BondBridge_Text_TishaDefeat: .string "Tisha Defeat.$"
+.global Three_Isla_BondBridge_Text_TishaPostBattle
+Three_Isla_BondBridge_Text_TishaPostBattle: .string "Tisha Post.$"
+.global Three_Isla_BondBridge_Text_JoyIntro
+Three_Isla_BondBridge_Text_JoyIntro: .string "Joy Intro.$"
+.global Three_Isla_BondBridge_Text_JoyDefeat
+Three_Isla_BondBridge_Text_JoyDefeat: .string "Joy Defeat.$"
+.global Three_Isla_BondBridge_Text_JoyNotEnoughMons
+Three_Isla_BondBridge_Text_JoyNotEnoughMons: .string "Joy Not enough.$"
+.global Three_Isla_BondBridge_Text_JoyPostBattle
+Three_Isla_BondBridge_Text_JoyPostBattle: .string "Joy Post.$"
+.global Three_Isla_BondBridge_Text_MegIntro
+Three_Isla_BondBridge_Text_MegIntro: .string "Meg Intro.$"
+.global Three_Isla_BondBridge_Text_MegDefeat
+Three_Isla_BondBridge_Text_MegDefeat: .string "Meg Defeat.$"
+.global Three_Isla_BondBridge_Text_MegNotEnoughMons
+Three_Isla_BondBridge_Text_MegNotEnoughMons: .string "Meg Not enough.$"
+.global Three_Isla_BondBridge_Text_MegPostBattle
+Three_Isla_BondBridge_Text_MegPostBattle: .string "Meg Post.$"
+.global Three_Isla_BondBridge_Text_BerryForestAhead
+Three_Isla_BondBridge_Text_BerryForestAhead: .string "Berry Forest Sign.$"
+.global Three_Isla_BondBridge_Text_BondBridgeSign
+Three_Isla_BondBridge_Text_BondBridgeSign: .string "Bond Bridge Sign.$"

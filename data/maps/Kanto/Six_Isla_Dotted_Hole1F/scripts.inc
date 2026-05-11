@@ -1,0 +1,37 @@
+.global Six_Isla_Dotted_Hole1F_MapScripts
+Six_Isla_Dotted_Hole1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Six_Isla_DottedHole_1F_OnTransition
+	.byte 0
+
+.global Six_Isla_DottedHole_1F_OnTransition
+Six_Isla_DottedHole_1F_OnTransition::
+	setworldmapflag FLAG_WORLD_MAP_KANTO_SIX_ISLA_DOTTED_HOLE_1_F
+	end
+
+.global Six_Isla_DottedHole_B1F_EventScript_BrailleUp
+Six_Isla_DottedHole_B1F_EventScript_BrailleUp::
+	lockall
+	braillemsgbox Braille_Text_Up
+	releaseall
+	end
+
+.global Six_Isla_DottedHole_B4F_EventScript_BrailleDown
+Six_Isla_DottedHole_B4F_EventScript_BrailleDown::
+	lockall
+	braillemsgbox Braille_Text_Down
+	releaseall
+	end
+
+.global Six_Isla_DottedHole_B3F_EventScript_BrailleRight
+Six_Isla_DottedHole_B3F_EventScript_BrailleRight::
+	lockall
+	braillemsgbox Braille_Text_Right
+	releaseall
+	end
+
+.global Six_Isla_DottedHole_B2F_EventScript_BrailleLeft
+Six_Isla_DottedHole_B2F_EventScript_BrailleLeft::
+	lockall
+	braillemsgbox Braille_Text_Left
+	releaseall
+	end

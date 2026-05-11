@@ -358,7 +358,11 @@ static const struct CompressedSpriteSheet sPokemonLogoShineSpriteSheet[] =
 
 static const struct OamData sTitleBoatOamData =
 {
+    .shape = SPRITE_SHAPE(64x64),
     .size = SPRITE_SIZE(64x64),
+    .affineMode = ST_OAM_AFFINE_DOUBLE, // Activar escalado
+    .priority = 2,
+    .matrixNum = 0, // Usar matriz 0 para el escalado
 };
 
 static const union AnimCmd sTitleBoatAnim[] =
@@ -535,11 +539,12 @@ static void SpriteCB_PokemonLogoShine(struct Sprite *sprite)
 
             // Flash the background green for 4 frames of movement.
             // Otherwise use the updating color.
-            if (sprite->x == DISPLAY_WIDTH / 2 + (3 * SHINE_SPEED)
-             || sprite->x == DISPLAY_WIDTH / 2 + (4 * SHINE_SPEED)
-             || sprite->x == DISPLAY_WIDTH / 2 + (5 * SHINE_SPEED)
-             || sprite->x == DISPLAY_WIDTH / 2 + (6 * SHINE_SPEED))
-                gPlttBufferFaded[0] = RGB(24, 31, 12);
+            // Flash the background white and blue for 4 frames of movement.
+            // Otherwise use the updating color.
+            if (sprite->x == DISPLAY_WIDTH / 2 + (3 * SHINE_SPEED) || sprite->x == DISPLAY_WIDTH / 2 + (5 * SHINE_SPEED))
+                gPlttBufferFaded[0] = RGB_WHITE;
+            else if (sprite->x == DISPLAY_WIDTH / 2 + (4 * SHINE_SPEED) || sprite->x == DISPLAY_WIDTH / 2 + (6 * SHINE_SPEED))
+                gPlttBufferFaded[0] = RGB(15, 22, 31); // Un azul claro/blanco azulado
             else
                 gPlttBufferFaded[0] = backgroundColor;
         }
@@ -597,10 +602,22 @@ static void StartPokemonLogoShine(u8 mode)
 
 static void SpriteCB_TitleBoat(struct Sprite *sprite)
 {
-    sprite->x2 = Sin(sprite->data[0], 4);
-    sprite->y2 = Sin(sprite->data[1], 2);
-    sprite->data[0] = (sprite->data[0] + 2) & 0xFF;
-    sprite->data[1] = (sprite->data[1] + 4) & 0xFF;
+    // Aplicar escala (0x280 es 2.5 veces más grande)
+    SetOamMatrixRotationScaling(sprite->oam.matrixNum, 0x280, 0x280, 0); 
+    
+    // Movimiento de derecha a izquierda (más lento: 1 píxel cada 2 frames)
+    if (gMain.vblankCounter1 & 1)
+        sprite->x--;
+    
+    // Si sale de pantalla por la izquierda (X = -100 por su gran tamaño), reaparece por la derecha
+    if (sprite->x < -100)
+        sprite->x = 340;
+
+    // Efecto de vaivén suave (Sin wave)
+    sprite->x2 = Sin(sprite->data[0], 2); // Un poco menos de vaivén horizontal
+    sprite->y2 = Sin(sprite->data[1], 4); // Más vaivén vertical para el barco grande
+    sprite->data[0] = (sprite->data[0] + 1) & 0xFF;
+    sprite->data[1] = (sprite->data[1] + 2) & 0xFF;
 }
 
 #undef sMode
@@ -705,8 +722,8 @@ void CB2_InitTitleScreen(void)
         SetGpuReg(REG_OFFSET_BLDALPHA, 0);
         SetGpuReg(REG_OFFSET_BLDY, 12);
         SetGpuReg(REG_OFFSET_BG0CNT, BGCNT_PRIORITY(3) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(26) | BGCNT_16COLOR | BGCNT_TXT256x256);
-        SetGpuReg(REG_OFFSET_BG1CNT, BGCNT_PRIORITY(2) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(27) | BGCNT_16COLOR | BGCNT_TXT256x256);
-        SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(9) | BGCNT_256COLOR | BGCNT_AFF256x256);
+        SetGpuReg(REG_OFFSET_BG1CNT, BGCNT_PRIORITY(1) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(27) | BGCNT_16COLOR | BGCNT_TXT256x256);
+        SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(0) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(9) | BGCNT_256COLOR | BGCNT_AFF256x256);
         EnableInterrupts(INTR_FLAG_VBLANK);
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_1
                                     | DISPCNT_OBJ_1D_MAP
@@ -814,7 +831,7 @@ static void Task_TitleScreenPhase2(u8 taskId)
                                     | DISPCNT_OBJ_ON);
         CreatePressStartBanner(START_BANNER_X, 108);
         CreateCopyrightBanner(START_BANNER_X, 148);
-        CreateSprite(&sTitleBoatSpriteTemplate, 48, 122, 1);
+        CreateSprite(&sTitleBoatSpriteTemplate, 340, 135, 1); // Empezar fuera de pantalla a la derecha
         gTasks[taskId].tBg1Y = 0;
         gTasks[taskId].func = Task_TitleScreenPhase3;
     }
@@ -863,12 +880,16 @@ static void Task_TitleScreenPhase3(u8 taskId)
     {
         SetGpuReg(REG_OFFSET_BG2Y_L, 0);
         SetGpuReg(REG_OFFSET_BG2Y_H, 0);
-        if (++gTasks[taskId].tCounter & 1)
-        {
-            gTasks[taskId].tBg1Y++;
-            gBattle_BG1_Y = gTasks[taskId].tBg1Y / 2;
-            gBattle_BG1_X = 0;
-        }
+        // Movimiento de las nubes (más vida: ahora también horizontal)
+        gTasks[taskId].tBg1Y++;
+        gBattle_BG1_Y = Sin((gTasks[taskId].tBg1Y >> 1) & 0xFF, 4); // Oscilación vertical suave
+        gBattle_BG1_X++; // Movimiento horizontal constante
+        
+        SetGpuReg(REG_OFFSET_BG1HOFS, gBattle_BG1_X >> 1);
+        SetGpuReg(REG_OFFSET_BG1VOFS, gBattle_BG1_Y);
+
+        // Movimiento del mar (vaivén horizontal suave)
+        SetGpuReg(REG_OFFSET_BG0HOFS, Sin(gMain.vblankCounter1 & 0xFF, 2));
         if ((gMPlayInfo_BGM.status & 0xFFFF) == 0)
         {
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_WHITEALPHA);

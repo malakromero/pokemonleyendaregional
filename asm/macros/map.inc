@@ -1,16 +1,15 @@
-@ Most of the macros in this file are for arranging map event data, and are output by mapjson using data from each map's JSON file.
+@ Most of the macros in this file are for arranging map event data, and are output by mapjson using data from each maps JSON file.
 
 	@ Takes a MAP constant and outputs the map group and map number as separate bytes
+	@ Note: .ifdef is not used here because C enum values (not #defines) are NOT
+	@ substituted by cpp, so they remain valid symbol names for GAS arithmetic,
+	@ but numeric #defines would expand to numbers making .ifdef fail.
 	.macro map map_id:req
-	.ifdef \map_id
-	.byte \map_id >> 8    @ map group
-	.byte \map_id & 0xFF  @ map num
-	.else
-	.error "undefined map (check for typos)"
-	.endif
+	.byte (\map_id) >> 8    @ map group
+	.byte (\map_id) & 0xFF  @ map num
 	.endm
 
-	@ Defines a map script. 'type' is any MAP_SCRIPT_* constant (see include/constants/map_scripts.h)
+	@ Defines a map script. type is any MAP_SCRIPT* constant (see include/constants/map_scripts.h)
 	.macro map_script type:req, script:req
 	.byte \type
 	.4byte \script
@@ -87,8 +86,8 @@
 	.endm
 
 	@ Defines a generic background event for map data. Mirrors the struct layout of BgEvent in include/global.fieldmap.h
-	@ 'kind' is any BG_EVENT_* constant (see include/constants/event_bg.h).
-	@ 'arg6' and 'arg7' are used differently depending on the bg event type. See macros below
+	@ kind is any BG_EVENT_* constant (see include/constants/event_bg.h).
+	@ arg6 and arg7 are used differently depending on the bg event type. See macros below
 	.macro bg_event x:req, y:req, elevation:req, kind:req, arg6:req
 	.2byte \x, \y
 	.byte \elevation
@@ -98,7 +97,7 @@
 	inc _num_signs
 	.endm
 
-	@ Defines a background sign event for map data. 'facing_dir' is any of the BG_EVENT_PLAYER_FACING_* constants (see include/constants/event_bg.h)
+	@ Defines a background sign event for map data. facing_dir is any of the BG_EVENT_PLAYER_FACING_* constants (see include/constants/event_bg.h)
 	.macro bg_sign_event x:req, y:req, elevation:req, facing_dir:req, script:req
 	bg_event \x, \y, \elevation, \facing_dir, \script
 	.endm

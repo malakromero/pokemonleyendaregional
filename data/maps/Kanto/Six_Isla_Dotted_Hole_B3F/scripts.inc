@@ -1,0 +1,10 @@
+.global Six_Isla_Dotted_Hole_B3F_MapScripts
+Six_Isla_Dotted_Hole_B3F_MapScripts::
+	.byte 0
+
+.global Six_Isla_Dotted_Hole_B3F_EventScript_BrailleRight
+Six_Isla_Dotted_Hole_B3F_EventScript_BrailleRight::
+	lockall
+	braillemsgbox Braille_Text_Right
+	releaseall
+	end

@@ -209,31 +209,31 @@ static const struct {
         .species = SPECIES_SEEDOT,
         .moves = {MOVE_BIDE, MOVE_HARDEN, MOVE_LEECH_SEED},
         .level = 3,
-        .location = MAP_NUM(MAP_ROUTE102)
+        .location = MAP_NUM(MAP_HOENN_RUTA_102)
     },
     {
         .species = SPECIES_NUZLEAF,
         .moves = {MOVE_HARDEN, MOVE_GROWTH, MOVE_NATURE_POWER, MOVE_LEECH_SEED},
         .level = 15,
-        .location = MAP_NUM(MAP_ROUTE114),
+        .location = MAP_NUM(MAP_HOENN_RUTA_114),
     },
     {
         .species = SPECIES_SEEDOT,
         .moves = {MOVE_HARDEN, MOVE_GROWTH, MOVE_NATURE_POWER, MOVE_LEECH_SEED},
         .level = 13,
-        .location = MAP_NUM(MAP_ROUTE117),
+        .location = MAP_NUM(MAP_HOENN_RUTA_117),
     },
     {
         .species = SPECIES_SEEDOT,
         .moves = {MOVE_GIGA_DRAIN, MOVE_FRUSTRATION, MOVE_SOLAR_BEAM, MOVE_LEECH_SEED},
         .level = 25,
-        .location = MAP_NUM(MAP_ROUTE120),
+        .location = MAP_NUM(MAP_HOENN_RUTA_120),
     },
     {
         .species = SPECIES_SKITTY,
         .moves = {MOVE_GROWL, MOVE_TACKLE, MOVE_TAIL_WHIP, MOVE_ATTRACT},
         .level = 8,
-        .location = MAP_NUM(MAP_ROUTE116),
+        .location = MAP_NUM(MAP_HOENN_RUTA_116),
     }
 };
 
@@ -846,8 +846,8 @@ void UpdateTVScreensOnMap(int width, int height)
         break;
 //  case PLAYERS_HOUSE_TV_NONE:
     default:
-        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_LILYCOVE_CITY_COVE_LILY_MOTEL_1F)
-         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_LILYCOVE_CITY_COVE_LILY_MOTEL_1F))
+        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_HOENN_CIUDAD_CALAGUA_COVE_LILY_MOTEL_1_F)
+         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_HOENN_CIUDAD_CALAGUA_COVE_LILY_MOTEL_1_F))
         {
             // NPC in Lilycove Hotel is always watching TV
             SetTVMetatilesOnMap(width, height, METATILE_Building_TV_On);
@@ -1042,36 +1042,36 @@ void GetGabbyAndTyLocalIds(void)
     switch (GabbyAndTyGetBattleNum())
     {
     case 1:
-        gSpecialVar_0x8004 = LOCALID_ROUTE111_GABBY_1;
-        gSpecialVar_0x8005 = LOCALID_ROUTE111_TY_1;
+        gSpecialVar_0x8004 = LOCALID_RUTA111_GABBY_1;
+        gSpecialVar_0x8005 = LOCALID_RUTA111_TY_1;
         break;
     case 2:
-        gSpecialVar_0x8004 = LOCALID_ROUTE118_GABBY_1;
-        gSpecialVar_0x8005 = LOCALID_ROUTE118_TY_1;
+        gSpecialVar_0x8004 = LOCALID_RUTA118_GABBY_1;
+        gSpecialVar_0x8005 = LOCALID_RUTA118_TY_1;
         break;
     case 3:
-        gSpecialVar_0x8004 = LOCALID_ROUTE120_GABBY_1;
-        gSpecialVar_0x8005 = LOCALID_ROUTE120_TY_1;
+        gSpecialVar_0x8004 = LOCALID_RUTA120_GABBY_1;
+        gSpecialVar_0x8005 = LOCALID_RUTA120_TY_1;
         break;
     case 4:
-        gSpecialVar_0x8004 = LOCALID_ROUTE111_GABBY_2;
-        gSpecialVar_0x8005 = LOCALID_ROUTE111_TY_2;
+        gSpecialVar_0x8004 = LOCALID_RUTA111_GABBY_2;
+        gSpecialVar_0x8005 = LOCALID_RUTA111_TY_2;
         break;
     case 5:
-        gSpecialVar_0x8004 = LOCALID_ROUTE118_GABBY_2;
-        gSpecialVar_0x8005 = LOCALID_ROUTE118_TY_2;
+        gSpecialVar_0x8004 = LOCALID_RUTA118_GABBY_2;
+        gSpecialVar_0x8005 = LOCALID_RUTA118_TY_2;
         break;
     case 6:
-        gSpecialVar_0x8004 = LOCALID_ROUTE120_GABBY_2;
-        gSpecialVar_0x8005 = LOCALID_ROUTE120_TY_2;
+        gSpecialVar_0x8004 = LOCALID_RUTA120_GABBY_2;
+        gSpecialVar_0x8005 = LOCALID_RUTA120_TY_2;
         break;
     case 7:
-        gSpecialVar_0x8004 = LOCALID_ROUTE111_GABBY_3;
-        gSpecialVar_0x8005 = LOCALID_ROUTE111_TY_3;
+        gSpecialVar_0x8004 = LOCALID_RUTA111_GABBY_3;
+        gSpecialVar_0x8005 = LOCALID_RUTA111_TY_3;
         break;
     case 8:
-        gSpecialVar_0x8004 = LOCALID_ROUTE118_GABBY_3;
-        gSpecialVar_0x8005 = LOCALID_ROUTE118_TY_3;
+        gSpecialVar_0x8004 = LOCALID_RUTA118_GABBY_3;
+        gSpecialVar_0x8005 = LOCALID_RUTA118_TY_3;
         break;
     }
 }
@@ -1503,8 +1503,8 @@ void TryPutSmartShopperOnAir(void)
     TVShow *show;
     u8 i;
 
-    if (!(gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_TRAINER_HILL_ENTRANCE) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_TRAINER_HILL_ENTRANCE))
-     && !(gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_BATTLE_FRONTIER_MART) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_MART))
+    if (!(gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_HOENN_TRAINER_HILL_ENTRADA) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_HOENN_TRAINER_HILL_ENTRADA))
+     && !(gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_HOENN_BATTLE_FRONTIER_TIENDA) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_HOENN_BATTLE_FRONTIER_TIENDA))
      && !rbernoulli(1, 3))
     {
         sCurTVShowSlot = FindFirstEmptyRecordMixTVShowSlot(gSaveBlock1Ptr->tvShows);
@@ -2665,14 +2665,14 @@ static bool8 ShouldApplyPokeNewsEffect(u8 newsKind)
     switch (newsKind)
     {
     case POKENEWS_SLATEPORT:
-        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SLATEPORT_CITY)
-         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SLATEPORT_CITY)
+        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_HOENN_CIUDAD_PORTUAL)
+         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_HOENN_CIUDAD_PORTUAL)
          && gSpecialVar_LastTalked == LOCALID_SLATEPORT_ENERGY_GURU)
             return TRUE;
         return FALSE;
     case POKENEWS_LILYCOVE:
-        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_ROOFTOP)
-         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_ROOFTOP))
+        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_HOENN_CIUDAD_CALAGUA_DEPARTMENT_STORE_ROOFTOP)
+         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_HOENN_CIUDAD_CALAGUA_DEPARTMENT_STORE_ROOFTOP))
             return TRUE;
         return FALSE;
     }
@@ -3326,18 +3326,18 @@ u32 GetPlayerIDAsU32(void)
 u8 CheckForPlayersHouseNews(void)
 {
     // Check if not in Littleroot house map group
-    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F))
+    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_HOENN_VILLA_RAIZ_BRENDANS_CASA_1_F))
         return PLAYERS_HOUSE_TV_NONE;
 
     // Check if not in player's house (dependent on gender)
     if (gSaveBlock2Ptr->playerGender == MALE)
     {
-        if (gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F))
+        if (gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_HOENN_VILLA_RAIZ_BRENDANS_CASA_1_F))
             return PLAYERS_HOUSE_TV_NONE;
     }
     else
     {
-        if (gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F))
+        if (gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_HOENN_VILLA_RAIZ_MAYS_CASA_1_F))
             return PLAYERS_HOUSE_TV_NONE;
     }
 
@@ -3353,11 +3353,11 @@ u8 CheckForPlayersHouseNews(void)
 void GetMomOrDadStringForTVMessage(void)
 {
     // If the player is checking the TV in their house it will only refer to their Mom.
-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F))
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_HOENN_VILLA_RAIZ_BRENDANS_CASA_1_F))
     {
         if (gSaveBlock2Ptr->playerGender == MALE)
         {
-            if (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F))
+            if (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_HOENN_VILLA_RAIZ_BRENDANS_CASA_1_F))
             {
                 StringCopy(gStringVar1, gText_Mom);
                 VarSet(VAR_TEMP_3, 1);
@@ -3365,7 +3365,7 @@ void GetMomOrDadStringForTVMessage(void)
         }
         else
         {
-            if (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F))
+            if (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_HOENN_VILLA_RAIZ_MAYS_CASA_1_F))
             {
                 StringCopy(gStringVar1, gText_Mom);
                 VarSet(VAR_TEMP_3, 1);

@@ -1,0 +1,127 @@
+.global Six_Isla_Ruin_Valley_MapScripts
+Six_Isla_Ruin_Valley_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, Six_Isla_Ruin_Valley_OnLoad
+	.byte 0
+
+.global Six_Isla_Ruin_Valley_OnLoad
+Six_Isla_Ruin_Valley_OnLoad::
+	call_if_set FLAG_USED_CUT_ON_RUIN_VALLEY_BRAILLE, Six_Isla_Ruin_Valley_EventScript_OpenDottedHoleDoor
+	end
+
+.global Six_Isla_Ruin_Valley_EventScript_OpenDottedHoleDoor
+Six_Isla_Ruin_Valley_EventScript_OpenDottedHoleDoor::
+	setmetatile 24, 24, METATILE_SeviiIslands67_DottedHoleDoor_Open, 0
+	return
+
+.global Six_Isla_Ruin_Valley_EventScript_DottedHoleDoor
+Six_Isla_Ruin_Valley_EventScript_DottedHoleDoor::
+	lockall
+	goto_if_set FLAG_USED_CUT_ON_RUIN_VALLEY_BRAILLE, Six_Isla_Ruin_Valley_EventScript_DottedHoleDoorOpen
+	msgbox Six_Isla_RuinValley_Text_CheckDoorMoreThoroughly, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Six_Isla_Ruin_Valley_EventScript_IgnoreDottedHoleDoor
+	msgbox Six_Isla_RuinValley_Text_SeveralDotsOnTheDoor
+	braillemsgbox Braille_Text_Cut
+	releaseall
+	end
+
+.global Six_Isla_Ruin_Valley_EventScript_DottedHoleDoorOpen
+Six_Isla_Ruin_Valley_EventScript_DottedHoleDoorOpen::
+	msgbox Six_Isla_RuinValley_Text_DoorIsOpen
+	releaseall
+	end
+
+.global Six_Isla_Ruin_Valley_EventScript_IgnoreDottedHoleDoor
+Six_Isla_Ruin_Valley_EventScript_IgnoreDottedHoleDoor::
+	msgbox Six_Isla_RuinValley_Text_LeftDoorAlone
+	releaseall
+	end
+
+.global Six_Isla_Ruin_Valley_EventScript_Scientist
+Six_Isla_Ruin_Valley_EventScript_Scientist::
+	lock
+	faceplayer
+	msgbox Six_Isla_RuinValley_Text_IFoundThisPlace
+	release
+	end
+
+.global Six_Isla_Ruin_Valley_EventScript_Stanly
+Six_Isla_Ruin_Valley_EventScript_Stanly::
+	trainerbattle_single TRAINER_RUIN_MANIAC_STANLY, Six_Isla_RuinValley_Text_StanlyIntro, Six_Isla_RuinValley_Text_StanlyDefeat
+	msgbox Six_Isla_RuinValley_Text_StanlyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Six_Isla_Ruin_Valley_EventScript_Foster
+Six_Isla_Ruin_Valley_EventScript_Foster::
+	trainerbattle_single TRAINER_HIKER_FOSTER, Six_Isla_RuinValley_Text_FosterIntro, Six_Isla_RuinValley_Text_FosterDefeat
+	msgbox Six_Isla_RuinValley_Text_FosterPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Six_Isla_Ruin_Valley_EventScript_Larry
+Six_Isla_Ruin_Valley_EventScript_Larry::
+	trainerbattle_single TRAINER_HIKER_LARRY, Six_Isla_RuinValley_Text_LarryIntro, Six_Isla_RuinValley_Text_LarryDefeat
+	msgbox Six_Isla_RuinValley_Text_LarryPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Six_Isla_Ruin_Valley_EventScript_Daryl
+Six_Isla_Ruin_Valley_EventScript_Daryl::
+	trainerbattle_single TRAINER_HIKER_DARYL, Six_Isla_RuinValley_Text_DarylIntro, Six_Isla_RuinValley_Text_DarylDefeat
+	msgbox Six_Isla_RuinValley_Text_DarylPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Six_Isla_Ruin_Valley_EventScript_Hector
+Six_Isla_Ruin_Valley_EventScript_Hector::
+	trainerbattle_single TRAINER_POKEMANIAC_HECTOR, Six_Isla_RuinValley_Text_HectorIntro, Six_Isla_RuinValley_Text_HectorDefeat
+	msgbox Six_Isla_RuinValley_Text_HectorPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Six_Isla_Ruin_Valley_EventScript_ItemHPUp
+Six_Isla_Ruin_Valley_EventScript_ItemHPUp::
+	finditem ITEM_HP_UP
+	end
+
+.global Six_Isla_Ruin_Valley_EventScript_ItemFullRestore
+Six_Isla_Ruin_Valley_EventScript_ItemFullRestore::
+	finditem ITEM_FULL_RESTORE
+	end
+
+.global Six_Isla_Ruin_Valley_EventScript_ItemSunStone
+Six_Isla_Ruin_Valley_EventScript_ItemSunStone::
+	finditem ITEM_SUN_STONE
+	end
+
+.global Six_Isla_RuinValley_Text_CantFigureOutHowToGetInside
+Six_Isla_RuinValley_Text_CantFigureOutHowToGetInside: .string "I can't figure out.$"
+.global Six_Isla_RuinValley_Text_IFoundThisPlace
+Six_Isla_RuinValley_Text_IFoundThisPlace: .string "I found this.$"
+.global Six_Isla_RuinValley_Text_CheckDoorMoreThoroughly
+Six_Isla_RuinValley_Text_CheckDoorMoreThoroughly: .string "Check it?$"
+.global Six_Isla_RuinValley_Text_LeftDoorAlone
+Six_Isla_RuinValley_Text_LeftDoorAlone: .string "Left door.$"
+.global Six_Isla_RuinValley_Text_SeveralDotsOnTheDoor
+Six_Isla_RuinValley_Text_SeveralDotsOnTheDoor: .string "Dots.$"
+.global Six_Isla_RuinValley_Text_DoorIsOpen
+Six_Isla_RuinValley_Text_DoorIsOpen: .string "Door is open.$"
+.global Six_Isla_RuinValley_Text_FosterIntro
+Six_Isla_RuinValley_Text_FosterIntro: .string "Foster Intro.$"
+.global Six_Isla_RuinValley_Text_FosterDefeat
+Six_Isla_RuinValley_Text_FosterDefeat: .string "Foster Defeat.$"
+.global Six_Isla_RuinValley_Text_FosterPostBattle
+Six_Isla_RuinValley_Text_FosterPostBattle: .string "Foster Post.$"
+.global Six_Isla_RuinValley_Text_LarryIntro
+Six_Isla_RuinValley_Text_LarryIntro: .string "Larry Intro.$"
+.global Six_Isla_RuinValley_Text_LarryDefeat
+Six_Isla_RuinValley_Text_LarryDefeat: .string "Larry Defeat.$"
+.global Six_Isla_RuinValley_Text_LarryPostBattle
+Six_Isla_RuinValley_Text_LarryPostBattle: .string "Larry Post.$"
+.global Six_Isla_RuinValley_Text_DarylIntro
+Six_Isla_RuinValley_Text_DarylIntro: .string "Daryl Intro.$"
+.global Six_Isla_RuinValley_Text_DarylDefeat
+Six_Isla_RuinValley_Text_DarylDefeat: .string "Daryl Defeat.$"
+.global Six_Isla_RuinValley_Text_DarylPostBattle
+Six_Isla_RuinValley_Text_DarylPostBattle: .string "Daryl Post.$"
+.global Six_Isla_RuinValley_Text_HectorIntro
+Six_Isla_RuinValley_Text_HectorIntro: .string "Hector Intro.$"
+.global Six_Isla_RuinValley_Text_HectorDefeat
+Six_Isla_RuinValley_Text_HectorDefeat: .string "Hector Defeat.$"
+.global Six_Isla_RuinValley_Text_HectorPostBattle
+Six_Isla_RuinValley_Text_HectorPostBattle: .string "Hector Post.$"

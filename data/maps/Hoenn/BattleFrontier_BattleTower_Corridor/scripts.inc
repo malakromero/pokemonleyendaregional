@@ -1,0 +1,54 @@
+BattleFrontier_BattleTower_Corridor_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, BattleFrontier_BattleTower_Corridor_OnLoad
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattleTower_Corridor_OnFrame
+	.byte 0
+
+BattleFrontier_BattleTower_Corridor_OnLoad:
+	goto_if_eq VAR_0x8006, 1, BattleFrontier_BattleTower_Corridor_EventScript_OpenFarDoor
+	setmetatile 12, 0, METATILE_BattleFrontier_CorridorOpenDoor_Top, FALSE
+	setmetatile 12, 1, METATILE_BattleFrontier_CorridorOpenDoor_Bottom, FALSE
+	end
+
+BattleFrontier_BattleTower_Corridor_EventScript_OpenFarDoor::
+	setmetatile 15, 0, METATILE_BattleFrontier_CorridorOpenDoor_Top, FALSE
+	setmetatile 15, 1, METATILE_BattleFrontier_CorridorOpenDoor_Bottom, FALSE
+	end
+
+BattleFrontier_BattleTower_Corridor_OnFrame:
+	map_script_2 VAR_TEMP_0, 0, BattleFrontier_BattleTower_Corridor_EventScript_EnterCorridor
+	.2byte 0
+
+BattleFrontier_BattleTower_Corridor_EventScript_EnterCorridor::
+	setvar VAR_TEMP_0, 1
+	goto_if_eq VAR_0x8006, 1, BattleFrontier_BattleTower_Corridor_EventScript_WalkToFarDoor
+	applymovement LOCALID_TOWER_CORRIDOR_ATTENDANT, BattleFrontier_BattleTower_Corridor_Movement_AttendantWalkToDoor
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleTower_Corridor_Movement_PlayerWalkToDoor
+	waitmovement 0
+	goto BattleFrontier_BattleTower_Corridor_EventScript_WarpToBattleRoom
+
+BattleFrontier_BattleTower_Corridor_EventScript_WalkToFarDoor::
+	applymovement LOCALID_TOWER_CORRIDOR_ATTENDANT, BattleFrontier_BattleTower_Corridor_Movement_AttendantWalkToFarDoor
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleTower_Corridor_Movement_PlayerWalkToFarDoor
+	waitmovement 0
+
+BattleFrontier_BattleTower_Corridor_EventScript_WarpToBattleRoom::
+	setvar VAR_TEMP_0, 0
+	warp MAP_HOENN_BATTLE_FRONTIER_TOWER_SALA, 4, 8
+	waitstate
+	end
+
+BattleFrontier_BattleTower_Corridor_Movement_PlayerWalkToFarDoor:
+	walk_right
+BattleFrontier_BattleTower_Corridor_Movement_AttendantWalkToFarDoor:
+	walk_right
+	walk_right
+BattleFrontier_BattleTower_Corridor_Movement_PlayerWalkToDoor:
+	walk_right
+BattleFrontier_BattleTower_Corridor_Movement_AttendantWalkToDoor:
+	walk_right
+	walk_right
+	walk_right
+	walk_up
+	set_invisible
+	step_end
+

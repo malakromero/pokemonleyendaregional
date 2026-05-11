@@ -1,0 +1,11 @@
+Granite_Cave_B1F_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, CaveHole_CheckFallDownHole
+	map_script MAP_SCRIPT_ON_TRANSITION, CaveHole_FixCrackedGround
+	map_script MAP_SCRIPT_ON_RESUME, Granite_Cave_B1F_SetHoleWarp
+	.byte 0
+
+Granite_Cave_B1F_SetHoleWarp:
+	setstepcallback STEP_CB_CRACKED_FLOOR
+	setholewarp MAP_HOENN_GRANITE_CAVE_B_2_F
+	end
+

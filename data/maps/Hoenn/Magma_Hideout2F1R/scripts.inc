@@ -1,0 +1,75 @@
+Magma_Hideout2F1R_MapScripts::
+	.byte 0
+
+Magma_Hideout2F1R_EventScript_Grunt14::
+	trainerbattle_single TRAINER_GRUNT_MAGMA_HIDEOUT_14, Magma_Hideout2F1R_Text_Grunt14Intro, Magma_Hideout2F1R_Text_Grunt14Defeat
+	msgbox Magma_Hideout2F1R_Text_Grunt14PostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Magma_Hideout2F1R_EventScript_Grunt3::
+	trainerbattle_single TRAINER_GRUNT_MAGMA_HIDEOUT_3, Magma_Hideout2F1R_Text_Grunt3Intro, Magma_Hideout2F1R_Text_Grunt3Defeat
+	msgbox Magma_Hideout2F1R_Text_Grunt3PostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Magma_Hideout2F1R_EventScript_Grunt4::
+	trainerbattle_single TRAINER_GRUNT_MAGMA_HIDEOUT_4, Magma_Hideout2F1R_Text_Grunt4Intro, Magma_Hideout2F1R_Text_Grunt4Defeat
+	msgbox Magma_Hideout2F1R_Text_Grunt4PostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Magma_Hideout2F1R_EventScript_Grunt5::
+	trainerbattle_single TRAINER_GRUNT_MAGMA_HIDEOUT_5, Magma_Hideout2F1R_Text_Grunt5Intro, Magma_Hideout2F1R_Text_Grunt5Defeat
+	msgbox Magma_Hideout2F1R_Text_Grunt5PostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Magma_Hideout2F1R_Text_Grunt14Intro:
+	.string "What, what, what?\p"
+	.string "Only TEAM MAGMA members are supposed\n"
+	.string "to be in here!\p"
+	.string "But you're not dressed in TEAM MAGMA's\n"
+	.string "uniform…\p"
+	.string "You rouse my suspicion!\n"
+	.string "Battle with me!$"
+
+Magma_Hideout2F1R_Text_Grunt14Defeat:
+	.string "Aiyiyi…\n"
+	.string "My pride as a TEAM MAGMA member…$"
+
+Magma_Hideout2F1R_Text_Grunt14PostBattle:
+	.string "If you suffer from chills, you should\n"
+	.string "join TEAM MAGMA.$"
+
+Magma_Hideout2F1R_Text_Grunt3Intro:
+	.string "Hold it right there!\p"
+	.string "You don't really expect me to keep\n"
+	.string "my trap shut and let you waltz by me?$"
+
+Magma_Hideout2F1R_Text_Grunt3Defeat:
+	.string "Ooh wow!\n"
+	.string "I concede!$"
+
+Magma_Hideout2F1R_Text_Grunt3PostBattle:
+	.string "Maybe it would've been better if I did\n"
+	.string "just let you go unchallenged…$"
+
+Magma_Hideout2F1R_Text_Grunt4Intro:
+	.string "Ahah!\n"
+	.string "An intruder!$"
+
+Magma_Hideout2F1R_Text_Grunt4Defeat:
+	.string "Graaah!$"
+
+Magma_Hideout2F1R_Text_Grunt4PostBattle:
+	.string "I've already lost.\p"
+	.string "Do I really need to keep running\n"
+	.string "around in a circle?$"
+
+Magma_Hideout2F1R_Text_Grunt5Intro:
+	.string "Oh, oh!\n"
+	.string "An intruder!$"
+
+Magma_Hideout2F1R_Text_Grunt5Defeat:
+	.string "Mutter…$"
+
+Magma_Hideout2F1R_Text_Grunt5PostBattle:
+	.string "Actually, I'm no expert at battling…$"
+

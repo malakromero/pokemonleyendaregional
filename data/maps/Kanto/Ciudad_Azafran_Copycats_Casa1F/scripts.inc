@@ -1,0 +1,56 @@
+.global Ciudad_Azafran_Copycats_Casa1F_MapScripts
+Ciudad_Azafran_Copycats_Casa1F_MapScripts::
+	.byte 0
+
+.global Ciudad_Azafran_CopycatsCasa_1F_EventScript_CopycatsMom
+Ciudad_Azafran_CopycatsCasa_1F_EventScript_CopycatsMom::
+	msgbox Ciudad_Azafran_CopycatsCasa_1F_Text_DaughterIsSelfCentered, MSGBOX_NPC
+	end
+
+.global Ciudad_Azafran_CopycatsCasa_1F_EventScript_CopycatsDad
+Ciudad_Azafran_CopycatsCasa_1F_EventScript_CopycatsDad::
+	msgbox Ciudad_Azafran_CopycatsCasa_1F_Text_DaughterLikesToMimicPeople, MSGBOX_NPC
+	end
+
+.global Ciudad_Azafran_CopycatsCasa_1F_EventScript_Chansey
+Ciudad_Azafran_CopycatsCasa_1F_EventScript_Chansey::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_CHANSEY, CRY_MODE_NORMAL
+	msgbox Ciudad_Azafran_CopycatsCasa_1F_Text_Chansey
+	waitmoncry
+	release
+	end
+
+.global Ciudad_Azafran_CopycatsCasa_1F_Text_DaughterIsSelfCentered
+Ciudad_Azafran_CopycatsCasa_1F_Text_DaughterIsSelfCentered::
+	.string "My daughter is so self-centered.\n"
+	.string "She has but a few friends.$"
+
+.global Ciudad_Azafran_CopycatsCasa_1F_Text_DaughterLikesToMimicPeople
+Ciudad_Azafran_CopycatsCasa_1F_Text_DaughterLikesToMimicPeople::
+	.string "My daughter likes to mimic people.\n"
+	.string "It's rather vexing.\p"
+	.string "Her mimicry has earned her the\n"
+	.string "nickname COPYCAT around here.$"
+
+.global Ciudad_Azafran_CopycatsCasa_1F_Text_Chansey
+Ciudad_Azafran_CopycatsCasa_1F_Text_Chansey::
+	.string "CHANSEY: Chaan! Sii!$"
+
+
+.global Ciudad_Azafran_Copycats_Casa1F_EventScript_CopycatsMom
+.global Ciudad_Azafran_Copycats_Casa1F_EventScript_CopycatsMom
+Ciudad_Azafran_Copycats_Casa1F_EventScript_CopycatsMom::
+	goto Ciudad_Azafran_CopycatsCasa_1F_EventScript_CopycatsMom
+
+.global Ciudad_Azafran_Copycats_Casa1F_EventScript_CopycatsDad
+.global Ciudad_Azafran_Copycats_Casa1F_EventScript_CopycatsDad
+Ciudad_Azafran_Copycats_Casa1F_EventScript_CopycatsDad::
+	goto Ciudad_Azafran_CopycatsCasa_1F_EventScript_CopycatsDad
+
+.global Ciudad_Azafran_Copycats_Casa1F_EventScript_Chansey
+.global Ciudad_Azafran_Copycats_Casa1F_EventScript_Chansey
+Ciudad_Azafran_Copycats_Casa1F_EventScript_Chansey::
+	goto Ciudad_Azafran_CopycatsCasa_1F_EventScript_Chansey

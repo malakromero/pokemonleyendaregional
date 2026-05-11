@@ -1,0 +1,15 @@
+.global Ruins_Of_Alph_Aerodactyl_Chamber_MapScripts
+Ruins_Of_Alph_Aerodactyl_Chamber_MapScripts::
+	.byte 0
+
+.global Ruins_Of_Alph_Aerodactyl_Chamber_EventScript_Camper
+Ruins_Of_Alph_Aerodactyl_Chamber_EventScript_Camper::
+	msgbox Ruins_Of_Alph_Aerodactyl_Chamber_Text_Camper, MSGBOX_NPC
+	end
+
+Ruins_Of_Alph_Aerodactyl_Chamber_Text_Camper: .string "I'm a camper.$"
+
+.global Ruins_Of_Alph_Aerodactyl_Chamber_EventScript_ItemDiveBall
+Ruins_Of_Alph_Aerodactyl_Chamber_EventScript_ItemDiveBall::
+	finditem ITEM_DIVE_BALL
+	end

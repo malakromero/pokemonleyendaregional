@@ -1,0 +1,73 @@
+Sealed_Chamber_Inner_Room_MapScripts::
+	.byte 0
+
+Sealed_Chamber_Inner_Room_EventScript_BrailleBackWall::
+	lockall
+	braillemsgbox Sealed_Chamber_Inner_Room_Braille_FirstWailordLastRelicanth
+	goto_if_set FLAG_REGI_DOORS_OPENED, Sealed_Chamber_Inner_Room_EventScript_NoEffect
+	specialvar VAR_RESULT, CheckRelicanthWailord
+	goto_if_eq VAR_RESULT, FALSE, Sealed_Chamber_Inner_Room_EventScript_NoEffect
+	fadeoutbgm 0
+	playse SE_TRUCK_MOVE
+	special DoSealedChamberShakingEffect_Long
+	waitstate
+	delay 40
+	special DoSealedChamberShakingEffect_Short
+	waitstate
+	playse SE_DOOR
+	delay 40
+	special DoSealedChamberShakingEffect_Short
+	waitstate
+	playse SE_DOOR
+	delay 40
+	special DoSealedChamberShakingEffect_Short
+	waitstate
+	playse SE_DOOR
+	delay 40
+	msgbox gText_DoorOpenedFarAway, MSGBOX_DEFAULT
+	closemessage
+	fadeinbgm 0
+	setflag FLAG_REGI_DOORS_OPENED
+	releaseall
+	end
+
+Sealed_Chamber_Inner_Room_EventScript_NoEffect::
+	releaseall
+	end
+
+Sealed_Chamber_Inner_Room_EventScript_BrailleStoryPart1::
+	lockall
+	braillemsgbox Sealed_Chamber_Inner_Room_Braille_InThisCaveWeHaveLived
+	releaseall
+	end
+
+Sealed_Chamber_Inner_Room_EventScript_BrailleStoryPart2::
+	lockall
+	braillemsgbox Sealed_Chamber_Inner_Room_Braille_WeOweAllToThePokemon
+	releaseall
+	end
+
+Sealed_Chamber_Inner_Room_EventScript_BrailleStoryPart3::
+	lockall
+	braillemsgbox Sealed_Chamber_Inner_Room_Braille_ButWeSealedThePokemonAway
+	releaseall
+	end
+
+Sealed_Chamber_Inner_Room_EventScript_BrailleStoryPart4::
+	lockall
+	braillemsgbox Sealed_Chamber_Inner_Room_Braille_WeFearedIt
+	releaseall
+	end
+
+Sealed_Chamber_Inner_Room_EventScript_BrailleStoryPart5::
+	lockall
+	braillemsgbox Sealed_Chamber_Inner_Room_Braille_ThoseWithCourageHope
+	releaseall
+	end
+
+Sealed_Chamber_Inner_Room_EventScript_BrailleStoryPart6::
+	lockall
+	braillemsgbox Sealed_Chamber_Inner_Room_Braille_OpenDoorEternalPokemonWaits
+	releaseall
+	end
+

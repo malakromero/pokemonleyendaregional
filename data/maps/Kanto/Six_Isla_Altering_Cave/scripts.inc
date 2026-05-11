@@ -1,0 +1,9 @@
+.global Six_Isla_Altering_Cave_MapScripts
+Six_Isla_Altering_Cave_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Six_Isla_AlteringCave_OnTransition
+	.byte 0
+
+.global Six_Isla_AlteringCave_OnTransition
+Six_Isla_AlteringCave_OnTransition::
+	setworldmapflag FLAG_WORLD_MAP_KANTO_SIX_ISLA_ALTERING_CAVE
+	end

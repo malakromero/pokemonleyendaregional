@@ -1,0 +1,25 @@
+.global Ciudad_Malva_Centro_Pokemon2F_MapScripts
+Ciudad_Malva_Centro_Pokemon2F_MapScripts::
+	.byte 0
+
+.global Ciudad_Malva_Centro_Pokemon2F_EventScript_UnionRoomAttendant
+Ciudad_Malva_Centro_Pokemon2F_EventScript_UnionRoomAttendant::
+	msgbox Ciudad_Malva_Text_Placeholder, MSGBOX_NPC
+	end
+
+.global Ciudad_Malva_Centro_Pokemon2F_EventScript_WirelessClubAttendant
+Ciudad_Malva_Centro_Pokemon2F_EventScript_WirelessClubAttendant::
+	msgbox Ciudad_Malva_Text_Placeholder, MSGBOX_NPC
+	end
+
+.global Ciudad_Malva_Centro_Pokemon2F_EventScript_DirectCornerAttendant
+Ciudad_Malva_Centro_Pokemon2F_EventScript_DirectCornerAttendant::
+	msgbox Ciudad_Malva_Text_Placeholder, MSGBOX_NPC
+	end
+
+.global Ciudad_Malva_Centro_Pokemon2F_EventScript_MysteryGiftMan
+Ciudad_Malva_Centro_Pokemon2F_EventScript_MysteryGiftMan::
+	msgbox Ciudad_Malva_Text_Placeholder, MSGBOX_NPC
+	end
+
+Ciudad_Malva_Text_Placeholder: .string "Welcome.$"

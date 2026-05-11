@@ -1,0 +1,50 @@
+.global Seven_Isla_Trainer_Tower_MapScripts
+Seven_Isla_Trainer_Tower_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Seven_Isla_Trainer_Tower_OnTransition
+	.byte 0
+
+.global Seven_Isla_Trainer_Tower_OnTransition
+Seven_Isla_Trainer_Tower_OnTransition::
+	setvar VAR_MAP_SCENE_TRAINER_TOWER, 0
+	end
+
+.global Seven_Isla_Trainer_Tower_EventScript_TrainerTowerSign
+Seven_Isla_Trainer_Tower_EventScript_TrainerTowerSign::
+	msgbox Seven_Isla_TrainerTower_Text_TrainerTowerSign, MSGBOX_SIGN
+	end
+
+.global Seven_Isla_Trainer_Tower_EventScript_TrainerTowerAheadSign
+Seven_Isla_Trainer_Tower_EventScript_TrainerTowerAheadSign::
+	msgbox Seven_Isla_TrainerTower_Text_TrainerTowerAhead, MSGBOX_SIGN
+	end
+
+.global Seven_Isla_Trainer_Tower_EventScript_Dario
+Seven_Isla_Trainer_Tower_EventScript_Dario::
+	trainerbattle_single TRAINER_PSYCHIC_DARIO, Seven_Isla_TrainerTower_Text_DarioIntro, Seven_Isla_TrainerTower_Text_DarioDefeat
+	msgbox Seven_Isla_TrainerTower_Text_DarioPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Seven_Isla_Trainer_Tower_EventScript_Rodette
+Seven_Isla_Trainer_Tower_EventScript_Rodette::
+	trainerbattle_single TRAINER_PSYCHIC_RODETTE, Seven_Isla_TrainerTower_Text_RodetteIntro, Seven_Isla_TrainerTower_Text_RodetteDefeat
+	msgbox Seven_Isla_TrainerTower_Text_RodettePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+.global Seven_Isla_TrainerTower_Text_DarioIntro
+Seven_Isla_TrainerTower_Text_DarioIntro: .string "Dario Intro.$"
+.global Seven_Isla_TrainerTower_Text_DarioDefeat
+Seven_Isla_TrainerTower_Text_DarioDefeat: .string "Dario Defeat.$"
+.global Seven_Isla_TrainerTower_Text_DarioPostBattle
+Seven_Isla_TrainerTower_Text_DarioPostBattle: .string "Dario Post.$"
+
+.global Seven_Isla_TrainerTower_Text_RodetteIntro
+Seven_Isla_TrainerTower_Text_RodetteIntro: .string "Rodette Intro.$"
+.global Seven_Isla_TrainerTower_Text_RodetteDefeat
+Seven_Isla_TrainerTower_Text_RodetteDefeat: .string "Rodette Defeat.$"
+.global Seven_Isla_TrainerTower_Text_RodettePostBattle
+Seven_Isla_TrainerTower_Text_RodettePostBattle: .string "Rodette Post.$"
+
+.global Seven_Isla_TrainerTower_Text_TrainerTowerSign
+Seven_Isla_TrainerTower_Text_TrainerTowerSign: .string "Sign 1.$"
+.global Seven_Isla_TrainerTower_Text_TrainerTowerAhead
+Seven_Isla_TrainerTower_Text_TrainerTowerAhead: .string "Sign 2.$"

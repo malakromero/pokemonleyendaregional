@@ -177,7 +177,7 @@ enum
 {
     PUZZLE_NONE,
     PUZZLE_FORTREE_CITY_GYM,
-    PUZZLE_ROUTE110_TRICK_HOUSE_PUZZLE6,
+    PUZZLE_RUTA110_TRICK_HOUSE_PUZZLE6,
 };
 
 struct RotatingGatePuzzle
@@ -622,16 +622,16 @@ static EWRAM_DATA u8 sRotatingGate_PuzzleCount = 0;
 
 static s32 GetCurrentMapRotatingGatePuzzleType(void)
 {
-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_FORTREE_CITY_GYM) &&
-        gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_FORTREE_CITY_GYM))
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_HOENN_CIUDAD_ARBORADA_GIMNASIO) &&
+        gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_HOENN_CIUDAD_ARBORADA_GIMNASIO))
     {
         return PUZZLE_FORTREE_CITY_GYM;
     }
 
-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ROUTE110_TRICK_HOUSE_PUZZLE6) &&
-        gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ROUTE110_TRICK_HOUSE_PUZZLE6))
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_HOENN_RUTA_110_TRICK_CASA_PUZZLE_6) &&
+        gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_HOENN_RUTA_110_TRICK_CASA_PUZZLE_6))
     {
-        return PUZZLE_ROUTE110_TRICK_HOUSE_PUZZLE6;
+        return PUZZLE_RUTA110_TRICK_HOUSE_PUZZLE6;
     }
 
     return PUZZLE_NONE;
@@ -686,7 +686,7 @@ static void RotatingGate_LoadPuzzleConfig(void)
         sRotatingGate_PuzzleConfig = sRotatingGate_FortreePuzzleConfig;
         sRotatingGate_PuzzleCount = ARRAY_COUNT(sRotatingGate_FortreePuzzleConfig);
         break;
-    case PUZZLE_ROUTE110_TRICK_HOUSE_PUZZLE6:
+    case PUZZLE_RUTA110_TRICK_HOUSE_PUZZLE6:
         sRotatingGate_PuzzleConfig = sRotatingGate_TrickHousePuzzleConfig;
         sRotatingGate_PuzzleCount = ARRAY_COUNT(sRotatingGate_TrickHousePuzzleConfig);
         break;

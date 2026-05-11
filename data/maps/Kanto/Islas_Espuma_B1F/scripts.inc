@@ -1,0 +1,13 @@
+.global Islas_Espuma_B1F_MapScripts
+Islas_Espuma_B1F_MapScripts::
+	.byte 0
+
+.global Islas_Espuma_B1F_EventScript_ItemWaterStone
+.global Islas_Espuma_B1F_EventScript_ItemWaterStone
+Islas_Espuma_B1F_EventScript_ItemWaterStone::
+goto SeafoamIslands_B1F_EventScript_ItemWaterStone
+
+.global Islas_Espuma_B1F_EventScript_ItemRevive
+.global Islas_Espuma_B1F_EventScript_ItemRevive
+Islas_Espuma_B1F_EventScript_ItemRevive::
+goto SeafoamIslands_B1F_EventScript_ItemRevive

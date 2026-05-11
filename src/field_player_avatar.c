@@ -330,6 +330,18 @@ static const u16 sChrisAvatarGfxIds[] = {
     [PLAYER_AVATAR_STATE_VSSEEKER] = OBJ_EVENT_GFX_CHRIS_FIELD_MOVE,
 };
 
+static const u16 sGoldAvatarGfxIds[] = {
+    [PLAYER_AVATAR_STATE_NORMAL] = OBJ_EVENT_GFX_GOLD_NORMAL,
+    [PLAYER_AVATAR_STATE_MACH_BIKE] = OBJ_EVENT_GFX_GOLD_MACH_BIKE,
+    [PLAYER_AVATAR_STATE_ACRO_BIKE] = OBJ_EVENT_GFX_GOLD_ACRO_BIKE,
+    [PLAYER_AVATAR_STATE_SURFING] = OBJ_EVENT_GFX_GOLD_SURFING,
+    [PLAYER_AVATAR_STATE_UNDERWATER] = OBJ_EVENT_GFX_GOLD_UNDERWATER,
+    [PLAYER_AVATAR_STATE_FIELD_MOVE] = OBJ_EVENT_GFX_GOLD_FIELD_MOVE,
+    [PLAYER_AVATAR_STATE_FISHING] = OBJ_EVENT_GFX_GOLD_FISHING,
+    [PLAYER_AVATAR_STATE_WATERING] = OBJ_EVENT_GFX_GOLD_WATERING,
+    [PLAYER_AVATAR_STATE_VSSEEKER] = OBJ_EVENT_GFX_GOLD_FIELD_MOVE,
+};
+
 static const u16 sPlayerAvatarGfxIds[][GENDER_COUNT] =
 {
     [PLAYER_AVATAR_STATE_NORMAL]     = {PLAYER_AVATAR_GFX_MALE_NORMAL,     PLAYER_AVATAR_GFX_FEMALE_NORMAL},
@@ -1145,7 +1157,7 @@ bool8 IsPlayerCollidingWithFarawayIslandMew(enum Direction direction)
     playerY = object->currentCoords.y;
 
     MoveCoords(direction, &playerX, &playerY);
-    mewObjectId = GetObjectEventIdByLocalIdAndMap(LOCALID_FARAWAY_ISLAND_MEW, MAP_NUM(MAP_FARAWAY_ISLAND_INTERIOR), MAP_GROUP(MAP_FARAWAY_ISLAND_INTERIOR));
+    mewObjectId = GetObjectEventIdByLocalIdAndMap(LOCALID_FARAWAY_ISLAND_MEW, MAP_NUM(MAP_HOENN_FARAWAY_ISLA_INTERIOR), MAP_GROUP(MAP_HOENN_FARAWAY_ISLA_INTERIOR));
     if (mewObjectId == OBJECT_EVENTS_COUNT)
         return FALSE;
 
@@ -1665,8 +1677,12 @@ u16 GetPlayerAvatarGraphicsIdByStateIdAndGender(u8 state, enum Gender gender)
         return sMalakAvatarGfxIds[state];
     case CHAR_SPRITE_BLUE:
         return sBlue_pAvatarGfxIds[state];
-    case CHAR_SPRITE_CHRIS:
+    case CHAR_SPRITE_GOLD:
+        return sGoldAvatarGfxIds[state];
+    case CHAR_SPRITE_KRIS:
         return sChrisAvatarGfxIds[state];
+    case CHAR_SPRITE_SILVER:
+        return OBJ_EVENT_GFX_SILVER;
     }
     return sPlayerAvatarGfxIds[state][gender];
 }

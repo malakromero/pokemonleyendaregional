@@ -67,11 +67,11 @@ static bool32 IsLastHealLocation(u32 healLocation)
 
 bool32 IsLastHealLocationPlayerHouse()
 {
-    if (IsLastHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE)
-        || IsLastHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE_2F)
-        || IsLastHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE)
-        || IsLastHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F)
-        || IsLastHealLocation(HEAL_LOCATION_PALLET_TOWN))
+    if (IsLastHealLocation(HEAL_LOCATION_VILLA_RAIZ_PUEBLO_MAYS_CASA)
+        || IsLastHealLocation(HEAL_LOCATION_VILLA_RAIZ_PUEBLO_MAYS_CASA_2_F)
+        || IsLastHealLocation(HEAL_LOCATION_VILLA_RAIZ_PUEBLO_BRENDANS_CASA)
+        || IsLastHealLocation(HEAL_LOCATION_VILLA_RAIZ_PUEBLO_BRENDANS_CASA_2_F)
+        || IsLastHealLocation(HEAL_LOCATION_PALETA_PUEBLO))
         return TRUE;
 
     return FALSE;

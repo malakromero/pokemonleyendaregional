@@ -1,0 +1,19 @@
+.global Underground_Path_West_Entrada_MapScripts
+Underground_Path_West_Entrada_MapScripts::
+	.byte 0
+
+.global UndergroundPath_WestEntrance_EventScript_BaldingMan
+UndergroundPath_WestEntrance_EventScript_BaldingMan::
+	msgbox UndergroundPath_WestEntrance_Text_SleepyMonNearCeladon, MSGBOX_NPC
+	end
+
+.global UndergroundPath_WestEntrance_Text_SleepyMonNearCeladon
+UndergroundPath_WestEntrance_Text_SleepyMonNearCeladon::
+	.string "I heard a sleepy POKéMON appeared\n"
+	.string "out near CELADON CITY, too.$"
+
+
+.global Underground_Path_West_Entrada_EventScript_BaldingMan
+.global Underground_Path_West_Entrada_EventScript_BaldingMan
+Underground_Path_West_Entrada_EventScript_BaldingMan::
+goto UndergroundPath_WestEntrance_EventScript_BaldingMan

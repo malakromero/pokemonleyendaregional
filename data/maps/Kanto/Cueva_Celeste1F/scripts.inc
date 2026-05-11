@@ -1,0 +1,24 @@
+.global Cueva_Celeste1F_MapScripts
+Cueva_Celeste1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, CeruleanCave_1F_OnTransition
+	.byte 0
+
+.global CeruleanCave_1F_OnTransition
+CeruleanCave_1F_OnTransition::
+	setworldmapflag FLAG_WORLD_MAP_CELESTE_CAVE_1_F
+	end
+
+.global Cueva_Celeste1F_EventScript_ItemNugget
+.global Cueva_Celeste1F_EventScript_ItemNugget
+Cueva_Celeste1F_EventScript_ItemNugget::
+goto CeruleanCave_1F_EventScript_ItemNugget
+
+.global Cueva_Celeste1F_EventScript_ItemFullRestore
+.global Cueva_Celeste1F_EventScript_ItemFullRestore
+Cueva_Celeste1F_EventScript_ItemFullRestore::
+goto CeruleanCave_1F_EventScript_ItemFullRestore
+
+.global Cueva_Celeste1F_EventScript_ItemMaxElixir
+.global Cueva_Celeste1F_EventScript_ItemMaxElixir
+Cueva_Celeste1F_EventScript_ItemMaxElixir::
+goto CeruleanCave_1F_EventScript_ItemMaxElixir

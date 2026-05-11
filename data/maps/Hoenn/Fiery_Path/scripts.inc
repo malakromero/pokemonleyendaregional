@@ -1,0 +1,14 @@
+Fiery_Path_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Fiery_Path_OnTransition
+	.byte 0
+
+Fiery_Path_OnTransition:
+	call_if_unset FLAG_LANDMARK_FIERY_PATH, Fiery_Path_EventScript_MoveScottToFallarbor
+	setflag FLAG_LANDMARK_FIERY_PATH
+	end
+
+Fiery_Path_EventScript_MoveScottToFallarbor::
+	setflag FLAG_HIDE_VERDANTURF_TOWN_SCOTT
+	clearflag FLAG_HIDE_FALLARBOR_TOWN_BATTLE_TENT_SCOTT
+	return
+

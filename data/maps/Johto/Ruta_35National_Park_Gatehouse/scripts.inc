@@ -1,0 +1,29 @@
+.global Ruta_35National_Park_Gatehouse_MapScripts
+Ruta_35National_Park_Gatehouse_MapScripts::
+	.byte 0
+
+.global Ruta35_NationalParkGatehouse_NoContestOfficer
+Ruta35_NationalParkGatehouse_NoContestOfficer::
+	msgbox Ruta35_NationalParkGatehouse_Text_NoContestOfficer, MSGBOX_NPC
+	end
+
+.global Ruta_35National_Park_Gatehouse_EventScript_BugContestOfficer
+Ruta_35National_Park_Gatehouse_EventScript_BugContestOfficer::
+	msgbox Ruta_35National_Park_Gatehouse_Text_BugContestOfficer, MSGBOX_NPC
+	end
+
+Ruta35_NationalParkGatehouse_Text_NoContestOfficer: .string "No contest officer.$"
+Ruta_35National_Park_Gatehouse_Text_BugContestOfficer: .string "Bug contest officer.$"
+
+.global Ruta35_NationalParkGatehouse_Youngster
+Ruta35_NationalParkGatehouse_Youngster::
+	msgbox Ruta35_NationalParkGatehouse_Text_Youngster, MSGBOX_NPC
+	end
+
+.global Ruta_35National_Park_Gatehouse_EventScript_ContestSign
+Ruta_35National_Park_Gatehouse_EventScript_ContestSign::
+	msgbox Ruta_35National_Park_Gatehouse_Text_ContestSign, MSGBOX_SIGN
+	end
+
+Ruta35_NationalParkGatehouse_Text_Youngster: .string "Youngster.$"
+Ruta_35National_Park_Gatehouse_Text_ContestSign: .string "Bug-Catching Contest Sign.$"

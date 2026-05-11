@@ -1,34 +1,32 @@
+
 import os
-import struct
+import subprocess
 
-def jasc_to_gba(in_path, out_path):
-    with open(in_path, 'r') as f:
-        lines = f.readlines()
-    
-    if lines[0].strip() != 'JASC-PAL':
-        print(f"Skipping {in_path}, not a JASC-PAL")
-        return
+johto_tilesets = [
+    "azalea", "azalea_gym", "department_store", "forest", "game_corner",
+    "gatehouse", "goldenrod", "goldenrod_gym", "magnet_train", "national_park",
+    "new_bark", "pagoda_tower", "players_house", "radio_tower", "rock_tunnel",
+    "ruins_of_alph", "underground", "violet", "violet_gym"
+]
 
-    num_colors = int(lines[2].strip())
-    colors = []
-    for i in range(3, 3 + num_colors):
-        r, g, b = map(int, lines[i].strip().split())
-        # GBA 15-bit color: BBBBBGGGGGRRRRR
-        gba_color = ((b >> 3) << 10) | ((g >> 3) << 5) | (r >> 3)
-        colors.append(gba_color)
-    
-    # Pad to 16 colors if needed
-    while len(colors) < 16:
-        colors.append(0)
-    
-    with open(out_path, 'wb') as f:
-        for c in colors[:16]:
-            f.write(struct.pack('<H', c))
+gbagfx = "tools/gbagfx/gbagfx"
 
-palettes = ['malak', 'blue_p', 'chris']
-for p in palettes:
-    in_p = f'/home/angel/POKEMON-LEYENDAREGIONAL/graphics/object_events/palettes/{p}.pal'
-    out_p = f'/home/angel/POKEMON-LEYENDAREGIONAL/graphics/object_events/palettes/{p}.gbapal'
-    if os.path.exists(in_p):
-        jasc_to_gba(in_p, out_p)
-        print(f"Converted {p}.pal to {p}.gbapal")
+def convert_palettes():
+    for ts in johto_tilesets:
+        pal_dir = f"data/tilesets/secondary/{ts}/palettes"
+        if not os.path.exists(pal_dir):
+            print(f"Directory missing: {pal_dir}")
+            continue
+            
+        for f in os.listdir(pal_dir):
+            if f.endswith(".pal"):
+                src = os.path.join(pal_dir, f)
+                dst = os.path.join(pal_dir, f.replace(".pal", ".gbapal"))
+                print(f"Converting {src} -> {dst}")
+                try:
+                    subprocess.run([gbagfx, src, dst], check=True)
+                except Exception as e:
+                    print(f"Error converting {src}: {e}")
+
+if __name__ == "__main__":
+    convert_palettes()

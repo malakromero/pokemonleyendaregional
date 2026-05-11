@@ -1,0 +1,91 @@
+Shoal_Cave_Low_Tide_Entrance_Room_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Shoal_Cave_Low_Tide_Entrance_Room_OnTransition
+	.byte 0
+
+Shoal_Cave_Low_Tide_Entrance_Room_OnTransition:
+	special UpdateShoalTideFlag
+	goto_if_set FLAG_SYS_SHOAL_TIDE, Shoal_Cave_Low_Tide_Entrance_Room_EventScript_SetHighTide
+	goto Shoal_Cave_Low_Tide_Entrance_Room_EventScript_SetLowTide
+
+Shoal_Cave_Low_Tide_Entrance_Room_EventScript_SetHighTide::
+	setmaplayoutindex LAYOUT_SHOAL_CAVE_HIGH_TIDE_ENTRANCE_ROOM
+	end
+
+Shoal_Cave_Low_Tide_Entrance_Room_EventScript_SetLowTide::
+	setmaplayoutindex LAYOUT_SHOAL_CAVE_LOW_TIDE_ENTRANCE_ROOM
+	end
+
+Shoal_Cave_Low_Tide_Entrance_Room_EventScript_ShellBellExpert::
+	lock
+	faceplayer
+	dotimebasedevents
+	call_if_set FLAG_SYS_SHOAL_ITEM, Shoal_Cave_Low_Tide_Entrance_Room_EventScript_ResetShoalItems
+	checkitem ITEM_SHOAL_SALT, 4
+	goto_if_eq VAR_RESULT, FALSE, Shoal_Cave_Low_Tide_Entrance_Room_EventScript_NotEnoughShoalSaltOrShells
+	checkitem ITEM_SHOAL_SHELL, 4
+	goto_if_eq VAR_RESULT, FALSE, Shoal_Cave_Low_Tide_Entrance_Room_EventScript_NotEnoughShoalSaltOrShells
+	msgbox Shoal_Cave_Low_Tide_Entrance_Room_Text_WouldYouLikeShellBell, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Shoal_Cave_Low_Tide_Entrance_Room_EventScript_DeclineShellBell
+	checkitemspace ITEM_SHELL_BELL
+	call_if_eq VAR_RESULT, FALSE, Shoal_Cave_Low_Tide_Entrance_Room_EventScript_CheckSpaceWillBeFreed
+	goto_if_eq VAR_RESULT, 2, Shoal_Cave_Low_Tide_Entrance_Room_EventScript_NoRoomForShellBell
+	msgbox Shoal_Cave_Low_Tide_Entrance_Room_Text_MakeShellBellRightAway, MSGBOX_DEFAULT
+	removeitem ITEM_SHOAL_SALT, 4
+	removeitem ITEM_SHOAL_SHELL, 4
+	giveitem ITEM_SHELL_BELL
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull  @ Never FALSE, we already made sure there will be room in the bag.
+	msgbox Shoal_Cave_Low_Tide_Entrance_Room_Text_ExplainShellBell, MSGBOX_DEFAULT
+	setflag FLAG_TEMP_2  @ Not read. Perhaps meant to stop him from re-explaining the Shell Bell if multiple are received in one sitting.
+	release
+	end
+
+@ If the bag is full, check if a slot will be freed when 4 Shoal Salt or Shells are given
+Shoal_Cave_Low_Tide_Entrance_Room_EventScript_CheckSpaceWillBeFreed::
+	checkitem ITEM_SHOAL_SALT, 5
+	goto_if_eq VAR_RESULT, TRUE, Shoal_Cave_Low_Tide_Entrance_Room_EventScript_CheckSpaceWillBeFreedShells
+	return
+
+Shoal_Cave_Low_Tide_Entrance_Room_EventScript_CheckSpaceWillBeFreedShells::
+	checkitem ITEM_SHOAL_SHELL, 5
+	goto_if_eq VAR_RESULT, TRUE, Shoal_Cave_Low_Tide_Entrance_Room_EventScript_NoSpaceWillBeFreed
+	return
+
+Shoal_Cave_Low_Tide_Entrance_Room_EventScript_NoSpaceWillBeFreed::
+	setvar VAR_RESULT, 2
+	return
+
+Shoal_Cave_Low_Tide_Entrance_Room_EventScript_NoRoomForShellBell::
+	msgbox Shoal_Cave_Low_Tide_Entrance_Room_Text_NoSpaceInYourBag, MSGBOX_DEFAULT
+	release
+	end
+
+Shoal_Cave_Low_Tide_Entrance_Room_EventScript_NotEnoughShoalSaltOrShells::
+	checkitem ITEM_SHOAL_SALT
+	goto_if_eq VAR_RESULT, TRUE, Shoal_Cave_Low_Tide_Entrance_Room_EventScript_HasSomeShoalSaltOrShell
+	checkitem ITEM_SHOAL_SHELL
+	goto_if_eq VAR_RESULT, TRUE, Shoal_Cave_Low_Tide_Entrance_Room_EventScript_HasSomeShoalSaltOrShell
+	msgbox Shoal_Cave_Low_Tide_Entrance_Room_Text_AreYouPlanningOnGoingInThere, MSGBOX_DEFAULT
+	release
+	end
+
+Shoal_Cave_Low_Tide_Entrance_Room_EventScript_HasSomeShoalSaltOrShell::
+	msgbox Shoal_Cave_Low_Tide_Entrance_Room_Text_BringMe4ShoalSaltAndShells, MSGBOX_DEFAULT
+	release
+	end
+
+Shoal_Cave_Low_Tide_Entrance_Room_EventScript_DeclineShellBell::
+	msgbox Shoal_Cave_Low_Tide_Entrance_Room_Text_WantedToMakeShellBell, MSGBOX_DEFAULT
+	release
+	end
+
+Shoal_Cave_Low_Tide_Entrance_Room_EventScript_ResetShoalItems::
+	clearflag FLAG_RECEIVED_SHOAL_SALT_1
+	clearflag FLAG_RECEIVED_SHOAL_SALT_2
+	clearflag FLAG_RECEIVED_SHOAL_SALT_3
+	clearflag FLAG_RECEIVED_SHOAL_SALT_4
+	clearflag FLAG_RECEIVED_SHOAL_SHELL_1
+	clearflag FLAG_RECEIVED_SHOAL_SHELL_2
+	clearflag FLAG_RECEIVED_SHOAL_SHELL_3
+	clearflag FLAG_RECEIVED_SHOAL_SHELL_4
+	clearflag FLAG_SYS_SHOAL_ITEM
+	return

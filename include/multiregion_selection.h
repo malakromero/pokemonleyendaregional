@@ -1,0 +1,6 @@
+#ifndef GUARD_MULTIREGION_SELECTION_H
+#define GUARD_MULTIREGION_SELECTION_H
+
+void CB2_InitMultiregionSelection(void);
+
+#endif // GUARD_MULTIREGION_SELECTION_H

@@ -1,0 +1,9 @@
+.global Five_Isla_Lost_Cave_Entrada_MapScripts
+Five_Isla_Lost_Cave_Entrada_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Five_Isla_LostCave_Entrance_OnTransition
+	.byte 0
+
+.global Five_Isla_LostCave_Entrance_OnTransition
+Five_Isla_LostCave_Entrance_OnTransition::
+	setworldmapflag FLAG_WORLD_MAP_KANTO_FIVE_ISLA_LOST_CAVE_ENTRADA
+	end

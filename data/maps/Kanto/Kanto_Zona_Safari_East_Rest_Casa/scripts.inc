@@ -1,0 +1,49 @@
+.global Kanto_Zona_Safari_East_Rest_Casa_MapScripts
+Kanto_Zona_Safari_East_Rest_Casa_MapScripts::
+	.byte 0
+
+.global SafariZone_East_RestCasa_EventScript_Rocker
+SafariZone_East_RestCasa_EventScript_Rocker::
+	msgbox SafariZone_East_Text_CaughtChanseyAllWorthwhile, MSGBOX_NPC
+	end
+
+.global SafariZone_East_RestCasa_EventScript_Scientist
+SafariZone_East_RestCasa_EventScript_Scientist::
+	msgbox SafariZone_East_Text_HowManyDidYouCatch, MSGBOX_NPC
+	end
+
+.global SafariZone_East_RestCasa_EventScript_BaldingMan
+SafariZone_East_RestCasa_EventScript_BaldingMan::
+	msgbox SafariZone_East_Text_TiredFromAllTheFun, MSGBOX_NPC
+	end
+
+.global SafariZone_East_Text_HowManyDidYouCatch
+SafariZone_East_Text_HowManyDidYouCatch::
+	.string "How many did you catch?\n"
+	.string "I'm bushed from the effort!$"
+
+.global SafariZone_East_Text_CaughtChanseyAllWorthwhile
+SafariZone_East_Text_CaughtChanseyAllWorthwhile::
+	.string "I caught a CHANSEY!\p"
+	.string "That makes this all worthwhile.$"
+
+.global SafariZone_East_Text_TiredFromAllTheFun
+SafariZone_East_Text_TiredFromAllTheFun::
+	.string "Whew!\n"
+	.string "I'm tired from all the fun!$"
+
+
+.global Kanto_Zona_Safari_East_Rest_Casa_EventScript_BaldingMan
+.global Kanto_Zona_Safari_East_Rest_Casa_EventScript_BaldingMan
+Kanto_Zona_Safari_East_Rest_Casa_EventScript_BaldingMan::
+goto SafariZone_East_RestCasa_EventScript_BaldingMan
+
+.global Kanto_Zona_Safari_East_Rest_Casa_EventScript_Rocker
+.global Kanto_Zona_Safari_East_Rest_Casa_EventScript_Rocker
+Kanto_Zona_Safari_East_Rest_Casa_EventScript_Rocker::
+goto SafariZone_East_RestCasa_EventScript_Rocker
+
+.global Kanto_Zona_Safari_East_Rest_Casa_EventScript_Scientist
+.global Kanto_Zona_Safari_East_Rest_Casa_EventScript_Scientist
+Kanto_Zona_Safari_East_Rest_Casa_EventScript_Scientist::
+goto SafariZone_East_RestCasa_EventScript_Scientist

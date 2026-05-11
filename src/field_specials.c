@@ -313,7 +313,7 @@ u16 GetRecordedCyclingRoadResults(void)
 
 void UpdateCyclingRoadState(void)
 {
-    if (gLastUsedWarp.mapNum == MAP_NUM(MAP_ROUTE110_SEASIDE_CYCLING_ROAD_NORTH_ENTRANCE) && gLastUsedWarp.mapGroup == MAP_GROUP(MAP_ROUTE110_SEASIDE_CYCLING_ROAD_NORTH_ENTRANCE))
+    if (gLastUsedWarp.mapNum == MAP_NUM(MAP_HOENN_RUTA_110_SEASIDE_CYCLING_ROAD_NORTE_ENTRADA) && gLastUsedWarp.mapGroup == MAP_GROUP(MAP_HOENN_RUTA_110_SEASIDE_CYCLING_ROAD_NORTE_ENTRADA))
         return;
 
     if (VarGet(VAR_CYCLING_CHALLENGE_STATE) == 2 || VarGet(VAR_CYCLING_CHALLENGE_STATE) == 3)
@@ -354,49 +354,49 @@ enum SSTidalLocation GetSSTidalLocation(s8 *mapGroup, s8 *mapNum, s16 *x, s16 *y
         return SS_TIDAL_LOCATION_SLATEPORT;
     case SS_TIDAL_HALFWAY_LILYCOVE:
     case SS_TIDAL_EXIT_CURRENTS_RIGHT:
-        return SS_TIDAL_LOCATION_ROUTE131;
+        return SS_TIDAL_LOCATION_RUTA131;
     case SS_TIDAL_LAND_LILYCOVE:
     case SS_TIDAL_BOARD_LILYCOVE:
         return SS_TIDAL_LOCATION_LILYCOVE;
     case SS_TIDAL_DEPART_LILYCOVE:
     case SS_TIDAL_EXIT_CURRENTS_LEFT:
-        return SS_TIDAL_LOCATION_ROUTE124;
+        return SS_TIDAL_LOCATION_RUTA124;
     case SS_TIDAL_DEPART_SLATEPORT:
         if (*varCruiseStepCount < 60)
         {
-            *mapNum = MAP_NUM(MAP_ROUTE134);
+            *mapNum = MAP_NUM(MAP_HOENN_RUTA_134);
             *x = *varCruiseStepCount + 19;
         }
         else if (*varCruiseStepCount < 140)
         {
-            *mapNum = MAP_NUM(MAP_ROUTE133);
+            *mapNum = MAP_NUM(MAP_HOENN_RUTA_133);
             *x = *varCruiseStepCount - 60;
         }
         else
         {
-            *mapNum = MAP_NUM(MAP_ROUTE132);
+            *mapNum = MAP_NUM(MAP_HOENN_RUTA_132);
             *x = *varCruiseStepCount - 140;
         }
         break;
     case SS_TIDAL_HALFWAY_SLATEPORT:
         if (*varCruiseStepCount < 66)
         {
-            *mapNum = MAP_NUM(MAP_ROUTE132);
+            *mapNum = MAP_NUM(MAP_HOENN_RUTA_132);
             *x = 65 - *varCruiseStepCount;
         }
         else if (*varCruiseStepCount < 146)
         {
-            *mapNum = MAP_NUM(MAP_ROUTE133);
+            *mapNum = MAP_NUM(MAP_HOENN_RUTA_133);
             *x = 145 - *varCruiseStepCount;
         }
         else
         {
-            *mapNum = MAP_NUM(MAP_ROUTE134);
+            *mapNum = MAP_NUM(MAP_HOENN_RUTA_134);
             *x = 224 - *varCruiseStepCount;
         }
         break;
     }
-    *mapGroup = MAP_GROUP(MAP_ROUTE132);
+    *mapGroup = MAP_GROUP(MAP_HOENN_RUTA_132);
     *y = 20;
     return SS_TIDAL_LOCATION_CURRENTS;
 }
@@ -407,10 +407,10 @@ bool32 ShouldDoWallyCall(void)
     {
         switch (gMapHeader.mapType)
         {
-        case MAP_TYPE_TOWN:
-        case MAP_TYPE_CITY:
-        case MAP_TYPE_ROUTE:
-        case MAP_TYPE_OCEAN_ROUTE:
+        case MAP_TYPE_PUEBLO:
+        case MAP_TYPE_CIUDAD:
+        case MAP_TYPE_RUTA:
+        case MAP_TYPE_OCEAN_RUTA:
             if (++(*GetVarPointer(VAR_WALLY_CALL_STEP_COUNTER)) < 250)
                 return FALSE;
             break;
@@ -432,10 +432,10 @@ bool32 ShouldDoScottFortreeCall(void)
     {
         switch (gMapHeader.mapType)
         {
-        case MAP_TYPE_TOWN:
-        case MAP_TYPE_CITY:
-        case MAP_TYPE_ROUTE:
-        case MAP_TYPE_OCEAN_ROUTE:
+        case MAP_TYPE_PUEBLO:
+        case MAP_TYPE_CIUDAD:
+        case MAP_TYPE_RUTA:
+        case MAP_TYPE_OCEAN_RUTA:
             if (++(*GetVarPointer(VAR_SCOTT_FORTREE_CALL_STEP_COUNTER)) < 10)
                 return FALSE;
             break;
@@ -457,10 +457,10 @@ bool32 ShouldDoScottBattleFrontierCall(void)
     {
         switch (gMapHeader.mapType)
         {
-        case MAP_TYPE_TOWN:
-        case MAP_TYPE_CITY:
-        case MAP_TYPE_ROUTE:
-        case MAP_TYPE_OCEAN_ROUTE:
+        case MAP_TYPE_PUEBLO:
+        case MAP_TYPE_CIUDAD:
+        case MAP_TYPE_RUTA:
+        case MAP_TYPE_OCEAN_RUTA:
             if (++(*GetVarPointer(VAR_SCOTT_BF_CALL_STEP_COUNTER)) < 10)
                 return FALSE;
             break;
@@ -482,10 +482,10 @@ bool32 ShouldDoRoxanneCall(void)
     {
         switch (gMapHeader.mapType)
         {
-        case MAP_TYPE_TOWN:
-        case MAP_TYPE_CITY:
-        case MAP_TYPE_ROUTE:
-        case MAP_TYPE_OCEAN_ROUTE:
+        case MAP_TYPE_PUEBLO:
+        case MAP_TYPE_CIUDAD:
+        case MAP_TYPE_RUTA:
+        case MAP_TYPE_OCEAN_RUTA:
             if (++(*GetVarPointer(VAR_ROXANNE_CALL_STEP_COUNTER)) < 250)
                 return FALSE;
             break;
@@ -507,10 +507,10 @@ bool32 ShouldDoRivalRayquazaCall(void)
     {
         switch (gMapHeader.mapType)
         {
-        case MAP_TYPE_TOWN:
-        case MAP_TYPE_CITY:
-        case MAP_TYPE_ROUTE:
-        case MAP_TYPE_OCEAN_ROUTE:
+        case MAP_TYPE_PUEBLO:
+        case MAP_TYPE_CIUDAD:
+        case MAP_TYPE_RUTA:
+        case MAP_TYPE_OCEAN_RUTA:
             if (++(*GetVarPointer(VAR_RIVAL_RAYQUAZA_CALL_STEP_COUNTER)) < 250)
                 return FALSE;
             break;
@@ -982,9 +982,9 @@ u8 GetBattleOutcome(void)
 void CableCarWarp(void)
 {
     if (gSpecialVar_0x8004 != 0)
-        SetWarpDestination(MAP_GROUP(MAP_ROUTE112_CABLE_CAR_STATION), MAP_NUM(MAP_ROUTE112_CABLE_CAR_STATION), WARP_ID_NONE, 6, 4);
+        SetWarpDestination(MAP_GROUP(MAP_HOENN_RUTA_112_CABLE_CAR_STATION), MAP_NUM(MAP_HOENN_RUTA_112_CABLE_CAR_STATION), WARP_ID_NONE, 6, 4);
     else
-        SetWarpDestination(MAP_GROUP(MAP_MT_CHIMNEY_CABLE_CAR_STATION), MAP_NUM(MAP_MT_CHIMNEY_CABLE_CAR_STATION), WARP_ID_NONE, 6, 4);
+        SetWarpDestination(MAP_GROUP(MAP_HOENN_MT_CHIMNEY_CABLE_CAR_STATION), MAP_NUM(MAP_HOENN_MT_CHIMNEY_CABLE_CAR_STATION), WARP_ID_NONE, 6, 4);
 }
 
 void SetHiddenItemFlag(void)
@@ -1503,8 +1503,8 @@ bool8 Special_AreLeadMonEVsMaxedOut(void)
 u8 TryUpdateRusturfTunnelState(void)
 {
     if (!FlagGet(FLAG_RUSTURF_TUNNEL_OPENED)
-        && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_RUSTURF_TUNNEL)
-        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_RUSTURF_TUNNEL))
+        && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_HOENN_RUSTURF_TUNNEL)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_HOENN_RUSTURF_TUNNEL))
     {
         if (FlagGet(FLAG_HIDE_RUSTURF_TUNNEL_ROCK_1))
         {
@@ -1610,19 +1610,19 @@ static void StopCameraShake(u8 taskId)
 
 bool8 FoundBlackGlasses(void)
 {
-    return FlagGet(FLAG_HIDDEN_ITEM_ROUTE_116_BLACK_GLASSES);
+    return FlagGet(FLAG_HIDDEN_ITEM_RUTA_116_BLACK_GLASSES);
 }
 
 void SetRoute119Weather(void)
 {
     if (IsMapTypeOutdoors(GetLastUsedWarpMapType()) != TRUE)
-        SetSavedWeather(WEATHER_ROUTE119_CYCLE);
+        SetSavedWeather(WEATHER_RUTA119_CYCLE);
 }
 
 void SetRoute123Weather(void)
 {
     if (IsMapTypeOutdoors(GetLastUsedWarpMapType()) != TRUE)
-        SetSavedWeather(WEATHER_ROUTE123_CYCLE);
+        SetSavedWeather(WEATHER_RUTA123_CYCLE);
 }
 
 u8 GetLeadMonIndex(void)
@@ -1766,8 +1766,8 @@ bool8 IsBadEggInParty(void)
 
 bool8 InMultiPartnerRoom(void)
 {
-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_PARTNER_ROOM)
-        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_PARTNER_ROOM) &&
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_HOENN_BATTLE_FRONTIER_TOWER_MULTI_PARTNER_SALA)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_HOENN_BATTLE_FRONTIER_TOWER_MULTI_PARTNER_SALA) &&
         VarGet(VAR_FRONTIER_BATTLE_MODE) == FRONTIER_MODE_MULTIS)
         return TRUE;
     return FALSE;
@@ -1850,25 +1850,25 @@ static const u16 sElevatorWindowTiles_Descending[ELEVATOR_WINDOW_HEIGHT][ELEVATO
 
 void SetDeptStoreFloor(void)
 {
-    enum DeptStoreFloorNumber deptStoreFloor;
+    u32 deptStoreFloor;
     switch (gSaveBlock1Ptr->dynamicWarp.mapNum)
     {
-    case MAP_NUM(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_1F):
+    case MAP_NUM(MAP_HOENN_CIUDAD_CALAGUA_DEPARTMENT_STORE_1_F):
         deptStoreFloor = DEPT_STORE_FLOORNUM_1F;
         break;
-    case MAP_NUM(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_2F):
+    case MAP_NUM(MAP_HOENN_CIUDAD_CALAGUA_DEPARTMENT_STORE_2_F):
         deptStoreFloor = DEPT_STORE_FLOORNUM_2F;
         break;
-    case MAP_NUM(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_3F):
+    case MAP_NUM(MAP_HOENN_CIUDAD_CALAGUA_DEPARTMENT_STORE_3_F):
         deptStoreFloor = DEPT_STORE_FLOORNUM_3F;
         break;
-    case MAP_NUM(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_4F):
+    case MAP_NUM(MAP_HOENN_CIUDAD_CALAGUA_DEPARTMENT_STORE_4_F):
         deptStoreFloor = DEPT_STORE_FLOORNUM_4F;
         break;
-    case MAP_NUM(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_5F):
+    case MAP_NUM(MAP_HOENN_CIUDAD_CALAGUA_DEPARTMENT_STORE_5_F):
         deptStoreFloor = DEPT_STORE_FLOORNUM_5F;
         break;
-    case MAP_NUM(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_ROOFTOP):
+    case MAP_NUM(MAP_HOENN_CIUDAD_CALAGUA_DEPARTMENT_STORE_ROOFTOP):
         deptStoreFloor = DEPT_STORE_FLOORNUM_ROOFTOP;
         break;
     default:
@@ -1882,23 +1882,23 @@ u16 GetDeptStoreDefaultFloorChoice(void)
 {
     sLilycoveDeptStore_DefaultFloorChoice = 0;
 
-    if (gSaveBlock1Ptr->dynamicWarp.mapGroup == MAP_GROUP(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_1F))
+    if (gSaveBlock1Ptr->dynamicWarp.mapGroup == MAP_GROUP(MAP_HOENN_CIUDAD_CALAGUA_DEPARTMENT_STORE_1_F))
     {
         switch (gSaveBlock1Ptr->dynamicWarp.mapNum)
         {
-        case MAP_NUM(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_5F):
+        case MAP_NUM(MAP_HOENN_CIUDAD_CALAGUA_DEPARTMENT_STORE_5_F):
             sLilycoveDeptStore_DefaultFloorChoice = 0;
             break;
-        case MAP_NUM(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_4F):
+        case MAP_NUM(MAP_HOENN_CIUDAD_CALAGUA_DEPARTMENT_STORE_4_F):
             sLilycoveDeptStore_DefaultFloorChoice = 1;
             break;
-        case MAP_NUM(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_3F):
+        case MAP_NUM(MAP_HOENN_CIUDAD_CALAGUA_DEPARTMENT_STORE_3_F):
             sLilycoveDeptStore_DefaultFloorChoice = 2;
             break;
-        case MAP_NUM(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_2F):
+        case MAP_NUM(MAP_HOENN_CIUDAD_CALAGUA_DEPARTMENT_STORE_2_F):
             sLilycoveDeptStore_DefaultFloorChoice = 3;
             break;
-        case MAP_NUM(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_1F):
+        case MAP_NUM(MAP_HOENN_CIUDAD_CALAGUA_DEPARTMENT_STORE_1_F):
             sLilycoveDeptStore_DefaultFloorChoice = 4;
             break;
         }
@@ -2107,24 +2107,62 @@ bool8 UsedPokemonCenterWarp(void)
 {
     static const u16 sPokemonCenters[] =
     {
-        MAP_OLDALE_TOWN_POKEMON_CENTER_1F,
-        MAP_DEWFORD_TOWN_POKEMON_CENTER_1F,
-        MAP_LAVARIDGE_TOWN_POKEMON_CENTER_1F,
-        MAP_FALLARBOR_TOWN_POKEMON_CENTER_1F,
-        MAP_VERDANTURF_TOWN_POKEMON_CENTER_1F,
-        MAP_PACIFIDLOG_TOWN_POKEMON_CENTER_1F,
-        MAP_PETALBURG_CITY_POKEMON_CENTER_1F,
-        MAP_SLATEPORT_CITY_POKEMON_CENTER_1F,
-        MAP_MAUVILLE_CITY_POKEMON_CENTER_1F,
-        MAP_RUSTBORO_CITY_POKEMON_CENTER_1F,
-        MAP_FORTREE_CITY_POKEMON_CENTER_1F,
-        MAP_LILYCOVE_CITY_POKEMON_CENTER_1F,
-        MAP_MOSSDEEP_CITY_POKEMON_CENTER_1F,
-        MAP_SOOTOPOLIS_CITY_POKEMON_CENTER_1F,
-        MAP_EVER_GRANDE_CITY_POKEMON_CENTER_1F,
-        MAP_EVER_GRANDE_CITY_POKEMON_LEAGUE_1F,
-        MAP_BATTLE_FRONTIER_POKEMON_CENTER_1F,
-        MAP_UNION_ROOM,
+        MAP_HOENN_PUEBLO_ESCASO_CENTRO_POKEMON_1_F,
+        MAP_HOENN_PUEBLO_AZULIZA_CENTRO_POKEMON_1_F,
+        MAP_HOENN_PUEBLO_LAVACALDA_CENTRO_POKEMON_1_F,
+        MAP_HOENN_PUEBLO_PARDAL_CENTRO_POKEMON_1_F,
+        MAP_HOENN_PUEBLO_VERDEGAL_CENTRO_POKEMON_1_F,
+        MAP_HOENN_PUEBLO_OROMAR_CENTRO_POKEMON_1_F,
+        MAP_HOENN_CIUDAD_PETALIA_CENTRO_POKEMON_1_F,
+        MAP_HOENN_CIUDAD_PORTUAL_CENTRO_POKEMON_1_F,
+        MAP_HOENN_CIUDAD_MALVALONA_CENTRO_POKEMON_1_F,
+        MAP_HOENN_CIUDAD_FERRICA_CENTRO_POKEMON_1_F,
+        MAP_HOENN_CIUDAD_ARBORADA_CENTRO_POKEMON_1_F,
+        MAP_HOENN_CIUDAD_CALAGUA_CENTRO_POKEMON_1_F,
+        MAP_HOENN_CIUDAD_ALGARIA_CENTRO_POKEMON_1_F,
+        MAP_HOENN_CIUDAD_ARRECIPOLIS_CENTRO_POKEMON_1_F,
+        MAP_HOENN_CIUDAD_COLOSALIA_CENTRO_POKEMON_1_F,
+        MAP_HOENN_CIUDAD_COLOSALIA_LIGA_POKEMON_1_F,
+        MAP_HOENN_BATTLE_FRONTIER_CENTRO_POKEMON_1_F,
+        MAP_HOENN_CIUDAD_ALGARIA_CENTRO_POKEMON_1_F,
+        MAP_HOENN_CIUDAD_ARBORADA_CENTRO_POKEMON_1_F,
+        MAP_HOENN_CIUDAD_ARRECIPOLIS_CENTRO_POKEMON_1_F,
+        MAP_KANTO_CIUDAD_AZAFRAN_CENTRO_POKEMON_1_F,
+        MAP_KANTO_CIUDAD_AZULONA_CENTRO_POKEMON_1_F,
+        MAP_KANTO_CIUDAD_CARMIN_CENTRO_POKEMON_1_F,
+        MAP_KANTO_CIUDAD_CELESTE_CENTRO_POKEMON_1_F,
+        MAP_HOENN_CIUDAD_COLOSALIA_CENTRO_POKEMON_1_F,
+        MAP_HOENN_CIUDAD_FERRICA_CENTRO_POKEMON_1_F,
+        MAP_KANTO_CIUDAD_FUCSIA_CENTRO_POKEMON_1_F,
+        MAP_HOENN_CIUDAD_MALVALONA_CENTRO_POKEMON_1_F,
+        MAP_JOHTO_CIUDAD_MALVA_CENTRO_POKEMON_1_F,
+        MAP_HOENN_CIUDAD_PETALIA_CENTRO_POKEMON_1_F,
+        MAP_KANTO_CIUDAD_PLATEADA_CENTRO_POKEMON_1_F,
+        MAP_HOENN_CIUDAD_PORTUAL_CENTRO_POKEMON_1_F,
+        MAP_JOHTO_CIUDAD_TRIGAL_CENTRO_POKEMON_1_F,
+        MAP_KANTO_CIUDAD_VERDE_CENTRO_POKEMON_1_F,
+        MAP_KANTO_FIVE_ISLA_CENTRO_POKEMON_1_F,
+        MAP_KANTO_FOUR_ISLA_CENTRO_POKEMON_1_F,
+        MAP_KANTO_ISLA_CANELA_CENTRO_POKEMON_1_F,
+        MAP_KANTO_MESETA_ANIL_CENTRO_POKEMON_1_F,
+        MAP_KANTO_ONE_ISLA_CENTRO_POKEMON_1_F,
+        MAP_JOHTO_PUEBLO_AZALEA_CENTRO_POKEMON_1_F,
+        MAP_HOENN_PUEBLO_AZULIZA_CENTRO_POKEMON_1_F,
+        MAP_HOENN_PUEBLO_ESCASO_CENTRO_POKEMON_1_F,
+        MAP_HOENN_PUEBLO_LAVACALDA_CENTRO_POKEMON_1_F,
+        MAP_KANTO_PUEBLO_LAVANDA_CENTRO_POKEMON_1_F,
+        MAP_HOENN_PUEBLO_OROMAR_CENTRO_POKEMON_1_F,
+        MAP_HOENN_PUEBLO_PARDAL_CENTRO_POKEMON_1_F,
+        MAP_HOENN_PUEBLO_VERDEGAL_CENTRO_POKEMON_1_F,
+        MAP_KANTO_RUTA_10_CENTRO_POKEMON_1_F,
+        MAP_JOHTO_RUTA_32_CENTRO_POKEMON_1_F,
+        MAP_KANTO_RUTA_4_CENTRO_POKEMON_1_F,
+        MAP_KANTO_SEVEN_ISLA_CENTRO_POKEMON_1_F,
+        MAP_KANTO_SIX_ISLA_CENTRO_POKEMON_1_F,
+        MAP_KANTO_THREE_ISLA_CENTRO_POKEMON_1_F,
+        MAP_KANTO_TWO_ISLA_CENTRO_POKEMON_1_F,
+        MAP_KANTO_UNION_SALA,
+        MAP_KANTO_UNION_SALA,
         MAP_UNDEFINED
     };
 
@@ -2142,7 +2180,7 @@ bool8 UsedPokemonCenterWarp(void)
 
 bool32 PlayerNotAtTrainerHillEntrance(void)
 {
-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_TRAINER_HILL_ENTRANCE) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_TRAINER_HILL_ENTRANCE))
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_HOENN_TRAINER_HILL_ENTRADA) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_HOENN_TRAINER_HILL_ENTRADA))
         return FALSE;
 
     return TRUE;
@@ -3408,15 +3446,15 @@ static void ChangeDeoxysRockLevel(u8 rockLevel)
 
     CreateTask(WaitForDeoxysRockMovement, 8);
     gFieldEffectArguments[0] = LOCALID_BIRTH_ISLAND_EXTERIOR_ROCK;
-    if (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_BIRTH_ISLAND_EXTERIOR_FRLG) && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_BIRTH_ISLAND_EXTERIOR_FRLG))
+    if (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_KANTO_BIRTH_ISLA_EXTERIOR) && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_KANTO_BIRTH_ISLA_EXTERIOR))
     {
-        gFieldEffectArguments[1] = MAP_NUM(MAP_BIRTH_ISLAND_EXTERIOR_FRLG);
-        gFieldEffectArguments[2] = MAP_GROUP(MAP_BIRTH_ISLAND_EXTERIOR_FRLG);
+        gFieldEffectArguments[1] = MAP_NUM(MAP_KANTO_BIRTH_ISLA_EXTERIOR);
+        gFieldEffectArguments[2] = MAP_GROUP(MAP_KANTO_BIRTH_ISLA_EXTERIOR);
     }
     else
     {
-        gFieldEffectArguments[1] = MAP_NUM(MAP_BIRTH_ISLAND_EXTERIOR);
-        gFieldEffectArguments[2] = MAP_GROUP(MAP_BIRTH_ISLAND_EXTERIOR);
+        gFieldEffectArguments[1] = MAP_NUM(MAP_KANTO_BIRTH_ISLA_EXTERIOR);
+        gFieldEffectArguments[2] = MAP_GROUP(MAP_KANTO_BIRTH_ISLA_EXTERIOR);
     }
     gFieldEffectArguments[3] = sDeoxysRockCoords[rockLevel][0];
     gFieldEffectArguments[4] = sDeoxysRockCoords[rockLevel][1];
@@ -3444,8 +3482,8 @@ static void WaitForDeoxysRockMovement(u8 taskId)
 void IncrementBirthIslandRockStepCount(void)
 {
     u16 stepCount = VarGet(VAR_DEOXYS_ROCK_STEP_COUNT);
-    if ((gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_BIRTH_ISLAND_EXTERIOR) && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_BIRTH_ISLAND_EXTERIOR))
-     || (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_BIRTH_ISLAND_EXTERIOR_FRLG) && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_BIRTH_ISLAND_EXTERIOR_FRLG)))
+    if ((gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_KANTO_BIRTH_ISLA_EXTERIOR) && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_KANTO_BIRTH_ISLA_EXTERIOR))
+     || (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_KANTO_BIRTH_ISLA_EXTERIOR) && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_KANTO_BIRTH_ISLA_EXTERIOR)))
     {
         if (++stepCount > 99)
             VarSet(VAR_DEOXYS_ROCK_STEP_COUNT, 0);
@@ -3541,22 +3579,22 @@ void CreateAbnormalWeatherEvent(void)
 bool32 GetAbnormalWeatherMapNameAndType(void)
 {
     static const u8 sAbnormalWeatherMapNumbers[] = {
-        MAP_NUM(MAP_ROUTE114),
-        MAP_NUM(MAP_ROUTE114),
-        MAP_NUM(MAP_ROUTE115),
-        MAP_NUM(MAP_ROUTE115),
-        MAP_NUM(MAP_ROUTE116),
-        MAP_NUM(MAP_ROUTE116),
-        MAP_NUM(MAP_ROUTE118),
-        MAP_NUM(MAP_ROUTE118),
-        MAP_NUM(MAP_ROUTE105),
-        MAP_NUM(MAP_ROUTE105),
-        MAP_NUM(MAP_ROUTE125),
-        MAP_NUM(MAP_ROUTE125),
-        MAP_NUM(MAP_ROUTE127),
-        MAP_NUM(MAP_ROUTE127),
-        MAP_NUM(MAP_ROUTE129),
-        MAP_NUM(MAP_ROUTE129)
+        MAP_NUM(MAP_HOENN_RUTA_114),
+        MAP_NUM(MAP_HOENN_RUTA_114),
+        MAP_NUM(MAP_HOENN_RUTA_115),
+        MAP_NUM(MAP_HOENN_RUTA_115),
+        MAP_NUM(MAP_HOENN_RUTA_116),
+        MAP_NUM(MAP_HOENN_RUTA_116),
+        MAP_NUM(MAP_HOENN_RUTA_118),
+        MAP_NUM(MAP_HOENN_RUTA_118),
+        MAP_NUM(MAP_HOENN_RUTA_105),
+        MAP_NUM(MAP_HOENN_RUTA_105),
+        MAP_NUM(MAP_HOENN_RUTA_125),
+        MAP_NUM(MAP_HOENN_RUTA_125),
+        MAP_NUM(MAP_HOENN_RUTA_127),
+        MAP_NUM(MAP_HOENN_RUTA_127),
+        MAP_NUM(MAP_HOENN_RUTA_129),
+        MAP_NUM(MAP_HOENN_RUTA_129)
     };
 
     u16 abnormalWeather = VarGet(VAR_ABNORMAL_WEATHER_LOCATION);
@@ -3574,22 +3612,22 @@ bool8 AbnormalWeatherHasExpired(void)
     // Duplicate array.
     static const u8 sAbnormalWeatherMapNumbers[] =
     {
-        MAP_NUM(MAP_ROUTE114),
-        MAP_NUM(MAP_ROUTE114),
-        MAP_NUM(MAP_ROUTE115),
-        MAP_NUM(MAP_ROUTE115),
-        MAP_NUM(MAP_ROUTE116),
-        MAP_NUM(MAP_ROUTE116),
-        MAP_NUM(MAP_ROUTE118),
-        MAP_NUM(MAP_ROUTE118),
-        MAP_NUM(MAP_ROUTE105),
-        MAP_NUM(MAP_ROUTE105),
-        MAP_NUM(MAP_ROUTE125),
-        MAP_NUM(MAP_ROUTE125),
-        MAP_NUM(MAP_ROUTE127),
-        MAP_NUM(MAP_ROUTE127),
-        MAP_NUM(MAP_ROUTE129),
-        MAP_NUM(MAP_ROUTE129)
+        MAP_NUM(MAP_HOENN_RUTA_114),
+        MAP_NUM(MAP_HOENN_RUTA_114),
+        MAP_NUM(MAP_HOENN_RUTA_115),
+        MAP_NUM(MAP_HOENN_RUTA_115),
+        MAP_NUM(MAP_HOENN_RUTA_116),
+        MAP_NUM(MAP_HOENN_RUTA_116),
+        MAP_NUM(MAP_HOENN_RUTA_118),
+        MAP_NUM(MAP_HOENN_RUTA_118),
+        MAP_NUM(MAP_HOENN_RUTA_105),
+        MAP_NUM(MAP_HOENN_RUTA_105),
+        MAP_NUM(MAP_HOENN_RUTA_125),
+        MAP_NUM(MAP_HOENN_RUTA_125),
+        MAP_NUM(MAP_HOENN_RUTA_127),
+        MAP_NUM(MAP_HOENN_RUTA_127),
+        MAP_NUM(MAP_HOENN_RUTA_129),
+        MAP_NUM(MAP_HOENN_RUTA_129)
     };
 
     u16 steps = VarGet(VAR_ABNORMAL_WEATHER_STEP_COUNTER);
@@ -3601,15 +3639,15 @@ bool8 AbnormalWeatherHasExpired(void)
     if (++steps > 999)
     {
         VarSet(VAR_ABNORMAL_WEATHER_STEP_COUNTER, 0);
-        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNDERWATER_MARINE_CAVE))
+        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_HOENN_UNDERWATER_MARINE_CAVE))
         {
             switch (gSaveBlock1Ptr->location.mapNum)
             {
-            case MAP_NUM(MAP_UNDERWATER_MARINE_CAVE):
-            case MAP_NUM(MAP_MARINE_CAVE_ENTRANCE):
-            case MAP_NUM(MAP_MARINE_CAVE_END):
-            case MAP_NUM(MAP_TERRA_CAVE_ENTRANCE):
-            case MAP_NUM(MAP_TERRA_CAVE_END):
+            case MAP_NUM(MAP_HOENN_UNDERWATER_MARINE_CAVE):
+            case MAP_NUM(MAP_HOENN_MARINE_CAVE_ENTRADA):
+            case MAP_NUM(MAP_HOENN_MARINE_CAVE_END):
+            case MAP_NUM(MAP_HOENN_TERRA_CAVE_ENTRADA):
+            case MAP_NUM(MAP_HOENN_TERRA_CAVE_END):
                 VarSet(VAR_SHOULD_END_ABNORMAL_WEATHER, 1);
                 return FALSE;
             default:
@@ -3617,14 +3655,14 @@ bool8 AbnormalWeatherHasExpired(void)
             }
         }
 
-        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_UNDERWATER_ROUTE127))
+        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_HOENN_UNDERWATER_RUTA_127))
         {
             switch (gSaveBlock1Ptr->location.mapNum)
             {
-            case MAP_NUM(MAP_UNDERWATER_ROUTE127):
-            case MAP_NUM(MAP_UNDERWATER_ROUTE129):
-            case MAP_NUM(MAP_UNDERWATER_ROUTE105):
-            case MAP_NUM(MAP_UNDERWATER_ROUTE125):
+            case MAP_NUM(MAP_HOENN_UNDERWATER_RUTA_127):
+            case MAP_NUM(MAP_HOENN_UNDERWATER_RUTA_129):
+            case MAP_NUM(MAP_HOENN_UNDERWATER_RUTA_105):
+            case MAP_NUM(MAP_HOENN_UNDERWATER_RUTA_125):
                 VarSet(VAR_SHOULD_END_ABNORMAL_WEATHER, 1);
                 return FALSE;
             default:
@@ -3660,18 +3698,18 @@ u32 GetMartEmployeeObjectEventId(void)
 {
     static const u8 sPokeMarts[][3] =
     {
-        { MAP_GROUP(MAP_OLDALE_TOWN_MART),     MAP_NUM(MAP_OLDALE_TOWN_MART),     LOCALID_OLDALE_MART_CLERK },
-        { MAP_GROUP(MAP_LAVARIDGE_TOWN_MART),  MAP_NUM(MAP_LAVARIDGE_TOWN_MART),  LOCALID_LAVARIDGE_MART_CLERK },
-        { MAP_GROUP(MAP_FALLARBOR_TOWN_MART),  MAP_NUM(MAP_FALLARBOR_TOWN_MART),  LOCALID_FALLARBOR_MART_CLERK },
-        { MAP_GROUP(MAP_VERDANTURF_TOWN_MART), MAP_NUM(MAP_VERDANTURF_TOWN_MART), LOCALID_VERDANTURF_MART_CLERK },
-        { MAP_GROUP(MAP_PETALBURG_CITY_MART),  MAP_NUM(MAP_PETALBURG_CITY_MART),  LOCALID_PETALBURG_MART_CLERK },
-        { MAP_GROUP(MAP_SLATEPORT_CITY_MART),  MAP_NUM(MAP_SLATEPORT_CITY_MART),  LOCALID_SLATEPORT_MART_CLERK },
-        { MAP_GROUP(MAP_MAUVILLE_CITY_MART),   MAP_NUM(MAP_MAUVILLE_CITY_MART),   LOCALID_MAUVILLE_MART_CLERK },
-        { MAP_GROUP(MAP_RUSTBORO_CITY_MART),   MAP_NUM(MAP_RUSTBORO_CITY_MART),   LOCALID_RUSTBORO_MART_CLERK },
-        { MAP_GROUP(MAP_FORTREE_CITY_MART),    MAP_NUM(MAP_FORTREE_CITY_MART),    LOCALID_FORTREE_MART_CLERK },
-        { MAP_GROUP(MAP_MOSSDEEP_CITY_MART),   MAP_NUM(MAP_MOSSDEEP_CITY_MART),   LOCALID_MOSSDEEP_MART_CLERK },
-        { MAP_GROUP(MAP_SOOTOPOLIS_CITY_MART), MAP_NUM(MAP_SOOTOPOLIS_CITY_MART), LOCALID_SOOTOPOLIS_MART_CLERK },
-        { MAP_GROUP(MAP_BATTLE_FRONTIER_MART), MAP_NUM(MAP_BATTLE_FRONTIER_MART), LOCALID_FRONTIER_MART_CLERK },
+        { MAP_GROUP(MAP_HOENN_PUEBLO_ESCASO_TIENDA),     MAP_NUM(MAP_HOENN_PUEBLO_ESCASO_TIENDA),     LOCALID_OLDALE_MART_CLERK },
+        { MAP_GROUP(MAP_HOENN_PUEBLO_LAVACALDA_TIENDA),  MAP_NUM(MAP_HOENN_PUEBLO_LAVACALDA_TIENDA),  LOCALID_LAVARIDGE_MART_CLERK },
+        { MAP_GROUP(MAP_HOENN_PUEBLO_PARDAL_TIENDA),  MAP_NUM(MAP_HOENN_PUEBLO_PARDAL_TIENDA),  LOCALID_FALLARBOR_MART_CLERK },
+        { MAP_GROUP(MAP_HOENN_PUEBLO_VERDEGAL_TIENDA), MAP_NUM(MAP_HOENN_PUEBLO_VERDEGAL_TIENDA), LOCALID_VERDANTURF_MART_CLERK },
+        { MAP_GROUP(MAP_HOENN_CIUDAD_PETALIA_TIENDA),  MAP_NUM(MAP_HOENN_CIUDAD_PETALIA_TIENDA),  LOCALID_PETALBURG_MART_CLERK },
+        { MAP_GROUP(MAP_HOENN_CIUDAD_PORTUAL_TIENDA),  MAP_NUM(MAP_HOENN_CIUDAD_PORTUAL_TIENDA),  LOCALID_SLATEPORT_MART_CLERK },
+        { MAP_GROUP(MAP_HOENN_CIUDAD_MALVALONA_TIENDA),   MAP_NUM(MAP_HOENN_CIUDAD_MALVALONA_TIENDA),   LOCALID_MAUVILLE_MART_CLERK },
+        { MAP_GROUP(MAP_HOENN_CIUDAD_FERRICA_TIENDA),   MAP_NUM(MAP_HOENN_CIUDAD_FERRICA_TIENDA),   LOCALID_RUSTBORO_MART_CLERK },
+        { MAP_GROUP(MAP_HOENN_CIUDAD_ARBORADA_TIENDA),    MAP_NUM(MAP_HOENN_CIUDAD_ARBORADA_TIENDA),    LOCALID_FORTREE_MART_CLERK },
+        { MAP_GROUP(MAP_HOENN_CIUDAD_ALGARIA_TIENDA),   MAP_NUM(MAP_HOENN_CIUDAD_ALGARIA_TIENDA),   LOCALID_MOSSDEEP_MART_CLERK },
+        { MAP_GROUP(MAP_HOENN_CIUDAD_ARRECIPOLIS_TIENDA), MAP_NUM(MAP_HOENN_CIUDAD_ARRECIPOLIS_TIENDA), LOCALID_SOOTOPOLIS_MART_CLERK },
+        { MAP_GROUP(MAP_HOENN_BATTLE_FRONTIER_TIENDA), MAP_NUM(MAP_HOENN_BATTLE_FRONTIER_TIENDA), LOCALID_FRONTIER_MART_CLERK },
     };
 
     u8 i;
@@ -3951,35 +3989,35 @@ void GetBattlePyramidHint(void)
 // Used to avoid a potential softlock if the player respawns on Dewford with no way off
 void ResetHealLocationFromDewford(void)
 {
-    if (gSaveBlock1Ptr->lastHealLocation.mapGroup == MAP_GROUP(MAP_DEWFORD_TOWN) && gSaveBlock1Ptr->lastHealLocation.mapNum == MAP_NUM(MAP_DEWFORD_TOWN))
-        SetLastHealLocationWarp(HEAL_LOCATION_PETALBURG_CITY);
+    if (gSaveBlock1Ptr->lastHealLocation.mapGroup == MAP_GROUP(MAP_HOENN_PUEBLO_AZULIZA) && gSaveBlock1Ptr->lastHealLocation.mapNum == MAP_NUM(MAP_HOENN_PUEBLO_AZULIZA))
+        SetLastHealLocationWarp(HEAL_LOCATION_CIUDAD_PETALIA);
 }
 
 bool8 InPokemonCenter(void)
 {
     static const u16 sPokemonCenters[] =
     {
-        MAP_OLDALE_TOWN_POKEMON_CENTER_1F,
-        MAP_DEWFORD_TOWN_POKEMON_CENTER_1F,
-        MAP_LAVARIDGE_TOWN_POKEMON_CENTER_1F,
-        MAP_FALLARBOR_TOWN_POKEMON_CENTER_1F,
-        MAP_VERDANTURF_TOWN_POKEMON_CENTER_1F,
-        MAP_PACIFIDLOG_TOWN_POKEMON_CENTER_1F,
-        MAP_PETALBURG_CITY_POKEMON_CENTER_1F,
-        MAP_SLATEPORT_CITY_POKEMON_CENTER_1F,
-        MAP_MAUVILLE_CITY_POKEMON_CENTER_1F,
-        MAP_RUSTBORO_CITY_POKEMON_CENTER_1F,
-        MAP_FORTREE_CITY_POKEMON_CENTER_1F,
-        MAP_LILYCOVE_CITY_POKEMON_CENTER_1F,
-        MAP_MOSSDEEP_CITY_POKEMON_CENTER_1F,
-        MAP_SOOTOPOLIS_CITY_POKEMON_CENTER_1F,
-        MAP_EVER_GRANDE_CITY_POKEMON_CENTER_1F,
-        MAP_EVER_GRANDE_CITY_POKEMON_LEAGUE_1F,
-        MAP_BATTLE_FRONTIER_POKEMON_CENTER_1F,
-        MAP_BATTLE_COLOSSEUM_2P,
-        MAP_TRADE_CENTER,
-        MAP_RECORD_CORNER,
-        MAP_BATTLE_COLOSSEUM_4P,
+        MAP_HOENN_PUEBLO_ESCASO_CENTRO_POKEMON_1_F,
+        MAP_HOENN_PUEBLO_AZULIZA_CENTRO_POKEMON_1_F,
+        MAP_HOENN_PUEBLO_LAVACALDA_CENTRO_POKEMON_1_F,
+        MAP_HOENN_PUEBLO_PARDAL_CENTRO_POKEMON_1_F,
+        MAP_HOENN_PUEBLO_VERDEGAL_CENTRO_POKEMON_1_F,
+        MAP_HOENN_PUEBLO_OROMAR_CENTRO_POKEMON_1_F,
+        MAP_HOENN_CIUDAD_PETALIA_CENTRO_POKEMON_1_F,
+        MAP_HOENN_CIUDAD_PORTUAL_CENTRO_POKEMON_1_F,
+        MAP_HOENN_CIUDAD_MALVALONA_CENTRO_POKEMON_1_F,
+        MAP_HOENN_CIUDAD_FERRICA_CENTRO_POKEMON_1_F,
+        MAP_HOENN_CIUDAD_ARBORADA_CENTRO_POKEMON_1_F,
+        MAP_HOENN_CIUDAD_CALAGUA_CENTRO_POKEMON_1_F,
+        MAP_HOENN_CIUDAD_ALGARIA_CENTRO_POKEMON_1_F,
+        MAP_HOENN_CIUDAD_ARRECIPOLIS_CENTRO_POKEMON_1_F,
+        MAP_HOENN_CIUDAD_COLOSALIA_CENTRO_POKEMON_1_F,
+        MAP_HOENN_CIUDAD_COLOSALIA_LIGA_POKEMON_1_F,
+        MAP_HOENN_BATTLE_FRONTIER_CENTRO_POKEMON_1_F,
+        MAP_HOENN_BATTLE_COLOSSEUM_2_P,
+        MAP_HOENN_TRADE_CENTRO,
+        MAP_HOENN_RECORD_CORNER,
+        MAP_HOENN_BATTLE_COLOSSEUM_4_P,
         MAP_UNDEFINED
     };
 
@@ -5071,91 +5109,91 @@ static const u8 sElevatorWindowAnimDuration[] = {
 void GetElevatorFloor(void)
 {
     u16 floor = 4;
-    if (gSaveBlock1Ptr->dynamicWarp.mapGroup == MAP_GROUP(MAP_ROCKET_HIDEOUT_B1F))
+    if (gSaveBlock1Ptr->dynamicWarp.mapGroup == MAP_GROUP(MAP_KANTO_GUARIDA_ROCKET_B_1_F))
     {
         switch (gSaveBlock1Ptr->dynamicWarp.mapNum)
         {
-        case MAP_NUM(MAP_SILPH_CO_1F):
+        case MAP_NUM(MAP_KANTO_SILPH_CO_1_F):
             floor = 4;
             break;
-        case MAP_NUM(MAP_SILPH_CO_2F):
+        case MAP_NUM(MAP_KANTO_SILPH_CO_2_F):
             floor = 5;
             break;
-        case MAP_NUM(MAP_SILPH_CO_3F):
+        case MAP_NUM(MAP_KANTO_SILPH_CO_3_F):
             floor = 6;
             break;
-        case MAP_NUM(MAP_SILPH_CO_4F):
+        case MAP_NUM(MAP_KANTO_SILPH_CO_4_F):
             floor = 7;
             break;
-        case MAP_NUM(MAP_SILPH_CO_5F):
+        case MAP_NUM(MAP_KANTO_SILPH_CO_5_F):
             floor = 8;
             break;
-        case MAP_NUM(MAP_SILPH_CO_6F):
+        case MAP_NUM(MAP_KANTO_SILPH_CO_6_F):
             floor = 9;
             break;
-        case MAP_NUM(MAP_SILPH_CO_7F):
+        case MAP_NUM(MAP_KANTO_SILPH_CO_7_F):
             floor = 10;
             break;
-        case MAP_NUM(MAP_SILPH_CO_8F):
+        case MAP_NUM(MAP_KANTO_SILPH_CO_8_F):
             floor = 11;
             break;
-        case MAP_NUM(MAP_SILPH_CO_9F):
+        case MAP_NUM(MAP_KANTO_SILPH_CO_9_F):
             floor = 12;
             break;
-        case MAP_NUM(MAP_SILPH_CO_10F):
+        case MAP_NUM(MAP_KANTO_SILPH_CO_10_F):
             floor = 13;
             break;
-        case MAP_NUM(MAP_SILPH_CO_11F):
+        case MAP_NUM(MAP_KANTO_SILPH_CO_11_F):
             floor = 14;
             break;
-        case MAP_NUM(MAP_ROCKET_HIDEOUT_B1F):
+        case MAP_NUM(MAP_KANTO_GUARIDA_ROCKET_B_1_F):
             floor = 3;
             break;
-        case MAP_NUM(MAP_ROCKET_HIDEOUT_B2F):
+        case MAP_NUM(MAP_KANTO_GUARIDA_ROCKET_B_2_F):
             floor = 2;
             break;
-        case MAP_NUM(MAP_ROCKET_HIDEOUT_B4F):
+        case MAP_NUM(MAP_KANTO_GUARIDA_ROCKET_B_4_F):
             floor = 0;
             break;
         }
     }
-    if (gSaveBlock1Ptr->dynamicWarp.mapGroup == MAP_GROUP(MAP_CELADON_CITY_DEPARTMENT_STORE_1F))
+    if (gSaveBlock1Ptr->dynamicWarp.mapGroup == MAP_GROUP(MAP_KANTO_CIUDAD_AZULONA_DEPARTMENT_STORE_1_F))
     {
         switch (gSaveBlock1Ptr->dynamicWarp.mapNum)
         {
-        case MAP_NUM(MAP_CELADON_CITY_DEPARTMENT_STORE_1F):
+        case MAP_NUM(MAP_KANTO_CIUDAD_AZULONA_DEPARTMENT_STORE_1_F):
             floor = 4;
             break;
-        case MAP_NUM(MAP_CELADON_CITY_DEPARTMENT_STORE_2F):
+        case MAP_NUM(MAP_KANTO_CIUDAD_AZULONA_DEPARTMENT_STORE_2_F):
             floor = 5;
             break;
-        case MAP_NUM(MAP_CELADON_CITY_DEPARTMENT_STORE_3F):
+        case MAP_NUM(MAP_KANTO_CIUDAD_AZULONA_DEPARTMENT_STORE_3_F):
             floor = 6;
             break;
-        case MAP_NUM(MAP_CELADON_CITY_DEPARTMENT_STORE_4F):
+        case MAP_NUM(MAP_KANTO_CIUDAD_AZULONA_DEPARTMENT_STORE_4_F):
             floor = 7;
             break;
-        case MAP_NUM(MAP_CELADON_CITY_DEPARTMENT_STORE_5F):
+        case MAP_NUM(MAP_KANTO_CIUDAD_AZULONA_DEPARTMENT_STORE_5_F):
             floor = 8;
             break;
         }
     }
-    if (gSaveBlock1Ptr->dynamicWarp.mapGroup == MAP_GROUP(MAP_TRAINER_TOWER_1F))
+    if (gSaveBlock1Ptr->dynamicWarp.mapGroup == MAP_GROUP(MAP_KANTO_TRAINER_TOWER_1_F))
     {
         switch (gSaveBlock1Ptr->dynamicWarp.mapNum)
         {
-        case MAP_NUM(MAP_TRAINER_TOWER_1F):
-        case MAP_NUM(MAP_TRAINER_TOWER_2F):
-        case MAP_NUM(MAP_TRAINER_TOWER_3F):
-        case MAP_NUM(MAP_TRAINER_TOWER_4F):
-        case MAP_NUM(MAP_TRAINER_TOWER_5F):
-        case MAP_NUM(MAP_TRAINER_TOWER_6F):
-        case MAP_NUM(MAP_TRAINER_TOWER_7F):
-        case MAP_NUM(MAP_TRAINER_TOWER_8F):
-        case MAP_NUM(MAP_TRAINER_TOWER_ROOF):
+        case MAP_NUM(MAP_KANTO_TRAINER_TOWER_1_F):
+        case MAP_NUM(MAP_KANTO_TRAINER_TOWER_2_F):
+        case MAP_NUM(MAP_KANTO_TRAINER_TOWER_3_F):
+        case MAP_NUM(MAP_KANTO_TRAINER_TOWER_4_F):
+        case MAP_NUM(MAP_KANTO_TRAINER_TOWER_5_F):
+        case MAP_NUM(MAP_KANTO_TRAINER_TOWER_6_F):
+        case MAP_NUM(MAP_KANTO_TRAINER_TOWER_7_F):
+        case MAP_NUM(MAP_KANTO_TRAINER_TOWER_8_F):
+        case MAP_NUM(MAP_KANTO_TRAINER_TOWER_ROOF):
             floor = 15;
             break;
-        case MAP_NUM(MAP_TRAINER_TOWER_LOBBY):
+        case MAP_NUM(MAP_KANTO_TRAINER_TOWER_LOBBY):
             floor = 3;
             break;
         }
@@ -5168,111 +5206,111 @@ u16 InitElevatorFloorSelectMenuPos(void)
     sElevatorScroll = 0;
     sElevatorCursorPos = 0;
 
-    if (gSaveBlock1Ptr->dynamicWarp.mapGroup == MAP_GROUP(MAP_ROCKET_HIDEOUT_B1F))
+    if (gSaveBlock1Ptr->dynamicWarp.mapGroup == MAP_GROUP(MAP_KANTO_GUARIDA_ROCKET_B_1_F))
     {
         switch (gSaveBlock1Ptr->dynamicWarp.mapNum)
         {
-        case MAP_NUM(MAP_SILPH_CO_11F):
+        case MAP_NUM(MAP_KANTO_SILPH_CO_11_F):
             sElevatorScroll = 0;
             sElevatorCursorPos = 0;
             break;
-        case MAP_NUM(MAP_SILPH_CO_10F):
+        case MAP_NUM(MAP_KANTO_SILPH_CO_10_F):
             sElevatorScroll = 0;
             sElevatorCursorPos = 1;
             break;
-        case MAP_NUM(MAP_SILPH_CO_9F):
+        case MAP_NUM(MAP_KANTO_SILPH_CO_9_F):
             sElevatorScroll = 0;
             sElevatorCursorPos = 2;
             break;
-        case MAP_NUM(MAP_SILPH_CO_8F):
+        case MAP_NUM(MAP_KANTO_SILPH_CO_8_F):
             sElevatorScroll = 0;
             sElevatorCursorPos = 3;
             break;
-        case MAP_NUM(MAP_SILPH_CO_7F):
+        case MAP_NUM(MAP_KANTO_SILPH_CO_7_F):
             sElevatorScroll = 0;
             sElevatorCursorPos = 4;
             break;
-        case MAP_NUM(MAP_SILPH_CO_6F):
+        case MAP_NUM(MAP_KANTO_SILPH_CO_6_F):
             sElevatorScroll = 1;
             sElevatorCursorPos = 4;
             break;
-        case MAP_NUM(MAP_SILPH_CO_5F):
+        case MAP_NUM(MAP_KANTO_SILPH_CO_5_F):
             sElevatorScroll = 2;
             sElevatorCursorPos = 4;
             break;
-        case MAP_NUM(MAP_SILPH_CO_4F):
+        case MAP_NUM(MAP_KANTO_SILPH_CO_4_F):
             sElevatorScroll = 3;
             sElevatorCursorPos = 4;
             break;
-        case MAP_NUM(MAP_SILPH_CO_3F):
+        case MAP_NUM(MAP_KANTO_SILPH_CO_3_F):
             sElevatorScroll = 4;
             sElevatorCursorPos = 4;
             break;
-        case MAP_NUM(MAP_SILPH_CO_2F):
+        case MAP_NUM(MAP_KANTO_SILPH_CO_2_F):
             sElevatorScroll = 5;
             sElevatorCursorPos = 4;
             break;
-        case MAP_NUM(MAP_SILPH_CO_1F):
+        case MAP_NUM(MAP_KANTO_SILPH_CO_1_F):
             sElevatorScroll = 5;
             sElevatorCursorPos = 5;
             break;
-        case MAP_NUM(MAP_ROCKET_HIDEOUT_B1F):
+        case MAP_NUM(MAP_KANTO_GUARIDA_ROCKET_B_1_F):
             sElevatorScroll = 0;
             sElevatorCursorPos = 0;
             break;
-        case MAP_NUM(MAP_ROCKET_HIDEOUT_B2F):
+        case MAP_NUM(MAP_KANTO_GUARIDA_ROCKET_B_2_F):
             sElevatorScroll = 0;
             sElevatorCursorPos = 1;
             break;
-        case MAP_NUM(MAP_ROCKET_HIDEOUT_B4F):
+        case MAP_NUM(MAP_KANTO_GUARIDA_ROCKET_B_4_F):
             sElevatorScroll = 0;
             sElevatorCursorPos = 2;
             break;
         }
     }
-    if (gSaveBlock1Ptr->dynamicWarp.mapGroup == MAP_GROUP(MAP_CELADON_CITY_DEPARTMENT_STORE_1F))
+    if (gSaveBlock1Ptr->dynamicWarp.mapGroup == MAP_GROUP(MAP_KANTO_CIUDAD_AZULONA_DEPARTMENT_STORE_1_F))
     {
         switch (gSaveBlock1Ptr->dynamicWarp.mapNum)
         {
-        case MAP_NUM(MAP_CELADON_CITY_DEPARTMENT_STORE_5F):
+        case MAP_NUM(MAP_KANTO_CIUDAD_AZULONA_DEPARTMENT_STORE_5_F):
             sElevatorScroll = 0;
             sElevatorCursorPos = 0;
             break;
-        case MAP_NUM(MAP_CELADON_CITY_DEPARTMENT_STORE_4F):
+        case MAP_NUM(MAP_KANTO_CIUDAD_AZULONA_DEPARTMENT_STORE_4_F):
             sElevatorScroll = 0;
             sElevatorCursorPos = 1;
             break;
-        case MAP_NUM(MAP_CELADON_CITY_DEPARTMENT_STORE_3F):
+        case MAP_NUM(MAP_KANTO_CIUDAD_AZULONA_DEPARTMENT_STORE_3_F):
             sElevatorScroll = 0;
             sElevatorCursorPos = 2;
             break;
-        case MAP_NUM(MAP_CELADON_CITY_DEPARTMENT_STORE_2F):
+        case MAP_NUM(MAP_KANTO_CIUDAD_AZULONA_DEPARTMENT_STORE_2_F):
             sElevatorScroll = 0;
             sElevatorCursorPos = 3;
             break;
-        case MAP_NUM(MAP_CELADON_CITY_DEPARTMENT_STORE_1F):
+        case MAP_NUM(MAP_KANTO_CIUDAD_AZULONA_DEPARTMENT_STORE_1_F):
             sElevatorScroll = 0;
             sElevatorCursorPos = 4;
             break;
         }
     }
-    if (gSaveBlock1Ptr->dynamicWarp.mapGroup == MAP_GROUP(MAP_TRAINER_TOWER_1F))
+    if (gSaveBlock1Ptr->dynamicWarp.mapGroup == MAP_GROUP(MAP_KANTO_TRAINER_TOWER_1_F))
     {
         switch (gSaveBlock1Ptr->dynamicWarp.mapNum)
         {
-        case MAP_NUM(MAP_TRAINER_TOWER_1F):
-        case MAP_NUM(MAP_TRAINER_TOWER_2F):
-        case MAP_NUM(MAP_TRAINER_TOWER_3F):
-        case MAP_NUM(MAP_TRAINER_TOWER_4F):
-        case MAP_NUM(MAP_TRAINER_TOWER_5F):
-        case MAP_NUM(MAP_TRAINER_TOWER_6F):
-        case MAP_NUM(MAP_TRAINER_TOWER_7F):
-        case MAP_NUM(MAP_TRAINER_TOWER_8F):
-        case MAP_NUM(MAP_TRAINER_TOWER_ROOF):
+        case MAP_NUM(MAP_KANTO_TRAINER_TOWER_1_F):
+        case MAP_NUM(MAP_KANTO_TRAINER_TOWER_2_F):
+        case MAP_NUM(MAP_KANTO_TRAINER_TOWER_3_F):
+        case MAP_NUM(MAP_KANTO_TRAINER_TOWER_4_F):
+        case MAP_NUM(MAP_KANTO_TRAINER_TOWER_5_F):
+        case MAP_NUM(MAP_KANTO_TRAINER_TOWER_6_F):
+        case MAP_NUM(MAP_KANTO_TRAINER_TOWER_7_F):
+        case MAP_NUM(MAP_KANTO_TRAINER_TOWER_8_F):
+        case MAP_NUM(MAP_KANTO_TRAINER_TOWER_ROOF):
             sElevatorScroll = 0;
             sElevatorCursorPos = 0;
             break;
-        case MAP_NUM(MAP_TRAINER_TOWER_LOBBY):
+        case MAP_NUM(MAP_KANTO_TRAINER_TOWER_LOBBY):
             sElevatorScroll = 0;
             sElevatorCursorPos = 1;
             break;
@@ -5405,7 +5443,7 @@ void ForcePlayerOntoBike(void)
 
 bool8 IsPlayerNotInTrainerTowerLobby(void)
 {
-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_TRAINER_TOWER_LOBBY) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_TRAINER_TOWER_LOBBY))
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_KANTO_TRAINER_TOWER_LOBBY) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_KANTO_TRAINER_TOWER_LOBBY))
         return FALSE;
     else
         return TRUE;
@@ -5486,7 +5524,7 @@ void DoPokemonLeagueLightingEffect(void)
     }
     else
     {
-        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_POKEMON_LEAGUE_CHAMPIONS_ROOM) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_POKEMON_LEAGUE_CHAMPIONS_ROOM))
+        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_KANTO_LIGA_POKEMON_CHAMPIONS_SALA) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_KANTO_LIGA_POKEMON_CHAMPIONS_SALA))
         {
             data[0] = sChampionRoomLightingTimers[0];
             data[2] = 8;
@@ -5515,7 +5553,7 @@ static void Task_RunPokemonLeagueLightingEffect(u8 taskId)
         if (++data[1] == data[2])
             data[1] = 0;
 
-        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_POKEMON_LEAGUE_CHAMPIONS_ROOM) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_POKEMON_LEAGUE_CHAMPIONS_ROOM))
+        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_KANTO_LIGA_POKEMON_CHAMPIONS_SALA) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_KANTO_LIGA_POKEMON_CHAMPIONS_SALA))
         {
             data[0] = sChampionRoomLightingTimers[data[1]];
             LoadPalette(sChampionRoomLightingPalettes[data[1]], BG_PLTT_ID(7), PLTT_SIZE_4BPP);
@@ -5533,7 +5571,7 @@ static void Task_CancelPokemonLeagueLightingEffect(u8 taskId)
 {
     if (FlagGet(FLAG_TEMP_4) != FALSE)
     {
-        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_POKEMON_LEAGUE_CHAMPIONS_ROOM) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_POKEMON_LEAGUE_CHAMPIONS_ROOM))
+        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_KANTO_LIGA_POKEMON_CHAMPIONS_SALA) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_KANTO_LIGA_POKEMON_CHAMPIONS_SALA))
             LoadPalette(sChampionRoomLightingPalettes[8], BG_PLTT_ID(7), PLTT_SIZE_4BPP);
         else
             LoadPalette(sEliteFourLightingPalettes[11], BG_PLTT_ID(7), PLTT_SIZE_4BPP);
@@ -5702,8 +5740,8 @@ static void Task_EndScreenShake(u8 taskId)
 bool8 CutMoveRuinValleyCheck(void)
 {
     if (FlagGet(FLAG_USED_CUT_ON_RUIN_VALLEY_BRAILLE) != TRUE
-     && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SIX_ISLAND_RUIN_VALLEY)
-     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SIX_ISLAND_RUIN_VALLEY)
+     && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_KANTO_SIX_ISLA_RUIN_VALLEY)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_KANTO_SIX_ISLA_RUIN_VALLEY)
      && gSaveBlock1Ptr->pos.x == 24
      && gSaveBlock1Ptr->pos.y == 25
      && GetPlayerFacingDirection() == DIR_NORTH

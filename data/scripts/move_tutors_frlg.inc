@@ -1,4 +1,5 @@
-VictoryRoad_2F_EventScript_DoubleEdgeTutor::
+.global Calle_Victoria_2F_EventScript_DoubleEdgeTutor
+Calle_Victoria_2F_EventScript_DoubleEdgeTutor::
 	lock
 	faceplayer
 .if I_REUSABLE_TMS == FALSE
@@ -18,16 +19,19 @@ VictoryRoad_2F_EventScript_DoubleEdgeTutor::
 	goto EventScript_DoubleEdgeTaught
 	end
 
+.global EventScript_DoubleEdgeDeclined
 EventScript_DoubleEdgeDeclined::
 	msgbox Text_DoubleEdgeDeclined
 	release
 	end
 
+.global EventScript_DoubleEdgeTaught
 EventScript_DoubleEdgeTaught::
 	msgbox Text_DoubleEdgeTaught
 	release
 	end
 
+.global EventScript_ThunderWaveTutor
 EventScript_ThunderWaveTutor::
 	lock
 	faceplayer
@@ -48,16 +52,19 @@ EventScript_ThunderWaveTutor::
 	goto EventScript_ThunderWaveTaught
 	end
 
+.global EventScript_ThunderWaveDeclined
 EventScript_ThunderWaveDeclined::
 	msgbox Text_ThunderWaveDeclined
 	release
 	end
 
+.global EventScript_ThunderWaveTaught
 EventScript_ThunderWaveTaught::
 	msgbox Text_ThunderWaveTaught
 	release
 	end
 
+.global RockTunnel_B1F_EventScript_RockSlideTutor
 RockTunnel_B1F_EventScript_RockSlideTutor::
 	lock
 	faceplayer
@@ -78,16 +85,19 @@ RockTunnel_B1F_EventScript_RockSlideTutor::
 	goto EventScript_RockSlideTaught
 	end
 
+.global EventScript_RockSlideDeclined
 EventScript_RockSlideDeclined::
 	msgbox Text_RockSlideDeclined
 	release
 	end
 
+.global EventScript_RockSlideTaught
 EventScript_RockSlideTaught::
 	msgbox Text_RockSlideTaught
 	release
 	end
 
+.global MtEmber_Exterior_EventScript_ExplosionTutor
 MtEmber_Exterior_EventScript_ExplosionTutor::
 	lock
 	faceplayer
@@ -108,17 +118,20 @@ MtEmber_Exterior_EventScript_ExplosionTutor::
 	goto EventScript_ExplosionTaught
 	end
 
+.global EventScript_ExplosionDeclined
 EventScript_ExplosionDeclined::
 	msgbox Text_ExplosionDeclined
 	release
 	end
 
+.global EventScript_ExplosionTaught
 EventScript_ExplosionTaught::
 	msgbox Text_ExplosionTaught
 	release
 	end
 
-Route4_EventScript_MegaPunchTutor::
+.global Ruta4_EventScript_MegaPunchTutor
+Ruta4_EventScript_MegaPunchTutor::
 	lock
 	faceplayer
 .if I_REUSABLE_TMS == FALSE
@@ -138,17 +151,20 @@ Route4_EventScript_MegaPunchTutor::
 	goto EventScript_MegaPunchTaught
 	end
 
+.global EventScript_MegaPunchDeclined
 EventScript_MegaPunchDeclined::
 	msgbox Text_MegaPunchDeclined
 	release
 	end
 
+.global EventScript_MegaPunchTaught
 EventScript_MegaPunchTaught::
 	msgbox Text_MegaPunchTaught
 	release
 	end
 
-Route4_EventScript_MegaKickTutor::
+.global Ruta4_EventScript_MegaKickTutor
+Ruta4_EventScript_MegaKickTutor::
 	lock
 	faceplayer
 .if I_REUSABLE_TMS == FALSE
@@ -168,16 +184,19 @@ Route4_EventScript_MegaKickTutor::
 	goto EventScript_MegaKickTaught
 	end
 
+.global EventScript_MegaKickDeclined
 EventScript_MegaKickDeclined::
 	msgbox Text_MegaKickDeclined
 	release
 	end
 
+.global EventScript_MegaKickTaught
 EventScript_MegaKickTaught::
 	msgbox Text_MegaKickTaught
 	release
 	end
 
+.global EventScript_DreamEaterTutor
 EventScript_DreamEaterTutor::
 	lock
 	faceplayer
@@ -198,16 +217,19 @@ EventScript_DreamEaterTutor::
 	goto EventScript_DreamEaterTaught
 	end
 
+.global EventScript_DreamEaterDeclined
 EventScript_DreamEaterDeclined::
 	msgbox Text_DreamEaterDeclined
 	release
 	end
 
+.global EventScript_DreamEaterTaught
 EventScript_DreamEaterTaught::
 	msgbox Text_DreamEaterTaught
 	release
 	end
 
+.global EventScript_SoftboiledTutor
 EventScript_SoftboiledTutor::
 	lock
 	faceplayer
@@ -228,47 +250,46 @@ EventScript_SoftboiledTutor::
 	goto EventScript_SoftboiledTaught
 	end
 
+.global EventScript_SoftboiledDeclined
 EventScript_SoftboiledDeclined::
 	msgbox Text_SoftboiledDeclined
 	release
 	end
 
+.global EventScript_SoftboiledTaught
 EventScript_SoftboiledTaught::
 	msgbox Text_SoftboiledTaught
 	release
 	end
 
-FuchsiaCity_EventScript_SubstituteTutor::
-	lock
-	faceplayer
-.if I_REUSABLE_TMS == FALSE
-	goto_if_set FLAG_TUTOR_SUBSTITUTE, EventScript_SubstituteTaught
-.endif
-	msgbox Text_SubstituteTeach, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, EventScript_SubstituteDeclined
-	call EventScript_CanOnlyBeLearnedOnce
-	goto_if_eq VAR_RESULT, NO, EventScript_SubstituteDeclined
-	msgbox Text_SubstituteWhichMon
-	setvar VAR_0x8005, MOVE_SUBSTITUTE
-	call EventScript_ChooseMoveTutorMon
-	goto_if_eq VAR_RESULT, FALSE, EventScript_SubstituteDeclined
-.if I_REUSABLE_TMS == FALSE
-	setflag FLAG_TUTOR_SUBSTITUTE
-.endif
-	goto EventScript_SubstituteTaught
-	end
+@ FuchsiaCity_EventScript_SubstituteTutor::
+@     lock
+@     faceplayer
+@     goto_if_set FLAG_TUTOR_SUBSTITUTE, EventScript_SubstituteTaught
+@     setvar VAR_0x8005, MOVE_SUBSTITUTE
+@     msgbox Text_SubstituteTeach, MSGBOX_YESNO
+@     goto_if_eq VAR_RESULT, NO, EventScript_SubstituteDeclined
+@     call EventScript_CanOnlyBeLearntOnce
+@     goto_if_eq VAR_RESULT, NO, EventScript_SubstituteDeclined
+@     msgbox Text_SubstituteWhichMon
+@     setvar VAR_0x8005, MOVE_SUBSTITUTE
+@     call MoveTutor_EventScript_OpenPartyMenu
+@     goto_if_eq VAR_RESULT, FALSE, EventScript_SubstituteDeclined
+@     setflag FLAG_TUTOR_SUBSTITUTE
+@     goto EventScript_SubstituteTaught
 
-EventScript_SubstituteDeclined::
-	msgbox Text_SubstituteDeclined
-	release
-	end
+@ EventScript_SubstituteDeclined::
+@     msgbox Text_SubstituteDeclined
+@     release
+@     end
 
-EventScript_SubstituteTaught::
-	msgbox Text_SubstituteTaught
-	release
-	end
+@ EventScript_SubstituteTaught::
+@     msgbox Text_SubstituteTaught
+@     release
+@     end
 
-SevenIsland_EventScript_SwordsDanceTutor::
+.global Seven_Isla_EventScript_SwordsDanceTutor
+Seven_Isla_EventScript_SwordsDanceTutor::
 	lock
 	faceplayer
 .if I_REUSABLE_TMS == FALSE
@@ -288,17 +309,20 @@ SevenIsland_EventScript_SwordsDanceTutor::
 	goto EventScript_SwordsDanceTaught
 	end
 
+.global EventScript_SwordsDanceDeclined
 EventScript_SwordsDanceDeclined::
 	msgbox Text_SwordsDanceDeclined
 	release
 	end
 
+.global EventScript_SwordsDanceTaught
 EventScript_SwordsDanceTaught::
 	msgbox Text_SwordsDanceTaught
 	release
 	end
 
-PewterCity_Museum_1F_EventScript_SeismicTossTutor::
+.global Ciudad_Plateada_Museum_1F_EventScript_SeismicTossTutor
+Ciudad_Plateada_Museum_1F_EventScript_SeismicTossTutor::
 	lock
 	faceplayer
 .if I_REUSABLE_TMS == FALSE
@@ -318,16 +342,19 @@ PewterCity_Museum_1F_EventScript_SeismicTossTutor::
 	goto EventScript_SeismicTossTaught
 	end
 
+.global EventScript_SeismicTossDeclined
 EventScript_SeismicTossDeclined::
 	msgbox Text_SeismicTossDeclined
 	release
 	end
 
+.global EventScript_SeismicTossTaught
 EventScript_SeismicTossTaught::
 	msgbox Text_SeismicTossTaught
 	release
 	end
 
+.global EventScript_CounterTutor
 EventScript_CounterTutor::
 	lock
 	faceplayer
@@ -348,16 +375,19 @@ EventScript_CounterTutor::
 	goto EventScript_CounterTaught
 	end
 
+.global EventScript_CounterDeclined
 EventScript_CounterDeclined::
 	msgbox Text_CounterDeclined
 	release
 	end
 
+.global EventScript_CounterTaught
 EventScript_CounterTaught::
 	msgbox Text_CounterTaught
 	release
 	end
 
+.global EventScript_MetronomeTutor
 EventScript_MetronomeTutor::
 	lock
 	faceplayer
@@ -378,16 +408,19 @@ EventScript_MetronomeTutor::
 	goto EventScript_MetronomeTaught
 	end
 
+.global EventScript_MetronomeDeclined
 EventScript_MetronomeDeclined::
 	msgbox Text_MetronomeDeclined
 	release
 	end
 
+.global EventScript_MetronomeTaught
 EventScript_MetronomeTaught::
 	msgbox Text_MetronomeTaught
 	release
 	end
 
+.global EventScript_MimicTutor
 EventScript_MimicTutor::
 .if I_REUSABLE_TMS == FALSE
 	goto_if_set FLAG_TUTOR_MIMIC, EventScript_MimicTaught
@@ -409,11 +442,13 @@ EventScript_MimicTutor::
 	goto EventScript_MimicTaught
 	end
 
+.global EventScript_MimicDeclined
 EventScript_MimicDeclined::
 	msgbox Text_MimicDeclined
 	release
 	end
 
+.global EventScript_MimicTaught
 EventScript_MimicTaught::
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, EventScript_MimicTaughtMale
@@ -421,15 +456,18 @@ EventScript_MimicTaught::
 	release
 	end
 
+.global EventScript_MimicTaughtMale
 EventScript_MimicTaughtMale::
 	msgbox Text_MimicTaughtMale
 	return
 
+.global EventScript_MimicTaughtFemale
 EventScript_MimicTaughtFemale::
 	msgbox Text_MimicTaughtFemale
 	return
 
-FourIsland_House1_EventScript_BodySlamTutor::
+.global Four_Isla_Casa1_EventScript_BodySlamTutor
+Four_Isla_Casa1_EventScript_BodySlamTutor::
 	lock
 	faceplayer
 .if I_REUSABLE_TMS == FALSE
@@ -449,17 +487,20 @@ FourIsland_House1_EventScript_BodySlamTutor::
 	goto EventScript_BodySlamTaught
 	end
 
+.global EventScript_BodySlamDeclined
 EventScript_BodySlamDeclined::
 	msgbox Text_BodySlamDeclined
 	release
 	end
 
+.global EventScript_BodySlamTaught
 EventScript_BodySlamTaught::
 	msgbox Text_BodySlamTaught
 	release
 	end
 
-TwoIsland_CapeBrink_House_EventScript_StarterTutor::
+.global Two_Isla_Cape_Brink_Casa_EventScript_StarterTutor
+Two_Isla_Cape_Brink_Casa_EventScript_StarterTutor::
 	lock
 	faceplayer
 	goto_if_set FLAG_LEARNED_ALL_MOVES_AT_CAPE_BRINK, CapeBrinkTutor_EventScript_TaughtAllMoves
@@ -482,16 +523,19 @@ TwoIsland_CapeBrink_House_EventScript_StarterTutor::
 	fadescreen FADE_TO_BLACK
 	goto CapeBrinkTutor_EventScript_ChooseMon
 
+.global CapeBrinkTutor_EventScript_MoveJustTaught
 CapeBrinkTutor_EventScript_MoveJustTaught::
 	msgbox Text_MakeBestUseOfMove
 	release
 	end
 
+.global CapeBrinkTutor_EventScript_TaughtAllMoves
 CapeBrinkTutor_EventScript_TaughtAllMoves::
 	msgbox Text_FeelRejuvenated
 	release
 	end
 
+.global CapeBrinkTutor_EventScript_TaughtMove
 CapeBrinkTutor_EventScript_TaughtMove::
 	copyvar VAR_0x8005, VAR_0x8009
 	specialvar VAR_RESULT, HasLearnedAllMovesFromCapeBrinkTutor
@@ -501,48 +545,57 @@ CapeBrinkTutor_EventScript_TaughtMove::
 	release
 	end
 
+.global CapeBrinkTutor_EventScript_LearnedAllMoves
 CapeBrinkTutor_EventScript_LearnedAllMoves::
 	msgbox Text_PassedOnEverythingIKnow
 	setflag FLAG_LEARNED_ALL_MOVES_AT_CAPE_BRINK
 	release
 	end
 
+.global CapeBrinkTutor_EventScript_ChooseMon
 CapeBrinkTutor_EventScript_ChooseMon::
 	call EventScript_ChooseMoveTutorMon
 	goto_if_eq VAR_RESULT, FALSE, CapeBrinkTutor_EventScript_DeclineMove
 	goto CapeBrinkTutor_EventScript_TaughtMove
 	end
 
+.global CapeBrinkTutor_EventScript_JumpInPlaceDown
 CapeBrinkTutor_EventScript_JumpInPlaceDown::
 	applymovement LOCALID_CAPE_BRINK_TUTOR, Movement_JumpInPlaceDown
 	waitmovement 0
 	return
 
+.global CapeBrinkTutor_EventScript_JumpInPlaceUp
 CapeBrinkTutor_EventScript_JumpInPlaceUp::
 	applymovement LOCALID_CAPE_BRINK_TUTOR, Movement_JumpInPlaceUp
 	waitmovement 0
 	return
 
+.global CapeBrinkTutor_EventScript_JumpInPlaceLeft
 CapeBrinkTutor_EventScript_JumpInPlaceLeft::
 	applymovement LOCALID_CAPE_BRINK_TUTOR, Movement_JumpInPlaceLeft
 	waitmovement 0
 	return
 
+.global CapeBrinkTutor_EventScript_JumpInPlaceRight
 CapeBrinkTutor_EventScript_JumpInPlaceRight::
 	applymovement LOCALID_CAPE_BRINK_TUTOR, Movement_JumpInPlaceRight
 	waitmovement 0
 	return
 
+.global CapeBrinkTutor_EventScript_DeclineMove
 CapeBrinkTutor_EventScript_DeclineMove::
 	msgbox Text_YouRejectIt
 	release
 	end
 
+.global CapeBrinkTutor_EventScript_NoLeadStarter
 CapeBrinkTutor_EventScript_NoLeadStarter::
 	msgbox Text_JustMistaken
 	release
 	end
 
+.global EventScript_ChooseMoveTutorMon
 EventScript_ChooseMoveTutorMon::
 	special ChooseMonForMoveTutor
 	waitstate
@@ -550,6 +603,7 @@ EventScript_ChooseMoveTutorMon::
 	faceplayer
 	return
 
+.global EventScript_CanOnlyBeLearnedOnce
 EventScript_CanOnlyBeLearnedOnce::
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	special DisableMsgBoxWalkaway
@@ -575,6 +629,7 @@ Movement_JumpInPlaceRight:
 	jump_in_place_right
 	step_end
 
+.global Text_MoveCanOnlyBeLearnedOnce
 Text_MoveCanOnlyBeLearnedOnce::
 	.string "This move can be learned only\n"
 	.string "once. Is that okay?$"

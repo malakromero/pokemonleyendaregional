@@ -1,0 +1,34 @@
+.global Kanto_Zona_Safari_Center_Rest_Casa_MapScripts
+Kanto_Zona_Safari_Center_Rest_Casa_MapScripts::
+	.byte 0
+
+.global SafariZone_Center_RestCasa_EventScript_Sara
+SafariZone_Center_RestCasa_EventScript_Sara::
+	msgbox SafariZone_Center_Text_WhereDidErikGo, MSGBOX_NPC
+	end
+
+.global SafariZone_Center_RestCasa_EventScript_Scientist
+SafariZone_Center_RestCasa_EventScript_Scientist::
+	msgbox SafariZone_Center_Text_CatchingMonsAsGifts, MSGBOX_NPC
+	end
+
+.global SafariZone_Center_Text_WhereDidErikGo
+SafariZone_Center_Text_WhereDidErikGo::
+	.string "SARA: Where did my boyfriend,\n"
+	.string "ERIK, go?$"
+
+.global SafariZone_Center_Text_CatchingMonsAsGifts
+SafariZone_Center_Text_CatchingMonsAsGifts::
+	.string "I'm catching POKéMON to take home\n"
+	.string "as gifts.$"
+
+
+.global Kanto_Zona_Safari_Center_Rest_Casa_EventScript_Sara
+.global Kanto_Zona_Safari_Center_Rest_Casa_EventScript_Sara
+Kanto_Zona_Safari_Center_Rest_Casa_EventScript_Sara::
+goto SafariZone_Center_RestCasa_EventScript_Sara
+
+.global Kanto_Zona_Safari_Center_Rest_Casa_EventScript_Scientist
+.global Kanto_Zona_Safari_Center_Rest_Casa_EventScript_Scientist
+Kanto_Zona_Safari_Center_Rest_Casa_EventScript_Scientist::
+goto SafariZone_Center_RestCasa_EventScript_Scientist

@@ -14,11 +14,12 @@ AUTO_GEN_TARGETS += $(INCLUDECONSTS_OUTDIR)/layouts.h
 AUTO_GEN_TARGETS += $(INCLUDECONSTS_OUTDIR)/map_event_ids.h
 AUTO_GEN_TARGETS += $(DATA_SRC_SUBDIR)/map_group_count.h
 
-MAP_DIRS := $(dir $(wildcard $(MAPS_DIR)/*/map.json))
-MAP_CONNECTIONS := $(patsubst $(MAPS_DIR)/%/,$(MAPS_DIR)/%/connections.inc,$(MAP_DIRS))
-MAP_EVENTS := $(patsubst $(MAPS_DIR)/%/,$(MAPS_DIR)/%/events.inc,$(MAP_DIRS))
-MAP_HEADERS := $(patsubst $(MAPS_DIR)/%/,$(MAPS_DIR)/%/header.inc,$(MAP_DIRS))
-MAP_JSONS := $(patsubst $(MAPS_DIR)/%/,$(MAPS_DIR)/%/map.json,$(MAP_DIRS))
+MAP_DIRS := $(dir $(wildcard $(MAPS_DIR)/*/map.json $(MAPS_DIR)/*/*/map.json))
+MAP_CONNECTIONS := $(MAP_DIRS:%=%connections.inc)
+MAP_EVENTS := $(MAP_DIRS:%=%events.inc)
+MAP_HEADERS := $(MAP_DIRS:%=%header.inc)
+MAP_JSONS := $(MAP_DIRS:%=%map.json)
+$(info MAP_DIRS=$(MAP_DIRS))
 
 $(DATA_ASM_BUILDDIR)/maps.o: $(DATA_ASM_SUBDIR)/maps.s $(LAYOUTS_DIR)/layouts.inc $(LAYOUTS_DIR)/layouts_table.inc $(MAPS_DIR)/headers.inc $(MAPS_DIR)/groups.inc $(MAPS_DIR)/connections.inc $(MAP_CONNECTIONS) $(MAP_HEADERS)
 	$(PREPROC) $< charmap.txt | $(CPP) $(CPPFLAGS) -I include - | $(PREPROC) -ie $< charmap.txt | $(AS) $(ASFLAGS) -o $@

@@ -1,0 +1,79 @@
+.global Pueblo_Lavanda_Centro_Pokemon1F_MapScripts
+Pueblo_Lavanda_Centro_Pokemon1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Pueblo_Lavanda_PokemonCenter_1F_OnTransition
+	map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume
+	.byte 0
+
+.global Pueblo_Lavanda_PokemonCenter_1F_OnTransition
+Pueblo_Lavanda_PokemonCenter_1F_OnTransition::
+	setrespawn HEAL_LOCATION_LAVANDA_PUEBLO
+	end
+
+.global Pueblo_Lavanda_PokemonCenter_1F_EventScript_Nurse
+Pueblo_Lavanda_PokemonCenter_1F_EventScript_Nurse::
+	lock
+	faceplayer
+	call EventScript_PkmnCenterNurse_Frlg
+	release
+	end
+
+.global Pueblo_Lavanda_PokemonCenter_1F_EventScript_Gentleman
+Pueblo_Lavanda_PokemonCenter_1F_EventScript_Gentleman::
+	msgbox Pueblo_Lavanda_PokemonCenter_1F_Text_RocketsDoAnythingForMoney, MSGBOX_NPC
+	end
+
+.global Pueblo_Lavanda_PokemonCenter_1F_EventScript_Lass
+Pueblo_Lavanda_PokemonCenter_1F_EventScript_Lass::
+	msgbox Pueblo_Lavanda_PokemonCenter_1F_Text_CubonesMotherKilledByRockets, MSGBOX_NPC
+	end
+
+.global Pueblo_Lavanda_PokemonCenter_1F_EventScript_Youngster
+Pueblo_Lavanda_PokemonCenter_1F_EventScript_Youngster::
+	msgbox Pueblo_Lavanda_PokemonCenter_1F_Text_PeoplePayForCuboneSkulls, MSGBOX_NPC
+	end
+
+.global Pueblo_Lavanda_PokemonCenter_1F_Text_RocketsDoAnythingForMoney
+Pueblo_Lavanda_PokemonCenter_1F_Text_RocketsDoAnythingForMoney::
+	.string "TEAM ROCKET will do anything for\n"
+	.string "the sake of money!\p"
+	.string "There is no job too dirty, no deed\n"
+	.string "too heinous, no crime too wicked!$"
+
+.global Pueblo_Lavanda_PokemonCenter_1F_Text_CubonesMotherKilledByRockets
+Pueblo_Lavanda_PokemonCenter_1F_Text_CubonesMotherKilledByRockets::
+	.string "I saw CUBONE's mother trying to\n"
+	.string "escape from TEAM ROCKET.\p"
+	.string "She was killed trying to get away…$"
+
+.global Pueblo_Lavanda_PokemonCenter_1F_Text_PeoplePayForCuboneSkulls
+Pueblo_Lavanda_PokemonCenter_1F_Text_PeoplePayForCuboneSkulls::
+	.string "You know how the CUBONE species\n"
+	.string "wears skulls, right?\p"
+	.string "People will pay a lot for one.$"
+
+
+.global Pueblo_Lavanda_Centro_Pokemon1F_EventScript_Nurse
+.global Pueblo_Lavanda_Centro_Pokemon1F_EventScript_Nurse
+Pueblo_Lavanda_Centro_Pokemon1F_EventScript_Nurse::
+	goto Pueblo_Lavanda_PokemonCenter_1F_EventScript_Nurse
+
+.global Pueblo_Lavanda_Centro_Pokemon1F_EventScript_Gentleman
+.global Pueblo_Lavanda_Centro_Pokemon1F_EventScript_Gentleman
+Pueblo_Lavanda_Centro_Pokemon1F_EventScript_Gentleman::
+	goto Pueblo_Lavanda_PokemonCenter_1F_EventScript_Gentleman
+
+.global Pueblo_Lavanda_Centro_Pokemon1F_EventScript_Lass
+.global Pueblo_Lavanda_Centro_Pokemon1F_EventScript_Lass
+Pueblo_Lavanda_Centro_Pokemon1F_EventScript_Lass::
+	goto Pueblo_Lavanda_PokemonCenter_1F_EventScript_Lass
+
+.global Pueblo_Lavanda_Centro_Pokemon1F_EventScript_Youngster
+.global Pueblo_Lavanda_Centro_Pokemon1F_EventScript_Youngster
+Pueblo_Lavanda_Centro_Pokemon1F_EventScript_Youngster::
+	goto Pueblo_Lavanda_PokemonCenter_1F_EventScript_Youngster
+
+.global Pueblo_Lavanda_Centro_Pokemon1F_EventScript_BaldingMan
+.global Pueblo_Lavanda_Centro_Pokemon1F_EventScript_BaldingMan
+Pueblo_Lavanda_Centro_Pokemon1F_EventScript_BaldingMan::
+	msgbox Pueblo_Lavanda_PokemonCenter_1F_Text_PeoplePayForCuboneSkulls, MSGBOX_NPC
+	end

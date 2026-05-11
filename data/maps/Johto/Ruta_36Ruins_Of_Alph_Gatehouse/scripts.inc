@@ -1,0 +1,16 @@
+.global Ruta_36Ruins_Of_Alph_Gatehouse_MapScripts
+Ruta_36Ruins_Of_Alph_Gatehouse_MapScripts::
+	.byte 0
+
+.global Ruta_36Ruins_Of_Alph_Gatehouse_EventScript_Officer
+Ruta_36Ruins_Of_Alph_Gatehouse_EventScript_Officer::
+	msgbox Ruta_36Ruins_Of_Alph_Gatehouse_Text_Officer, MSGBOX_NPC
+	end
+
+.global Ruta_36Ruins_Of_Alph_Gatehouse_EventScript_OldMan
+Ruta_36Ruins_Of_Alph_Gatehouse_EventScript_OldMan::
+	msgbox Ruta_36Ruins_Of_Alph_Gatehouse_Text_OldMan, MSGBOX_NPC
+	end
+
+Ruta_36Ruins_Of_Alph_Gatehouse_Text_Officer: .string "Officer.$"
+Ruta_36Ruins_Of_Alph_Gatehouse_Text_OldMan: .string "Old man.$"

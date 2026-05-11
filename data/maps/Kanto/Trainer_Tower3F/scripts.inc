@@ -1,0 +1,51 @@
+.global Trainer_Tower3F_MapScripts
+Trainer_Tower3F_MapScripts::
+	map_script MAP_SCRIPT_ON_RESUME, TrainerTower_OnResume
+	map_script MAP_SCRIPT_ON_TRANSITION, TrainerTower_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, TrainerTower_OnFrame
+	.byte 0
+
+	.global Trainer_Tower3F_EventScript_DoublesTrainer1
+Trainer_Tower3F_EventScript_DoublesTrainer1 = TrainerTower_EventScript_DoublesTrainer1
+	.global Trainer_Tower3F_EventScript_SinglesTrainer
+Trainer_Tower3F_EventScript_SinglesTrainer = TrainerTower_EventScript_SinglesTrainer
+	.global Trainer_Tower3F_EventScript_KnockoutTrainer
+Trainer_Tower3F_EventScript_KnockoutTrainer = TrainerTower_EventScript_KnockoutTrainer
+	.global Trainer_Tower3F_EventScript_DoublesTrainer2
+Trainer_Tower3F_EventScript_DoublesTrainer2 = TrainerTower_EventScript_DoublesTrainer2
+	.global Trainer_Tower3F_EventScript_SingleBattleTrigger
+Trainer_Tower3F_EventScript_SingleBattleTrigger = TrainerTower_EventScript_SingleBattleTrigger
+	.global Trainer_Tower3F_EventScript_DoubleBattleTriggerTop
+Trainer_Tower3F_EventScript_DoubleBattleTriggerTop = TrainerTower_EventScript_DoubleBattleTriggerTop
+	.global Trainer_Tower3F_EventScript_DoubleBattleTriggerBottom
+Trainer_Tower3F_EventScript_DoubleBattleTriggerBottom = TrainerTower_EventScript_DoubleBattleTriggerBottom
+	.global Trainer_Tower3F_EventScript_Owner
+Trainer_Tower3F_EventScript_Owner = TrainerTower_EventScript_Owner
+
+
+@ Below scripts are unused, the identical versions in the 1F script are used instead
+
+.global TrainerTower_3F_EventScript_DoublesTrainer1
+TrainerTower_3F_EventScript_DoublesTrainer1::
+	call TrainerTower_EventScript_SpeakToDoublesTrainer1
+	end
+
+.global TrainerTower_3F_EventScript_SinglesTrainer
+TrainerTower_3F_EventScript_SinglesTrainer::
+	call TrainerTower_EventScript_SpeakToSinglesTrainer
+	end
+
+.global TrainerTower_3F_EventScript_KnockoutTrainer
+TrainerTower_3F_EventScript_KnockoutTrainer::
+	call TrainerTower_EventScript_SpeakToKnockoutTrainer
+	end
+
+.global TrainerTower_3F_EventScript_DoublesTrainer2
+TrainerTower_3F_EventScript_DoublesTrainer2::
+	call TrainerTower_EventScript_SpeakToDoublesTrainer2
+	end
+
+.global TrainerTower_3F_EventScript_Owner
+TrainerTower_3F_EventScript_Owner::
+	call TrainerTower_EventScript_SpeakToOwner
+	end

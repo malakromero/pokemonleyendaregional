@@ -1,0 +1,23 @@
+.global Ruta_36National_Park_Gatehouse_MapScripts
+Ruta_36National_Park_Gatehouse_MapScripts::
+	.byte 0
+
+.global Ruta36_NationalParkGatehouse_BehindCounterOfficer
+Ruta36_NationalParkGatehouse_BehindCounterOfficer::
+	msgbox Ruta36_NationalParkGatehouse_Text_BehindCounterOfficer, MSGBOX_NPC
+	end
+
+.global Ruta_36National_Park_Gatehouse_EventScript_BugContestOfficer
+Ruta_36National_Park_Gatehouse_EventScript_BugContestOfficer::
+	msgbox Ruta_36National_Park_Gatehouse_Text_BugContestOfficer, MSGBOX_NPC
+	end
+
+Ruta36_NationalParkGatehouse_Text_BehindCounterOfficer: .string "Behind counter officer.$"
+Ruta_36National_Park_Gatehouse_Text_BugContestOfficer: .string "Bug contest officer.$"
+
+.global Ruta_36National_Park_Gatehouse_EventScript_ContestSign
+Ruta_36National_Park_Gatehouse_EventScript_ContestSign::
+	msgbox Ruta_36National_Park_Gatehouse_Text_ContestSign, MSGBOX_SIGN
+	end
+
+Ruta_36National_Park_Gatehouse_Text_ContestSign: .string "Bug-Catching Contest Sign.$"

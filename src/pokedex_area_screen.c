@@ -30,7 +30,7 @@
 #include "config/pokedex_plus_hgss.h"
 
 // There are two types of indicators for the area screen to show where a Pokémon can occur:
-// - Area glows, which highlight any of the maps in MAP_GROUP_TOWNS_AND_ROUTES that have the species.
+// - Area glows, which highlight any of the maps in MAP_GROUP_PUEBLOS_AND_RUTAS that have the species.
 //   These are a tilemap with colored rectangular areas that blends in and out. The positions of the
 //   rectangles is determined by the positions of the matching MAPSEC values on the region map layout.
 // - Area markers, which highlight any of the maps in MAP_GROUP_DUNGEONS or MAP_GROUP_SPECIAL_AREA that
@@ -38,12 +38,9 @@
 //   determined by the data for the corresponding MAPSEC in gRegionMapEntries.
 
 // Only maps in the following map groups have their encounters considered for the area screen
-#define MAP_GROUP_TOWNS_AND_ROUTES MAP_GROUP(MAP_PETALBURG_CITY)
-#define MAP_GROUP_TOWNS_AND_ROUTES_FRLG MAP_GROUP(MAP_PALLET_TOWN)
-#define MAP_GROUP_DUNGEONS MAP_GROUP(MAP_METEOR_FALLS_1F_1R)
-#define MAP_GROUP_DUNGEONS_FRLG MAP_GROUP(MAP_VIRIDIAN_FOREST)
-#define MAP_GROUP_SPECIAL_AREA MAP_GROUP(MAP_SAFARI_ZONE_NORTHWEST)
-#define MAP_GROUP_SPECIAL_AREA_FRLG MAP_GROUP(MAP_NAVEL_ROCK_EXTERIOR_FRLG)
+#define MAP_GROUP_PUEBLOS_AND_RUTAS MAP_GROUP(MAP_HOENN_CIUDAD_PETALIA)
+#define MAP_GROUP_DUNGEONS MAP_GROUP(MAP_HOENN_METEOR_FALLS_1_F_R)
+#define MAP_GROUP_SPECIAL_AREA MAP_GROUP(MAP_HOENN_ZONA_SAFARI_NOROESTE)
 
 #define AREA_SCREEN_WIDTH 32
 #define AREA_SCREEN_HEIGHT 20
@@ -157,7 +154,7 @@ static const mapsec_u16_t sMovingRegionMapSections[3] =
 
 static const u16 sFeebasData[][3] =
 {
-    {SPECIES_FEEBAS, MAP_GROUP(MAP_ROUTE119), MAP_NUM(MAP_ROUTE119)},
+    {SPECIES_FEEBAS, MAP_GROUP(MAP_HOENN_RUTA_119), MAP_NUM(MAP_HOENN_RUTA_119)},
     {NUM_SPECIES}
 };
 
@@ -325,14 +322,11 @@ static void FindMapsWithMon(u16 species)
         {
             switch (sFeebasData[i][1])
             {
-            case MAP_GROUP_TOWNS_AND_ROUTES:
-            case MAP_GROUP_TOWNS_AND_ROUTES_FRLG:
+            case MAP_GROUP_PUEBLOS_AND_RUTAS:
                 SetAreaHasMon(sFeebasData[i][1], sFeebasData[i][2]);
                 break;
             case MAP_GROUP_DUNGEONS:
-            case MAP_GROUP_DUNGEONS_FRLG:
             case MAP_GROUP_SPECIAL_AREA:
-            case MAP_GROUP_SPECIAL_AREA_FRLG:
                 SetSpecialMapHasMon(sFeebasData[i][1], sFeebasData[i][2]);
                 break;
             }
@@ -350,19 +344,11 @@ static void FindMapsWithMon(u16 species)
 
         if (MapHasSpecies(&gWildMonHeaders[i].encounterTypes[gAreaTimeOfDay], species))
         {
-            switch (gWildMonHeaders[i].mapGroup)
-            {
-            case MAP_GROUP_TOWNS_AND_ROUTES:
-            case MAP_GROUP_TOWNS_AND_ROUTES_FRLG:
+            u8 mapType = Overworld_GetMapHeaderByGroupAndId(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum)->mapType;
+            if (mapType == MAP_TYPE_PUEBLO || mapType == MAP_TYPE_CIUDAD || mapType == MAP_TYPE_RUTA || mapType == MAP_TYPE_OCEAN_RUTA || mapType == MAP_TYPE_UNDERWATER)
                 SetAreaHasMon(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum);
-                break;
-            case MAP_GROUP_DUNGEONS:
-            case MAP_GROUP_DUNGEONS_FRLG:
-            case MAP_GROUP_SPECIAL_AREA:
-            case MAP_GROUP_SPECIAL_AREA_FRLG:
+            else
                 SetSpecialMapHasMon(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum);
-                break;
-            }
         }
     }
 
@@ -372,11 +358,17 @@ static void FindMapsWithMon(u16 species)
         roamer = &gSaveBlock1Ptr->roamer[i];
         if (species == roamer->species && roamer->active)
         {
-            // This is a roamer's species, show where this roamer is currently
-            struct OverworldArea *roamerLocation = &sPokedexAreaScreen->overworldAreasWithMons[sPokedexAreaScreen->numOverworldAreas];
-            GetRoamerLocation(i, &roamerLocation->mapGroup, &roamerLocation->mapNum);
-            roamerLocation->regionMapSectionId = Overworld_GetMapHeaderByGroupAndId(roamerLocation->mapGroup, roamerLocation->mapNum)->regionMapSectionId;
-            sPokedexAreaScreen->numOverworldAreas++;
+            u8 roamerGroup, roamerNum;
+            GetRoamerLocation(i, &roamerGroup, &roamerNum);
+            u32 roamerSectionId = Overworld_GetMapHeaderByGroupAndId(roamerGroup, roamerNum)->regionMapSectionId;
+            if (GetRegionMapType(roamerSectionId) == currentRegionMapType)
+            {
+                struct OverworldArea *roamerLocation = &sPokedexAreaScreen->overworldAreasWithMons[sPokedexAreaScreen->numOverworldAreas];
+                roamerLocation->mapGroup = roamerGroup;
+                roamerLocation->mapNum = roamerNum;
+                roamerLocation->regionMapSectionId = roamerSectionId;
+                sPokedexAreaScreen->numOverworldAreas++;
+            }
         }
     }
 }

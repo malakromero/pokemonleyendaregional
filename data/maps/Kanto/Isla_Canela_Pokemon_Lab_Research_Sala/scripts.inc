@@ -1,0 +1,66 @@
+.global Isla_Canela_Pokemon_Lab_Research_Sala_MapScripts
+Isla_Canela_Pokemon_Lab_Research_Sala_MapScripts::
+	.byte 0
+
+.global Isla_Canela_PokemonLab_ResearchRoom_EventScript_MetronomeTutor
+Isla_Canela_PokemonLab_ResearchRoom_EventScript_MetronomeTutor::
+	goto EventScript_MetronomeTutor
+	end
+
+.global Isla_Canela_PokemonLab_ResearchRoom_EventScript_Scientist
+Isla_Canela_PokemonLab_ResearchRoom_EventScript_Scientist::
+	msgbox Isla_Canela_PokemonLab_ResearchRoom_Text_EeveeCanEvolveIntroThreeMons, MSGBOX_NPC
+	end
+
+.global Isla_Canela_PokemonLab_ResearchRoom_EventScript_Computer
+Isla_Canela_PokemonLab_ResearchRoom_EventScript_Computer::
+	msgbox Isla_Canela_PokemonLab_ResearchRoom_Text_LegendaryBirdEmail, MSGBOX_SIGN
+	end
+
+.global Isla_Canela_PokemonLab_ResearchRoom_EventScript_AmberPipe
+Isla_Canela_PokemonLab_ResearchRoom_EventScript_AmberPipe::
+	msgbox Isla_Canela_PokemonLab_ResearchRoom_Text_AnAmberPipe, MSGBOX_SIGN
+	end
+
+.global Isla_Canela_PokemonLab_ResearchRoom_Text_EeveeCanEvolveIntroThreeMons
+Isla_Canela_PokemonLab_ResearchRoom_Text_EeveeCanEvolveIntroThreeMons::
+	.string "EEVEE can evolve into one of three\n"
+	.string "kinds of POKéMON.$"
+
+.global Isla_Canela_PokemonLab_ResearchRoom_Text_LegendaryBirdEmail
+Isla_Canela_PokemonLab_ResearchRoom_Text_LegendaryBirdEmail::
+	.string "There's an e-mail message.\p"
+	.string "… … …\p"
+	.string "There are three legendary bird\n"
+	.string "POKéMON.\p"
+	.string "They are ARTICUNO, ZAPDOS, and\n"
+	.string "MOLTRES.\p"
+	.string "Their whereabouts are unknown.\p"
+	.string "We plan to explore the cavern\n"
+	.string "close to CERULEAN.\p"
+	.string "From: POKéMON RESEARCH TEAM…$"
+
+.global Isla_Canela_PokemonLab_ResearchRoom_Text_AnAmberPipe
+Isla_Canela_PokemonLab_ResearchRoom_Text_AnAmberPipe::
+	.string "An amber pipe!$"
+
+
+.global Isla_Canela_Pokemon_Lab_Research_Sala_EventScript_AmberPipe
+.global Isla_Canela_Pokemon_Lab_Research_Sala_EventScript_AmberPipe
+Isla_Canela_Pokemon_Lab_Research_Sala_EventScript_AmberPipe::
+goto Isla_Canela_PokemonLab_ResearchRoom_EventScript_AmberPipe
+
+.global Isla_Canela_Pokemon_Lab_Research_Sala_EventScript_Computer
+.global Isla_Canela_Pokemon_Lab_Research_Sala_EventScript_Computer
+Isla_Canela_Pokemon_Lab_Research_Sala_EventScript_Computer::
+goto Isla_Canela_PokemonLab_ResearchRoom_EventScript_Computer
+
+.global Isla_Canela_Pokemon_Lab_Research_Sala_EventScript_MetronomeTutor
+.global Isla_Canela_Pokemon_Lab_Research_Sala_EventScript_MetronomeTutor
+Isla_Canela_Pokemon_Lab_Research_Sala_EventScript_MetronomeTutor::
+goto Isla_Canela_PokemonLab_ResearchRoom_EventScript_MetronomeTutor
+
+.global Isla_Canela_Pokemon_Lab_Research_Sala_EventScript_Scientist
+.global Isla_Canela_Pokemon_Lab_Research_Sala_EventScript_Scientist
+Isla_Canela_Pokemon_Lab_Research_Sala_EventScript_Scientist::
+goto Isla_Canela_PokemonLab_ResearchRoom_EventScript_Scientist

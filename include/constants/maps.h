@@ -12,6 +12,8 @@ enum
     MAP_UNDEFINED = (0xFF | (0xFF << 8)),
 };
 
+#define MAP_NONE MAP_DYNAMIC
+
 #define MAP_GROUP(map) (map >> 8)
 #define MAP_NUM(map) (map & 0xFF)
 

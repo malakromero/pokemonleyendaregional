@@ -1,0 +1,14 @@
+.global Islas_Espuma1F_MapScripts
+Islas_Espuma1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, SeafoamIslands_1F_OnTransition
+	.byte 0
+
+.global SeafoamIslands_1F_OnTransition
+SeafoamIslands_1F_OnTransition::
+	setworldmapflag FLAG_WORLD_MAP_KANTO_ISLAS_ESPUMA_1_F
+	end
+
+.global Islas_Espuma1F_EventScript_ItemIceHeal
+.global Islas_Espuma1F_EventScript_ItemIceHeal
+Islas_Espuma1F_EventScript_ItemIceHeal::
+goto SeafoamIslands_1F_EventScript_ItemIceHeal

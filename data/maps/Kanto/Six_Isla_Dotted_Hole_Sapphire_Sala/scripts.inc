@@ -1,0 +1,19 @@
+.global Six_Isla_Dotted_Hole_Sapphire_Sala_MapScripts
+Six_Isla_Dotted_Hole_Sapphire_Sala_MapScripts::
+	.byte 0
+
+.global Six_Isla_Dotted_Hole_Sapphire_Sala_EventScript_Sapphire
+Six_Isla_Dotted_Hole_Sapphire_Sala_EventScript_Sapphire::
+	lock
+	msgbox Six_Isla_Dotted_Hole_Sapphire_Sala_Text_FoundSapphire
+	release
+	end
+
+.global Six_Isla_Dotted_Hole_Sapphire_Sala_EventScript_BrailleMessage
+Six_Isla_Dotted_Hole_Sapphire_Sala_EventScript_BrailleMessage::
+	lockall
+	braillemsgbox Braille_Text_EverythingHasMeaning
+	releaseall
+	end
+
+Six_Isla_Dotted_Hole_Sapphire_Sala_Text_FoundSapphire: .string "Found Sapphire.$"

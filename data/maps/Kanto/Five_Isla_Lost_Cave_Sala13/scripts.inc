@@ -1,0 +1,8 @@
+.global Five_Isla_Lost_Cave_Sala13_MapScripts
+Five_Isla_Lost_Cave_Sala13_MapScripts::
+	.byte 0
+
+.global Five_Isla_Lost_Cave_Sala13_EventScript_ItemMaxRevive
+Five_Isla_Lost_Cave_Sala13_EventScript_ItemMaxRevive::
+	finditem ITEM_MAX_REVIVE
+	end

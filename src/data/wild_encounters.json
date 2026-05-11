@@ -77,7 +77,7 @@
       ],
       "encounters": [
         {
-          "map": "MAP_ROUTE101",
+          "map": "MAP_HOENN_RUTA_101",
           "base_label": "gRoute101",
           "land_mons": {
             "encounter_rate": 20,
@@ -146,7 +146,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE102",
+          "map": "MAP_HOENN_RUTA_102",
           "base_label": "gRoute102",
           "land_mons": {
             "encounter_rate": 20,
@@ -300,7 +300,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE103",
+          "map": "MAP_HOENN_RUTA_103",
           "base_label": "gRoute103",
           "land_mons": {
             "encounter_rate": 20,
@@ -454,7 +454,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE104",
+          "map": "MAP_HOENN_RUTA_104",
           "base_label": "gRoute104",
           "land_mons": {
             "encounter_rate": 20,
@@ -608,7 +608,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE105",
+          "map": "MAP_HOENN_RUTA_105",
           "base_label": "gRoute105",
           "water_mons": {
             "encounter_rate": 4,
@@ -697,7 +697,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE110",
+          "map": "MAP_HOENN_RUTA_110",
           "base_label": "gRoute110",
           "land_mons": {
             "encounter_rate": 20,
@@ -851,7 +851,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE111",
+          "map": "MAP_HOENN_RUTA_111",
           "base_label": "gRoute111",
           "land_mons": {
             "encounter_rate": 10,
@@ -1035,7 +1035,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE112",
+          "map": "MAP_HOENN_RUTA_112",
           "base_label": "gRoute112",
           "land_mons": {
             "encounter_rate": 20,
@@ -1104,7 +1104,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE113",
+          "map": "MAP_HOENN_RUTA_113",
           "base_label": "gRoute113",
           "land_mons": {
             "encounter_rate": 20,
@@ -1173,7 +1173,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE114",
+          "map": "MAP_HOENN_RUTA_114",
           "base_label": "gRoute114",
           "land_mons": {
             "encounter_rate": 20,
@@ -1357,7 +1357,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE116",
+          "map": "MAP_HOENN_RUTA_116",
           "base_label": "gRoute116",
           "land_mons": {
             "encounter_rate": 20,
@@ -1426,7 +1426,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE117",
+          "map": "MAP_HOENN_RUTA_117",
           "base_label": "gRoute117",
           "land_mons": {
             "encounter_rate": 20,
@@ -1580,7 +1580,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE118",
+          "map": "MAP_HOENN_RUTA_118",
           "base_label": "gRoute118",
           "land_mons": {
             "encounter_rate": 20,
@@ -1734,7 +1734,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE124",
+          "map": "MAP_HOENN_RUTA_124",
           "base_label": "gRoute124",
           "water_mons": {
             "encounter_rate": 4,
@@ -1823,7 +1823,7 @@
           }
         },
         {
-          "map": "MAP_PETALBURG_WOODS",
+          "map": "MAP_HOENN_CIUDAD_PETALIA_WOODS",
           "base_label": "gPetalburgWoods",
           "land_mons": {
             "encounter_rate": 20,
@@ -1892,7 +1892,7 @@
           }
         },
         {
-          "map": "MAP_RUSTURF_TUNNEL",
+          "map": "MAP_HOENN_RUSTURF_TUNNEL",
           "base_label": "gRusturfTunnel",
           "land_mons": {
             "encounter_rate": 10,
@@ -1961,7 +1961,7 @@
           }
         },
         {
-          "map": "MAP_GRANITE_CAVE_1F",
+          "map": "MAP_HOENN_GRANITE_CAVE_1_F",
           "base_label": "gGraniteCave_1F",
           "land_mons": {
             "encounter_rate": 10,
@@ -2030,7 +2030,7 @@
           }
         },
         {
-          "map": "MAP_GRANITE_CAVE_B1F",
+          "map": "MAP_HOENN_GRANITE_CAVE_B_1_F",
           "base_label": "gGraniteCave_B1F",
           "land_mons": {
             "encounter_rate": 10,
@@ -2099,7 +2099,7 @@
           }
         },
         {
-          "map": "MAP_MT_PYRE_1F",
+          "map": "MAP_HOENN_MT_PYRE_1_F",
           "base_label": "gMtPyre_1F",
           "land_mons": {
             "encounter_rate": 10,
@@ -2168,7 +2168,7 @@
           }
         },
         {
-          "map": "MAP_VICTORY_ROAD_1F",
+          "map": "MAP_KANTO_CALLE_VICTORIA_1_F",
           "base_label": "gVictoryRoad_1F",
           "land_mons": {
             "encounter_rate": 10,
@@ -2237,7 +2237,7 @@
           }
         },
         {
-          "map": "MAP_SAFARI_ZONE_SOUTH",
+          "map": "MAP_HOENN_ZONA_SAFARI_SUR",
           "base_label": "gSafariZone_South",
           "land_mons": {
             "encounter_rate": 25,
@@ -2306,7 +2306,7 @@
           }
         },
         {
-          "map": "MAP_UNDERWATER_ROUTE126",
+          "map": "MAP_HOENN_UNDERWATER_RUTA_126",
           "base_label": "gUnderwater_Route126",
           "water_mons": {
             "encounter_rate": 4,
@@ -2340,7 +2340,7 @@
           }
         },
         {
-          "map": "MAP_ABANDONED_SHIP_ROOMS_B1F",
+          "map": "MAP_HOENN_ABANDONED_SHIP_SALAS_B_1_F",
           "base_label": "gAbandonedShip_Rooms_B1F",
           "water_mons": {
             "encounter_rate": 4,
@@ -2429,7 +2429,7 @@
           }
         },
         {
-          "map": "MAP_GRANITE_CAVE_B2F",
+          "map": "MAP_HOENN_GRANITE_CAVE_B_2_F",
           "base_label": "gGraniteCave_B2F",
           "land_mons": {
             "encounter_rate": 10,
@@ -2528,7 +2528,7 @@
           }
         },
         {
-          "map": "MAP_FIERY_PATH",
+          "map": "MAP_HOENN_FIERY_PATH",
           "base_label": "gFieryPath",
           "land_mons": {
             "encounter_rate": 10,
@@ -2597,7 +2597,7 @@
           }
         },
         {
-          "map": "MAP_METEOR_FALLS_B1F_2R",
+          "map": "MAP_HOENN_METEOR_FALLS_B_1_F_2_R",
           "base_label": "gMeteorFalls_B1F_2R",
           "land_mons": {
             "encounter_rate": 10,
@@ -2751,7 +2751,7 @@
           }
         },
         {
-          "map": "MAP_JAGGED_PASS",
+          "map": "MAP_HOENN_JAGGED_PASS",
           "base_label": "gJaggedPass",
           "land_mons": {
             "encounter_rate": 20,
@@ -2820,7 +2820,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE106",
+          "map": "MAP_HOENN_RUTA_106",
           "base_label": "gRoute106",
           "water_mons": {
             "encounter_rate": 4,
@@ -2909,7 +2909,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE107",
+          "map": "MAP_HOENN_RUTA_107",
           "base_label": "gRoute107",
           "water_mons": {
             "encounter_rate": 4,
@@ -2998,7 +2998,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE108",
+          "map": "MAP_HOENN_RUTA_108",
           "base_label": "gRoute108",
           "water_mons": {
             "encounter_rate": 4,
@@ -3087,7 +3087,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE109",
+          "map": "MAP_HOENN_RUTA_109",
           "base_label": "gRoute109",
           "water_mons": {
             "encounter_rate": 4,
@@ -3176,7 +3176,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE115",
+          "map": "MAP_HOENN_RUTA_115",
           "base_label": "gRoute115",
           "land_mons": {
             "encounter_rate": 20,
@@ -3330,7 +3330,7 @@
           }
         },
         {
-          "map": "MAP_NEW_MAUVILLE_INSIDE",
+          "map": "MAP_HOENN_NEW_CIUDAD_MALVALONA_INSIDE",
           "base_label": "gNewMauville_Inside",
           "land_mons": {
             "encounter_rate": 10,
@@ -3399,7 +3399,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE119",
+          "map": "MAP_HOENN_RUTA_119",
           "base_label": "gRoute119",
           "land_mons": {
             "encounter_rate": 15,
@@ -3553,7 +3553,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE120",
+          "map": "MAP_HOENN_RUTA_120",
           "base_label": "gRoute120",
           "land_mons": {
             "encounter_rate": 20,
@@ -3707,7 +3707,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE121",
+          "map": "MAP_HOENN_RUTA_121",
           "base_label": "gRoute121",
           "land_mons": {
             "encounter_rate": 20,
@@ -3861,7 +3861,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE122",
+          "map": "MAP_HOENN_RUTA_122",
           "base_label": "gRoute122",
           "water_mons": {
             "encounter_rate": 4,
@@ -3950,7 +3950,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE123",
+          "map": "MAP_HOENN_RUTA_123",
           "base_label": "gRoute123",
           "land_mons": {
             "encounter_rate": 20,
@@ -4104,7 +4104,7 @@
           }
         },
         {
-          "map": "MAP_MT_PYRE_2F",
+          "map": "MAP_HOENN_MT_PYRE_2_F",
           "base_label": "gMtPyre_2F",
           "land_mons": {
             "encounter_rate": 10,
@@ -4173,7 +4173,7 @@
           }
         },
         {
-          "map": "MAP_MT_PYRE_3F",
+          "map": "MAP_HOENN_MT_PYRE_3_F",
           "base_label": "gMtPyre_3F",
           "land_mons": {
             "encounter_rate": 10,
@@ -4242,7 +4242,7 @@
           }
         },
         {
-          "map": "MAP_MT_PYRE_4F",
+          "map": "MAP_HOENN_MT_PYRE_4_F",
           "base_label": "gMtPyre_4F",
           "land_mons": {
             "encounter_rate": 10,
@@ -4311,7 +4311,7 @@
           }
         },
         {
-          "map": "MAP_MT_PYRE_5F",
+          "map": "MAP_HOENN_MT_PYRE_5_F",
           "base_label": "gMtPyre_5F",
           "land_mons": {
             "encounter_rate": 10,
@@ -4380,7 +4380,7 @@
           }
         },
         {
-          "map": "MAP_MT_PYRE_6F",
+          "map": "MAP_HOENN_MT_PYRE_6_F",
           "base_label": "gMtPyre_6F",
           "land_mons": {
             "encounter_rate": 10,
@@ -4449,7 +4449,7 @@
           }
         },
         {
-          "map": "MAP_MT_PYRE_EXTERIOR",
+          "map": "MAP_HOENN_MT_PYRE_EXTERIOR",
           "base_label": "gMtPyre_Exterior",
           "land_mons": {
             "encounter_rate": 10,
@@ -4518,7 +4518,7 @@
           }
         },
         {
-          "map": "MAP_MT_PYRE_SUMMIT",
+          "map": "MAP_HOENN_MT_PYRE_SUMMIT",
           "base_label": "gMtPyre_Summit",
           "land_mons": {
             "encounter_rate": 10,
@@ -4587,7 +4587,7 @@
           }
         },
         {
-          "map": "MAP_GRANITE_CAVE_STEVENS_ROOM",
+          "map": "MAP_HOENN_GRANITE_CAVE_STEVENS_SALA",
           "base_label": "gGraniteCave_StevensRoom",
           "land_mons": {
             "encounter_rate": 10,
@@ -4656,7 +4656,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE125",
+          "map": "MAP_HOENN_RUTA_125",
           "base_label": "gRoute125",
           "water_mons": {
             "encounter_rate": 4,
@@ -4745,7 +4745,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE126",
+          "map": "MAP_HOENN_RUTA_126",
           "base_label": "gRoute126",
           "water_mons": {
             "encounter_rate": 4,
@@ -4834,7 +4834,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE127",
+          "map": "MAP_HOENN_RUTA_127",
           "base_label": "gRoute127",
           "water_mons": {
             "encounter_rate": 4,
@@ -4923,7 +4923,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE128",
+          "map": "MAP_HOENN_RUTA_128",
           "base_label": "gRoute128",
           "water_mons": {
             "encounter_rate": 4,
@@ -5012,7 +5012,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE129",
+          "map": "MAP_HOENN_RUTA_129",
           "base_label": "gRoute129",
           "water_mons": {
             "encounter_rate": 4,
@@ -5101,7 +5101,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE130",
+          "map": "MAP_HOENN_RUTA_130",
           "base_label": "gRoute130",
           "land_mons": {
             "encounter_rate": 20,
@@ -5255,7 +5255,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE131",
+          "map": "MAP_HOENN_RUTA_131",
           "base_label": "gRoute131",
           "water_mons": {
             "encounter_rate": 4,
@@ -5344,7 +5344,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE132",
+          "map": "MAP_HOENN_RUTA_132",
           "base_label": "gRoute132",
           "water_mons": {
             "encounter_rate": 4,
@@ -5433,7 +5433,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE133",
+          "map": "MAP_HOENN_RUTA_133",
           "base_label": "gRoute133",
           "water_mons": {
             "encounter_rate": 4,
@@ -5522,7 +5522,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE134",
+          "map": "MAP_HOENN_RUTA_134",
           "base_label": "gRoute134",
           "water_mons": {
             "encounter_rate": 4,
@@ -5611,7 +5611,7 @@
           }
         },
         {
-          "map": "MAP_ABANDONED_SHIP_HIDDEN_FLOOR_CORRIDORS",
+          "map": "MAP_HOENN_ABANDONED_SHIP_HIDDEN_FLOOR_PASILLOS",
           "base_label": "gAbandonedShip_HiddenFloorCorridors",
           "water_mons": {
             "encounter_rate": 4,
@@ -5700,7 +5700,7 @@
           }
         },
         {
-          "map": "MAP_SEAFLOOR_CAVERN_ROOM1",
+          "map": "MAP_HOENN_SEAFLOOR_CAVERN_SALA_1",
           "base_label": "gSeafloorCavern_Room1",
           "land_mons": {
             "encounter_rate": 4,
@@ -5769,7 +5769,7 @@
           }
         },
         {
-          "map": "MAP_SEAFLOOR_CAVERN_ROOM2",
+          "map": "MAP_HOENN_SEAFLOOR_CAVERN_SALA_2",
           "base_label": "gSeafloorCavern_Room2",
           "land_mons": {
             "encounter_rate": 4,
@@ -5838,7 +5838,7 @@
           }
         },
         {
-          "map": "MAP_SEAFLOOR_CAVERN_ROOM3",
+          "map": "MAP_HOENN_SEAFLOOR_CAVERN_SALA_3",
           "base_label": "gSeafloorCavern_Room3",
           "land_mons": {
             "encounter_rate": 4,
@@ -5907,7 +5907,7 @@
           }
         },
         {
-          "map": "MAP_SEAFLOOR_CAVERN_ROOM4",
+          "map": "MAP_HOENN_SEAFLOOR_CAVERN_SALA_4",
           "base_label": "gSeafloorCavern_Room4",
           "land_mons": {
             "encounter_rate": 4,
@@ -5976,7 +5976,7 @@
           }
         },
         {
-          "map": "MAP_SEAFLOOR_CAVERN_ROOM5",
+          "map": "MAP_HOENN_SEAFLOOR_CAVERN_SALA_5",
           "base_label": "gSeafloorCavern_Room5",
           "land_mons": {
             "encounter_rate": 4,
@@ -6045,7 +6045,7 @@
           }
         },
         {
-          "map": "MAP_SEAFLOOR_CAVERN_ROOM6",
+          "map": "MAP_HOENN_SEAFLOOR_CAVERN_SALA_6",
           "base_label": "gSeafloorCavern_Room6",
           "land_mons": {
             "encounter_rate": 4,
@@ -6199,7 +6199,7 @@
           }
         },
         {
-          "map": "MAP_SEAFLOOR_CAVERN_ROOM7",
+          "map": "MAP_HOENN_SEAFLOOR_CAVERN_SALA_7",
           "base_label": "gSeafloorCavern_Room7",
           "land_mons": {
             "encounter_rate": 4,
@@ -6353,7 +6353,7 @@
           }
         },
         {
-          "map": "MAP_SEAFLOOR_CAVERN_ROOM8",
+          "map": "MAP_HOENN_SEAFLOOR_CAVERN_SALA_8",
           "base_label": "gSeafloorCavern_Room8",
           "land_mons": {
             "encounter_rate": 4,
@@ -6422,7 +6422,7 @@
           }
         },
         {
-          "map": "MAP_SEAFLOOR_CAVERN_ENTRANCE",
+          "map": "MAP_HOENN_SEAFLOOR_CAVERN_ENTRADA",
           "base_label": "gSeafloorCavern_Entrance",
           "water_mons": {
             "encounter_rate": 4,
@@ -6511,7 +6511,7 @@
           }
         },
         {
-          "map": "MAP_CAVE_OF_ORIGIN_ENTRANCE",
+          "map": "MAP_HOENN_CAVE_OF_ORIGIN_ENTRADA",
           "base_label": "gCaveOfOrigin_Entrance",
           "land_mons": {
             "encounter_rate": 4,
@@ -6580,7 +6580,7 @@
           }
         },
         {
-          "map": "MAP_CAVE_OF_ORIGIN_1F",
+          "map": "MAP_HOENN_CAVE_OF_ORIGIN_1_F",
           "base_label": "gCaveOfOrigin_1F",
           "land_mons": {
             "encounter_rate": 4,
@@ -6649,7 +6649,7 @@
           }
         },
         {
-          "map": "MAP_CAVE_OF_ORIGIN_UNUSED_RUBY_SAPPHIRE_MAP1",
+          "map": "MAP_HOENN_CAVE_OF_ORIGIN_UNUSED_RUBY_SAPPHIRE_1",
           "base_label": "gCaveOfOrigin_UnusedRubySapphireMap1",
           "land_mons": {
             "encounter_rate": 4,
@@ -6718,7 +6718,7 @@
           }
         },
         {
-          "map": "MAP_CAVE_OF_ORIGIN_UNUSED_RUBY_SAPPHIRE_MAP2",
+          "map": "MAP_HOENN_CAVE_OF_ORIGIN_UNUSED_RUBY_SAPPHIRE_2",
           "base_label": "gCaveOfOrigin_UnusedRubySapphireMap2",
           "land_mons": {
             "encounter_rate": 4,
@@ -6787,7 +6787,7 @@
           }
         },
         {
-          "map": "MAP_CAVE_OF_ORIGIN_UNUSED_RUBY_SAPPHIRE_MAP3",
+          "map": "MAP_HOENN_CAVE_OF_ORIGIN_UNUSED_RUBY_SAPPHIRE_3",
           "base_label": "gCaveOfOrigin_UnusedRubySapphireMap3",
           "land_mons": {
             "encounter_rate": 4,
@@ -6856,7 +6856,7 @@
           }
         },
         {
-          "map": "MAP_NEW_MAUVILLE_ENTRANCE",
+          "map": "MAP_HOENN_NEW_CIUDAD_MALVALONA_ENTRADA",
           "base_label": "gNewMauville_Entrance",
           "land_mons": {
             "encounter_rate": 10,
@@ -6925,7 +6925,7 @@
           }
         },
         {
-          "map": "MAP_SAFARI_ZONE_SOUTHWEST",
+          "map": "MAP_HOENN_ZONA_SAFARI_SUROESTE",
           "base_label": "gSafariZone_Southwest",
           "land_mons": {
             "encounter_rate": 25,
@@ -7079,7 +7079,7 @@
           }
         },
         {
-          "map": "MAP_SAFARI_ZONE_NORTH",
+          "map": "MAP_KANTO_ZONA_SAFARI_NORTE",
           "base_label": "gSafariZone_North",
           "land_mons": {
             "encounter_rate": 25,
@@ -7178,7 +7178,7 @@
           }
         },
         {
-          "map": "MAP_SAFARI_ZONE_NORTHWEST",
+          "map": "MAP_HOENN_ZONA_SAFARI_NOROESTE",
           "base_label": "gSafariZone_Northwest",
           "land_mons": {
             "encounter_rate": 25,
@@ -7332,7 +7332,7 @@
           }
         },
         {
-          "map": "MAP_VICTORY_ROAD_B1F",
+          "map": "MAP_HOENN_CALLE_VICTORIA_B_1_F",
           "base_label": "gVictoryRoad_B1F",
           "land_mons": {
             "encounter_rate": 10,
@@ -7431,7 +7431,7 @@
           }
         },
         {
-          "map": "MAP_VICTORY_ROAD_B2F",
+          "map": "MAP_HOENN_CALLE_VICTORIA_B_2_F",
           "base_label": "gVictoryRoad_B2F",
           "land_mons": {
             "encounter_rate": 10,
@@ -7585,7 +7585,7 @@
           }
         },
         {
-          "map": "MAP_METEOR_FALLS_1F_1R",
+          "map": "MAP_HOENN_METEOR_FALLS_1_F_R",
           "base_label": "gMeteorFalls_1F_1R",
           "land_mons": {
             "encounter_rate": 10,
@@ -7739,7 +7739,7 @@
           }
         },
         {
-          "map": "MAP_METEOR_FALLS_1F_2R",
+          "map": "MAP_HOENN_METEOR_FALLS_1_F_2_R",
           "base_label": "gMeteorFalls_1F_2R",
           "land_mons": {
             "encounter_rate": 10,
@@ -7893,7 +7893,7 @@
           }
         },
         {
-          "map": "MAP_METEOR_FALLS_B1F_1R",
+          "map": "MAP_HOENN_METEOR_FALLS_B_1_F_R",
           "base_label": "gMeteorFalls_B1F_1R",
           "land_mons": {
             "encounter_rate": 10,
@@ -8047,7 +8047,7 @@
           }
         },
         {
-          "map": "MAP_SHOAL_CAVE_LOW_TIDE_STAIRS_ROOM",
+          "map": "MAP_HOENN_SHOAL_CAVE_LOW_TIDE_STAIRS_SALA",
           "base_label": "gShoalCave_LowTideStairsRoom",
           "land_mons": {
             "encounter_rate": 10,
@@ -8116,7 +8116,7 @@
           }
         },
         {
-          "map": "MAP_SHOAL_CAVE_LOW_TIDE_LOWER_ROOM",
+          "map": "MAP_HOENN_SHOAL_CAVE_LOW_TIDE_LOWER_SALA",
           "base_label": "gShoalCave_LowTideLowerRoom",
           "land_mons": {
             "encounter_rate": 10,
@@ -8185,7 +8185,7 @@
           }
         },
         {
-          "map": "MAP_SHOAL_CAVE_LOW_TIDE_INNER_ROOM",
+          "map": "MAP_HOENN_SHOAL_CAVE_LOW_TIDE_INNER_SALA",
           "base_label": "gShoalCave_LowTideInnerRoom",
           "land_mons": {
             "encounter_rate": 10,
@@ -8339,7 +8339,7 @@
           }
         },
         {
-          "map": "MAP_SHOAL_CAVE_LOW_TIDE_ENTRANCE_ROOM",
+          "map": "MAP_HOENN_SHOAL_CAVE_LOW_TIDE_ENTRADA_SALA",
           "base_label": "gShoalCave_LowTideEntranceRoom",
           "land_mons": {
             "encounter_rate": 10,
@@ -8493,7 +8493,7 @@
           }
         },
         {
-          "map": "MAP_LILYCOVE_CITY",
+          "map": "MAP_HOENN_CIUDAD_CALAGUA",
           "base_label": "gLilycoveCity",
           "water_mons": {
             "encounter_rate": 4,
@@ -8582,7 +8582,7 @@
           }
         },
         {
-          "map": "MAP_DEWFORD_TOWN",
+          "map": "MAP_HOENN_PUEBLO_AZULIZA",
           "base_label": "gDewfordTown",
           "water_mons": {
             "encounter_rate": 4,
@@ -8671,7 +8671,7 @@
           }
         },
         {
-          "map": "MAP_SLATEPORT_CITY",
+          "map": "MAP_HOENN_CIUDAD_PORTUAL",
           "base_label": "gSlateportCity",
           "water_mons": {
             "encounter_rate": 4,
@@ -8760,7 +8760,7 @@
           }
         },
         {
-          "map": "MAP_MOSSDEEP_CITY",
+          "map": "MAP_HOENN_CIUDAD_ALGARIA",
           "base_label": "gMossdeepCity",
           "water_mons": {
             "encounter_rate": 4,
@@ -8849,7 +8849,7 @@
           }
         },
         {
-          "map": "MAP_PACIFIDLOG_TOWN",
+          "map": "MAP_HOENN_PUEBLO_OROMAR",
           "base_label": "gPacifidlogTown",
           "water_mons": {
             "encounter_rate": 4,
@@ -8938,7 +8938,7 @@
           }
         },
         {
-          "map": "MAP_EVER_GRANDE_CITY",
+          "map": "MAP_HOENN_CIUDAD_COLOSALIA",
           "base_label": "gEverGrandeCity",
           "water_mons": {
             "encounter_rate": 4,
@@ -9027,7 +9027,7 @@
           }
         },
         {
-          "map": "MAP_PETALBURG_CITY",
+          "map": "MAP_HOENN_CIUDAD_PETALIA",
           "base_label": "gPetalburgCity",
           "water_mons": {
             "encounter_rate": 1,
@@ -9116,7 +9116,7 @@
           }
         },
         {
-          "map": "MAP_UNDERWATER_ROUTE124",
+          "map": "MAP_HOENN_UNDERWATER_RUTA_124",
           "base_label": "gUnderwater_Route124",
           "water_mons": {
             "encounter_rate": 4,
@@ -9150,7 +9150,7 @@
           }
         },
         {
-          "map": "MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM",
+          "map": "MAP_HOENN_SHOAL_CAVE_LOW_TIDE_ICE_SALA",
           "base_label": "gShoalCave_LowTideIceRoom",
           "land_mons": {
             "encounter_rate": 10,
@@ -9219,7 +9219,7 @@
           }
         },
         {
-          "map": "MAP_SKY_PILLAR_1F",
+          "map": "MAP_HOENN_SKY_PILLAR_1_F",
           "base_label": "gSkyPillar_1F",
           "land_mons": {
             "encounter_rate": 10,
@@ -9288,7 +9288,7 @@
           }
         },
         {
-          "map": "MAP_SOOTOPOLIS_CITY",
+          "map": "MAP_HOENN_CIUDAD_ARRECIPOLIS",
           "base_label": "gSootopolisCity",
           "water_mons": {
             "encounter_rate": 1,
@@ -9377,7 +9377,7 @@
           }
         },
         {
-          "map": "MAP_SKY_PILLAR_3F",
+          "map": "MAP_HOENN_SKY_PILLAR_3_F",
           "base_label": "gSkyPillar_3F",
           "land_mons": {
             "encounter_rate": 10,
@@ -9446,7 +9446,7 @@
           }
         },
         {
-          "map": "MAP_SKY_PILLAR_5F",
+          "map": "MAP_HOENN_SKY_PILLAR_5_F",
           "base_label": "gSkyPillar_5F",
           "land_mons": {
             "encounter_rate": 10,
@@ -9515,7 +9515,7 @@
           }
         },
         {
-          "map": "MAP_SAFARI_ZONE_SOUTHEAST",
+          "map": "MAP_HOENN_ZONA_SAFARI_SURESTE",
           "base_label": "gSafariZone_Southeast",
           "land_mons": {
             "encounter_rate": 25,
@@ -9669,7 +9669,7 @@
           }
         },
         {
-          "map": "MAP_SAFARI_ZONE_NORTHEAST",
+          "map": "MAP_HOENN_ZONA_SAFARI_NORESTE",
           "base_label": "gSafariZone_Northeast",
           "land_mons": {
             "encounter_rate": 25,
@@ -9768,7 +9768,7 @@
           }
         },
         {
-          "map": "MAP_MAGMA_HIDEOUT_1F",
+          "map": "MAP_HOENN_MAGMA_HIDEOUT_1_F",
           "base_label": "gMagmaHideout_1F",
           "land_mons": {
             "encounter_rate": 10,
@@ -9837,7 +9837,7 @@
           }
         },
         {
-          "map": "MAP_MAGMA_HIDEOUT_2F_1R",
+          "map": "MAP_HOENN_MAGMA_HIDEOUT_2_F_1_R",
           "base_label": "gMagmaHideout_2F_1R",
           "land_mons": {
             "encounter_rate": 10,
@@ -9906,7 +9906,7 @@
           }
         },
         {
-          "map": "MAP_MAGMA_HIDEOUT_2F_2R",
+          "map": "MAP_HOENN_MAGMA_HIDEOUT_2_F_R",
           "base_label": "gMagmaHideout_2F_2R",
           "land_mons": {
             "encounter_rate": 10,
@@ -9975,7 +9975,7 @@
           }
         },
         {
-          "map": "MAP_MAGMA_HIDEOUT_3F_1R",
+          "map": "MAP_HOENN_MAGMA_HIDEOUT_3_F_1_R",
           "base_label": "gMagmaHideout_3F_1R",
           "land_mons": {
             "encounter_rate": 10,
@@ -10044,7 +10044,7 @@
           }
         },
         {
-          "map": "MAP_MAGMA_HIDEOUT_3F_2R",
+          "map": "MAP_HOENN_MAGMA_HIDEOUT_3_F_2_R",
           "base_label": "gMagmaHideout_3F_2R",
           "land_mons": {
             "encounter_rate": 10,
@@ -10113,7 +10113,7 @@
           }
         },
         {
-          "map": "MAP_MAGMA_HIDEOUT_4F",
+          "map": "MAP_HOENN_MAGMA_HIDEOUT_4_F",
           "base_label": "gMagmaHideout_4F",
           "land_mons": {
             "encounter_rate": 10,
@@ -10182,7 +10182,7 @@
           }
         },
         {
-          "map": "MAP_MAGMA_HIDEOUT_3F_3R",
+          "map": "MAP_HOENN_MAGMA_HIDEOUT_3_F_R",
           "base_label": "gMagmaHideout_3F_3R",
           "land_mons": {
             "encounter_rate": 10,
@@ -10251,7 +10251,7 @@
           }
         },
         {
-          "map": "MAP_MAGMA_HIDEOUT_2F_3R",
+          "map": "MAP_HOENN_MAGMA_HIDEOUT_2_F_3_R",
           "base_label": "gMagmaHideout_2F_3R",
           "land_mons": {
             "encounter_rate": 10,
@@ -10320,7 +10320,7 @@
           }
         },
         {
-          "map": "MAP_MIRAGE_TOWER_1F",
+          "map": "MAP_HOENN_MIRAGE_TOWER_1_F",
           "base_label": "gMirageTower_1F",
           "land_mons": {
             "encounter_rate": 10,
@@ -10389,7 +10389,7 @@
           }
         },
         {
-          "map": "MAP_MIRAGE_TOWER_2F",
+          "map": "MAP_HOENN_MIRAGE_TOWER_2_F",
           "base_label": "gMirageTower_2F",
           "land_mons": {
             "encounter_rate": 10,
@@ -10458,7 +10458,7 @@
           }
         },
         {
-          "map": "MAP_MIRAGE_TOWER_3F",
+          "map": "MAP_HOENN_MIRAGE_TOWER_3_F",
           "base_label": "gMirageTower_3F",
           "land_mons": {
             "encounter_rate": 10,
@@ -10527,7 +10527,7 @@
           }
         },
         {
-          "map": "MAP_MIRAGE_TOWER_4F",
+          "map": "MAP_HOENN_MIRAGE_TOWER_4_F",
           "base_label": "gMirageTower_4F",
           "land_mons": {
             "encounter_rate": 10,
@@ -10596,7 +10596,7 @@
           }
         },
         {
-          "map": "MAP_DESERT_UNDERPASS",
+          "map": "MAP_HOENN_DESERT_UNDERPASS",
           "base_label": "gDesertUnderpass",
           "land_mons": {
             "encounter_rate": 10,
@@ -10665,7 +10665,7 @@
           }
         },
         {
-          "map": "MAP_ARTISAN_CAVE_B1F",
+          "map": "MAP_HOENN_ARTISAN_CAVE_B_1_F",
           "base_label": "gArtisanCave_B1F",
           "land_mons": {
             "encounter_rate": 10,
@@ -10734,7 +10734,7 @@
           }
         },
         {
-          "map": "MAP_ARTISAN_CAVE_1F",
+          "map": "MAP_HOENN_ARTISAN_CAVE_1_F",
           "base_label": "gArtisanCave_1F",
           "land_mons": {
             "encounter_rate": 10,
@@ -10803,7 +10803,7 @@
           }
         },
         {
-          "map": "MAP_ALTERING_CAVE",
+          "map": "MAP_HOENN_ALTERING_CAVE",
           "base_label": "gAlteringCave1",
           "land_mons": {
             "encounter_rate": 7,
@@ -10872,7 +10872,7 @@
           }
         },
         {
-          "map": "MAP_ALTERING_CAVE",
+          "map": "MAP_HOENN_ALTERING_CAVE",
           "base_label": "gAlteringCave2",
           "land_mons": {
             "encounter_rate": 7,
@@ -10941,7 +10941,7 @@
           }
         },
         {
-          "map": "MAP_ALTERING_CAVE",
+          "map": "MAP_HOENN_ALTERING_CAVE",
           "base_label": "gAlteringCave3",
           "land_mons": {
             "encounter_rate": 7,
@@ -11010,7 +11010,7 @@
           }
         },
         {
-          "map": "MAP_ALTERING_CAVE",
+          "map": "MAP_HOENN_ALTERING_CAVE",
           "base_label": "gAlteringCave4",
           "land_mons": {
             "encounter_rate": 7,
@@ -11079,7 +11079,7 @@
           }
         },
         {
-          "map": "MAP_ALTERING_CAVE",
+          "map": "MAP_HOENN_ALTERING_CAVE",
           "base_label": "gAlteringCave5",
           "land_mons": {
             "encounter_rate": 7,
@@ -11148,7 +11148,7 @@
           }
         },
         {
-          "map": "MAP_ALTERING_CAVE",
+          "map": "MAP_HOENN_ALTERING_CAVE",
           "base_label": "gAlteringCave6",
           "land_mons": {
             "encounter_rate": 7,
@@ -11217,7 +11217,7 @@
           }
         },
         {
-          "map": "MAP_ALTERING_CAVE",
+          "map": "MAP_HOENN_ALTERING_CAVE",
           "base_label": "gAlteringCave7",
           "land_mons": {
             "encounter_rate": 7,
@@ -11286,7 +11286,7 @@
           }
         },
         {
-          "map": "MAP_ALTERING_CAVE",
+          "map": "MAP_HOENN_ALTERING_CAVE",
           "base_label": "gAlteringCave8",
           "land_mons": {
             "encounter_rate": 7,
@@ -11355,7 +11355,7 @@
           }
         },
         {
-          "map": "MAP_ALTERING_CAVE",
+          "map": "MAP_HOENN_ALTERING_CAVE",
           "base_label": "gAlteringCave9",
           "land_mons": {
             "encounter_rate": 7,
@@ -11424,7 +11424,7 @@
           }
         },
         {
-          "map": "MAP_METEOR_FALLS_STEVENS_CAVE",
+          "map": "MAP_HOENN_METEOR_FALLS_STEVENS_CAVE",
           "base_label": "gMeteorFalls_StevensCave",
           "land_mons": {
             "encounter_rate": 10,
@@ -11493,7 +11493,7 @@
           }
         },
         {
-          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER",
+          "map": "MAP_KANTO_SEVEN_ISLA_TANOBY_RUINS_MONEAN_CHAMBER",
           "base_label": "sSevenIslandTanobyRuinsMoneanChamber_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -11562,7 +11562,7 @@
           }
         },
         {
-          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER",
+          "map": "MAP_KANTO_SEVEN_ISLA_TANOBY_RUINS_MONEAN_CHAMBER",
           "base_label": "sSevenIslandTanobyRuinsMoneanChamber_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -11631,7 +11631,7 @@
           }
         },
         {
-          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_LIPTOO_CHAMBER",
+          "map": "MAP_KANTO_SEVEN_ISLA_TANOBY_RUINS_LIPTOO_CHAMBER",
           "base_label": "sSevenIslandTanobyRuinsLiptooChamber_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -11700,7 +11700,7 @@
           }
         },
         {
-          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_LIPTOO_CHAMBER",
+          "map": "MAP_KANTO_SEVEN_ISLA_TANOBY_RUINS_LIPTOO_CHAMBER",
           "base_label": "sSevenIslandTanobyRuinsLiptooChamber_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -11769,7 +11769,7 @@
           }
         },
         {
-          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_WEEPTH_CHAMBER",
+          "map": "MAP_KANTO_SEVEN_ISLA_TANOBY_RUINS_WEEPTH_CHAMBER",
           "base_label": "sSevenIslandTanobyRuinsWeepthChamber_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -11838,7 +11838,7 @@
           }
         },
         {
-          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_WEEPTH_CHAMBER",
+          "map": "MAP_KANTO_SEVEN_ISLA_TANOBY_RUINS_WEEPTH_CHAMBER",
           "base_label": "sSevenIslandTanobyRuinsWeepthChamber_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -11907,7 +11907,7 @@
           }
         },
         {
-          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_DILFORD_CHAMBER",
+          "map": "MAP_KANTO_SEVEN_ISLA_TANOBY_RUINS_DILFORD_CHAMBER",
           "base_label": "sSevenIslandTanobyRuinsDilfordChamber_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -11976,7 +11976,7 @@
           }
         },
         {
-          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_DILFORD_CHAMBER",
+          "map": "MAP_KANTO_SEVEN_ISLA_TANOBY_RUINS_DILFORD_CHAMBER",
           "base_label": "sSevenIslandTanobyRuinsDilfordChamber_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -12045,7 +12045,7 @@
           }
         },
         {
-          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_SCUFIB_CHAMBER",
+          "map": "MAP_KANTO_SEVEN_ISLA_TANOBY_RUINS_SCUFIB_CHAMBER",
           "base_label": "sSevenIslandTanobyRuinsScufibChamber_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -12114,7 +12114,7 @@
           }
         },
         {
-          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_SCUFIB_CHAMBER",
+          "map": "MAP_KANTO_SEVEN_ISLA_TANOBY_RUINS_SCUFIB_CHAMBER",
           "base_label": "sSevenIslandTanobyRuinsScufibChamber_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -12183,7 +12183,7 @@
           }
         },
         {
-          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_RIXY_CHAMBER",
+          "map": "MAP_KANTO_SEVEN_ISLA_TANOBY_RUINS_RIXY_CHAMBER",
           "base_label": "sSevenIslandTanobyRuinsRixyChamber_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -12252,7 +12252,7 @@
           }
         },
         {
-          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_RIXY_CHAMBER",
+          "map": "MAP_KANTO_SEVEN_ISLA_TANOBY_RUINS_RIXY_CHAMBER",
           "base_label": "sSevenIslandTanobyRuinsRixyChamber_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -12321,7 +12321,7 @@
           }
         },
         {
-          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_VIAPOIS_CHAMBER",
+          "map": "MAP_KANTO_SEVEN_ISLA_TANOBY_RUINS_VIAPOIS_CHAMBER",
           "base_label": "sSevenIslandTanobyRuinsViapoisChamber_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -12390,7 +12390,7 @@
           }
         },
         {
-          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS_VIAPOIS_CHAMBER",
+          "map": "MAP_KANTO_SEVEN_ISLA_TANOBY_RUINS_VIAPOIS_CHAMBER",
           "base_label": "sSevenIslandTanobyRuinsViapoisChamber_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -12459,7 +12459,7 @@
           }
         },
         {
-          "map": "MAP_VIRIDIAN_FOREST",
+          "map": "MAP_VERDE_FOREST",
           "base_label": "sViridianForest_FireRed",
           "land_mons": {
             "encounter_rate": 14,
@@ -12528,7 +12528,7 @@
           }
         },
         {
-          "map": "MAP_VIRIDIAN_FOREST",
+          "map": "MAP_VERDE_FOREST",
           "base_label": "sViridianForest_LeafGreen",
           "land_mons": {
             "encounter_rate": 14,
@@ -12597,7 +12597,7 @@
           }
         },
         {
-          "map": "MAP_MT_MOON_1F",
+          "map": "MAP_MT_MOON_1_F",
           "base_label": "sMtMoon1F_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -12666,7 +12666,7 @@
           }
         },
         {
-          "map": "MAP_MT_MOON_1F",
+          "map": "MAP_MT_MOON_1_F",
           "base_label": "sMtMoon1F_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -12735,7 +12735,7 @@
           }
         },
         {
-          "map": "MAP_MT_MOON_B1F",
+          "map": "MAP_MT_MOON_B_1_F",
           "base_label": "sMtMoonB1F_FireRed",
           "land_mons": {
             "encounter_rate": 5,
@@ -12804,7 +12804,7 @@
           }
         },
         {
-          "map": "MAP_MT_MOON_B1F",
+          "map": "MAP_MT_MOON_B_1_F",
           "base_label": "sMtMoonB1F_LeafGreen",
           "land_mons": {
             "encounter_rate": 5,
@@ -12873,7 +12873,7 @@
           }
         },
         {
-          "map": "MAP_MT_MOON_B2F",
+          "map": "MAP_MT_MOON_B_2_F",
           "base_label": "sMtMoonB2F_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -12942,7 +12942,7 @@
           }
         },
         {
-          "map": "MAP_MT_MOON_B2F",
+          "map": "MAP_MT_MOON_B_2_F",
           "base_label": "sMtMoonB2F_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -13011,7 +13011,7 @@
           }
         },
         {
-          "map": "MAP_SSANNE_EXTERIOR",
+          "map": "MAP_KANTO_SSANNE_EXTERIOR",
           "base_label": "sSSAnneExterior_FireRed",
           "water_mons": {
             "encounter_rate": 1,
@@ -13100,7 +13100,7 @@
           }
         },
         {
-          "map": "MAP_SSANNE_EXTERIOR",
+          "map": "MAP_KANTO_SSANNE_EXTERIOR",
           "base_label": "sSSAnneExterior_LeafGreen",
           "water_mons": {
             "encounter_rate": 1,
@@ -13189,7 +13189,7 @@
           }
         },
         {
-          "map": "MAP_DIGLETTS_CAVE_B1F",
+          "map": "MAP_DIGLETTS_CAVE_B_1_F",
           "base_label": "sDiglettsCaveB1F_FireRed",
           "land_mons": {
             "encounter_rate": 5,
@@ -13258,7 +13258,7 @@
           }
         },
         {
-          "map": "MAP_DIGLETTS_CAVE_B1F",
+          "map": "MAP_DIGLETTS_CAVE_B_1_F",
           "base_label": "sDiglettsCaveB1F_LeafGreen",
           "land_mons": {
             "encounter_rate": 5,
@@ -13327,7 +13327,7 @@
           }
         },
         {
-          "map": "MAP_VICTORY_ROAD_1F_FRLG",
+          "map": "MAP_KANTO_CALLE_VICTORIA_1_F",
           "base_label": "sVictoryRoad1F_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -13396,7 +13396,7 @@
           }
         },
         {
-          "map": "MAP_VICTORY_ROAD_1F_FRLG",
+          "map": "MAP_KANTO_CALLE_VICTORIA_1_F",
           "base_label": "sVictoryRoad1F_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -13465,7 +13465,7 @@
           }
         },
         {
-          "map": "MAP_VICTORY_ROAD_2F",
+          "map": "MAP_KANTO_CALLE_VICTORIA_2_F",
           "base_label": "sVictoryRoad2F_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -13534,7 +13534,7 @@
           }
         },
         {
-          "map": "MAP_VICTORY_ROAD_2F",
+          "map": "MAP_KANTO_CALLE_VICTORIA_2_F",
           "base_label": "sVictoryRoad2F_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -13603,7 +13603,7 @@
           }
         },
         {
-          "map": "MAP_VICTORY_ROAD_3F",
+          "map": "MAP_KANTO_CALLE_VICTORIA_3_F",
           "base_label": "sVictoryRoad3F_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -13672,7 +13672,7 @@
           }
         },
         {
-          "map": "MAP_VICTORY_ROAD_3F",
+          "map": "MAP_KANTO_CALLE_VICTORIA_3_F",
           "base_label": "sVictoryRoad3F_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -13741,7 +13741,7 @@
           }
         },
         {
-          "map": "MAP_POKEMON_MANSION_1F",
+          "map": "MAP_KANTO_MANSION_POKEMON_1_F",
           "base_label": "sPokemonMansion1F_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -13810,7 +13810,7 @@
           }
         },
         {
-          "map": "MAP_POKEMON_MANSION_1F",
+          "map": "MAP_KANTO_MANSION_POKEMON_1_F",
           "base_label": "sPokemonMansion1F_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -13879,7 +13879,7 @@
           }
         },
         {
-          "map": "MAP_POKEMON_MANSION_2F",
+          "map": "MAP_KANTO_MANSION_POKEMON_2_F",
           "base_label": "sPokemonMansion2F_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -13948,7 +13948,7 @@
           }
         },
         {
-          "map": "MAP_POKEMON_MANSION_2F",
+          "map": "MAP_KANTO_MANSION_POKEMON_2_F",
           "base_label": "sPokemonMansion2F_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -14017,7 +14017,7 @@
           }
         },
         {
-          "map": "MAP_POKEMON_MANSION_3F",
+          "map": "MAP_KANTO_MANSION_POKEMON_3_F",
           "base_label": "sPokemonMansion3F_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -14086,7 +14086,7 @@
           }
         },
         {
-          "map": "MAP_POKEMON_MANSION_3F",
+          "map": "MAP_KANTO_MANSION_POKEMON_3_F",
           "base_label": "sPokemonMansion3F_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -14155,7 +14155,7 @@
           }
         },
         {
-          "map": "MAP_POKEMON_MANSION_B1F",
+          "map": "MAP_KANTO_MANSION_POKEMON_B_1_F",
           "base_label": "sPokemonMansionB1F_FireRed",
           "land_mons": {
             "encounter_rate": 5,
@@ -14224,7 +14224,7 @@
           }
         },
         {
-          "map": "MAP_POKEMON_MANSION_B1F",
+          "map": "MAP_KANTO_MANSION_POKEMON_B_1_F",
           "base_label": "sPokemonMansionB1F_LeafGreen",
           "land_mons": {
             "encounter_rate": 5,
@@ -14293,7 +14293,7 @@
           }
         },
         {
-          "map": "MAP_SAFARI_ZONE_CENTER",
+          "map": "MAP_KANTO_ZONA_SAFARI_CENTRO",
           "base_label": "sSafariZoneCenter_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -14447,7 +14447,7 @@
           }
         },
         {
-          "map": "MAP_SAFARI_ZONE_CENTER",
+          "map": "MAP_KANTO_ZONA_SAFARI_CENTRO",
           "base_label": "sSafariZoneCenter_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -14601,7 +14601,7 @@
           }
         },
         {
-          "map": "MAP_SAFARI_ZONE_EAST",
+          "map": "MAP_KANTO_ZONA_SAFARI_ESTE",
           "base_label": "sSafariZoneEast_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -14755,7 +14755,7 @@
           }
         },
         {
-          "map": "MAP_SAFARI_ZONE_EAST",
+          "map": "MAP_KANTO_ZONA_SAFARI_ESTE",
           "base_label": "sSafariZoneEast_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -14909,7 +14909,7 @@
           }
         },
         {
-          "map": "MAP_SAFARI_ZONE_NORTH_FRLG",
+          "map": "MAP_KANTO_ZONA_SAFARI_NORTE",
           "base_label": "sSafariZoneNorth_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -15063,7 +15063,7 @@
           }
         },
         {
-          "map": "MAP_SAFARI_ZONE_NORTH_FRLG",
+          "map": "MAP_KANTO_ZONA_SAFARI_NORTE",
           "base_label": "sSafariZoneNorth_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -15217,7 +15217,7 @@
           }
         },
         {
-          "map": "MAP_SAFARI_ZONE_WEST",
+          "map": "MAP_KANTO_ZONA_SAFARI_OESTE",
           "base_label": "sSafariZoneWest_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -15371,7 +15371,7 @@
           }
         },
         {
-          "map": "MAP_SAFARI_ZONE_WEST",
+          "map": "MAP_KANTO_ZONA_SAFARI_OESTE",
           "base_label": "sSafariZoneWest_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -15525,7 +15525,7 @@
           }
         },
         {
-          "map": "MAP_CERULEAN_CAVE_1F",
+          "map": "MAP_CELESTE_CAVE_1_F",
           "base_label": "sCeruleanCave1F_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -15709,7 +15709,7 @@
           }
         },
         {
-          "map": "MAP_CERULEAN_CAVE_1F",
+          "map": "MAP_CELESTE_CAVE_1_F",
           "base_label": "sCeruleanCave1F_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -15893,7 +15893,7 @@
           }
         },
         {
-          "map": "MAP_CERULEAN_CAVE_2F",
+          "map": "MAP_CELESTE_CAVE_2_F",
           "base_label": "sCeruleanCave2F_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -15992,7 +15992,7 @@
           }
         },
         {
-          "map": "MAP_CERULEAN_CAVE_2F",
+          "map": "MAP_CELESTE_CAVE_2_F",
           "base_label": "sCeruleanCave2F_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -16091,7 +16091,7 @@
           }
         },
         {
-          "map": "MAP_CERULEAN_CAVE_B1F",
+          "map": "MAP_CELESTE_CAVE_B_1_F",
           "base_label": "sCeruleanCaveB1F_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -16275,7 +16275,7 @@
           }
         },
         {
-          "map": "MAP_CERULEAN_CAVE_B1F",
+          "map": "MAP_CELESTE_CAVE_B_1_F",
           "base_label": "sCeruleanCaveB1F_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -16459,7 +16459,7 @@
           }
         },
         {
-          "map": "MAP_ROCK_TUNNEL_1F",
+          "map": "MAP_ROCK_TUNNEL_1_F",
           "base_label": "sRockTunnel1F_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -16528,7 +16528,7 @@
           }
         },
         {
-          "map": "MAP_ROCK_TUNNEL_1F",
+          "map": "MAP_ROCK_TUNNEL_1_F",
           "base_label": "sRockTunnel1F_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -16597,7 +16597,7 @@
           }
         },
         {
-          "map": "MAP_ROCK_TUNNEL_B1F",
+          "map": "MAP_ROCK_TUNNEL_B_1_F",
           "base_label": "sRockTunnelB1F_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -16696,7 +16696,7 @@
           }
         },
         {
-          "map": "MAP_ROCK_TUNNEL_B1F",
+          "map": "MAP_ROCK_TUNNEL_B_1_F",
           "base_label": "sRockTunnelB1F_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -16795,7 +16795,7 @@
           }
         },
         {
-          "map": "MAP_SEAFOAM_ISLANDS_1F",
+          "map": "MAP_SEAFOAM_ISLAS_1_F",
           "base_label": "sSeafoamIslands1F_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -16864,7 +16864,7 @@
           }
         },
         {
-          "map": "MAP_SEAFOAM_ISLANDS_1F",
+          "map": "MAP_SEAFOAM_ISLAS_1_F",
           "base_label": "sSeafoamIslands1F_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -16933,7 +16933,7 @@
           }
         },
         {
-          "map": "MAP_SEAFOAM_ISLANDS_B1F",
+          "map": "MAP_SEAFOAM_ISLAS_B_1_F",
           "base_label": "sSeafoamIslandsB1F_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -17002,7 +17002,7 @@
           }
         },
         {
-          "map": "MAP_SEAFOAM_ISLANDS_B1F",
+          "map": "MAP_SEAFOAM_ISLAS_B_1_F",
           "base_label": "sSeafoamIslandsB1F_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -17071,7 +17071,7 @@
           }
         },
         {
-          "map": "MAP_SEAFOAM_ISLANDS_B2F",
+          "map": "MAP_SEAFOAM_ISLAS_B_2_F",
           "base_label": "sSeafoamIslandsB2F_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -17140,7 +17140,7 @@
           }
         },
         {
-          "map": "MAP_SEAFOAM_ISLANDS_B2F",
+          "map": "MAP_SEAFOAM_ISLAS_B_2_F",
           "base_label": "sSeafoamIslandsB2F_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -17209,7 +17209,7 @@
           }
         },
         {
-          "map": "MAP_SEAFOAM_ISLANDS_B3F",
+          "map": "MAP_SEAFOAM_ISLAS_B_3_F",
           "base_label": "sSeafoamIslandsB3F_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -17363,7 +17363,7 @@
           }
         },
         {
-          "map": "MAP_SEAFOAM_ISLANDS_B3F",
+          "map": "MAP_SEAFOAM_ISLAS_B_3_F",
           "base_label": "sSeafoamIslandsB3F_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -17517,7 +17517,7 @@
           }
         },
         {
-          "map": "MAP_SEAFOAM_ISLANDS_B4F",
+          "map": "MAP_SEAFOAM_ISLAS_B_4_F",
           "base_label": "sSeafoamIslandsB4F_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -17671,7 +17671,7 @@
           }
         },
         {
-          "map": "MAP_SEAFOAM_ISLANDS_B4F",
+          "map": "MAP_SEAFOAM_ISLAS_B_4_F",
           "base_label": "sSeafoamIslandsB4F_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -17825,7 +17825,7 @@
           }
         },
         {
-          "map": "MAP_POKEMON_TOWER_3F",
+          "map": "MAP_KANTO_TORRE_POKEMON_3_F",
           "base_label": "sPokemonTower3F_FireRed",
           "land_mons": {
             "encounter_rate": 2,
@@ -17894,7 +17894,7 @@
           }
         },
         {
-          "map": "MAP_POKEMON_TOWER_3F",
+          "map": "MAP_KANTO_TORRE_POKEMON_3_F",
           "base_label": "sPokemonTower3F_LeafGreen",
           "land_mons": {
             "encounter_rate": 2,
@@ -17963,7 +17963,7 @@
           }
         },
         {
-          "map": "MAP_POKEMON_TOWER_4F",
+          "map": "MAP_KANTO_TORRE_POKEMON_4_F",
           "base_label": "sPokemonTower4F_FireRed",
           "land_mons": {
             "encounter_rate": 4,
@@ -18032,7 +18032,7 @@
           }
         },
         {
-          "map": "MAP_POKEMON_TOWER_4F",
+          "map": "MAP_KANTO_TORRE_POKEMON_4_F",
           "base_label": "sPokemonTower4F_LeafGreen",
           "land_mons": {
             "encounter_rate": 4,
@@ -18101,7 +18101,7 @@
           }
         },
         {
-          "map": "MAP_POKEMON_TOWER_5F",
+          "map": "MAP_KANTO_TORRE_POKEMON_5_F",
           "base_label": "sPokemonTower5F_FireRed",
           "land_mons": {
             "encounter_rate": 6,
@@ -18170,7 +18170,7 @@
           }
         },
         {
-          "map": "MAP_POKEMON_TOWER_5F",
+          "map": "MAP_KANTO_TORRE_POKEMON_5_F",
           "base_label": "sPokemonTower5F_LeafGreen",
           "land_mons": {
             "encounter_rate": 6,
@@ -18239,7 +18239,7 @@
           }
         },
         {
-          "map": "MAP_POKEMON_TOWER_6F",
+          "map": "MAP_KANTO_TORRE_POKEMON_6_F",
           "base_label": "sPokemonTower6F_FireRed",
           "land_mons": {
             "encounter_rate": 8,
@@ -18308,7 +18308,7 @@
           }
         },
         {
-          "map": "MAP_POKEMON_TOWER_6F",
+          "map": "MAP_KANTO_TORRE_POKEMON_6_F",
           "base_label": "sPokemonTower6F_LeafGreen",
           "land_mons": {
             "encounter_rate": 8,
@@ -18377,7 +18377,7 @@
           }
         },
         {
-          "map": "MAP_POKEMON_TOWER_7F",
+          "map": "MAP_KANTO_TORRE_POKEMON_7_F",
           "base_label": "sPokemonTower7F_FireRed",
           "land_mons": {
             "encounter_rate": 10,
@@ -18446,7 +18446,7 @@
           }
         },
         {
-          "map": "MAP_POKEMON_TOWER_7F",
+          "map": "MAP_KANTO_TORRE_POKEMON_7_F",
           "base_label": "sPokemonTower7F_LeafGreen",
           "land_mons": {
             "encounter_rate": 10,
@@ -18653,7 +18653,7 @@
           }
         },
         {
-          "map": "MAP_MT_EMBER_EXTERIOR",
+          "map": "MAP_KANTO_MT_EMBER_EXTERIOR",
           "base_label": "sMtEmberExterior_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -18752,7 +18752,7 @@
           }
         },
         {
-          "map": "MAP_MT_EMBER_EXTERIOR",
+          "map": "MAP_KANTO_MT_EMBER_EXTERIOR",
           "base_label": "sMtEmberExterior_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -18851,7 +18851,7 @@
           }
         },
         {
-          "map": "MAP_MT_EMBER_SUMMIT_PATH_1F",
+          "map": "MAP_KANTO_MT_EMBER_SUMMIT_PATH_1_F",
           "base_label": "sMtEmberSummitPath1F_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -18920,7 +18920,7 @@
           }
         },
         {
-          "map": "MAP_MT_EMBER_SUMMIT_PATH_1F",
+          "map": "MAP_KANTO_MT_EMBER_SUMMIT_PATH_1_F",
           "base_label": "sMtEmberSummitPath1F_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -18989,7 +18989,7 @@
           }
         },
         {
-          "map": "MAP_MT_EMBER_SUMMIT_PATH_2F",
+          "map": "MAP_KANTO_MT_EMBER_SUMMIT_PATH_2_F",
           "base_label": "sMtEmberSummitPath2F_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -19088,7 +19088,7 @@
           }
         },
         {
-          "map": "MAP_MT_EMBER_SUMMIT_PATH_2F",
+          "map": "MAP_KANTO_MT_EMBER_SUMMIT_PATH_2_F",
           "base_label": "sMtEmberSummitPath2F_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -19187,7 +19187,7 @@
           }
         },
         {
-          "map": "MAP_MT_EMBER_SUMMIT_PATH_3F",
+          "map": "MAP_KANTO_MT_EMBER_SUMMIT_PATH_3_F",
           "base_label": "sMtEmberSummitPath3F_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -19256,7 +19256,7 @@
           }
         },
         {
-          "map": "MAP_MT_EMBER_SUMMIT_PATH_3F",
+          "map": "MAP_KANTO_MT_EMBER_SUMMIT_PATH_3_F",
           "base_label": "sMtEmberSummitPath3F_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -19325,7 +19325,7 @@
           }
         },
         {
-          "map": "MAP_MT_EMBER_RUBY_PATH_1F",
+          "map": "MAP_KANTO_MT_EMBER_RUBY_PATH_1_F",
           "base_label": "sMtEmberRubyPath1F_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -19424,7 +19424,7 @@
           }
         },
         {
-          "map": "MAP_MT_EMBER_RUBY_PATH_1F",
+          "map": "MAP_KANTO_MT_EMBER_RUBY_PATH_1_F",
           "base_label": "sMtEmberRubyPath1F_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -19523,7 +19523,7 @@
           }
         },
         {
-          "map": "MAP_MT_EMBER_RUBY_PATH_B1F",
+          "map": "MAP_KANTO_MT_EMBER_RUBY_PATH_B_1_F",
           "base_label": "sMtEmberRubyPathB1F_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -19622,7 +19622,7 @@
           }
         },
         {
-          "map": "MAP_MT_EMBER_RUBY_PATH_B1F",
+          "map": "MAP_KANTO_MT_EMBER_RUBY_PATH_B_1_F",
           "base_label": "sMtEmberRubyPathB1F_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -19721,7 +19721,7 @@
           }
         },
         {
-          "map": "MAP_MT_EMBER_RUBY_PATH_B2F",
+          "map": "MAP_KANTO_MT_EMBER_RUBY_PATH_B_2_F",
           "base_label": "sMtEmberRubyPathB2F_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -19820,7 +19820,7 @@
           }
         },
         {
-          "map": "MAP_MT_EMBER_RUBY_PATH_B2F",
+          "map": "MAP_KANTO_MT_EMBER_RUBY_PATH_B_2_F",
           "base_label": "sMtEmberRubyPathB2F_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -19919,7 +19919,7 @@
           }
         },
         {
-          "map": "MAP_MT_EMBER_RUBY_PATH_B3F",
+          "map": "MAP_KANTO_MT_EMBER_RUBY_PATH_B_3_F",
           "base_label": "sMtEmberRubyPathB3F_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -20018,7 +20018,7 @@
           }
         },
         {
-          "map": "MAP_MT_EMBER_RUBY_PATH_B3F",
+          "map": "MAP_KANTO_MT_EMBER_RUBY_PATH_B_3_F",
           "base_label": "sMtEmberRubyPathB3F_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -20117,7 +20117,7 @@
           }
         },
         {
-          "map": "MAP_MT_EMBER_RUBY_PATH_B1F_STAIRS",
+          "map": "MAP_KANTO_MT_EMBER_RUBY_PATH_B_1_F_STAIRS",
           "base_label": "sMtEmberRubyPathB1FStairs_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -20216,7 +20216,7 @@
           }
         },
         {
-          "map": "MAP_MT_EMBER_RUBY_PATH_B1F_STAIRS",
+          "map": "MAP_KANTO_MT_EMBER_RUBY_PATH_B_1_F_STAIRS",
           "base_label": "sMtEmberRubyPathB1FStairs_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -20315,7 +20315,7 @@
           }
         },
         {
-          "map": "MAP_MT_EMBER_RUBY_PATH_B2F_STAIRS",
+          "map": "MAP_KANTO_MT_EMBER_RUBY_PATH_B_2_F_STAIRS",
           "base_label": "sMtEmberRubyPathB2FStairs_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -20414,7 +20414,7 @@
           }
         },
         {
-          "map": "MAP_MT_EMBER_RUBY_PATH_B2F_STAIRS",
+          "map": "MAP_KANTO_MT_EMBER_RUBY_PATH_B_2_F_STAIRS",
           "base_label": "sMtEmberRubyPathB2FStairs_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -20513,7 +20513,7 @@
           }
         },
         {
-          "map": "MAP_THREE_ISLAND_BERRY_FOREST",
+          "map": "MAP_KANTO_THREE_ISLA_BERRY_FOREST",
           "base_label": "sThreeIslandBerryForest_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -20667,7 +20667,7 @@
           }
         },
         {
-          "map": "MAP_THREE_ISLAND_BERRY_FOREST",
+          "map": "MAP_KANTO_THREE_ISLA_BERRY_FOREST",
           "base_label": "sThreeIslandBerryForest_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -20821,7 +20821,7 @@
           }
         },
         {
-          "map": "MAP_FOUR_ISLAND_ICEFALL_CAVE_ENTRANCE",
+          "map": "MAP_KANTO_FOUR_ISLA_ICEFALL_CAVE_ENTRADA",
           "base_label": "sFourIslandIcefallCaveEntrance_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -20975,7 +20975,7 @@
           }
         },
         {
-          "map": "MAP_FOUR_ISLAND_ICEFALL_CAVE_ENTRANCE",
+          "map": "MAP_KANTO_FOUR_ISLA_ICEFALL_CAVE_ENTRADA",
           "base_label": "sFourIslandIcefallCaveEntrance_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -21129,7 +21129,7 @@
           }
         },
         {
-          "map": "MAP_FOUR_ISLAND_ICEFALL_CAVE_1F",
+          "map": "MAP_KANTO_FOUR_ISLA_ICEFALL_CAVE_1_F",
           "base_label": "sFourIslandIcefallCave1F_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -21198,7 +21198,7 @@
           }
         },
         {
-          "map": "MAP_FOUR_ISLAND_ICEFALL_CAVE_1F",
+          "map": "MAP_KANTO_FOUR_ISLA_ICEFALL_CAVE_1_F",
           "base_label": "sFourIslandIcefallCave1F_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -21267,7 +21267,7 @@
           }
         },
         {
-          "map": "MAP_FOUR_ISLAND_ICEFALL_CAVE_B1F",
+          "map": "MAP_KANTO_FOUR_ISLA_ICEFALL_CAVE_B_1_F",
           "base_label": "sFourIslandIcefallCaveB1F_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -21336,7 +21336,7 @@
           }
         },
         {
-          "map": "MAP_FOUR_ISLAND_ICEFALL_CAVE_B1F",
+          "map": "MAP_KANTO_FOUR_ISLA_ICEFALL_CAVE_B_1_F",
           "base_label": "sFourIslandIcefallCaveB1F_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -21405,7 +21405,7 @@
           }
         },
         {
-          "map": "MAP_FOUR_ISLAND_ICEFALL_CAVE_BACK",
+          "map": "MAP_KANTO_FOUR_ISLA_ICEFALL_CAVE_BACK",
           "base_label": "sFourIslandIcefallCaveBack_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -21559,7 +21559,7 @@
           }
         },
         {
-          "map": "MAP_FOUR_ISLAND_ICEFALL_CAVE_BACK",
+          "map": "MAP_KANTO_FOUR_ISLA_ICEFALL_CAVE_BACK",
           "base_label": "sFourIslandIcefallCaveBack_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -21713,7 +21713,7 @@
           }
         },
         {
-          "map": "MAP_SIX_ISLAND_PATTERN_BUSH",
+          "map": "MAP_KANTO_SIX_ISLA_PATTERN_BUSH",
           "base_label": "sSixIslandPatternBush_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -21782,7 +21782,7 @@
           }
         },
         {
-          "map": "MAP_SIX_ISLAND_PATTERN_BUSH",
+          "map": "MAP_KANTO_SIX_ISLA_PATTERN_BUSH",
           "base_label": "sSixIslandPatternBush_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -21851,7 +21851,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM1",
+          "map": "MAP_KANTO_FIVE_ISLA_LOST_CAVE_SALA_1",
           "base_label": "sFiveIslandLostCaveRoom1_FireRed",
           "land_mons": {
             "encounter_rate": 1,
@@ -21920,7 +21920,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM1",
+          "map": "MAP_KANTO_FIVE_ISLA_LOST_CAVE_SALA_1",
           "base_label": "sFiveIslandLostCaveRoom1_LeafGreen",
           "land_mons": {
             "encounter_rate": 1,
@@ -21989,7 +21989,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM2",
+          "map": "MAP_KANTO_FIVE_ISLA_LOST_CAVE_SALA_2",
           "base_label": "sFiveIslandLostCaveRoom2_FireRed",
           "land_mons": {
             "encounter_rate": 2,
@@ -22058,7 +22058,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM2",
+          "map": "MAP_KANTO_FIVE_ISLA_LOST_CAVE_SALA_2",
           "base_label": "sFiveIslandLostCaveRoom2_LeafGreen",
           "land_mons": {
             "encounter_rate": 2,
@@ -22127,7 +22127,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM3",
+          "map": "MAP_KANTO_FIVE_ISLA_LOST_CAVE_SALA_3",
           "base_label": "sFiveIslandLostCaveRoom3_FireRed",
           "land_mons": {
             "encounter_rate": 3,
@@ -22196,7 +22196,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM3",
+          "map": "MAP_KANTO_FIVE_ISLA_LOST_CAVE_SALA_3",
           "base_label": "sFiveIslandLostCaveRoom3_LeafGreen",
           "land_mons": {
             "encounter_rate": 3,
@@ -22265,7 +22265,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM4",
+          "map": "MAP_KANTO_FIVE_ISLA_LOST_CAVE_SALA_4",
           "base_label": "sFiveIslandLostCaveRoom4_FireRed",
           "land_mons": {
             "encounter_rate": 4,
@@ -22334,7 +22334,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM4",
+          "map": "MAP_KANTO_FIVE_ISLA_LOST_CAVE_SALA_4",
           "base_label": "sFiveIslandLostCaveRoom4_LeafGreen",
           "land_mons": {
             "encounter_rate": 4,
@@ -22403,7 +22403,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM5",
+          "map": "MAP_KANTO_FIVE_ISLA_LOST_CAVE_SALA_5",
           "base_label": "sFiveIslandLostCaveRoom5_FireRed",
           "land_mons": {
             "encounter_rate": 5,
@@ -22472,7 +22472,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM5",
+          "map": "MAP_KANTO_FIVE_ISLA_LOST_CAVE_SALA_5",
           "base_label": "sFiveIslandLostCaveRoom5_LeafGreen",
           "land_mons": {
             "encounter_rate": 5,
@@ -22541,7 +22541,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM6",
+          "map": "MAP_KANTO_FIVE_ISLA_LOST_CAVE_SALA_6",
           "base_label": "sFiveIslandLostCaveRoom6_FireRed",
           "land_mons": {
             "encounter_rate": 6,
@@ -22610,7 +22610,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM6",
+          "map": "MAP_KANTO_FIVE_ISLA_LOST_CAVE_SALA_6",
           "base_label": "sFiveIslandLostCaveRoom6_LeafGreen",
           "land_mons": {
             "encounter_rate": 6,
@@ -22679,7 +22679,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM7",
+          "map": "MAP_KANTO_FIVE_ISLA_LOST_CAVE_SALA_7",
           "base_label": "sFiveIslandLostCaveRoom7_FireRed",
           "land_mons": {
             "encounter_rate": 7,
@@ -22748,7 +22748,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM7",
+          "map": "MAP_KANTO_FIVE_ISLA_LOST_CAVE_SALA_7",
           "base_label": "sFiveIslandLostCaveRoom7_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -22817,7 +22817,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM8",
+          "map": "MAP_KANTO_FIVE_ISLA_LOST_CAVE_SALA_8",
           "base_label": "sFiveIslandLostCaveRoom8_FireRed",
           "land_mons": {
             "encounter_rate": 8,
@@ -22886,7 +22886,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM8",
+          "map": "MAP_KANTO_FIVE_ISLA_LOST_CAVE_SALA_8",
           "base_label": "sFiveIslandLostCaveRoom8_LeafGreen",
           "land_mons": {
             "encounter_rate": 8,
@@ -22955,7 +22955,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM9",
+          "map": "MAP_KANTO_FIVE_ISLA_LOST_CAVE_SALA_9",
           "base_label": "sFiveIslandLostCaveRoom9_FireRed",
           "land_mons": {
             "encounter_rate": 9,
@@ -23024,7 +23024,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM9",
+          "map": "MAP_KANTO_FIVE_ISLA_LOST_CAVE_SALA_9",
           "base_label": "sFiveIslandLostCaveRoom9_LeafGreen",
           "land_mons": {
             "encounter_rate": 9,
@@ -23093,7 +23093,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM10",
+          "map": "MAP_KANTO_FIVE_ISLA_LOST_CAVE_SALA_10",
           "base_label": "sFiveIslandLostCaveRoom10_FireRed",
           "land_mons": {
             "encounter_rate": 10,
@@ -23162,7 +23162,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM10",
+          "map": "MAP_KANTO_FIVE_ISLA_LOST_CAVE_SALA_10",
           "base_label": "sFiveIslandLostCaveRoom10_LeafGreen",
           "land_mons": {
             "encounter_rate": 10,
@@ -23231,7 +23231,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM11",
+          "map": "MAP_KANTO_FIVE_ISLA_LOST_CAVE_SALA_11",
           "base_label": "sFiveIslandLostCaveRoom11_FireRed",
           "land_mons": {
             "encounter_rate": 5,
@@ -23300,7 +23300,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM11",
+          "map": "MAP_KANTO_FIVE_ISLA_LOST_CAVE_SALA_11",
           "base_label": "sFiveIslandLostCaveRoom11_LeafGreen",
           "land_mons": {
             "encounter_rate": 5,
@@ -23369,7 +23369,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM12",
+          "map": "MAP_KANTO_FIVE_ISLA_LOST_CAVE_SALA_12",
           "base_label": "sFiveIslandLostCaveRoom12_FireRed",
           "land_mons": {
             "encounter_rate": 5,
@@ -23438,7 +23438,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM12",
+          "map": "MAP_KANTO_FIVE_ISLA_LOST_CAVE_SALA_12",
           "base_label": "sFiveIslandLostCaveRoom12_LeafGreen",
           "land_mons": {
             "encounter_rate": 5,
@@ -23507,7 +23507,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM13",
+          "map": "MAP_KANTO_FIVE_ISLA_LOST_CAVE_SALA_13",
           "base_label": "sFiveIslandLostCaveRoom13_FireRed",
           "land_mons": {
             "encounter_rate": 5,
@@ -23576,7 +23576,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM13",
+          "map": "MAP_KANTO_FIVE_ISLA_LOST_CAVE_SALA_13",
           "base_label": "sFiveIslandLostCaveRoom13_LeafGreen",
           "land_mons": {
             "encounter_rate": 5,
@@ -23645,7 +23645,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM14",
+          "map": "MAP_KANTO_FIVE_ISLA_LOST_CAVE_SALA_14",
           "base_label": "sFiveIslandLostCaveRoom14_FireRed",
           "land_mons": {
             "encounter_rate": 5,
@@ -23714,7 +23714,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_LOST_CAVE_ROOM14",
+          "map": "MAP_KANTO_FIVE_ISLA_LOST_CAVE_SALA_14",
           "base_label": "sFiveIslandLostCaveRoom14_LeafGreen",
           "land_mons": {
             "encounter_rate": 5,
@@ -23783,7 +23783,7 @@
           }
         },
         {
-          "map": "MAP_ONE_ISLAND_KINDLE_ROAD",
+          "map": "MAP_KANTO_ONE_ISLA_KINDLE_ROAD",
           "base_label": "sOneIslandKindleRoad_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -23967,7 +23967,7 @@
           }
         },
         {
-          "map": "MAP_ONE_ISLAND_KINDLE_ROAD",
+          "map": "MAP_KANTO_ONE_ISLA_KINDLE_ROAD",
           "base_label": "sOneIslandKindleRoad_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -24151,7 +24151,7 @@
           }
         },
         {
-          "map": "MAP_ONE_ISLAND_TREASURE_BEACH",
+          "map": "MAP_KANTO_ONE_ISLA_TREASURE_BEACH",
           "base_label": "sOneIslandTreasureBeach_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -24305,7 +24305,7 @@
           }
         },
         {
-          "map": "MAP_ONE_ISLAND_TREASURE_BEACH",
+          "map": "MAP_KANTO_ONE_ISLA_TREASURE_BEACH",
           "base_label": "sOneIslandTreasureBeach_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -24459,7 +24459,7 @@
           }
         },
         {
-          "map": "MAP_TWO_ISLAND_CAPE_BRINK",
+          "map": "MAP_KANTO_TWO_ISLA_CAPE_BRINK",
           "base_label": "sTwoIslandCapeBrink_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -24613,7 +24613,7 @@
           }
         },
         {
-          "map": "MAP_TWO_ISLAND_CAPE_BRINK",
+          "map": "MAP_KANTO_TWO_ISLA_CAPE_BRINK",
           "base_label": "sTwoIslandCapeBrink_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -24767,7 +24767,7 @@
           }
         },
         {
-          "map": "MAP_THREE_ISLAND_BOND_BRIDGE",
+          "map": "MAP_KANTO_THREE_ISLA_BOND_BRIDGE",
           "base_label": "sThreeIslandBondBridge_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -24921,7 +24921,7 @@
           }
         },
         {
-          "map": "MAP_THREE_ISLAND_BOND_BRIDGE",
+          "map": "MAP_KANTO_THREE_ISLA_BOND_BRIDGE",
           "base_label": "sThreeIslandBondBridge_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -25075,7 +25075,7 @@
           }
         },
         {
-          "map": "MAP_THREE_ISLAND_PORT",
+          "map": "MAP_KANTO_THREE_ISLA_PORT",
           "base_label": "sThreeIslandPort_FireRed",
           "land_mons": {
             "encounter_rate": 1,
@@ -25144,7 +25144,7 @@
           }
         },
         {
-          "map": "MAP_THREE_ISLAND_PORT",
+          "map": "MAP_KANTO_THREE_ISLA_PORT",
           "base_label": "sThreeIslandPort_LeafGreen",
           "land_mons": {
             "encounter_rate": 1,
@@ -25213,7 +25213,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_RESORT_GORGEOUS",
+          "map": "MAP_KANTO_FIVE_ISLA_RESORT_GORGEOUS",
           "base_label": "sFiveIslandResortGorgeous_FireRed",
           "water_mons": {
             "encounter_rate": 2,
@@ -25302,7 +25302,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_RESORT_GORGEOUS",
+          "map": "MAP_KANTO_FIVE_ISLA_RESORT_GORGEOUS",
           "base_label": "sFiveIslandResortGorgeous_LeafGreen",
           "water_mons": {
             "encounter_rate": 2,
@@ -25391,7 +25391,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_WATER_LABYRINTH",
+          "map": "MAP_KANTO_FIVE_ISLA_WATER_LABORATORIOYRINTH",
           "base_label": "sFiveIslandWaterLabyrinth_FireRed",
           "water_mons": {
             "encounter_rate": 2,
@@ -25480,7 +25480,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_WATER_LABYRINTH",
+          "map": "MAP_KANTO_FIVE_ISLA_WATER_LABORATORIOYRINTH",
           "base_label": "sFiveIslandWaterLabyrinth_LeafGreen",
           "water_mons": {
             "encounter_rate": 2,
@@ -25569,7 +25569,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_MEADOW",
+          "map": "MAP_KANTO_FIVE_ISLA_MEADOW",
           "base_label": "sFiveIslandMeadow_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -25723,7 +25723,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_MEADOW",
+          "map": "MAP_KANTO_FIVE_ISLA_MEADOW",
           "base_label": "sFiveIslandMeadow_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -25877,7 +25877,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_MEMORIAL_PILLAR",
+          "map": "MAP_KANTO_FIVE_ISLA_MEMORIAL_PILLAR",
           "base_label": "sFiveIslandMemorialPillar_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -26031,7 +26031,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND_MEMORIAL_PILLAR",
+          "map": "MAP_KANTO_FIVE_ISLA_MEMORIAL_PILLAR",
           "base_label": "sFiveIslandMemorialPillar_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -26185,7 +26185,7 @@
           }
         },
         {
-          "map": "MAP_SIX_ISLAND_OUTCAST_ISLAND",
+          "map": "MAP_KANTO_SIX_ISLA_OUTCAST",
           "base_label": "sSixIslandOutcastIsland_FireRed",
           "water_mons": {
             "encounter_rate": 2,
@@ -26274,7 +26274,7 @@
           }
         },
         {
-          "map": "MAP_SIX_ISLAND_OUTCAST_ISLAND",
+          "map": "MAP_KANTO_SIX_ISLA_OUTCAST",
           "base_label": "sSixIslandOutcastIsland_LeafGreen",
           "water_mons": {
             "encounter_rate": 2,
@@ -26363,7 +26363,7 @@
           }
         },
         {
-          "map": "MAP_SIX_ISLAND_GREEN_PATH",
+          "map": "MAP_KANTO_SIX_ISLA_GREEN_PATH",
           "base_label": "sSixIslandGreenPath_FireRed",
           "water_mons": {
             "encounter_rate": 2,
@@ -26452,7 +26452,7 @@
           }
         },
         {
-          "map": "MAP_SIX_ISLAND_GREEN_PATH",
+          "map": "MAP_KANTO_SIX_ISLA_GREEN_PATH",
           "base_label": "sSixIslandGreenPath_LeafGreen",
           "water_mons": {
             "encounter_rate": 2,
@@ -26541,7 +26541,7 @@
           }
         },
         {
-          "map": "MAP_SIX_ISLAND_WATER_PATH",
+          "map": "MAP_KANTO_SIX_ISLA_WATER_PATH",
           "base_label": "sSixIslandWaterPath_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -26695,7 +26695,7 @@
           }
         },
         {
-          "map": "MAP_SIX_ISLAND_WATER_PATH",
+          "map": "MAP_KANTO_SIX_ISLA_WATER_PATH",
           "base_label": "sSixIslandWaterPath_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -26849,7 +26849,7 @@
           }
         },
         {
-          "map": "MAP_SIX_ISLAND_RUIN_VALLEY",
+          "map": "MAP_KANTO_SIX_ISLA_RUIN_VALLEY",
           "base_label": "sSixIslandRuinValley_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -27003,7 +27003,7 @@
           }
         },
         {
-          "map": "MAP_SIX_ISLAND_RUIN_VALLEY",
+          "map": "MAP_KANTO_SIX_ISLA_RUIN_VALLEY",
           "base_label": "sSixIslandRuinValley_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -27157,7 +27157,7 @@
           }
         },
         {
-          "map": "MAP_SEVEN_ISLAND_TRAINER_TOWER",
+          "map": "MAP_KANTO_SEVEN_ISLA_TRAINER_TOWER",
           "base_label": "sSevenIslandTrainerTower_FireRed",
           "water_mons": {
             "encounter_rate": 2,
@@ -27246,7 +27246,7 @@
           }
         },
         {
-          "map": "MAP_SEVEN_ISLAND_TRAINER_TOWER",
+          "map": "MAP_KANTO_SEVEN_ISLA_TRAINER_TOWER",
           "base_label": "sSevenIslandTrainerTower_LeafGreen",
           "water_mons": {
             "encounter_rate": 2,
@@ -27335,7 +27335,7 @@
           }
         },
         {
-          "map": "MAP_SEVEN_ISLAND_SEVAULT_CANYON_ENTRANCE",
+          "map": "MAP_KANTO_SEVEN_ISLA_SEVAULT_CANYON_ENTRADA",
           "base_label": "sSevenIslandSevaultCanyonEntrance_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -27404,7 +27404,7 @@
           }
         },
         {
-          "map": "MAP_SEVEN_ISLAND_SEVAULT_CANYON_ENTRANCE",
+          "map": "MAP_KANTO_SEVEN_ISLA_SEVAULT_CANYON_ENTRADA",
           "base_label": "sSevenIslandSevaultCanyonEntrance_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -27473,7 +27473,7 @@
           }
         },
         {
-          "map": "MAP_SEVEN_ISLAND_SEVAULT_CANYON",
+          "map": "MAP_KANTO_SEVEN_ISLA_SEVAULT_CANYON",
           "base_label": "sSevenIslandSevaultCanyon_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -27572,7 +27572,7 @@
           }
         },
         {
-          "map": "MAP_SEVEN_ISLAND_SEVAULT_CANYON",
+          "map": "MAP_KANTO_SEVEN_ISLA_SEVAULT_CANYON",
           "base_label": "sSevenIslandSevaultCanyon_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -27671,7 +27671,7 @@
           }
         },
         {
-          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS",
+          "map": "MAP_KANTO_SEVEN_ISLA_TANOBY_RUINS",
           "base_label": "sSevenIslandTanobyRuins_FireRed",
           "water_mons": {
             "encounter_rate": 2,
@@ -27760,7 +27760,7 @@
           }
         },
         {
-          "map": "MAP_SEVEN_ISLAND_TANOBY_RUINS",
+          "map": "MAP_KANTO_SEVEN_ISLA_TANOBY_RUINS",
           "base_label": "sSevenIslandTanobyRuins_LeafGreen",
           "water_mons": {
             "encounter_rate": 2,
@@ -27849,7 +27849,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE1",
+          "map": "MAP_KANTO_RUTA_1",
           "base_label": "sRoute1_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -27918,7 +27918,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE1",
+          "map": "MAP_KANTO_RUTA_1",
           "base_label": "sRoute1_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -27987,7 +27987,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE2",
+          "map": "MAP_KANTO_RUTA_2",
           "base_label": "sRoute2_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -28056,7 +28056,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE2",
+          "map": "MAP_KANTO_RUTA_2",
           "base_label": "sRoute2_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -28125,7 +28125,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE3",
+          "map": "MAP_KANTO_RUTA_3",
           "base_label": "sRoute3_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -28194,7 +28194,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE3",
+          "map": "MAP_KANTO_RUTA_3",
           "base_label": "sRoute3_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -28263,7 +28263,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE4",
+          "map": "MAP_KANTO_RUTA_4",
           "base_label": "sRoute4_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -28417,7 +28417,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE4",
+          "map": "MAP_KANTO_RUTA_4",
           "base_label": "sRoute4_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -28571,7 +28571,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE5",
+          "map": "MAP_KANTO_RUTA_5",
           "base_label": "sRoute5_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -28640,7 +28640,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE5",
+          "map": "MAP_KANTO_RUTA_5",
           "base_label": "sRoute5_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -28709,7 +28709,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE6",
+          "map": "MAP_KANTO_RUTA_6",
           "base_label": "sRoute6_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -28863,7 +28863,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE6",
+          "map": "MAP_KANTO_RUTA_6",
           "base_label": "sRoute6_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -29017,7 +29017,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE7",
+          "map": "MAP_KANTO_RUTA_7",
           "base_label": "sRoute7_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -29086,7 +29086,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE7",
+          "map": "MAP_KANTO_RUTA_7",
           "base_label": "sRoute7_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -29155,7 +29155,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE8",
+          "map": "MAP_KANTO_RUTA_8",
           "base_label": "sRoute8_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -29224,7 +29224,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE8",
+          "map": "MAP_KANTO_RUTA_8",
           "base_label": "sRoute8_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -29293,7 +29293,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE9",
+          "map": "MAP_KANTO_RUTA_9",
           "base_label": "sRoute9_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -29362,7 +29362,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE9",
+          "map": "MAP_KANTO_RUTA_9",
           "base_label": "sRoute9_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -29431,7 +29431,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE10",
+          "map": "MAP_KANTO_RUTA_10",
           "base_label": "sRoute10_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -29585,7 +29585,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE10",
+          "map": "MAP_KANTO_RUTA_10",
           "base_label": "sRoute10_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -29739,7 +29739,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE11",
+          "map": "MAP_KANTO_RUTA_11",
           "base_label": "sRoute11_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -29893,7 +29893,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE11",
+          "map": "MAP_KANTO_RUTA_11",
           "base_label": "sRoute11_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -30047,7 +30047,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE12",
+          "map": "MAP_KANTO_RUTA_12",
           "base_label": "sRoute12_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -30201,7 +30201,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE12",
+          "map": "MAP_KANTO_RUTA_12",
           "base_label": "sRoute12_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -30355,7 +30355,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE13",
+          "map": "MAP_KANTO_RUTA_13",
           "base_label": "sRoute13_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -30509,7 +30509,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE13",
+          "map": "MAP_KANTO_RUTA_13",
           "base_label": "sRoute13_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -30663,7 +30663,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE14",
+          "map": "MAP_KANTO_RUTA_14",
           "base_label": "sRoute14_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -30732,7 +30732,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE14",
+          "map": "MAP_KANTO_RUTA_14",
           "base_label": "sRoute14_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -30801,7 +30801,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE15",
+          "map": "MAP_KANTO_RUTA_15",
           "base_label": "sRoute15_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -30870,7 +30870,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE15",
+          "map": "MAP_KANTO_RUTA_15",
           "base_label": "sRoute15_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -30939,7 +30939,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE16",
+          "map": "MAP_KANTO_RUTA_16",
           "base_label": "sRoute16_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -31008,7 +31008,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE16",
+          "map": "MAP_KANTO_RUTA_16",
           "base_label": "sRoute16_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -31077,7 +31077,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE17",
+          "map": "MAP_KANTO_RUTA_17",
           "base_label": "sRoute17_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -31146,7 +31146,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE17",
+          "map": "MAP_KANTO_RUTA_17",
           "base_label": "sRoute17_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -31215,7 +31215,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE18",
+          "map": "MAP_KANTO_RUTA_18",
           "base_label": "sRoute18_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -31284,7 +31284,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE18",
+          "map": "MAP_KANTO_RUTA_18",
           "base_label": "sRoute18_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -31353,7 +31353,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE19",
+          "map": "MAP_KANTO_RUTA_19",
           "base_label": "sRoute19_FireRed",
           "water_mons": {
             "encounter_rate": 2,
@@ -31442,7 +31442,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE19",
+          "map": "MAP_KANTO_RUTA_19",
           "base_label": "sRoute19_LeafGreen",
           "water_mons": {
             "encounter_rate": 2,
@@ -31531,7 +31531,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE20",
+          "map": "MAP_KANTO_RUTA_20",
           "base_label": "sRoute20_FireRed",
           "water_mons": {
             "encounter_rate": 2,
@@ -31620,7 +31620,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE20",
+          "map": "MAP_KANTO_RUTA_20",
           "base_label": "sRoute20_LeafGreen",
           "water_mons": {
             "encounter_rate": 2,
@@ -31709,7 +31709,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE21_NORTH",
+          "map": "MAP_KANTO_RUTA_21_NORTE",
           "base_label": "sRoute21North_FireRed",
           "land_mons": {
             "encounter_rate": 14,
@@ -31863,7 +31863,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE21_NORTH",
+          "map": "MAP_KANTO_RUTA_21_NORTE",
           "base_label": "sRoute21North_LeafGreen",
           "land_mons": {
             "encounter_rate": 14,
@@ -32017,7 +32017,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE21_SOUTH",
+          "map": "MAP_KANTO_RUTA_21_SUR",
           "base_label": "sRoute21South_FireRed",
           "land_mons": {
             "encounter_rate": 14,
@@ -32171,7 +32171,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE21_SOUTH",
+          "map": "MAP_KANTO_RUTA_21_SUR",
           "base_label": "sRoute21South_LeafGreen",
           "land_mons": {
             "encounter_rate": 14,
@@ -32325,7 +32325,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE22",
+          "map": "MAP_KANTO_RUTA_22",
           "base_label": "sRoute22_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -32479,7 +32479,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE22",
+          "map": "MAP_KANTO_RUTA_22",
           "base_label": "sRoute22_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -32633,7 +32633,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE23",
+          "map": "MAP_KANTO_RUTA_23",
           "base_label": "sRoute23_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -32787,7 +32787,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE23",
+          "map": "MAP_KANTO_RUTA_23",
           "base_label": "sRoute23_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -32941,7 +32941,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE24",
+          "map": "MAP_KANTO_RUTA_24",
           "base_label": "sRoute24_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -33095,7 +33095,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE24",
+          "map": "MAP_KANTO_RUTA_24",
           "base_label": "sRoute24_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -33249,7 +33249,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE25",
+          "map": "MAP_KANTO_RUTA_25",
           "base_label": "sRoute25_FireRed",
           "land_mons": {
             "encounter_rate": 21,
@@ -33403,7 +33403,7 @@
           }
         },
         {
-          "map": "MAP_ROUTE25",
+          "map": "MAP_KANTO_RUTA_25",
           "base_label": "sRoute25_LeafGreen",
           "land_mons": {
             "encounter_rate": 21,
@@ -33557,7 +33557,7 @@
           }
         },
         {
-          "map": "MAP_PALLET_TOWN",
+          "map": "MAP_KANTO_PUEBLO_PALETA",
           "base_label": "sPalletTown_FireRed",
           "water_mons": {
             "encounter_rate": 1,
@@ -33646,7 +33646,7 @@
           }
         },
         {
-          "map": "MAP_PALLET_TOWN",
+          "map": "MAP_KANTO_PUEBLO_PALETA",
           "base_label": "sPalletTown_LeafGreen",
           "water_mons": {
             "encounter_rate": 1,
@@ -33735,7 +33735,7 @@
           }
         },
         {
-          "map": "MAP_VIRIDIAN_CITY",
+          "map": "MAP_KANTO_CIUDAD_VERDE",
           "base_label": "sViridianCity_FireRed",
           "water_mons": {
             "encounter_rate": 1,
@@ -33824,7 +33824,7 @@
           }
         },
         {
-          "map": "MAP_VIRIDIAN_CITY",
+          "map": "MAP_KANTO_CIUDAD_VERDE",
           "base_label": "sViridianCity_LeafGreen",
           "water_mons": {
             "encounter_rate": 1,
@@ -33913,7 +33913,7 @@
           }
         },
         {
-          "map": "MAP_CERULEAN_CITY",
+          "map": "MAP_KANTO_CIUDAD_CELESTE",
           "base_label": "sCeruleanCity_FireRed",
           "water_mons": {
             "encounter_rate": 1,
@@ -34002,7 +34002,7 @@
           }
         },
         {
-          "map": "MAP_CERULEAN_CITY",
+          "map": "MAP_KANTO_CIUDAD_CELESTE",
           "base_label": "sCeruleanCity_LeafGreen",
           "water_mons": {
             "encounter_rate": 1,
@@ -34091,7 +34091,7 @@
           }
         },
         {
-          "map": "MAP_VERMILION_CITY",
+          "map": "MAP_KANTO_CIUDAD_CARMIN",
           "base_label": "sVermilionCity_FireRed",
           "water_mons": {
             "encounter_rate": 1,
@@ -34180,7 +34180,7 @@
           }
         },
         {
-          "map": "MAP_VERMILION_CITY",
+          "map": "MAP_KANTO_CIUDAD_CARMIN",
           "base_label": "sVermilionCity_LeafGreen",
           "water_mons": {
             "encounter_rate": 1,
@@ -34269,7 +34269,7 @@
           }
         },
         {
-          "map": "MAP_CELADON_CITY",
+          "map": "MAP_KANTO_CIUDAD_AZULONA",
           "base_label": "sCeladonCity_FireRed",
           "water_mons": {
             "encounter_rate": 1,
@@ -34358,7 +34358,7 @@
           }
         },
         {
-          "map": "MAP_CELADON_CITY",
+          "map": "MAP_KANTO_CIUDAD_AZULONA",
           "base_label": "sCeladonCity_LeafGreen",
           "water_mons": {
             "encounter_rate": 1,
@@ -34447,7 +34447,7 @@
           }
         },
         {
-          "map": "MAP_FUCHSIA_CITY",
+          "map": "MAP_KANTO_CIUDAD_FUCSIA",
           "base_label": "sFuchsiaCity_FireRed",
           "water_mons": {
             "encounter_rate": 1,
@@ -34536,7 +34536,7 @@
           }
         },
         {
-          "map": "MAP_FUCHSIA_CITY",
+          "map": "MAP_KANTO_CIUDAD_FUCSIA",
           "base_label": "sFuchsiaCity_LeafGreen",
           "water_mons": {
             "encounter_rate": 1,
@@ -34625,7 +34625,7 @@
           }
         },
         {
-          "map": "MAP_CINNABAR_ISLAND",
+          "map": "MAP_KANTO_ISLA_CANELA",
           "base_label": "sCinnabarIsland_FireRed",
           "water_mons": {
             "encounter_rate": 1,
@@ -34714,7 +34714,7 @@
           }
         },
         {
-          "map": "MAP_CINNABAR_ISLAND",
+          "map": "MAP_KANTO_ISLA_CANELA",
           "base_label": "sCinnabarIsland_LeafGreen",
           "water_mons": {
             "encounter_rate": 1,
@@ -34803,7 +34803,7 @@
           }
         },
         {
-          "map": "MAP_ONE_ISLAND",
+          "map": "MAP_KANTO_ONE_ISLA",
           "base_label": "sOneIsland_FireRed",
           "water_mons": {
             "encounter_rate": 1,
@@ -34892,7 +34892,7 @@
           }
         },
         {
-          "map": "MAP_ONE_ISLAND",
+          "map": "MAP_KANTO_ONE_ISLA",
           "base_label": "sOneIsland_LeafGreen",
           "water_mons": {
             "encounter_rate": 1,
@@ -34981,7 +34981,7 @@
           }
         },
         {
-          "map": "MAP_FOUR_ISLAND",
+          "map": "MAP_KANTO_FOUR_ISLA",
           "base_label": "sFourIsland_FireRed",
           "water_mons": {
             "encounter_rate": 2,
@@ -35070,7 +35070,7 @@
           }
         },
         {
-          "map": "MAP_FOUR_ISLAND",
+          "map": "MAP_KANTO_FOUR_ISLA",
           "base_label": "sFourIsland_LeafGreen",
           "water_mons": {
             "encounter_rate": 2,
@@ -35159,7 +35159,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND",
+          "map": "MAP_KANTO_FIVE_ISLA",
           "base_label": "sFiveIsland_FireRed",
           "water_mons": {
             "encounter_rate": 1,
@@ -35248,7 +35248,7 @@
           }
         },
         {
-          "map": "MAP_FIVE_ISLAND",
+          "map": "MAP_KANTO_FIVE_ISLA",
           "base_label": "sFiveIsland_LeafGreen",
           "water_mons": {
             "encounter_rate": 1,
@@ -35337,7 +35337,7 @@
           }
         },
         {
-          "map": "MAP_SIX_ISLAND_ALTERING_CAVE",
+          "map": "MAP_KANTO_SIX_ISLA_ALTERING_CAVE",
           "base_label": "sSixIslandAlteringCave_FireRed",
           "land_mons": {
             "encounter_rate": 5,
@@ -35406,7 +35406,7 @@
           }
         },
         {
-          "map": "MAP_SIX_ISLAND_ALTERING_CAVE",
+          "map": "MAP_KANTO_SIX_ISLA_ALTERING_CAVE",
           "base_label": "sSixIslandAlteringCave_2_FireRed",
           "land_mons": {
             "encounter_rate": 5,
@@ -35475,7 +35475,7 @@
           }
         },
         {
-          "map": "MAP_SIX_ISLAND_ALTERING_CAVE",
+          "map": "MAP_KANTO_SIX_ISLA_ALTERING_CAVE",
           "base_label": "sSixIslandAlteringCave_3_FireRed",
           "land_mons": {
             "encounter_rate": 5,
@@ -35544,7 +35544,7 @@
           }
         },
         {
-          "map": "MAP_SIX_ISLAND_ALTERING_CAVE",
+          "map": "MAP_KANTO_SIX_ISLA_ALTERING_CAVE",
           "base_label": "sSixIslandAlteringCave_4_FireRed",
           "land_mons": {
             "encounter_rate": 5,
@@ -35613,7 +35613,7 @@
           }
         },
         {
-          "map": "MAP_SIX_ISLAND_ALTERING_CAVE",
+          "map": "MAP_KANTO_SIX_ISLA_ALTERING_CAVE",
           "base_label": "sSixIslandAlteringCave_5_FireRed",
           "land_mons": {
             "encounter_rate": 5,
@@ -35682,7 +35682,7 @@
           }
         },
         {
-          "map": "MAP_SIX_ISLAND_ALTERING_CAVE",
+          "map": "MAP_KANTO_SIX_ISLA_ALTERING_CAVE",
           "base_label": "sSixIslandAlteringCave_6_FireRed",
           "land_mons": {
             "encounter_rate": 5,
@@ -35751,7 +35751,7 @@
           }
         },
         {
-          "map": "MAP_SIX_ISLAND_ALTERING_CAVE",
+          "map": "MAP_KANTO_SIX_ISLA_ALTERING_CAVE",
           "base_label": "sSixIslandAlteringCave_7_FireRed",
           "land_mons": {
             "encounter_rate": 5,
@@ -35820,7 +35820,7 @@
           }
         },
         {
-          "map": "MAP_SIX_ISLAND_ALTERING_CAVE",
+          "map": "MAP_KANTO_SIX_ISLA_ALTERING_CAVE",
           "base_label": "sSixIslandAlteringCave_8_FireRed",
           "land_mons": {
             "encounter_rate": 5,
@@ -35889,7 +35889,7 @@
           }
         },
         {
-          "map": "MAP_SIX_ISLAND_ALTERING_CAVE",
+          "map": "MAP_KANTO_SIX_ISLA_ALTERING_CAVE",
           "base_label": "sSixIslandAlteringCave_9_FireRed",
           "land_mons": {
             "encounter_rate": 5,
@@ -35958,7 +35958,7 @@
           }
         },
         {
-          "map": "MAP_SIX_ISLAND_ALTERING_CAVE",
+          "map": "MAP_KANTO_SIX_ISLA_ALTERING_CAVE",
           "base_label": "sSixIslandAlteringCave_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -36027,7 +36027,7 @@
           }
         },
         {
-          "map": "MAP_SIX_ISLAND_ALTERING_CAVE",
+          "map": "MAP_KANTO_SIX_ISLA_ALTERING_CAVE",
           "base_label": "sSixIslandAlteringCave_2_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -36096,7 +36096,7 @@
           }
         },
         {
-          "map": "MAP_SIX_ISLAND_ALTERING_CAVE",
+          "map": "MAP_KANTO_SIX_ISLA_ALTERING_CAVE",
           "base_label": "sSixIslandAlteringCave_3_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -36165,7 +36165,7 @@
           }
         },
         {
-          "map": "MAP_SIX_ISLAND_ALTERING_CAVE",
+          "map": "MAP_KANTO_SIX_ISLA_ALTERING_CAVE",
           "base_label": "sSixIslandAlteringCave_4_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -36234,7 +36234,7 @@
           }
         },
         {
-          "map": "MAP_SIX_ISLAND_ALTERING_CAVE",
+          "map": "MAP_KANTO_SIX_ISLA_ALTERING_CAVE",
           "base_label": "sSixIslandAlteringCave_5_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -36303,7 +36303,7 @@
           }
         },
         {
-          "map": "MAP_SIX_ISLAND_ALTERING_CAVE",
+          "map": "MAP_KANTO_SIX_ISLA_ALTERING_CAVE",
           "base_label": "sSixIslandAlteringCave_6_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -36372,7 +36372,7 @@
           }
         },
         {
-          "map": "MAP_SIX_ISLAND_ALTERING_CAVE",
+          "map": "MAP_KANTO_SIX_ISLA_ALTERING_CAVE",
           "base_label": "sSixIslandAlteringCave_7_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -36441,7 +36441,7 @@
           }
         },
         {
-          "map": "MAP_SIX_ISLAND_ALTERING_CAVE",
+          "map": "MAP_KANTO_SIX_ISLA_ALTERING_CAVE",
           "base_label": "sSixIslandAlteringCave_8_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,
@@ -36510,7 +36510,7 @@
           }
         },
         {
-          "map": "MAP_SIX_ISLAND_ALTERING_CAVE",
+          "map": "MAP_KANTO_SIX_ISLA_ALTERING_CAVE",
           "base_label": "sSixIslandAlteringCave_9_LeafGreen",
           "land_mons": {
             "encounter_rate": 7,

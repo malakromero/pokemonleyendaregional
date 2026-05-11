@@ -24,6 +24,7 @@
 #include "trig.h"
 #include "intro.h"
 #include "graphics.h"
+#include "barco_data.h"
 #include "sound.h"
 #include "util.h"
 #include "title_screen.h"
@@ -169,17 +170,36 @@ static const struct WindowTemplate sDisclaimerWindowTemplates[] =
     DUMMY_WIN_TEMPLATE
 };
 
+static const struct BgTemplate sCustomIntroBgTemplates[] =
+{
+    {
+        .bg = 0,
+        .charBaseIndex = 0,
+        .mapBaseIndex = 31,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 0,
+        .baseTile = 0,
+    },
+    {
+        .bg = 1,
+        .charBaseIndex = 1,
+        .mapBaseIndex = 30,
+        .screenSize = 0,
+        .paletteMode = 1, // 8bpp
+        .priority = 1,
+        .baseTile = 0,
+    },
+};
+
 static const u8 sDisclaimerTextColor[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_LIGHT_GRAY, TEXT_COLOR_DARK_GRAY};
-static const u8 sText_DisclaimerLine1[] = _("Esta rom fue hecha");
-static const u8 sText_DisclaimerLine2[] = _("gracias a");
-static const u8 sText_DisclaimerLine3[] = _("MalakLegends.");
-static const u8 sText_DisclaimerLine4[] = _("Proyecto fan");
-static const u8 sText_DisclaimerLine5[] = _("sin fines de lucro.");
-static const u8 sText_DisclaimerLine6[] = _("Pokemon es propiedad de");
-static const u8 sText_DisclaimerLine7[] = _("Nintendo, Game Freak y");
-static const u8 sText_DisclaimerLine8[] = _("The Pokemon Company.");
-static const u8 sText_DisclaimerLine9[] = _("Gracias por ser");
-static const u8 sText_DisclaimerLine10[] = _("parte de ella.");
+static const u8 sText_DisclaimerLine1[] = _("Este juego ha sido creado por");
+static const u8 sText_DisclaimerLine2[] = _("fans, por lo tanto, la venta de");
+static const u8 sText_DisclaimerLine3[] = _("este es ilegal y lucrativa");
+static const u8 sText_DisclaimerLine4[] = _("sólamente para los vendedores.");
+static const u8 sText_DisclaimerLine5[] = _("Si has comprado este juego, avisa");
+static const u8 sText_DisclaimerLine6[] = _("a las autoridades sobre el");
+static const u8 sText_DisclaimerLine7[] = _("vendedor.");
 
 static const u8 sText_CustomIntro_YearsLater[] = _("anos despues...");
 static const u8 sText_CustomIntro_LandSight[] = _("tierra a la vista");
@@ -228,25 +248,20 @@ static void SetUpDisclaimerScreen(void)
     LoadPalette(gStandardMenuPalette, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
 
     x = GetStringCenterAlignXOffset(FONT_NORMAL, sText_DisclaimerLine1, DISPLAY_WIDTH);
-    AddTextPrinterParameterized4(0, FONT_NORMAL, x, 4, 0, 0, sDisclaimerTextColor, TEXT_SKIP_DRAW, sText_DisclaimerLine1);
+    AddTextPrinterParameterized4(0, FONT_NORMAL, x, 35, 0, 0, sDisclaimerTextColor, TEXT_SKIP_DRAW, sText_DisclaimerLine1);
     x = GetStringCenterAlignXOffset(FONT_NORMAL, sText_DisclaimerLine2, DISPLAY_WIDTH);
-    AddTextPrinterParameterized4(0, FONT_NORMAL, x, 17, 0, 0, sDisclaimerTextColor, TEXT_SKIP_DRAW, sText_DisclaimerLine2);
+    AddTextPrinterParameterized4(0, FONT_NORMAL, x, 48, 0, 0, sDisclaimerTextColor, TEXT_SKIP_DRAW, sText_DisclaimerLine2);
     x = GetStringCenterAlignXOffset(FONT_NORMAL, sText_DisclaimerLine3, DISPLAY_WIDTH);
-    AddTextPrinterParameterized4(0, FONT_NORMAL, x, 30, 0, 0, sDisclaimerTextColor, TEXT_SKIP_DRAW, sText_DisclaimerLine3);
+    AddTextPrinterParameterized4(0, FONT_NORMAL, x, 61, 0, 0, sDisclaimerTextColor, TEXT_SKIP_DRAW, sText_DisclaimerLine3);
     x = GetStringCenterAlignXOffset(FONT_NORMAL, sText_DisclaimerLine4, DISPLAY_WIDTH);
-    AddTextPrinterParameterized4(0, FONT_NORMAL, x, 49, 0, 0, sDisclaimerTextColor, TEXT_SKIP_DRAW, sText_DisclaimerLine4);
+    AddTextPrinterParameterized4(0, FONT_NORMAL, x, 74, 0, 0, sDisclaimerTextColor, TEXT_SKIP_DRAW, sText_DisclaimerLine4);
+
     x = GetStringCenterAlignXOffset(FONT_NORMAL, sText_DisclaimerLine5, DISPLAY_WIDTH);
-    AddTextPrinterParameterized4(0, FONT_NORMAL, x, 62, 0, 0, sDisclaimerTextColor, TEXT_SKIP_DRAW, sText_DisclaimerLine5);
+    AddTextPrinterParameterized4(0, FONT_NORMAL, x, 105, 0, 0, sDisclaimerTextColor, TEXT_SKIP_DRAW, sText_DisclaimerLine5);
     x = GetStringCenterAlignXOffset(FONT_NORMAL, sText_DisclaimerLine6, DISPLAY_WIDTH);
-    AddTextPrinterParameterized4(0, FONT_NORMAL, x, 83, 0, 0, sDisclaimerTextColor, TEXT_SKIP_DRAW, sText_DisclaimerLine6);
+    AddTextPrinterParameterized4(0, FONT_NORMAL, x, 118, 0, 0, sDisclaimerTextColor, TEXT_SKIP_DRAW, sText_DisclaimerLine6);
     x = GetStringCenterAlignXOffset(FONT_NORMAL, sText_DisclaimerLine7, DISPLAY_WIDTH);
-    AddTextPrinterParameterized4(0, FONT_NORMAL, x, 96, 0, 0, sDisclaimerTextColor, TEXT_SKIP_DRAW, sText_DisclaimerLine7);
-    x = GetStringCenterAlignXOffset(FONT_NORMAL, sText_DisclaimerLine8, DISPLAY_WIDTH);
-    AddTextPrinterParameterized4(0, FONT_NORMAL, x, 109, 0, 0, sDisclaimerTextColor, TEXT_SKIP_DRAW, sText_DisclaimerLine8);
-    x = GetStringCenterAlignXOffset(FONT_NORMAL, sText_DisclaimerLine9, DISPLAY_WIDTH);
-    AddTextPrinterParameterized4(0, FONT_NORMAL, x, 132, 0, 0, sDisclaimerTextColor, TEXT_SKIP_DRAW, sText_DisclaimerLine9);
-    x = GetStringCenterAlignXOffset(FONT_NORMAL, sText_DisclaimerLine10, DISPLAY_WIDTH);
-    AddTextPrinterParameterized4(0, FONT_NORMAL, x, 145, 0, 0, sDisclaimerTextColor, TEXT_SKIP_DRAW, sText_DisclaimerLine10);
+    AddTextPrinterParameterized4(0, FONT_NORMAL, x, 131, 0, 0, sDisclaimerTextColor, TEXT_SKIP_DRAW, sText_DisclaimerLine7);
 
     PutWindowTilemap(0);
     CopyWindowToVram(0, COPYWIN_FULL);
@@ -285,8 +300,11 @@ static void SetUpCustomOpeningIntroScreen(void)
     sCustomIntroMaySpriteId = 0xFF;
     sCustomIntroFlygonSpriteId = 0xFF;
     sCustomIntroHeroSpriteId = 0xFF;
-    LoadIntroPart2Graphics(1);
-    SetIntroPart2BgCnt(1);
+
+    // Cargar gráficos del Barco (8bpp)
+    DmaCopy16(3, barco_dataTiles, (void *)(BG_CHAR_ADDR(1)), barco_dataTilesLen);
+    DmaCopy16(3, barco_dataMap, (void *)(BG_SCREEN_ADDR(30)), barco_dataMapLen);
+    LoadPalette(barco_dataPal, 0, 512);
 
     LoadCompressedSpriteSheet(gSpriteSheet_IntroBrendan);
     LoadCompressedSpriteSheet(gSpriteSheet_IntroMay);
@@ -307,7 +325,7 @@ static void SetUpCustomOpeningIntroScreen(void)
             gSprites[spriteId].invisible = TRUE;
     }
 
-    InitBgsFromTemplates(0, sDisclaimerBgTemplates, ARRAY_COUNT(sDisclaimerBgTemplates));
+    InitBgsFromTemplates(0, sCustomIntroBgTemplates, ARRAY_COUNT(sCustomIntroBgTemplates));
     InitWindows(sDisclaimerWindowTemplates);
     DeactivateAllTextPrinters();
     FillWindowPixelBuffer(0, PIXEL_FILL(0));
@@ -315,9 +333,10 @@ static void SetUpCustomOpeningIntroScreen(void)
     PutWindowTilemap(0);
     CopyWindowToVram(0, COPYWIN_FULL);
     ShowBg(0);
+    ShowBg(1);
     EnableInterrupts(INTR_FLAG_VBLANK);
     SetVBlankCallback(VBlankCB_Intro);
-    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG_ALL_ON | DISPCNT_OBJ_ON);
+    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_OBJ_ON);
 }
 
 static void Task_CustomOpeningIntro(u8 taskId)

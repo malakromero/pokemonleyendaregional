@@ -107,16 +107,16 @@ const struct FollowerMsgInfoExtended gFollowerConditionalMessages[COND_MSG_COUNT
         .emotion = FOLLOWER_EMOTION_HAPPY,
         .conditions =
         {
-            MATCH_MAP(MAP_EVER_GRANDE_CITY),
+            MATCH_MAP(MAP_HOENN_CIUDAD_COLOSALIA),
         },
     },
-    [COND_MSG_ROUTE_112] =
+    [COND_MSG_RUTA_112] =
     {
         .text = sCondMsg07,
         .emotion = FOLLOWER_EMOTION_HAPPY,
         .conditions =
         {
-            MATCH_MAP(MAP_ROUTE112),
+            MATCH_MAP(MAP_HOENN_RUTA_112),
         },
     },
     [COND_MSG_DAY_CARE] =
@@ -126,7 +126,7 @@ const struct FollowerMsgInfoExtended gFollowerConditionalMessages[COND_MSG_COUNT
         .emotion = FOLLOWER_EMOTION_NEUTRAL,
         .conditions =
         {
-            MATCH_MAP(MAP_ROUTE117_POKEMON_DAY_CARE)
+            MATCH_MAP(MAP_HOENN_RUTA_117_POKEMON_DAY_CARE)
         },
     },
     [COND_MSG_MART] =
@@ -155,7 +155,7 @@ const struct FollowerMsgInfoExtended gFollowerConditionalMessages[COND_MSG_COUNT
         .emotion = FOLLOWER_EMOTION_PENSIVE,
         .conditions =
         {
-            MATCH_MAP(MAP_MAUVILLE_CITY_BIKE_SHOP)
+            MATCH_MAP(MAP_HOENN_CIUDAD_MALVALONA_BIKE_SHOP)
         },
     },
     [COND_MSG_MACHINES] =
@@ -166,9 +166,9 @@ const struct FollowerMsgInfoExtended gFollowerConditionalMessages[COND_MSG_COUNT
         .orFlag = 1, // match any of these maps
         .conditions =
         {
-            MATCH_MAP(MAP_NEW_MAUVILLE_INSIDE),
-            MATCH_MAP(MAP_SLATEPORT_CITY_STERNS_SHIPYARD_1F),
-            MATCH_MAP(MAP_SLATEPORT_CITY_STERNS_SHIPYARD_2F),
+            MATCH_MAP(MAP_HOENN_NEW_CIUDAD_MALVALONA_INSIDE),
+            MATCH_MAP(MAP_HOENN_CIUDAD_PORTUAL_STERNS_SHIPYARD_1_F),
+            MATCH_MAP(MAP_HOENN_CIUDAD_PORTUAL_STERNS_SHIPYARD_2_F),
         },
     },
     [COND_MSG_SAILING] =
@@ -226,7 +226,7 @@ const struct FollowerMsgInfoExtended gFollowerConditionalMessages[COND_MSG_COUNT
         .emotion = FOLLOWER_EMOTION_SURPRISE,
         .conditions =
         {
-            MATCH_MAP(MAP_LILYCOVE_CITY_DEPARTMENT_STORE_ELEVATOR),
+            MATCH_MAP(MAP_HOENN_CIUDAD_CALAGUA_DEPARTMENT_STORE_ELEVATOR),
         },
     },
     [COND_MSG_ICE_ROOM] =
@@ -236,16 +236,16 @@ const struct FollowerMsgInfoExtended gFollowerConditionalMessages[COND_MSG_COUNT
         .emotion = FOLLOWER_EMOTION_SURPRISE,
         .conditions =
         {
-            MATCH_MAP(MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM),
+            MATCH_MAP(MAP_HOENN_SHOAL_CAVE_LOW_TIDE_ICE_SALA),
         },
     },
-    [COND_MSG_ROUTE_117] =
+    [COND_MSG_RUTA_117] =
     {
         .text = sCondMsg27,
         .emotion = FOLLOWER_EMOTION_SURPRISE,
         .conditions =
         {
-            MATCH_MAP(MAP_ROUTE117),
+            MATCH_MAP(MAP_HOENN_RUTA_117),
         },
     },
     [COND_MSG_DRAGON_GROWL] =

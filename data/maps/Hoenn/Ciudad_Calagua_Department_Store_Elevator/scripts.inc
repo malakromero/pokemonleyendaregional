@@ -1,0 +1,124 @@
+Ciudad_Calagua_Department_Store_Elevator_MapScripts::
+	.byte 0
+
+Ciudad_Calagua_Department_Store_Elevator_EventScript_Attendant::
+	lock
+	faceplayer
+	setvar VAR_0x8004, 0
+	call_if_unset FLAG_TEMP_2, Ciudad_Calagua_Department_Store_Elevator_EventScript_SetFloor
+	copyvar VAR_0x8005, VAR_DEPT_STORE_FLOOR
+	special ShowDeptStoreElevatorFloorSelect
+	message gText_WhichFloorWouldYouLike
+	waitmessage
+	setvar VAR_0x8004, 0
+	specialvar VAR_RESULT, GetDeptStoreDefaultFloorChoice
+	switch VAR_RESULT
+	case 0, Ciudad_Calagua_Department_Store_Elevator_EventScript_ChooseFloorFrom5th
+	case 1, Ciudad_Calagua_Department_Store_Elevator_EventScript_ChooseFloorFrom4th
+	case 2, Ciudad_Calagua_Department_Store_Elevator_EventScript_ChooseFloorFrom3rd
+	case 3, Ciudad_Calagua_Department_Store_Elevator_EventScript_ChooseFloorFrom2nd
+	case 4, Ciudad_Calagua_Department_Store_Elevator_EventScript_ChooseFloorFrom1st
+	end
+
+@ Below scripts ensure the cursor for floor select always starts on the current floor
+Ciudad_Calagua_Department_Store_Elevator_EventScript_ChooseFloorFrom5th::
+	multichoicedefault 0, 0, MULTI_FLOORS, 0, FALSE
+	goto Ciudad_Calagua_Department_Store_Elevator_EventScript_ChooseFloor
+	end
+
+Ciudad_Calagua_Department_Store_Elevator_EventScript_ChooseFloorFrom4th::
+	multichoicedefault 0, 0, MULTI_FLOORS, 1, FALSE
+	goto Ciudad_Calagua_Department_Store_Elevator_EventScript_ChooseFloor
+	end
+
+Ciudad_Calagua_Department_Store_Elevator_EventScript_ChooseFloorFrom3rd::
+	multichoicedefault 0, 0, MULTI_FLOORS, 2, FALSE
+	goto Ciudad_Calagua_Department_Store_Elevator_EventScript_ChooseFloor
+	end
+
+Ciudad_Calagua_Department_Store_Elevator_EventScript_ChooseFloorFrom2nd::
+	multichoicedefault 0, 0, MULTI_FLOORS, 3, FALSE
+	goto Ciudad_Calagua_Department_Store_Elevator_EventScript_ChooseFloor
+	end
+
+Ciudad_Calagua_Department_Store_Elevator_EventScript_ChooseFloorFrom1st::
+	multichoicedefault 0, 0, MULTI_FLOORS, 4, FALSE
+	goto Ciudad_Calagua_Department_Store_Elevator_EventScript_ChooseFloor
+	end
+
+Ciudad_Calagua_Department_Store_Elevator_EventScript_ChooseFloor::
+	switch VAR_RESULT
+	case 0, Ciudad_Calagua_Department_Store_Elevator_EventScript_5thFloor
+	case 1, Ciudad_Calagua_Department_Store_Elevator_EventScript_4thFloor
+	case 2, Ciudad_Calagua_Department_Store_Elevator_EventScript_3rdFloor
+	case 3, Ciudad_Calagua_Department_Store_Elevator_EventScript_2ndFloor
+	case 4, Ciudad_Calagua_Department_Store_Elevator_EventScript_1stFloor
+	case 5, Ciudad_Calagua_Department_Store_Elevator_EventScript_ExitFloorSelect
+	case MULTI_B_PRESSED, Ciudad_Calagua_Department_Store_Elevator_EventScript_ExitFloorSelect
+	end
+
+Ciudad_Calagua_Department_Store_Elevator_EventScript_1stFloor::
+	setvar VAR_0x8006, DEPT_STORE_FLOORNUM_1F
+	setdynamicwarp MAP_HOENN_CIUDAD_CALAGUA_DEPARTMENT_STORE_1_F, 2, 1
+	goto_if_eq VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_1F, Ciudad_Calagua_Department_Store_Elevator_EventScript_ExitFloorSelect
+	call Ciudad_Calagua_Department_Store_Elevator_EventScript_MoveElevator
+	setvar VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_1F
+	goto Ciudad_Calagua_Department_Store_Elevator_EventScript_ExitFloorSelect
+	end
+
+Ciudad_Calagua_Department_Store_Elevator_EventScript_2ndFloor::
+	setvar VAR_0x8006, DEPT_STORE_FLOORNUM_2F
+	setdynamicwarp MAP_HOENN_CIUDAD_CALAGUA_DEPARTMENT_STORE_2_F, 2, 1
+	goto_if_eq VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_2F, Ciudad_Calagua_Department_Store_Elevator_EventScript_ExitFloorSelect
+	call Ciudad_Calagua_Department_Store_Elevator_EventScript_MoveElevator
+	setvar VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_2F
+	goto Ciudad_Calagua_Department_Store_Elevator_EventScript_ExitFloorSelect
+	end
+
+Ciudad_Calagua_Department_Store_Elevator_EventScript_3rdFloor::
+	setvar VAR_0x8006, DEPT_STORE_FLOORNUM_3F
+	setdynamicwarp MAP_HOENN_CIUDAD_CALAGUA_DEPARTMENT_STORE_3_F, 2, 1
+	goto_if_eq VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_3F, Ciudad_Calagua_Department_Store_Elevator_EventScript_ExitFloorSelect
+	call Ciudad_Calagua_Department_Store_Elevator_EventScript_MoveElevator
+	setvar VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_3F
+	goto Ciudad_Calagua_Department_Store_Elevator_EventScript_ExitFloorSelect
+	end
+
+Ciudad_Calagua_Department_Store_Elevator_EventScript_4thFloor::
+	setvar VAR_0x8006, DEPT_STORE_FLOORNUM_4F
+	setdynamicwarp MAP_HOENN_CIUDAD_CALAGUA_DEPARTMENT_STORE_4_F, 2, 1
+	goto_if_eq VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_4F, Ciudad_Calagua_Department_Store_Elevator_EventScript_ExitFloorSelect
+	call Ciudad_Calagua_Department_Store_Elevator_EventScript_MoveElevator
+	setvar VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_4F
+	goto Ciudad_Calagua_Department_Store_Elevator_EventScript_ExitFloorSelect
+	end
+
+Ciudad_Calagua_Department_Store_Elevator_EventScript_5thFloor::
+	setvar VAR_0x8006, DEPT_STORE_FLOORNUM_5F
+	setdynamicwarp MAP_HOENN_CIUDAD_CALAGUA_DEPARTMENT_STORE_5_F, 2, 1
+	goto_if_eq VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_5F, Ciudad_Calagua_Department_Store_Elevator_EventScript_ExitFloorSelect
+	call Ciudad_Calagua_Department_Store_Elevator_EventScript_MoveElevator
+	setvar VAR_DEPT_STORE_FLOOR, DEPT_STORE_FLOORNUM_5F
+	goto Ciudad_Calagua_Department_Store_Elevator_EventScript_ExitFloorSelect
+	end
+
+Ciudad_Calagua_Department_Store_Elevator_EventScript_ExitFloorSelect::
+	special CloseDeptStoreElevatorWindow
+	release
+	end
+
+Ciudad_Calagua_Department_Store_Elevator_EventScript_MoveElevator::
+	special CloseDeptStoreElevatorWindow
+	closemessage
+	applymovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	waitse
+	special MoveElevator
+	waitstate
+	setflag FLAG_TEMP_2
+	return
+
+Ciudad_Calagua_Department_Store_Elevator_EventScript_SetFloor::
+	special SetDeptStoreFloor
+	return
+

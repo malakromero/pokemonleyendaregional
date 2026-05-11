@@ -1,0 +1,78 @@
+Ruta_127_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Ruta_127_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, Ruta_127_OnLoad
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Ruta_127_OnFrame
+	.byte 0
+
+Ruta_127_OnTransition:
+	call_if_set FLAG_SYS_WEATHER_CTRL, Common_EventScript_SetAbnormalWeather
+	call_if_eq VAR_SHOULD_END_ABNORMAL_WEATHER, 1, AbnormalWeather_EventScript_HideMapNamePopup
+	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_RUTA_127_NORTH, AbnormalWeather_StartKyogreWeather
+	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_RUTA_127_SOUTH, AbnormalWeather_StartKyogreWeather
+	end
+
+Ruta_127_OnLoad:
+	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_RUTA_127_NORTH, AbnormalWeather_EventScript_PlaceTilesRuta_127North
+	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_RUTA_127_SOUTH, AbnormalWeather_EventScript_PlaceTilesRuta_127South
+	end
+
+Ruta_127_OnFrame:
+	map_script_2 VAR_SHOULD_END_ABNORMAL_WEATHER, 1, AbnormalWeather_EventScript_EndEventAndCleanup_1
+	.2byte 0
+
+Ruta_127_EventScript_Camden::
+	trainerbattle_single TRAINER_CAMDEN, Ruta_127_Text_CamdenIntro, Ruta_127_Text_CamdenDefeat
+	msgbox Ruta_127_Text_CamdenPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_127_EventScript_Donny::
+	trainerbattle_single TRAINER_DONNY, Ruta_127_Text_DonnyIntro, Ruta_127_Text_DonnyDefeat
+	msgbox Ruta_127_Text_DonnyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_127_EventScript_Jonah::
+	trainerbattle_single TRAINER_JONAH, Ruta_127_Text_JonahIntro, Ruta_127_Text_JonahDefeat
+	msgbox Ruta_127_Text_JonahPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_127_EventScript_Henry::
+	trainerbattle_single TRAINER_HENRY, Ruta_127_Text_HenryIntro, Ruta_127_Text_HenryDefeat
+	msgbox Ruta_127_Text_HenryPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_127_EventScript_Roger::
+	trainerbattle_single TRAINER_ROGER, Ruta_127_Text_RogerIntro, Ruta_127_Text_RogerDefeat
+	msgbox Ruta_127_Text_RogerPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_127_EventScript_Aidan::
+	trainerbattle_single TRAINER_AIDAN, Ruta_127_Text_AidanIntro, Ruta_127_Text_AidanDefeat
+	msgbox Ruta_127_Text_AidanPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_127_EventScript_Athena::
+	trainerbattle_single TRAINER_ATHENA, Ruta_127_Text_AthenaIntro, Ruta_127_Text_AthenaDefeat
+	msgbox Ruta_127_Text_AthenaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_127_EventScript_Koji::
+	trainerbattle_single TRAINER_KOJI_1, Ruta_127_Text_KojiIntro, Ruta_127_Text_KojiDefeat, Ruta_127_EventScript_RegisterKoji
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Ruta_127_EventScript_RematchKoji
+	msgbox Ruta_127_Text_KojiPostBattle, MSGBOX_DEFAULT
+	release
+	end
+
+Ruta_127_EventScript_RegisterKoji::
+	special PlayerFaceTrainerAfterBattle
+	waitmovement 0
+	msgbox Ruta_127_Text_KojiRegister, MSGBOX_DEFAULT
+	register_matchcall TRAINER_KOJI_1
+	release
+	end
+
+Ruta_127_EventScript_RematchKoji::
+	trainerbattle_rematch TRAINER_KOJI_1, Ruta_127_Text_KojiRematchIntro, Ruta_127_Text_KojiRematchDefeat
+	msgbox Ruta_127_Text_KojiPostRematch, MSGBOX_AUTOCLOSE
+	end
+

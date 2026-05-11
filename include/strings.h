@@ -222,14 +222,21 @@ extern const u8 gText_YesNo[];
 
 // main menu/birch speech text
 extern const u8 gText_Birch_Welcome[];
-extern const u8 gText_ThisIsAPokemon[];
+extern const u8 gText_Birch_Pokemon[];
 extern const u8 gText_Birch_MainSpeech[];
-extern const u8 gText_Birch_AndYouAre[];
-extern const u8 gText_Birch_BoyOrGirl[];
-extern const u8 gText_Birch_WhatsYourName[];
-extern const u8 gText_Birch_SoItsPlayer[];
-extern const u8 gText_Birch_YourePlayer[];
 extern const u8 gText_Birch_AreYouReady[];
+extern const u8 gText_Malak_Welcome[];
+extern const u8 gText_Malak_Welcome_Kanto[];
+extern const u8 gText_Malak_Welcome_Johto[];
+extern const u8 gText_Malak_Welcome_Hoenn[];
+extern const u8 gText_Malak_Pokemon[];
+extern const u8 gText_Malak_MainSpeech[];
+extern const u8 gText_Malak_AndYouAre[];
+extern const u8 gText_Malak_BoyOrGirl[];
+extern const u8 gText_Malak_WhatsYourName[];
+extern const u8 gText_Malak_SoItsPlayer[];
+extern const u8 gText_Malak_YourePlayer[];
+extern const u8 gText_Malak_AreYouReady[];
 
 extern const u8 gText_BirchInTrouble[];
 extern const u8 gText_ConfirmStarterChoice[];

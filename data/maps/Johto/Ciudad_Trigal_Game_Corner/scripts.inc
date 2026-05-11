@@ -1,0 +1,218 @@
+.global Ciudad_Trigal_Game_Corner_MapScripts
+Ciudad_Trigal_Game_Corner_MapScripts::
+	.byte 0
+
+.global Ciudad_Trigal_Game_Corner_EventScript_CoinClerk
+Ciudad_Trigal_Game_Corner_EventScript_CoinClerk::
+	msgbox Ciudad_Trigal_Game_Corner_Text_CoinClerk, MSGBOX_NPC
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_TMClerk
+Ciudad_Trigal_Game_Corner_EventScript_TMClerk::
+	msgbox Ciudad_Trigal_Game_Corner_Text_TMClerk, MSGBOX_NPC
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_MonClerk
+Ciudad_Trigal_Game_Corner_EventScript_MonClerk::
+	msgbox Ciudad_Trigal_Game_Corner_Text_MonClerk, MSGBOX_NPC
+	end
+
+Ciudad_Trigal_Game_Corner_Text_CoinClerk: .string "Coin clerk.$"
+Ciudad_Trigal_Game_Corner_Text_TMClerk: .string "TM clerk.$"
+Ciudad_Trigal_Game_Corner_Text_MonClerk: .string "Mon clerk.$"
+
+.global Ciudad_Trigal_Game_Corner_EventScript_Nerd
+Ciudad_Trigal_Game_Corner_EventScript_Nerd::
+	msgbox Ciudad_Trigal_Game_Corner_Text_Nerd, MSGBOX_NPC
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_PokefanM
+Ciudad_Trigal_Game_Corner_EventScript_PokefanM::
+	msgbox Ciudad_Trigal_Game_Corner_Text_PokefanM, MSGBOX_NPC
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_GamblinMan
+Ciudad_Trigal_Game_Corner_EventScript_GamblinMan::
+	msgbox Ciudad_Trigal_Game_Corner_Text_GamblinMan, MSGBOX_NPC
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_CardFlipWoman
+Ciudad_Trigal_Game_Corner_EventScript_CardFlipWoman::
+	msgbox Ciudad_Trigal_Game_Corner_Text_CardFlipWoman, MSGBOX_NPC
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_WontStopWoman
+Ciudad_Trigal_Game_Corner_EventScript_WontStopWoman::
+	msgbox Ciudad_Trigal_Game_Corner_Text_WontStopWoman, MSGBOX_NPC
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_Gentleman
+Ciudad_Trigal_Game_Corner_EventScript_Gentleman::
+	msgbox Ciudad_Trigal_Game_Corner_Text_Gentleman, MSGBOX_NPC
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_CoinCaseMan
+Ciudad_Trigal_Game_Corner_EventScript_CoinCaseMan::
+	msgbox Ciudad_Trigal_Game_Corner_Text_CoinCaseMan, MSGBOX_NPC
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_MoveTutorInside
+Ciudad_Trigal_Game_Corner_EventScript_MoveTutorInside::
+	msgbox Ciudad_Trigal_Game_Corner_Text_MoveTutorInside, MSGBOX_NPC
+	end
+
+Ciudad_Trigal_Game_Corner_Text_Nerd: .string "Nerd.$"
+Ciudad_Trigal_Game_Corner_Text_PokefanM: .string "Pokefan M.$"
+Ciudad_Trigal_Game_Corner_Text_GamblinMan: .string "Gamblin man.$"
+Ciudad_Trigal_Game_Corner_Text_CardFlipWoman: .string "Card flip woman.$"
+Ciudad_Trigal_Game_Corner_Text_WontStopWoman: .string "Wont stop woman.$"
+Ciudad_Trigal_Game_Corner_Text_Gentleman: .string "Gentleman.$"
+Ciudad_Trigal_Game_Corner_Text_CoinCaseMan: .string "Coin case man.$"
+Ciudad_Trigal_Game_Corner_Text_MoveTutorInside: .string "Move tutor inside.$"
+
+.global Ciudad_Trigal_Game_Corner_EventScript_SlotMachine0
+Ciudad_Trigal_Game_Corner_EventScript_SlotMachine0::
+	msgbox Ciudad_Trigal_Game_Corner_Text_SlotMachine, MSGBOX_SIGN
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_SlotMachine1
+Ciudad_Trigal_Game_Corner_EventScript_SlotMachine1::
+	msgbox Ciudad_Trigal_Game_Corner_Text_SlotMachine, MSGBOX_SIGN
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_SlotMachine2
+Ciudad_Trigal_Game_Corner_EventScript_SlotMachine2::
+	msgbox Ciudad_Trigal_Game_Corner_Text_SlotMachine, MSGBOX_SIGN
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_SlotMachine3
+Ciudad_Trigal_Game_Corner_EventScript_SlotMachine3::
+	msgbox Ciudad_Trigal_Game_Corner_Text_SlotMachine, MSGBOX_SIGN
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_SlotMachine4
+Ciudad_Trigal_Game_Corner_EventScript_SlotMachine4::
+	msgbox Ciudad_Trigal_Game_Corner_Text_SlotMachine, MSGBOX_SIGN
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_SlotMachine5
+Ciudad_Trigal_Game_Corner_EventScript_SlotMachine5::
+	msgbox Ciudad_Trigal_Game_Corner_Text_SlotMachine, MSGBOX_SIGN
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_SlotMachine6
+Ciudad_Trigal_Game_Corner_EventScript_SlotMachine6::
+	msgbox Ciudad_Trigal_Game_Corner_Text_SlotMachine, MSGBOX_SIGN
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_SlotMachine7
+Ciudad_Trigal_Game_Corner_EventScript_SlotMachine7::
+	msgbox Ciudad_Trigal_Game_Corner_Text_SlotMachine, MSGBOX_SIGN
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_SlotMachine8
+Ciudad_Trigal_Game_Corner_EventScript_SlotMachine8::
+	msgbox Ciudad_Trigal_Game_Corner_Text_SlotMachine, MSGBOX_SIGN
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_SlotMachine9
+Ciudad_Trigal_Game_Corner_EventScript_SlotMachine9::
+	msgbox Ciudad_Trigal_Game_Corner_Text_SlotMachine, MSGBOX_SIGN
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_SlotMachine10
+Ciudad_Trigal_Game_Corner_EventScript_SlotMachine10::
+	msgbox Ciudad_Trigal_Game_Corner_Text_SlotMachine, MSGBOX_SIGN
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_SlotMachine11
+Ciudad_Trigal_Game_Corner_EventScript_SlotMachine11::
+	msgbox Ciudad_Trigal_Game_Corner_Text_SlotMachine, MSGBOX_SIGN
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_SlotMachine12
+Ciudad_Trigal_Game_Corner_EventScript_SlotMachine12::
+	msgbox Ciudad_Trigal_Game_Corner_Text_SlotMachine, MSGBOX_SIGN
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_SlotMachine13
+Ciudad_Trigal_Game_Corner_EventScript_SlotMachine13::
+	msgbox Ciudad_Trigal_Game_Corner_Text_SlotMachine, MSGBOX_SIGN
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_SlotMachine14
+Ciudad_Trigal_Game_Corner_EventScript_SlotMachine14::
+	msgbox Ciudad_Trigal_Game_Corner_Text_SlotMachine, MSGBOX_SIGN
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_SlotMachine15
+Ciudad_Trigal_Game_Corner_EventScript_SlotMachine15::
+	msgbox Ciudad_Trigal_Game_Corner_Text_SlotMachine, MSGBOX_SIGN
+	end
+
+Ciudad_Trigal_Game_Corner_Text_SlotMachine: .string "Slot Machine!$"
+
+.global Ciudad_Trigal_Game_Corner_EventScript_CardFlip0
+Ciudad_Trigal_Game_Corner_EventScript_CardFlip0::
+	msgbox Ciudad_Trigal_Game_Corner_Text_CardFlip, MSGBOX_SIGN
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_CardFlip1
+Ciudad_Trigal_Game_Corner_EventScript_CardFlip1::
+	msgbox Ciudad_Trigal_Game_Corner_Text_CardFlip, MSGBOX_SIGN
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_CardFlip2
+Ciudad_Trigal_Game_Corner_EventScript_CardFlip2::
+	msgbox Ciudad_Trigal_Game_Corner_Text_CardFlip, MSGBOX_SIGN
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_CardFlip3
+Ciudad_Trigal_Game_Corner_EventScript_CardFlip3::
+	msgbox Ciudad_Trigal_Game_Corner_Text_CardFlip, MSGBOX_SIGN
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_CardFlip4
+Ciudad_Trigal_Game_Corner_EventScript_CardFlip4::
+	msgbox Ciudad_Trigal_Game_Corner_Text_CardFlip, MSGBOX_SIGN
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_CardFlip5
+Ciudad_Trigal_Game_Corner_EventScript_CardFlip5::
+	msgbox Ciudad_Trigal_Game_Corner_Text_CardFlip, MSGBOX_SIGN
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_CardFlip6
+Ciudad_Trigal_Game_Corner_EventScript_CardFlip6::
+	msgbox Ciudad_Trigal_Game_Corner_Text_CardFlip, MSGBOX_SIGN
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_CardFlip7
+Ciudad_Trigal_Game_Corner_EventScript_CardFlip7::
+	msgbox Ciudad_Trigal_Game_Corner_Text_CardFlip, MSGBOX_SIGN
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_CardFlip8
+Ciudad_Trigal_Game_Corner_EventScript_CardFlip8::
+	msgbox Ciudad_Trigal_Game_Corner_Text_CardFlip, MSGBOX_SIGN
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_CardFlip9
+Ciudad_Trigal_Game_Corner_EventScript_CardFlip9::
+	msgbox Ciudad_Trigal_Game_Corner_Text_CardFlip, MSGBOX_SIGN
+	end
+
+.global Ciudad_Trigal_Game_Corner_EventScript_Drink
+Ciudad_Trigal_Game_Corner_EventScript_Drink::
+	msgbox Ciudad_Trigal_Game_Corner_Text_Drink, MSGBOX_SIGN
+	end
+
+Ciudad_Trigal_Game_Corner_Text_CardFlip: .string "Card Flip!$"
+Ciudad_Trigal_Game_Corner_Text_Drink: .string "Yum!$"
+
+.global EventScript_Radio2
+EventScript_Radio2::
+	msgbox Text_Radio2, MSGBOX_SIGN
+	end
+
+Text_Radio2: .string "Radio...$"

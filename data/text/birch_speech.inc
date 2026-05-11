@@ -1,61 +1,55 @@
 gText_Birch_Welcome::
-	.string "Hi! Sorry to keep you waiting!\p"
-	.string "Welcome to the world of POKéMON!\p"
-	.string "My name is BIRCH.\p"
-	.string "But everyone calls me the POKéMON\n"
-	.string "PROFESSOR.\p"
+	.string "¡Hola! ¡Perdona la espera!\p"
+	.string "¡BIENVENIDO a este gran proyecto!\p"
+	.string "Mi nombre es MALAK.\p"
+	.string "Soy el creador de esta experiencia\n"
+	.string "única: POKéMON LEYENDA REGIONAL.\p"
 	.string "$"
 
 gText_Birch_Pokemon::
-	.string "This is what we call a “POKéMON.”\p"
+	.string "Esto es lo que llamamos un “POKéMON.”\p"
 	.string "\n"
 	.string "$"
 
 gText_Birch_MainSpeech::
-	.string "This world is widely inhabited by\n"
-	.string "creatures known as POKéMON.\p"
-	.string "We humans live alongside POKéMON,\n"
-	.string "at times as friendly playmates, and\l"
-	.string "at times as cooperative workmates.\p"
-	.string "And sometimes, we band together\n"
-	.string "and battle others like us.\p"
-	.string "But despite our closeness, we don't\n"
-	.string "know everything about POKéMON.\p"
-	.string "In fact, there are many, many\n"
-	.string "secrets surrounding POKéMON.\p"
-	.string "To unravel POKéMON mysteries,\n"
-	.string "I've been undertaking research.\l"
-	.string "That's what I do.\p"
+	.string "Este proyecto ha sido diseñado\n"
+	.string "para llevarte al siguiente nivel.\p"
+	.string "Aquí tienes lo que te espera:\p"
+	.string "1. MULTI-REGIÓN: Viaja por KANTO,\n"
+	.string "JOHTO o HOENN desde el inicio.\p"
+	.string "2. PERSONALIZACIÓN: Un avatar\n"
+	.string "único creado por ti mismo.\p"
+	.string "3. INICIALES: Elige a tu primer\n"
+	.string "amigo con total libertad.\p"
+	.string "4. INTERFAZ PREMIUM: El flujo\n"
+	.string "más profesional jamás visto.\p"
+	.string "¡Espero que disfrutes cada segundo!\p"
 	.string "$"
 
 gText_Birch_AndYouAre::
-	.string "And you are?$"
+	.string "$"
 
 gText_Birch_BoyOrGirl::
-	.string "Are you a boy?\n"
-	.string "Or are you a girl?$"
+	.string "$"
 
 gText_Birch_WhatsYourName::
-	.string "All right.\n"
-	.string "What's your name?$"
+	.string "$"
 
 gText_Birch_SoItsPlayer::
-	.string "So it's {PLAYER}{KUN}?$"
+	.string "$"
 
 gText_Birch_YourePlayer::
-	.string "Ah, okay!\p"
-	.string "You're {PLAYER}{KUN} who's moving to my\n"
-	.string "hometown of LITTLEROOT.\l"
-	.string "I get it now!\p"
+	.string "¡Ah, entiendo!\p"
+	.string "Eres {PLAYER}{KUN}, el nuevo héroe\n"
+	.string "de esta gran leyenda.\p"
 	.string "$"
 
 gText_Birch_AreYouReady::
-	.string "All right, are you ready?\p"
-	.string "Your very own adventure is about\n"
-	.string "to unfold.\p"
-	.string "Take courage, and leap into the\n"
-	.string "world of POKéMON where dreams,\l"
-	.string "adventure, and friendships await!\p"
-	.string "Well, I'll be expecting you later.\n"
-	.string "Come see me in my POKéMON LAB.\p"
+	.string "Muy bien, ¿estás listo?\p"
+	.string "Tu propia aventura está a punto\n"
+	.string "de comenzar.\p"
+	.string "¡Ten valor y sumérgete en el\n"
+	.string "mundo de LEYENDA REGIONAL!\p"
+	.string "¡Nos vemos pronto! MALAK te estará\n"
+	.string "esperando en tu destino.\p"
 	.string "$"

@@ -1,0 +1,8 @@
+Cave_Of_Origin_Unused_Ruby_Sapphire_Map2_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Cave_Of_Origin_Unused_Ruby_Sapphire_Map2_OnTransition
+	.byte 0
+
+Cave_Of_Origin_Unused_Ruby_Sapphire_Map2_OnTransition:
+	call_if_set FLAG_UNUSED_RS_LEGENDARY_BATTLE_DONE, CaveOfOrigin_EventScript_DisableTriggers
+	end
+

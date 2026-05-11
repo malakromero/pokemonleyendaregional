@@ -1,0 +1,15 @@
+.global Ruins_Of_Alph_Aerodactyl_Item_Room_MapScripts
+Ruins_Of_Alph_Aerodactyl_Item_Room_MapScripts::
+	.byte 0
+
+.global Ruins_Of_Alph_Aerodactyl_Item_Room_EventScript_CaptSternAide
+Ruins_Of_Alph_Aerodactyl_Item_Room_EventScript_CaptSternAide::
+	msgbox Ruins_Of_Alph_Aerodactyl_Item_Room_Text_CaptSternAide, MSGBOX_NPC
+	end
+
+Ruins_Of_Alph_Aerodactyl_Item_Room_Text_CaptSternAide: .string "I'm Stern's aide.$"
+
+.global Ruins_Of_Alph_Aerodactyl_Item_Room_EventScript_ItemStorageKey
+Ruins_Of_Alph_Aerodactyl_Item_Room_EventScript_ItemStorageKey::
+	finditem ITEM_STORAGE_KEY
+	end

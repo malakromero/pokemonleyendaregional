@@ -1,0 +1,86 @@
+BattleFrontier_BattleTower_Elevator_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattleTower_Elevator_OnFrame
+	map_script MAP_SCRIPT_ON_WARP_INTO_TABLE, BattleFrontier_BattleTower_Elevator_OnWarp
+	.byte 0
+
+BattleFrontier_BattleTower_Elevator_OnFrame:
+	map_script_2 VAR_TEMP_0, 0, BattleFrontier_BattleTower_Elevator_EventScript_EnterElevator
+	.2byte 0
+
+BattleFrontier_BattleTower_Elevator_EventScript_EnterElevator::
+	setvar VAR_TEMP_0, 1
+	applymovement LOCALID_TOWER_ELEVATOR_ATTENDANT, BattleFrontier_BattleTower_Elevator_Movement_AttendantEnter
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleTower_Elevator_Movement_PlayerEnter
+	waitmovement 0
+	special BufferBattleTowerElevatorFloors
+	waitse
+	special MoveElevator
+	waitstate
+	delay 48
+	applymovement LOCALID_TOWER_ELEVATOR_ATTENDANT, BattleFrontier_BattleTower_Elevator_Movement_AttendantExit
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleTower_Elevator_Movement_PlayerExit
+	waitmovement 0
+	call BattleFrontier_BattleTower_Elevator_EventScript_WarpToNextRoom
+	end
+
+BattleFrontier_BattleTower_Elevator_EventScript_WarpToNextRoom::
+	call_if_eq VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES, BattleFrontier_BattleTower_Elevator_EventScript_WarpToCorridor
+	call_if_eq VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_DOUBLES, BattleFrontier_BattleTower_Elevator_EventScript_WarpToCorridor
+	call_if_eq VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_MULTIS, BattleFrontier_BattleTower_Elevator_EventScript_WarpToNextRoomMulti
+	call_if_eq VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_LINK_MULTIS, BattleFrontier_BattleTower_Elevator_EventScript_WarpToCorridorMulti
+	return
+
+BattleFrontier_BattleTower_Elevator_EventScript_WarpToCorridor::
+	warp MAP_HOENN_BATTLE_FRONTIER_TOWER_PASILLO, 8, 1
+	waitstate
+	return
+
+BattleFrontier_BattleTower_Elevator_EventScript_WarpToNextRoomMulti::
+	goto_if_unset FLAG_CHOSEN_MULTI_BATTLE_NPC_PARTNER, BattleFrontier_BattleTower_Elevator_EventScript_WarpToPartnerRoom
+	warp MAP_HOENN_BATTLE_FRONTIER_TOWER_MULTI_PASILLO, 7, 2
+	waitstate
+	return
+
+BattleFrontier_BattleTower_Elevator_EventScript_WarpToCorridorMulti::
+	warp MAP_HOENN_BATTLE_FRONTIER_TOWER_MULTI_PASILLO, 7, 2
+	waitstate
+	return
+
+BattleFrontier_BattleTower_Elevator_EventScript_WarpToPartnerRoom::
+	warp MAP_HOENN_BATTLE_FRONTIER_TOWER_MULTI_PARTNER_SALA, 10, 1
+	waitstate
+	return
+
+BattleFrontier_BattleTower_Elevator_Movement_AttendantEnter:
+	walk_up
+	walk_right
+	face_down
+	step_end
+
+BattleFrontier_BattleTower_Elevator_Movement_PlayerEnter:
+	walk_up
+	walk_up
+	face_down
+	step_end
+
+BattleFrontier_BattleTower_Elevator_Movement_AttendantExit:
+	walk_down
+	walk_down
+	set_invisible
+	step_end
+
+BattleFrontier_BattleTower_Elevator_Movement_PlayerExit:
+	walk_right
+	walk_down
+	walk_down
+	step_end
+
+BattleFrontier_BattleTower_Elevator_OnWarp:
+	map_script_2 VAR_TEMP_1, 0, BattleFrontier_BattleTower_Elevator_EventScript_TurnPlayerNorth
+	.2byte 0
+
+BattleFrontier_BattleTower_Elevator_EventScript_TurnPlayerNorth::
+	setvar VAR_TEMP_1, 1
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	end
+

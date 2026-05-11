@@ -65,7 +65,7 @@
 	special CallApprenticeFunction
 	.endm
 
-	@ Get the number of mons that have been chosen for the Apprentice's party so far
+	@ Get the number of mons that have been chosen for the Apprentices party so far
 	.macro apprentice_getnumpartymons
 	setvar VAR_0x8004, APPRENTICE_FUNC_GET_NUM_PARTY_MONS
 	special CallApprenticeFunction

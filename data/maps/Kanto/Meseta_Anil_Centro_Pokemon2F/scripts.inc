@@ -1,0 +1,38 @@
+.global Meseta_Anil_Centro_Pokemon2F_MapScripts
+Meseta_Anil_Centro_Pokemon2F_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, CableClub_OnFrame_Frlg
+	map_script MAP_SCRIPT_ON_WARP_INTO_TABLE, CableClub_OnWarp_Frlg
+	map_script MAP_SCRIPT_ON_LOAD, CableClub_OnLoad_Frlg
+	map_script MAP_SCRIPT_ON_TRANSITION, CableClub_OnTransition_Frlg
+	.byte 0
+
+@ The below 3 are unused and leftover from RS
+	end
+
+	end
+
+	end
+
+.global Meseta_Anil_PokemonCenter_2F_EventScript_MysteryGiftMan
+Meseta_Anil_PokemonCenter_2F_EventScript_MysteryGiftMan::
+	lock
+	faceplayer
+	msgbox gText_ThankYouForAccessingMysteryGift
+	release
+	end
+
+.global Meseta_Anil_Centro_Pokemon2F_EventScript_DirectCornerAttendant
+Meseta_Anil_Centro_Pokemon2F_EventScript_DirectCornerAttendant::
+goto CableClub_EventScript_DirectCornerAttendant_Frlg
+
+.global Meseta_Anil_Centro_Pokemon2F_EventScript_WirelessClubAttendant
+Meseta_Anil_Centro_Pokemon2F_EventScript_WirelessClubAttendant::
+goto CableClub_EventScript_WirelessClubAttendant_Frlg
+
+.global Meseta_Anil_Centro_Pokemon2F_EventScript_UnionRoomAttendant
+Meseta_Anil_Centro_Pokemon2F_EventScript_UnionRoomAttendant::
+goto CableClub_EventScript_UnionRoomAttendant_Frlg
+
+.global Meseta_Anil_Centro_Pokemon2F_EventScript_MysteryGiftMan_Frlg
+Meseta_Anil_Centro_Pokemon2F_EventScript_MysteryGiftMan_Frlg::
+goto CableClub_EventScript_MysteryGiftMan_Frlg_Frlg

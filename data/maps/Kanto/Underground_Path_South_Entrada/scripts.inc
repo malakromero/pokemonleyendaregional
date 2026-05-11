@@ -1,0 +1,19 @@
+.global Underground_Path_South_Entrada_MapScripts
+Underground_Path_South_Entrada_MapScripts::
+	.byte 0
+
+.global UndergroundPath_SouthEntrance_EventScript_Woman
+UndergroundPath_SouthEntrance_EventScript_Woman::
+	msgbox UndergroundPath_SouthEntrance_Text_PeopleLoseThingsInTheDarkness, MSGBOX_NPC
+	end
+
+.global UndergroundPath_SouthEntrance_Text_PeopleLoseThingsInTheDarkness
+UndergroundPath_SouthEntrance_Text_PeopleLoseThingsInTheDarkness::
+	.string "People often lose things in the\n"
+	.string "darkness of the UNDERGROUND PATH.$"
+
+
+.global Underground_Path_South_Entrada_EventScript_Woman
+.global Underground_Path_South_Entrada_EventScript_Woman
+Underground_Path_South_Entrada_EventScript_Woman::
+goto UndergroundPath_SouthEntrance_EventScript_Woman

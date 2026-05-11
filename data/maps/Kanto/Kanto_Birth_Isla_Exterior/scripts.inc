@@ -1,0 +1,128 @@
+.global Kanto_Birth_Isla_Exterior_MapScripts
+Kanto_Birth_Isla_Exterior_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Kanto_Birth_Isla_Exterior_OnTransition
+	map_script MAP_SCRIPT_ON_RESUME, Kanto_Birth_Isla_Exterior_OnResume
+	map_script MAP_SCRIPT_ON_RETURN_TO_FIELD, Kanto_Birth_Isla_Exterior_OnReturnToField
+	.byte 0
+
+.global Kanto_Birth_Isla_Exterior_OnReturnToField
+Kanto_Birth_Isla_Exterior_OnReturnToField::
+	special SetDeoxysRockPalette
+	end
+
+.global Kanto_Birth_Isla_Exterior_OnTransition
+Kanto_Birth_Isla_Exterior_OnTransition::
+	setworldmapflag FLAG_WORLD_MAP_KANTO_BIRTH_ISLA_EXTERIOR
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_DEOXYS_N
+	setvar VAR_DEOXYS_INTERACTION_STEP_COUNTER, 0
+	setvar VAR_DEOXYS_INTERACTION_NUM, 0
+	call_if_set FLAG_FOUGHT_DEOXYS, Kanto_Birth_Isla_Exterior_EventScript_HideDeoxysAndPuzzle
+	call_if_unset FLAG_FOUGHT_DEOXYS, Kanto_Birth_Isla_Exterior_EventScript_TryShowDeoxysPuzzle
+	end
+
+.global Kanto_Birth_Isla_Exterior_EventScript_HideDeoxysAndPuzzle
+Kanto_Birth_Isla_Exterior_EventScript_HideDeoxysAndPuzzle::
+	setflag FLAG_HIDE_DEOXYS
+	setflag FLAG_HIDE_BIRTH_ISLAND_METEORITE
+	return
+
+.global Kanto_Birth_Isla_Exterior_EventScript_TryShowDeoxysPuzzle
+Kanto_Birth_Isla_Exterior_EventScript_TryShowDeoxysPuzzle::
+	goto_if_set FLAG_DEOXYS_FLEW_AWAY, Common_EventScript_NopReturn
+	clearflag FLAG_HIDE_BIRTH_ISLAND_METEORITE
+	clearflag FLAG_DEOXYS_ROCK_COMPLETE
+	return
+
+.global Kanto_Birth_Isla_Exterior_OnResume
+Kanto_Birth_Isla_Exterior_OnResume::
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, Kanto_Birth_Isla_Exterior_EventScript_TryRemoveDeoxys
+	end
+
+.global Kanto_Birth_Isla_Exterior_EventScript_TryRemoveDeoxys
+Kanto_Birth_Isla_Exterior_EventScript_TryRemoveDeoxys::
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, Common_EventScript_NopReturn
+	removeobject LOCALID_BIRTH_ISLAND_DEOXYS
+	return
+
+.global Kanto_Birth_Isla_Exterior_EventScript_Triangle
+Kanto_Birth_Isla_Exterior_EventScript_Triangle::
+	lock
+	faceplayer
+	special DoDeoxysRockInteraction
+	waitstate
+	switch VAR_RESULT
+	case 0, BirthIsland_Exterior_EventScript_NotSolved1
+	case 1, BirthIsland_Exterior_EventScript_NotSolved2
+	case 2, Kanto_Birth_Isla_Exterior_EventScript_Deoxys
+	case 3, BirthIsland_Exterior_EventScript_NotSolved3
+	end
+
+.global BirthIsland_Exterior_EventScript_NotSolved1
+BirthIsland_Exterior_EventScript_NotSolved1::
+	release
+	end
+
+.global BirthIsland_Exterior_EventScript_NotSolved2
+BirthIsland_Exterior_EventScript_NotSolved2::
+	release
+	end
+
+.global BirthIsland_Exterior_EventScript_NotSolved3
+BirthIsland_Exterior_EventScript_NotSolved3::
+	release
+	end
+
+.global Kanto_Birth_Isla_Exterior_EventScript_Deoxys
+Kanto_Birth_Isla_Exterior_EventScript_Deoxys::
+	addobject LOCALID_BIRTH_ISLAND_DEOXYS
+	waitse
+	setfieldeffectargument 0, LOCALID_BIRTH_ISLAND_EXTERIOR_ROCK
+	setfieldeffectargument 1, MAP_NUM(MAP_KANTO_BIRTH_ISLA_EXTERIOR)
+	setfieldeffectargument 2, MAP_GROUP(MAP_KANTO_BIRTH_ISLA_EXTERIOR)
+	dofieldeffect FLDEFF_DESTROY_DEOXYS_ROCK
+	playbgm MUS_RG_ENCOUNTER_DEOXYS, 0
+	waitfieldeffect FLDEFF_DESTROY_DEOXYS_ROCK
+	applymovement LOCALID_BIRTH_ISLAND_DEOXYS, Movement_DeoxysApproach
+	waitmovement 0
+	waitse
+	playmoncry SPECIES_DEOXYS, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setvar VAR_LAST_TALKED, LOCALID_BIRTH_ISLAND_DEOXYS
+	seteventmon SPECIES_DEOXYS, 30
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	special BattleSetup_StartLegendaryBattle
+	waitstate
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, Kanto_Birth_Isla_Exterior_EventScript_DefeatedDeoxys
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, Kanto_Birth_Isla_Exterior_EventScript_RanFromDeoxys
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, Kanto_Birth_Isla_Exterior_EventScript_RanFromDeoxys
+	setflag FLAG_FOUGHT_DEOXYS
+	release
+	end
+
+.global Kanto_Birth_Isla_Exterior_EventScript_DefeatedDeoxys
+Kanto_Birth_Isla_Exterior_EventScript_DefeatedDeoxys::
+	setflag FLAG_DEOXYS_FLEW_AWAY
+	setvar VAR_0x8004, SPECIES_DEOXYS
+	goto EventScript_MonFlewAway
+	end
+
+.global Kanto_Birth_Isla_Exterior_EventScript_RanFromDeoxys
+Kanto_Birth_Isla_Exterior_EventScript_RanFromDeoxys::
+	setvar VAR_0x8004, SPECIES_DEOXYS
+	goto EventScript_MonFlewAway
+	end
+
+Movement_DeoxysApproach:
+	walk_slow_down
+	walk_slow_down
+	walk_slow_down
+	walk_slow_down
+	walk_slow_down
+	walk_slow_down
+	walk_slow_down
+	step_end
+

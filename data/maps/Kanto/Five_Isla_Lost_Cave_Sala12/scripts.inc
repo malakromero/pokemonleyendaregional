@@ -1,0 +1,8 @@
+.global Five_Isla_Lost_Cave_Sala12_MapScripts
+Five_Isla_Lost_Cave_Sala12_MapScripts::
+	.byte 0
+
+.global Five_Isla_Lost_Cave_Sala12_EventScript_ItemSeaIncense
+Five_Isla_Lost_Cave_Sala12_EventScript_ItemSeaIncense::
+	finditem ITEM_SEA_INCENSE
+	end

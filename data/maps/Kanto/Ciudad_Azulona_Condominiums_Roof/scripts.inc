@@ -1,0 +1,14 @@
+.global Ciudad_Azulona_Condominiums_Roof_MapScripts
+Ciudad_Azulona_Condominiums_Roof_MapScripts::
+	.byte 0
+
+.global Ciudad_Azulona_Condominiums_Roof_EventScript_Sign
+Ciudad_Azulona_Condominiums_Roof_EventScript_Sign::
+	msgbox Ciudad_Azulona_Condominiums_Roof_Text_IKnowEverything, MSGBOX_SIGN
+	end
+
+.global Ciudad_Azulona_Condominiums_Roof_Text_IKnowEverything
+Ciudad_Azulona_Condominiums_Roof_Text_IKnowEverything::
+	.string "I KNOW EVERYTHING!$"
+
+

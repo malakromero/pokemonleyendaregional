@@ -1,0 +1,226 @@
+.global Ruta_23_MapScripts
+Ruta_23_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Ruta23_OnTransition
+	.byte 0
+
+.global Ruta23_OnTransition
+Ruta23_OnTransition::
+	clearflag FLAG_HIDE_VICTORY_ROAD_3F_BOULDER
+	setflag FLAG_HIDE_VICTORY_ROAD_2F_BOULDER
+	setvar VAR_MAP_SCENE_CALLE_VICTORIA_1_F, 0
+	setvar VAR_MAP_SCENE_CALLE_VICTORIA_2_F_BOULDER_1, 0
+	setvar VAR_MAP_SCENE_CALLE_VICTORIA_2_F_BOULDER, 0
+	setvar VAR_MAP_SCENE_CALLE_VICTORIA_3_F, 0
+	end
+
+.global Ruta23_EventScript_CascadeBadgeGuard
+Ruta23_EventScript_CascadeBadgeGuard::
+	lock
+	faceplayer
+	setvar VAR_TEMP_1, 2
+	bufferstdstring STR_VAR_1, STDSTRING_CASCADE_BADGE
+	goto Ruta23_EventScript_BadgeGuard
+	end
+
+.global Ruta23_EventScript_ThunderBadgeGuard
+Ruta23_EventScript_ThunderBadgeGuard::
+	lock
+	faceplayer
+	setvar VAR_TEMP_1, 3
+	bufferstdstring STR_VAR_1, STDSTRING_THUNDER_BADGE
+	goto Ruta23_EventScript_BadgeGuard
+	end
+
+.global Ruta23_EventScript_RainbowBadgeGuard
+Ruta23_EventScript_RainbowBadgeGuard::
+	lock
+	faceplayer
+	setvar VAR_TEMP_1, 4
+	bufferstdstring STR_VAR_1, STDSTRING_RAINBOW_BADGE
+	goto Ruta23_EventScript_BadgeGuard
+	end
+
+.global Ruta23_EventScript_SoulBadgeGuard
+Ruta23_EventScript_SoulBadgeGuard::
+	lock
+	faceplayer
+	setvar VAR_TEMP_1, 5
+	bufferstdstring STR_VAR_1, STDSTRING_SOUL_BADGE
+	goto Ruta23_EventScript_BadgeGuard
+	end
+
+.global Ruta23_EventScript_MarshBadgeGuard
+Ruta23_EventScript_MarshBadgeGuard::
+	lock
+	faceplayer
+	setvar VAR_TEMP_1, 6
+	bufferstdstring STR_VAR_1, STDSTRING_MARSH_BADGE
+	goto Ruta23_EventScript_BadgeGuard
+	end
+
+.global Ruta23_EventScript_VolcanoBadgeGuard
+Ruta23_EventScript_VolcanoBadgeGuard::
+	lock
+	faceplayer
+	setvar VAR_TEMP_1, 7
+	bufferstdstring STR_VAR_1, STDSTRING_VOLCANO_BADGE
+	goto Ruta23_EventScript_BadgeGuard
+	end
+
+.global Ruta23_EventScript_EarthBadgeGuard
+Ruta23_EventScript_EarthBadgeGuard::
+	lock
+	faceplayer
+	setvar VAR_TEMP_1, 8
+	bufferstdstring STR_VAR_1, STDSTRING_EARTH_BADGE
+	goto Ruta23_EventScript_BadgeGuard
+	end
+
+.global Ruta23_EventScript_CascadeBadgeGuardTrigger
+Ruta23_EventScript_CascadeBadgeGuardTrigger::
+	lockall
+	setvar VAR_TEMP_1, 2
+	setvar VAR_0x8009, LOCALID_CASCADE_BADGE_GUARD
+	bufferstdstring STR_VAR_1, STDSTRING_CASCADE_BADGE
+	goto Ruta23_EventScript_BadgeGuardTrigger
+	end
+
+.global Ruta23_EventScript_ThunderBadgeGuardTrigger
+Ruta23_EventScript_ThunderBadgeGuardTrigger::
+	lockall
+	setvar VAR_TEMP_1, 3
+	setvar VAR_0x8009, LOCALID_THUNDER_BADGE_GUARD
+	bufferstdstring STR_VAR_1, STDSTRING_THUNDER_BADGE
+	goto Ruta23_EventScript_BadgeGuardTrigger
+	end
+
+.global Ruta23_EventScript_RainbowBadgeGuardTrigger
+Ruta23_EventScript_RainbowBadgeGuardTrigger::
+	lockall
+	setvar VAR_TEMP_1, 4
+	setvar VAR_0x8009, LOCALID_RAINBOW_BADGE_GUARD
+	bufferstdstring STR_VAR_1, STDSTRING_RAINBOW_BADGE
+	goto Ruta23_EventScript_BadgeGuardTrigger
+	end
+
+.global Ruta23_EventScript_SoulBadgeGuardTrigger
+Ruta23_EventScript_SoulBadgeGuardTrigger::
+	lockall
+	setvar VAR_TEMP_1, 5
+	setvar VAR_0x8009, LOCALID_SOUL_BADGE_GUARD
+	bufferstdstring STR_VAR_1, STDSTRING_SOUL_BADGE
+	goto Ruta23_EventScript_BadgeGuardTrigger
+	end
+
+.global Ruta23_EventScript_MarshBadgeGuardTrigger
+Ruta23_EventScript_MarshBadgeGuardTrigger::
+	lockall
+	setvar VAR_TEMP_1, 6
+	setvar VAR_0x8009, LOCALID_MARSH_BADGE_GUARD
+	bufferstdstring STR_VAR_1, STDSTRING_MARSH_BADGE
+	goto Ruta23_EventScript_BadgeGuardTrigger
+	end
+
+.global Ruta23_EventScript_VolcanoBadgeGuardTrigger
+Ruta23_EventScript_VolcanoBadgeGuardTrigger::
+	lockall
+	setvar VAR_TEMP_1, 7
+	setvar VAR_0x8009, LOCALID_VOLCANO_BADGE_GUARD
+	bufferstdstring STR_VAR_1, STDSTRING_VOLCANO_BADGE
+	goto Ruta23_EventScript_BadgeGuardTrigger
+	end
+
+.global Ruta23_EventScript_EarthBadgeGuardTrigger
+Ruta23_EventScript_EarthBadgeGuardTrigger::
+	lockall
+	setvar VAR_TEMP_1, 8
+	setvar VAR_0x8009, LOCALID_EARTH_BADGE_GUARD
+	bufferstdstring STR_VAR_1, STDSTRING_EARTH_BADGE
+	goto Ruta23_EventScript_BadgeGuardTrigger
+	end
+
+.global Ruta23_EventScript_Calle_VictoriaGateSign
+Ruta23_EventScript_Calle_VictoriaGateSign::
+	msgbox Ruta23_Text_Calle_VictoriaGateSign, MSGBOX_SIGN
+	end
+
+.global Ruta23_Text_Calle_VictoriaGateSign
+Ruta23_Text_Calle_VictoriaGateSign::
+	.string "VICTORY ROAD GATE -\n"
+	.string "POKéMON LEAGUE$"
+
+
+.global Ruta_23_EventScript_CascadeBadgeGuard
+.global Ruta_23_EventScript_CascadeBadgeGuard
+Ruta_23_EventScript_CascadeBadgeGuard::
+	goto Ruta23_EventScript_CascadeBadgeGuard
+
+.global Ruta_23_EventScript_ThunderBadgeGuard
+.global Ruta_23_EventScript_ThunderBadgeGuard
+Ruta_23_EventScript_ThunderBadgeGuard::
+	goto Ruta23_EventScript_ThunderBadgeGuard
+
+.global Ruta_23_EventScript_RainbowBadgeGuard
+.global Ruta_23_EventScript_RainbowBadgeGuard
+Ruta_23_EventScript_RainbowBadgeGuard::
+	goto Ruta23_EventScript_RainbowBadgeGuard
+
+.global Ruta_23_EventScript_SoulBadgeGuard
+.global Ruta_23_EventScript_SoulBadgeGuard
+Ruta_23_EventScript_SoulBadgeGuard::
+	goto Ruta23_EventScript_SoulBadgeGuard
+
+.global Ruta_23_EventScript_MarshBadgeGuard
+.global Ruta_23_EventScript_MarshBadgeGuard
+Ruta_23_EventScript_MarshBadgeGuard::
+	goto Ruta23_EventScript_MarshBadgeGuard
+
+.global Ruta_23_EventScript_VolcanoBadgeGuard
+.global Ruta_23_EventScript_VolcanoBadgeGuard
+Ruta_23_EventScript_VolcanoBadgeGuard::
+	goto Ruta23_EventScript_VolcanoBadgeGuard
+
+.global Ruta_23_EventScript_EarthBadgeGuard
+.global Ruta_23_EventScript_EarthBadgeGuard
+Ruta_23_EventScript_EarthBadgeGuard::
+	goto Ruta23_EventScript_EarthBadgeGuard
+
+.global Ruta_23_EventScript_CascadeBadgeGuardTrigger
+.global Ruta_23_EventScript_CascadeBadgeGuardTrigger
+Ruta_23_EventScript_CascadeBadgeGuardTrigger::
+	goto Ruta23_EventScript_CascadeBadgeGuardTrigger
+
+.global Ruta_23_EventScript_ThunderBadgeGuardTrigger
+.global Ruta_23_EventScript_ThunderBadgeGuardTrigger
+Ruta_23_EventScript_ThunderBadgeGuardTrigger::
+	goto Ruta23_EventScript_ThunderBadgeGuardTrigger
+
+.global Ruta_23_EventScript_RainbowBadgeGuardTrigger
+.global Ruta_23_EventScript_RainbowBadgeGuardTrigger
+Ruta_23_EventScript_RainbowBadgeGuardTrigger::
+	goto Ruta23_EventScript_RainbowBadgeGuardTrigger
+
+.global Ruta_23_EventScript_SoulBadgeGuardTrigger
+.global Ruta_23_EventScript_SoulBadgeGuardTrigger
+Ruta_23_EventScript_SoulBadgeGuardTrigger::
+	goto Ruta23_EventScript_SoulBadgeGuardTrigger
+
+.global Ruta_23_EventScript_MarshBadgeGuardTrigger
+.global Ruta_23_EventScript_MarshBadgeGuardTrigger
+Ruta_23_EventScript_MarshBadgeGuardTrigger::
+	goto Ruta23_EventScript_MarshBadgeGuardTrigger
+
+.global Ruta_23_EventScript_VolcanoBadgeGuardTrigger
+.global Ruta_23_EventScript_VolcanoBadgeGuardTrigger
+Ruta_23_EventScript_VolcanoBadgeGuardTrigger::
+	goto Ruta23_EventScript_VolcanoBadgeGuardTrigger
+
+.global Ruta_23_EventScript_EarthBadgeGuardTrigger
+.global Ruta_23_EventScript_EarthBadgeGuardTrigger
+Ruta_23_EventScript_EarthBadgeGuardTrigger::
+	goto Ruta23_EventScript_EarthBadgeGuardTrigger
+
+.global Ruta_23_EventScript_VictoryRoadGateSign
+.global Ruta_23_EventScript_VictoryRoadGateSign
+Ruta_23_EventScript_VictoryRoadGateSign::
+	goto Ruta23_EventScript_Calle_VictoriaGateSign

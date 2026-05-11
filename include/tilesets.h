@@ -3,6 +3,10 @@
 
 extern const u32 gTilesetTiles_General[];
 extern const u16 gTilesetPalettes_General[][16];
+extern const u32 gTilesetTiles_JohtoGeneral[];
+extern const u16 gTilesetPalettes_JohtoGeneral[][16];
+extern const u16 gMetatiles_JohtoGeneral[];
+extern const u16 gMetatileAttributes_JohtoGeneral[];
 
 extern const struct Tileset *const gTilesetPointer_SecretBase;
 extern const struct Tileset *const gTilesetPointer_SecretBaseRedCave;
@@ -12,12 +16,14 @@ extern const struct Tileset gTileset_BuildingFrlg;
 extern const struct Tileset gTileset_BrendansMaysHouse;
 extern const struct Tileset gTileset_GenericBuilding1;
 extern const struct Tileset gTileset_General;
+extern const struct Tileset gTileset_JohtoGeneral;
 extern const struct Tileset gTileset_Petalburg;
 extern const struct Tileset gTileset_Rustboro;
 extern const struct Tileset gTileset_Fallarbor;
 extern const struct Tileset gTileset_Mauville;
 extern const struct Tileset gTileset_Slateport;
 extern const struct Tileset gTileset_Dewford;
+extern const struct Tileset gTileset_Azalea;
 extern const struct Tileset gTileset_Lilycove;
 extern const struct Tileset gTileset_Mossdeep;
 extern const struct Tileset gTileset_Sootopolis;
@@ -60,5 +66,24 @@ extern const struct Tileset gTileset_SilphCo;
 extern const struct Tileset gTileset_SSAnne;
 extern const struct Tileset gTileset_SeaCottage;
 extern const struct Tileset gTileset_TrainerTower;
+
+extern const struct Tileset gTileset_Azalea;
+extern const struct Tileset gTileset_AzaleaGym;
+extern const struct Tileset gTileset_Forest;
+extern const struct Tileset gTileset_GameCorner;
+extern const struct Tileset gTileset_Gatehouse;
+extern const struct Tileset gTileset_Goldenrod;
+extern const struct Tileset gTileset_GoldenrodGym;
+extern const struct Tileset gTileset_MagnetTrain;
+extern const struct Tileset gTileset_NationalPark;
+extern const struct Tileset gTileset_NewBark;
+extern const struct Tileset gTileset_PagodaTower;
+extern const struct Tileset gTileset_PlayersHouse;
+extern const struct Tileset gTileset_RadioTower;
+extern const struct Tileset gTileset_RockTunnel;
+extern const struct Tileset gTileset_RuinsOfAlph;
+extern const struct Tileset gTileset_Underground;
+extern const struct Tileset gTileset_Violet;
+extern const struct Tileset gTileset_VioletGym;
 
 #endif //GUARD_tilesets_H

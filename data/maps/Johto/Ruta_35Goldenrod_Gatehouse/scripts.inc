@@ -1,0 +1,22 @@
+.global Ruta_35Goldenrod_Gatehouse_MapScripts
+Ruta_35Goldenrod_Gatehouse_MapScripts::
+	.byte 0
+
+.global Ruta_35Goldenrod_Gatehouse_EventScript_Officer
+Ruta_35Goldenrod_Gatehouse_EventScript_Officer::
+	msgbox Ruta_35Goldenrod_Gatehouse_Text_Officer, MSGBOX_NPC
+	end
+
+.global Ruta_35Goldenrod_Gatehouse_EventScript_ConcernedWoman
+Ruta_35Goldenrod_Gatehouse_EventScript_ConcernedWoman::
+	msgbox Ruta_35Goldenrod_Gatehouse_Text_ConcernedWoman, MSGBOX_NPC
+	end
+
+.global Ruta_35Goldenrod_Gatehouse_EventScript_CuriousMan
+Ruta_35Goldenrod_Gatehouse_EventScript_CuriousMan::
+	msgbox Ruta_35Goldenrod_Gatehouse_Text_CuriousMan, MSGBOX_NPC
+	end
+
+Ruta_35Goldenrod_Gatehouse_Text_Officer: .string "Officer.$"
+Ruta_35Goldenrod_Gatehouse_Text_ConcernedWoman: .string "Concerned woman.$"
+Ruta_35Goldenrod_Gatehouse_Text_CuriousMan: .string "Curious man.$"

@@ -1,0 +1,9 @@
+.global Underground_Path_North_South_Tunnel_MapScripts
+Underground_Path_North_South_Tunnel_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, UndergroundPath_NorthSouthTunnel_OnTransition
+	.byte 0
+
+.global UndergroundPath_NorthSouthTunnel_OnTransition
+UndergroundPath_NorthSouthTunnel_OnTransition::
+	setworldmapflag FLAG_WORLD_MAP_KANTO_UNDERGROUND_PATH_NORTE_SUR_TUNNEL
+	end

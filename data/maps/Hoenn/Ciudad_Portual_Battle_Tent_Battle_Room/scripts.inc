@@ -1,0 +1,103 @@
+@ On this map the player will automatically walk into the room, but the camera is supposed to remain still.
+@ To do this GF sets the player (LOCALID_PLAYER) invisible and creates a fake player object (LOCALID_SLATEPORT_TENT_BATTLE_PLAYER).
+@ The graphics of this fake player object are represented with VAR_OBJ_GFX_ID_1.
+@ The graphics of the opponent are represented with VAR_OBJ_GFX_ID_0, which will ultimately be set by factory_setopponentgfx.
+
+Ciudad_Portual_Battle_Tent_Battle_Room_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Ciudad_Portual_Battle_Tent_Battle_Room_OnTransition
+	map_script MAP_SCRIPT_ON_WARP_INTO_TABLE, Ciudad_Portual_Battle_Tent_Battle_Room_OnWarp
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Ciudad_Portual_Battle_Tent_Battle_Room_OnFrame
+	.byte 0
+
+Ciudad_Portual_Battle_Tent_Battle_Room_OnTransition:
+	call Ciudad_Portual_Battle_Tent_Battle_Room_EventScript_SetPlayerGfx
+	end
+
+Ciudad_Portual_Battle_Tent_Battle_Room_EventScript_SetPlayerGfx::
+	checkplayergender
+	goto_if_eq VAR_RESULT, MALE, Ciudad_Portual_Battle_Tent_Battle_Room_EventScript_SetPlayerGfxMale
+	goto_if_eq VAR_RESULT, FEMALE, Ciudad_Portual_Battle_Tent_Battle_Room_EventScript_SetPlayerGfxFemale
+	return
+
+Ciudad_Portual_Battle_Tent_Battle_Room_EventScript_SetPlayerGfxMale::
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL
+	return
+
+Ciudad_Portual_Battle_Tent_Battle_Room_EventScript_SetPlayerGfxFemale::
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_RIVAL_MAY_NORMAL
+	return
+
+Ciudad_Portual_Battle_Tent_Battle_Room_OnWarp:
+	map_script_2 VAR_TEMP_1, 0, Ciudad_Portual_Battle_Tent_Battle_Room_EventScript_SetUpObjects
+	.2byte 0
+
+Ciudad_Portual_Battle_Tent_Battle_Room_EventScript_SetUpObjects::
+	setvar VAR_TEMP_1, 1
+	hideobjectat LOCALID_PLAYER, MAP_HOENN_PUEBLO_PARDAL_BATTLE_TENT_SALA
+	hideobjectat LOCALID_SLATEPORT_TENT_BATTLE_OPPONENT, MAP_HOENN_CIUDAD_PORTUAL_BATTLE_TENT_SALA
+	end
+
+Ciudad_Portual_Battle_Tent_Battle_Room_OnFrame:
+	map_script_2 VAR_TEMP_0, 0, Ciudad_Portual_Battle_Tent_Battle_Room_EventScript_EnterRoom
+	.2byte 0
+
+Ciudad_Portual_Battle_Tent_Battle_Room_EventScript_EnterRoom::
+	applymovement LOCALID_SLATEPORT_TENT_BATTLE_PLAYER, Ciudad_Portual_Battle_Tent_Battle_Room_Movement_PlayerEnter
+	waitmovement 0
+	factory_setopponentgfx
+	setobjectxyperm LOCALID_SLATEPORT_TENT_BATTLE_OPPONENT, 5, 1
+	removeobject LOCALID_SLATEPORT_TENT_BATTLE_OPPONENT
+	delay 1
+	addobject LOCALID_SLATEPORT_TENT_BATTLE_OPPONENT
+	applymovement LOCALID_SLATEPORT_TENT_BATTLE_OPPONENT, Ciudad_Portual_Battle_Tent_Battle_Room_Movement_OpponentEnter
+	waitmovement 0
+	battletent_getopponentintro
+	lockall
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	waitmessage
+	closemessage
+	special HealPlayerParty
+	dofacilitytrainerbattle FACILITY_BATTLE_FACTORY
+	waitstate
+	switch VAR_RESULT
+	case 1, Ciudad_Portual_Battle_Tent_Battle_Room_EventScript_DefeatedOpponent
+Ciudad_Portual_BattleTent_EventScript_WarpToLobbyLost::
+	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, CHALLENGE_STATUS_LOST
+	special LoadPlayerParty
+	warp MAP_HOENN_CIUDAD_PORTUAL_BATTLE_TENT_LOBBY, 6, 6
+	waitstate
+@ forced stop
+
+Ciudad_Portual_Battle_Tent_Battle_Room_EventScript_DefeatedOpponent::
+	frontier_get FRONTIER_DATA_BATTLE_NUM
+	addvar VAR_RESULT, 1
+	frontier_set FRONTIER_DATA_BATTLE_NUM, VAR_RESULT
+	switch VAR_RESULT
+	case 3, Ciudad_Portual_Battle_Tent_Battle_Room_EventScript_WarpToLobbyWon
+	setvar VAR_0x8006, 1
+	warp MAP_HOENN_CIUDAD_PORTUAL_BATTLE_TENT_PASILLO, 2, 3
+	waitstate
+@ forced stop
+
+Ciudad_Portual_Battle_Tent_Battle_Room_EventScript_WarpToLobbyWon::
+	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, CHALLENGE_STATUS_WON
+	special LoadPlayerParty
+	warp MAP_HOENN_CIUDAD_PORTUAL_BATTLE_TENT_LOBBY, 6, 6
+	waitstate
+@ forced stop
+
+Ciudad_Portual_Battle_Tent_Battle_Room_Movement_PlayerEnter:
+	walk_up
+	walk_up
+	walk_up
+	walk_in_place_faster_right
+	step_end
+
+Ciudad_Portual_Battle_Tent_Battle_Room_Movement_OpponentEnter:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_in_place_faster_left
+	step_end
+

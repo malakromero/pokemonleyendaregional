@@ -1,0 +1,406 @@
+Pueblo_Lavacalda_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Pueblo_Lavacalda_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Pueblo_Lavacalda_OnFrame
+	.byte 0
+
+Pueblo_Lavacalda_OnTransition:
+	setflag FLAG_VISITED_LAVARIDGE_TOWN
+	call_if_set FLAG_WHITEOUT_TO_LAVARIDGE, Pueblo_Lavacalda_EventScript_ClearLavaridgeWhiteOut
+	call_if_set FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY, Pueblo_Lavacalda_EventScript_ShowMtChimneyTrainers
+	call Common_EventScript_SetupRivalGfxId
+	call Common_EventScript_SetupRivalOnBikeGfxId
+	call_if_eq VAR_LAVARIDGE_TOWN_STATE, 1, Pueblo_Lavacalda_EventScript_CheckSetRivalPos
+	call_if_eq VAR_LAVARIDGE_TOWN_STATE, 1, Pueblo_Lavacalda_EventScript_HideMapNamePopup
+	end
+
+Pueblo_Lavacalda_EventScript_ClearLavaridgeWhiteOut::
+	clearflag FLAG_WHITEOUT_TO_LAVARIDGE
+	return
+
+Pueblo_Lavacalda_EventScript_CheckSetRivalPos::
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_eq VAR_0x8004, 9, Pueblo_Lavacalda_EventScript_SetRivalPos
+	return
+
+Pueblo_Lavacalda_EventScript_SetRivalPos::
+	setobjectxyperm LOCALID_LAVARIDGE_RIVAL, 11, 9
+	setobjectxyperm LOCALID_LAVARIDGE_RIVAL_ON_BIKE, 9, 8
+	setobjectmovementtype LOCALID_LAVARIDGE_RIVAL_ON_BIKE, MOVEMENT_TYPE_FACE_UP
+	clearflag FLAG_HIDE_LAVARIDGE_TOWN_RIVAL
+	return
+
+Pueblo_Lavacalda_EventScript_ShowMtChimneyTrainers::
+	clearflag FLAG_HIDE_MT_CHIMNEY_TRAINERS
+	return
+
+Pueblo_Lavacalda_EventScript_HideMapNamePopup::
+	setflag FLAG_HIDE_MAP_NAME_POPUP
+	return
+
+Pueblo_Lavacalda_OnFrame:
+	map_script_2 VAR_LAVARIDGE_TOWN_STATE, 1, Pueblo_Lavacalda_EventScript_RivalGiveGoGoggles
+	.2byte 0
+
+Pueblo_Lavacalda_EventScript_RivalGiveGoGoggles::
+	lockall
+	getplayerxy VAR_0x8008, VAR_0x8009
+	call_if_eq VAR_0x8008, 9, Pueblo_Lavacalda_EventScript_RivalNoticePlayer
+	call_if_ne VAR_0x8008, 9, Pueblo_Lavacalda_EventScript_RivalExitHerbShop
+	delay 20
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, Pueblo_Lavacalda_EventScript_PlayMayMusic
+	call_if_eq VAR_RESULT, FEMALE, Pueblo_Lavacalda_EventScript_PlayBrendanMusic
+	call_if_eq VAR_0x8008, 9, Pueblo_Lavacalda_EventScript_RivalApproachPlayer1
+	call_if_ne VAR_0x8008, 9, Pueblo_Lavacalda_EventScript_RivalApproachPlayer2
+	checkplayergender
+	goto_if_eq VAR_RESULT, MALE, Pueblo_Lavacalda_EventScript_MayGiveGoGoggles
+	goto_if_eq VAR_RESULT, FEMALE, Pueblo_Lavacalda_EventScript_BrendanGiveGoGoggles
+	end
+
+Pueblo_Lavacalda_EventScript_MayGiveGoGoggles::
+	msgbox Pueblo_Lavacalda_Text_MayNiceBadgesTakeThis, MSGBOX_DEFAULT
+	giveitem ITEM_GO_GOGGLES
+	setflag FLAG_RECEIVED_GO_GOGGLES
+	msgbox Pueblo_Lavacalda_Text_MayExplainGoGogglesChallengeDad, MSGBOX_DEFAULT
+	goto Pueblo_Lavacalda_EventScript_RivalExit
+	end
+
+Pueblo_Lavacalda_EventScript_BrendanGiveGoGoggles::
+	msgbox Pueblo_Lavacalda_Text_BrendanNiceBadgesTakeThis, MSGBOX_DEFAULT
+	giveitem ITEM_GO_GOGGLES
+	setflag FLAG_RECEIVED_GO_GOGGLES
+	msgbox Pueblo_Lavacalda_Text_BrendanExplainGoGogglesChallengeDad, MSGBOX_DEFAULT
+	goto Pueblo_Lavacalda_EventScript_RivalExit
+	end
+
+Pueblo_Lavacalda_EventScript_RivalExit::
+	closemessage
+	removeobject LOCALID_LAVARIDGE_RIVAL
+	addobject LOCALID_LAVARIDGE_RIVAL_ON_BIKE
+	delay 30
+	call_if_eq VAR_0x8008, 9, Pueblo_Lavacalda_EventScript_RivalExit1
+	call_if_ne VAR_0x8008, 9, Pueblo_Lavacalda_EventScript_RivalExit2
+	removeobject LOCALID_LAVARIDGE_RIVAL_ON_BIKE
+	setvar VAR_LAVARIDGE_TOWN_STATE, 2
+	clearflag FLAG_HIDE_MAP_NAME_POPUP
+	savebgm MUS_DUMMY
+	fadedefaultbgm
+	releaseall
+	end
+
+Pueblo_Lavacalda_EventScript_PlayMayMusic::
+	playbgm MUS_ENCOUNTER_MAY, TRUE
+	return
+
+Pueblo_Lavacalda_EventScript_PlayBrendanMusic::
+	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
+	return
+
+Pueblo_Lavacalda_EventScript_RivalNoticePlayer::
+	applymovement LOCALID_LAVARIDGE_RIVAL, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	playse SE_PIN
+	applymovement LOCALID_LAVARIDGE_RIVAL, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_LAVARIDGE_RIVAL, Common_Movement_Delay48
+	waitmovement 0
+	return
+
+Pueblo_Lavacalda_EventScript_RivalExitHerbShop::
+	opendoor 12, 15
+	waitdooranim
+	addobject LOCALID_LAVARIDGE_RIVAL
+	applymovement LOCALID_LAVARIDGE_RIVAL, Pueblo_Lavacalda_Movement_RivalExitHerbShop
+	waitmovement 0
+	closedoor 12, 15
+	waitdooranim
+	applymovement LOCALID_LAVARIDGE_RIVAL, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	playse SE_PIN
+	applymovement LOCALID_LAVARIDGE_RIVAL, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_LAVARIDGE_RIVAL, Common_Movement_Delay48
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	return
+
+Pueblo_Lavacalda_EventScript_RivalApproachPlayer1::
+	applymovement LOCALID_LAVARIDGE_RIVAL, Pueblo_Lavacalda_Movement_RivalApproachPlayer1
+	waitmovement 0
+	return
+
+Pueblo_Lavacalda_EventScript_RivalApproachPlayer2::
+	applymovement LOCALID_LAVARIDGE_RIVAL, Pueblo_Lavacalda_Movement_RivalApproachPlayer2
+	waitmovement 0
+	return
+
+Pueblo_Lavacalda_EventScript_RivalExit1::
+	applymovement LOCALID_PLAYER, Pueblo_Lavacalda_Movement_PlayerWatchRivalExit
+	applymovement LOCALID_LAVARIDGE_RIVAL_ON_BIKE, Pueblo_Lavacalda_Movement_RivalExit1
+	waitmovement 0
+	return
+
+Pueblo_Lavacalda_EventScript_RivalExit2::
+	applymovement LOCALID_LAVARIDGE_RIVAL_ON_BIKE, Pueblo_Lavacalda_Movement_RivalExit2
+	waitmovement 0
+	return
+
+Pueblo_Lavacalda_Movement_RivalExit2:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+Pueblo_Lavacalda_Movement_PlayerWatchRivalExit:
+	delay_16
+	delay_8
+	walk_in_place_faster_right
+	step_end
+
+Pueblo_Lavacalda_Movement_RivalExit1:
+	walk_fast_down
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	step_end
+
+Pueblo_Lavacalda_Movement_RivalApproachPlayer2:
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	step_end
+
+Pueblo_Lavacalda_Movement_RivalApproachPlayer1:
+	walk_left
+	walk_left
+	walk_up
+	step_end
+
+Pueblo_Lavacalda_Movement_RivalExitHerbShop:
+	walk_down
+	step_end
+
+Pueblo_Lavacalda_EventScript_HotSpringsTrigger::
+	specialvar VAR_RESULT, GetPlayerFacingDirection
+	goto_if_eq VAR_RESULT, DIR_SOUTH, Pueblo_Lavacalda_EventScript_EnteredHotSprings
+	end
+
+Pueblo_Lavacalda_EventScript_EnteredHotSprings::
+	incrementgamestat GAME_STAT_ENTERED_HOT_SPRINGS
+	end
+
+Pueblo_Lavacalda_EventScript_ExpertM::
+	msgbox Pueblo_Lavacalda_Text_HotSpringsNeverRunDry, MSGBOX_NPC
+	end
+
+Pueblo_Lavacalda_EventScript_OldMan::
+	msgbox Pueblo_Lavacalda_Text_PokemonNippedBackside, MSGBOX_SIGN
+	end
+
+Pueblo_Lavacalda_EventScript_Twin::
+	msgbox Pueblo_Lavacalda_Text_BatheInHotSpringsEveryDay, MSGBOX_NPC
+	end
+
+Pueblo_Lavacalda_EventScript_HotSpringsOldWoman1::
+	msgbox Pueblo_Lavacalda_Text_IfPokemonInHotSprings, MSGBOX_NPC
+	end
+
+Pueblo_Lavacalda_EventScript_HotSpringsOldWoman2::
+	msgbox Pueblo_Lavacalda_Text_HotSpringsClaims, MSGBOX_NPC
+	end
+
+Pueblo_Lavacalda_EventScript_ExpertF::
+	msgbox Pueblo_Lavacalda_Text_OhYouLikeHotSprings, MSGBOX_NPC
+	end
+
+Pueblo_Lavacalda_EventScript_EggWoman::
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_LAVARIDGE_EGG, Pueblo_Lavacalda_EventScript_ReceivedEgg
+	msgbox Pueblo_Lavacalda_Text_HaveEggWillYouTakeIt, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Pueblo_Lavacalda_EventScript_DeclineEgg
+	getpartysize
+	goto_if_eq VAR_RESULT, PARTY_SIZE, Pueblo_Lavacalda_EventScript_NoRoomForEgg
+	msgbox Pueblo_Lavacalda_Text_HopeYoullWalkPlentyWithEgg, MSGBOX_DEFAULT
+	setflag FLAG_RECEIVED_LAVARIDGE_EGG
+	playfanfare MUS_OBTAIN_ITEM
+	message Pueblo_Lavacalda_Text_ReceivedTheEgg
+	waitfanfare
+	giveegg SPECIES_WYNAUT
+	release
+	end
+
+Pueblo_Lavacalda_EventScript_ReceivedEgg::
+	msgbox Pueblo_Lavacalda_Text_EverySoOftenEggFoundAtDayCare, MSGBOX_DEFAULT
+	release
+	end
+
+Pueblo_Lavacalda_EventScript_NoRoomForEgg::
+	msgbox Pueblo_Lavacalda_Text_NoRoomForThisEgg, MSGBOX_DEFAULT
+	release
+	end
+
+Pueblo_Lavacalda_EventScript_DeclineEgg::
+	msgbox Pueblo_Lavacalda_Text_AsYouWishThen, MSGBOX_DEFAULT
+	release
+	end
+
+Pueblo_Lavacalda_EventScript_TownSign::
+	msgbox Pueblo_Lavacalda_Text_TownSign, MSGBOX_SIGN
+	end
+
+Pueblo_Lavacalda_EventScript_GymSign::
+	msgbox Pueblo_Lavacalda_Text_GymSign, MSGBOX_SIGN
+	end
+
+Pueblo_Lavacalda_EventScript_HerbShopSign::
+	msgbox Pueblo_Lavacalda_Text_HerbShopSign, MSGBOX_SIGN
+	end
+
+Pueblo_Lavacalda_Text_MayNiceBadgesTakeThis:
+	.string "MAY: {PLAYER}{KUN}! Long time no see!\p"
+	.string "Oh? While I visited the hot springs,\n"
+	.string "you got the LAVARIDGE GYM BADGE.\p"
+	.string "You must have collected\n"
+	.string "good POKéMON…\l"
+	.string "No, I believe you raised some.\p"
+	.string "I guess it would be okay for you to\n"
+	.string "have this.$"
+
+Pueblo_Lavacalda_Text_MayExplainGoGogglesChallengeDad:
+	.string "MAY: With those GO-GOGGLES, you'll\n"
+	.string "have no trouble getting through the\l"
+	.string "desert near ROUTE 111.\p"
+	.string "But, wow, {PLAYER}{KUN}…\n"
+	.string "Challenging GYMS…\p"
+	.string "You're trying hard because you don't\n"
+	.string "want to lose to me, I bet!\p"
+	.string "{PLAYER}{KUN}, I think I should challenge\n"
+	.string "your dad in PETALBURG GYM.\p"
+	.string "See you again!$"
+
+Pueblo_Lavacalda_Text_BrendanNiceBadgesTakeThis:
+	.string "BRENDAN: {PLAYER}, hey, it's been a while.\n"
+	.string "How's it going?\p"
+	.string "Hmm…\n"
+	.string "That's a decent collection of BADGES.\p"
+	.string "All right, then.\n"
+	.string "You may as well have this.$"
+
+Pueblo_Lavacalda_Text_BrendanExplainGoGogglesChallengeDad:
+	.string "BRENDAN: Keep those with you if you're\n"
+	.string "planning on going into that desert near\l"
+	.string "ROUTE 111.\p"
+	.string "There should be some POKéMON that\n"
+	.string "are exclusively desert-dwellers.\l"
+	.string "You might look around for those.\p"
+	.string "As for me…\n"
+	.string "I'm considering challenging NORMAN,\l"
+	.string "the GYM LEADER of PETALBURG.\p"
+	.string "Unlike you, {PLAYER}, your dad looks like\n"
+	.string "he really is tough.\p"
+	.string "See you around!$"
+
+Pueblo_Lavacalda_Text_HaveEggWillYouTakeIt:
+	.string "I have here an EGG.\p"
+	.string "I'd hoped to hatch it by covering it in\n"
+	.string "hot sand by the hot springs.\l"
+	.string "But that doesn't seem to be enough…\p"
+	.string "I've heard it would be best if it were\n"
+	.string "kept together with POKéMON and\l"
+	.string "carried about.\p"
+	.string "You are a TRAINER, yes?\n"
+	.string "And your POKéMON radiate vitality.\p"
+	.string "So, what say you?\n"
+	.string "Will you take this EGG to hatch?$"
+
+Pueblo_Lavacalda_Text_HopeYoullWalkPlentyWithEgg:
+	.string "Good! I hope you'll walk plenty with\n"
+	.string "this here EGG!$"
+
+Pueblo_Lavacalda_Text_ReceivedTheEgg:
+	.string "{PLAYER} received the EGG.$"
+
+Pueblo_Lavacalda_Text_NoRoomForThisEgg:
+	.string "Oh? You've too many POKéMON.\n"
+	.string "There's no room for this EGG…$"
+
+Pueblo_Lavacalda_Text_AsYouWishThen:
+	.string "As you wish, then…\p"
+	.string "If you have a change of heart about\n"
+	.string "hatching this EGG, I will be here.$"
+
+Pueblo_Lavacalda_Text_EverySoOftenEggFoundAtDayCare:
+	.string "Every so often, an EGG will be found at\n"
+	.string "the POKéMON DAY CARE.\p"
+	.string "Or at least that's how the rumor goes.$"
+
+Pueblo_Lavacalda_Text_HotSpringsNeverRunDry:
+	.string "We draw as much hot water as we need,\n"
+	.string "and yet the hot springs never run dry.\p"
+	.string "Isn't it magical?\p"
+	.string "These hot springs appear near active\n"
+	.string "volcanoes. Veins of water under the\l"
+	.string "ground are heated by magma to well up\l"
+	.string "as hot springs.$"
+
+Pueblo_Lavacalda_Text_PokemonNippedBackside:
+	.string "Being buried in this hot sand is…\n"
+	.string "Sigh…\p"
+	.string "So warm and heavenly…\p"
+	.string "Eh? Gyaah! Ouch!\p"
+	.string "A POKéMON nipped my backside!$"
+
+Pueblo_Lavacalda_Text_OhYouLikeHotSprings:
+	.string "Oh, you like hot springs, do you?\p"
+	.string "That's surprising for one as young\n"
+	.string "as you.$"
+
+Pueblo_Lavacalda_Text_BatheInHotSpringsEveryDay:
+	.string "I bathe in the hot springs every day.\p"
+	.string "I want to become a beautiful and strong\n"
+	.string "GYM LEADER like FLANNERY.$"
+
+Pueblo_Lavacalda_Text_IfPokemonInHotSprings:
+	.string "If people put POKéMON in hot springs,\n"
+	.string "it might be seriously strange.\p"
+	.string "Why, it might be an electric bath, or\n"
+	.string "a bubble bath, or even a lava bath…$"
+
+Pueblo_Lavacalda_Text_HotSpringsClaims:
+	.string "They're claiming that these hot springs\n"
+	.string "are good for calming nervous tension,\l"
+	.string "relieving aching muscles, solving\l"
+	.string "romantic problems, and attracting\l"
+	.string "money…$"
+
+Pueblo_Lavacalda_Text_TownSign:
+	.string "LAVARIDGE TOWN\p"
+	.string "“POKéMON CENTER HOT SPRINGS\n"
+	.string "An excellent place for relaxing!”$"
+
+Pueblo_Lavacalda_Text_GymSign:
+	.string "LAVARIDGE TOWN POKéMON GYM\n"
+	.string "LEADER: FLANNERY\l"
+	.string "“One with a fiery passion that burns!”$"
+
+Pueblo_Lavacalda_Text_HerbShopSign:
+	.string "POKéMON HERB SHOP\n"
+	.string "“Bitter taste--better cure!”$"
+

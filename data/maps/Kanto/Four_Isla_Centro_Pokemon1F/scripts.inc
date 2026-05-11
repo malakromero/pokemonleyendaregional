@@ -1,0 +1,47 @@
+.global Four_Isla_Centro_Pokemon1F_MapScripts
+Four_Isla_Centro_Pokemon1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Four_Isla_Centro_Pokemon1F_OnTransition
+	map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume
+	.byte 0
+
+.global Four_Isla_Centro_Pokemon1F_OnTransition
+Four_Isla_Centro_Pokemon1F_OnTransition::
+	setrespawn HEAL_LOCATION_FOUR_ISLA
+	end
+
+.global Four_Isla_Centro_Pokemon1F_EventScript_Nurse
+Four_Isla_Centro_Pokemon1F_EventScript_Nurse::
+	lock
+	faceplayer
+	call EventScript_PkmnCenterNurse_Frlg
+	release
+	end
+
+.global Four_Isla_Centro_Pokemon1F_EventScript_Man
+Four_Isla_Centro_Pokemon1F_EventScript_Man::
+	msgbox Four_Isla_Centro_Pokemon1F_Text_RareIceMonsInCave, MSGBOX_NPC
+	end
+
+.global Four_Isla_Centro_Pokemon1F_EventScript_Woman
+Four_Isla_Centro_Pokemon1F_EventScript_Woman::
+	msgbox Four_Isla_Centro_Pokemon1F_Text_DayCarePeopleFoundEggBefore, MSGBOX_NPC
+	end
+
+.global Four_Isla_Centro_Pokemon1F_EventScript_Gentleman
+Four_Isla_Centro_Pokemon1F_EventScript_Gentleman::
+	msgbox Four_Isla_Centro_Pokemon1F_Text_NewPokemonJournalHasntArrived, MSGBOX_NPC
+	end
+
+.global Four_Isla_Centro_Pokemon1F_EventScript_PokemonJournal
+Four_Isla_Centro_Pokemon1F_EventScript_PokemonJournal::
+	msgbox Four_Isla_Centro_Pokemon1F_Text_PokemonJournal, MSGBOX_SIGN
+	end
+
+Four_Isla_Centro_Pokemon1F_Text_PokemonJournal:
+	.string "Es un POKéMON JOURNAL.$"
+
+Four_Isla_Centro_Pokemon1F_Text_RareIceMonsInCave: .string "Rare ICE POKéMON live in ICEFALL CAVE.$"
+Four_Isla_Centro_Pokemon1F_Text_DayCarePeopleFoundEggBefore: .string "The DAY CARE people found an EGG!$"
+Four_Isla_Centro_Pokemon1F_Text_NewPokemonJournalHasntArrived: .string "The new POKéMON JOURNAL hasn't arrived.$"
+
+

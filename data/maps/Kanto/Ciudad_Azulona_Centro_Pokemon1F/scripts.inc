@@ -1,0 +1,72 @@
+.global Ciudad_Azulona_Centro_Pokemon1F_MapScripts
+Ciudad_Azulona_Centro_Pokemon1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Ciudad_Azulona_PokemonCenter_1F_OnTransition
+	map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume
+	.byte 0
+
+.global Ciudad_Azulona_PokemonCenter_1F_OnTransition
+Ciudad_Azulona_PokemonCenter_1F_OnTransition::
+	setrespawn HEAL_LOCATION_AZULONA_CIUDAD
+	end
+
+.global Ciudad_Azulona_PokemonCenter_1F_EventScript_Nurse
+Ciudad_Azulona_PokemonCenter_1F_EventScript_Nurse::
+	lock
+	faceplayer
+	call EventScript_PkmnCenterNurse_Frlg
+	release
+	end
+
+.global Ciudad_Azulona_PokemonCenter_1F_EventScript_Gentleman
+Ciudad_Azulona_PokemonCenter_1F_EventScript_Gentleman::
+	msgbox Ciudad_Azulona_PokemonCenter_1F_Text_PokeFluteAwakensSleepingMons, MSGBOX_NPC
+	end
+
+.global Ciudad_Azulona_PokemonCenter_1F_EventScript_CooltrainerF
+Ciudad_Azulona_PokemonCenter_1F_EventScript_CooltrainerF::
+	msgbox Ciudad_Azulona_PokemonCenter_1F_Text_RodeHereFromFuchsia, MSGBOX_NPC
+	end
+
+.global Ciudad_Azulona_PokemonCenter_1F_EventScript_Youngster
+Ciudad_Azulona_PokemonCenter_1F_EventScript_Youngster::
+	msgbox Ciudad_Azulona_PokemonCenter_1F_Text_GoToCyclingRoadIfIHadBike, MSGBOX_NPC
+	end
+
+.global Ciudad_Azulona_PokemonCenter_1F_Text_PokeFluteAwakensSleepingMons
+Ciudad_Azulona_PokemonCenter_1F_Text_PokeFluteAwakensSleepingMons::
+	.string "A POKé FLUTE awakens sleeping\n"
+	.string "POKéMON. You know that.\p"
+	.string "It does so with a sound that only\n"
+	.string "they can hear.$"
+
+.global Ciudad_Azulona_PokemonCenter_1F_Text_RodeHereFromFuchsia
+Ciudad_Azulona_PokemonCenter_1F_Text_RodeHereFromFuchsia::
+	.string "I rode here from FUCHSIA.\p"
+	.string "It's an uphill ride on CYCLING\n"
+	.string "ROAD, so I'm exhausted.$"
+
+.global Ciudad_Azulona_PokemonCenter_1F_Text_GoToCyclingRoadIfIHadBike
+Ciudad_Azulona_PokemonCenter_1F_Text_GoToCyclingRoadIfIHadBike::
+	.string "If I had a BIKE, I would go to\n"
+	.string "CYCLING ROAD!$"
+
+
+.global Ciudad_Azulona_Centro_Pokemon1F_EventScript_Nurse
+.global Ciudad_Azulona_Centro_Pokemon1F_EventScript_Nurse
+Ciudad_Azulona_Centro_Pokemon1F_EventScript_Nurse::
+	goto Ciudad_Azulona_PokemonCenter_1F_EventScript_Nurse
+
+.global Ciudad_Azulona_Centro_Pokemon1F_EventScript_Gentleman
+.global Ciudad_Azulona_Centro_Pokemon1F_EventScript_Gentleman
+Ciudad_Azulona_Centro_Pokemon1F_EventScript_Gentleman::
+	goto Ciudad_Azulona_PokemonCenter_1F_EventScript_Gentleman
+
+.global Ciudad_Azulona_Centro_Pokemon1F_EventScript_CooltrainerF
+.global Ciudad_Azulona_Centro_Pokemon1F_EventScript_CooltrainerF
+Ciudad_Azulona_Centro_Pokemon1F_EventScript_CooltrainerF::
+	goto Ciudad_Azulona_PokemonCenter_1F_EventScript_CooltrainerF
+
+.global Ciudad_Azulona_Centro_Pokemon1F_EventScript_Youngster
+.global Ciudad_Azulona_Centro_Pokemon1F_EventScript_Youngster
+Ciudad_Azulona_Centro_Pokemon1F_EventScript_Youngster::
+	goto Ciudad_Azulona_PokemonCenter_1F_EventScript_Youngster

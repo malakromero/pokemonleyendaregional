@@ -490,6 +490,15 @@ const u16 gTrainerPalette_BlueP[] = INCBIN_U16("graphics/trainers/palettes/brend
 const u32 gTrainerFrontPic_Chris[] = INCBIN_U32("graphics/trainers/front_pics/brendan.4bpp.smol");
 const u16 gTrainerPalette_Chris[] = INCBIN_U16("graphics/trainers/palettes/brendan.gbapal");
 
+const u32 gTrainerFrontPic_Gold[] = INCBIN_U32("external/crystaldust/graphics/trainers/front_pics/gold_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Gold[] = INCBIN_U16("graphics/trainers/palettes/gold.gbapal");
+
+const u32 gTrainerFrontPic_Kris[] = INCBIN_U32("external/crystaldust/graphics/trainers/front_pics/kris_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Kris[] = INCBIN_U16("graphics/trainers/palettes/kris.gbapal");
+
+const u32 gTrainerFrontPic_Silver[] = INCBIN_U32("external/crystaldust/graphics/trainers/front_pics/rival_front_pic.4bpp.smol");
+const u16 gTrainerPalette_Silver[] = INCBIN_U16("graphics/trainers/palettes/rival.gbapal");
+
 const u8 gTrainerBackPic_Malak[] = INCBIN_U8("graphics/trainers/back_pics/malak.4bpp");
 const u8 gTrainerBackPic_BlueP[] = INCBIN_U8("graphics/trainers/back_pics/blue_p.4bpp");
 const u8 gTrainerBackPic_Chris[] = INCBIN_U8("graphics/trainers/back_pics/chris.4bpp");
@@ -669,6 +678,9 @@ const struct TrainerSprite gTrainerSprites[] =
     TRAINER_SPRITE(TRAINER_PIC_FRONT_MALAK, gTrainerFrontPic_Malak, gTrainerPalette_Malak),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_BLUE_P, gTrainerFrontPic_BlueP, gTrainerPalette_BlueP),
     TRAINER_SPRITE(TRAINER_PIC_FRONT_CHRIS, gTrainerFrontPic_Chris, gTrainerPalette_Chris),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_GOLD, gTrainerFrontPic_Gold, gTrainerPalette_Gold),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_KRIS, gTrainerFrontPic_Kris, gTrainerPalette_Kris),
+    TRAINER_SPRITE(TRAINER_PIC_FRONT_SILVER, gTrainerFrontPic_Silver, gTrainerPalette_Silver),
 
 };
 

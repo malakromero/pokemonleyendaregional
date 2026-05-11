@@ -1,0 +1,9 @@
+.global Four_Isla_Icefall_Cave_Entrada_MapScripts
+Four_Isla_Icefall_Cave_Entrada_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, FourIsland_IcefallCave_Entrance_OnTransition
+	.byte 0
+
+.global FourIsland_IcefallCave_Entrance_OnTransition
+FourIsland_IcefallCave_Entrance_OnTransition::
+	setworldmapflag FLAG_WORLD_MAP_KANTO_FOUR_ISLA_ICEFALL_CAVE_ENTRADA
+	end

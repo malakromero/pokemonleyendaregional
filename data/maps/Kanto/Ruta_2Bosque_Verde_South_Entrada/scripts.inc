@@ -1,0 +1,16 @@
+.global Ruta_2Bosque_Verde_South_Entrada_MapScripts
+Ruta_2Bosque_Verde_South_Entrada_MapScripts::
+	.byte 0
+
+.global Ruta_2Bosque_Verde_South_Entrada_EventScript_Woman1
+Ruta_2Bosque_Verde_South_Entrada_EventScript_Woman1::
+	msgbox Ruta_2Bosque_Verde_South_Entrada_Text_Woman1, MSGBOX_NPC
+	end
+
+.global Ruta_2Bosque_Verde_South_Entrada_EventScript_Woman2
+Ruta_2Bosque_Verde_South_Entrada_EventScript_Woman2::
+	msgbox Ruta_2Bosque_Verde_South_Entrada_Text_Woman2, MSGBOX_NPC
+	end
+
+Ruta_2Bosque_Verde_South_Entrada_Text_Woman1: .string "Woman 1.$"
+Ruta_2Bosque_Verde_South_Entrada_Text_Woman2: .string "Woman 2.$"

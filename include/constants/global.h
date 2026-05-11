@@ -28,7 +28,37 @@
 #include "config/overworld.h"
 #include "config/pokemon.h"
 #include "config/summary_screen.h"
+#ifdef __ASSEMBLER__
+#define DIR_NONE        0
+#define DIR_SOUTH       1
+#define DIR_NORTH       2
+#define DIR_WEST        3
+#define DIR_EAST        4
+#define DIR_SOUTHWEST   5
+#define DIR_SOUTHEAST   6
+#define DIR_NORTHWEST   7
+#define DIR_NORTHEAST   8
 
+#define TIME_MORNING 0
+#define TIME_DAY 1
+#define TIME_EVENING 2
+#define TIME_NIGHT 3
+
+#define DAY_SUNDAY    0
+#define DAY_MONDAY    1
+#define DAY_TUESDAY   2
+#define DAY_WEDNESDAY 3
+#define DAY_THURSDAY  4
+#define DAY_FRIDAY    5
+#define DAY_SATURDAY  6
+
+#define FALSE 0
+#define TRUE  1
+#define NO    0
+#define YES   1
+#endif
+
+#ifndef __ASSEMBLER__
 // Invalid Versions show as "----------" in Gen 4 and Gen 5's summary screen.
 // In Gens 6 and 7, invalid versions instead show "a distant land" in the summary screen.
 // In Gen 4 only, migrated Pokémon with Diamond, Pearl, or Platinum's ID show as "----------".
@@ -74,6 +104,8 @@ enum Language
     #define IS_FRLG 0
     #endif
 #endif
+#endif // __ASSEMBLER__
+
 #define GAME_LANGUAGE (LANGUAGE_ENGLISH)
 
 // party sizes
@@ -123,6 +155,7 @@ enum Language
 #define HALL_RECORDS_COUNT 3
 
 // Battle Frontier level modes.
+#ifndef __ASSEMBLER__
 enum FrontierLevelMode
 {
     FRONTIER_LVL_50,
@@ -130,6 +163,7 @@ enum FrontierLevelMode
     FRONTIER_LVL_TENT, // Special usage for indicating Battle Tent
     FRONTIER_LVL_MODE_COUNT = FRONTIER_LVL_TENT,
 };
+#endif // __ASSEMBLER__
 
 #define TRAINER_ID_LENGTH 4
 #define MAX_MON_MOVES 4
@@ -137,6 +171,7 @@ enum FrontierLevelMode
 
 #define CONTESTANT_COUNT 4
 
+#ifndef __ASSEMBLER__
 enum ContestCategories
 {
     CONTEST_CATEGORY_COOL,
@@ -148,6 +183,7 @@ enum ContestCategories
     CONTEST_CATEGORY_TOUGH,
     CONTEST_CATEGORIES_COUNT
 };
+#endif // __ASSEMBLER__
 
 // string lengths
 #define ITEM_NAME_LENGTH 20
@@ -172,12 +208,14 @@ enum ContestCategories
 
 #define MAX_STAMP_CARD_STAMPS 7
 
+#ifndef __ASSEMBLER__
 enum Gender
 {
     MALE,
     FEMALE,
     GENDER_COUNT,
 };
+#endif // __ASSEMBLER__
 
 #define NUM_BARD_SONG_WORDS    6
 #define NUM_STORYTELLER_TALES  4
@@ -200,6 +238,7 @@ enum Gender
 #define OPTIONS_BATTLE_STYLE_SHIFT 0
 #define OPTIONS_BATTLE_STYLE_SET 1
 
+#ifndef __ASSEMBLER__
 enum __attribute__((packed)) Direction
 {
     DIR_NONE,
@@ -225,6 +264,7 @@ enum Connection
     CONNECTION_DIVE,
     CONNECTION_EMERGE
 };
+#endif // __ASSEMBLER__
 
 #if TESTING
 #include "config/test.h"

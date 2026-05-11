@@ -8,9 +8,9 @@
 #include "constants/moves.h"
 #include "constants/pokemon.h"
 #include "constants/items.h"
-	.include "asm/macros.inc"
-	.include "asm/macros/battle_anim_script.inc"
-	.include "constants/constants.inc"
+#include "asm/macros.inc"
+#include "asm/macros/battle_anim_script.inc"
+#include "constants/constants.inc"
 
 	.section script_data, "aw", %progbits
 

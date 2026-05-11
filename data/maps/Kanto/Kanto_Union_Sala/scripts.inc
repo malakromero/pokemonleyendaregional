@@ -1,0 +1,165 @@
+.global Kanto_Union_Sala_MapScripts
+Kanto_Union_Sala_MapScripts::
+	map_script MAP_SCRIPT_ON_RESUME, UnionRoom_OnResume_Frlg
+	map_script MAP_SCRIPT_ON_TRANSITION, UnionRoom_OnTransition_Frlg
+	.byte 0
+
+.global UnionRoom_OnResume_Frlg
+UnionRoom_OnResume_Frlg::
+	setflag FLAG_HIDE_UNION_ROOM_PLAYER_1
+	setflag FLAG_HIDE_UNION_ROOM_PLAYER_2
+	setflag FLAG_HIDE_UNION_ROOM_PLAYER_3
+	setflag FLAG_HIDE_UNION_ROOM_PLAYER_4
+	setflag FLAG_HIDE_UNION_ROOM_PLAYER_5
+	setflag FLAG_HIDE_UNION_ROOM_PLAYER_6
+	setflag FLAG_HIDE_UNION_ROOM_PLAYER_7
+	setflag FLAG_HIDE_UNION_ROOM_PLAYER_8
+	removeobject LOCALID_UNION_ROOM_PLAYER_1
+	removeobject LOCALID_UNION_ROOM_PLAYER_2
+	removeobject LOCALID_UNION_ROOM_PLAYER_3
+	removeobject LOCALID_UNION_ROOM_PLAYER_4
+	removeobject LOCALID_UNION_ROOM_PLAYER_5
+	removeobject LOCALID_UNION_ROOM_PLAYER_6
+	removeobject LOCALID_UNION_ROOM_PLAYER_7
+	removeobject LOCALID_UNION_ROOM_PLAYER_8
+	special RunUnionRoom
+	end
+
+.global UnionRoom_OnTransition_Frlg
+UnionRoom_OnTransition_Frlg::
+	setflag FLAG_TEMP_HIDE_FOLLOWER
+	end
+
+.global UnionRoom_EventScript_Player1_Frlg
+UnionRoom_EventScript_Player1_Frlg::
+	lock
+	faceplayer
+	setvar VAR_RESULT, 1
+	waitstate
+	release
+	end
+
+.global UnionRoom_EventScript_Player2_Frlg
+UnionRoom_EventScript_Player2_Frlg::
+	lock
+	faceplayer
+	setvar VAR_RESULT, 2
+	waitstate
+	release
+	end
+
+.global UnionRoom_EventScript_Player3_Frlg
+UnionRoom_EventScript_Player3_Frlg::
+	lock
+	faceplayer
+	setvar VAR_RESULT, 3
+	waitstate
+	release
+	end
+
+.global UnionRoom_EventScript_Player4_Frlg
+UnionRoom_EventScript_Player4_Frlg::
+	lock
+	faceplayer
+	setvar VAR_RESULT, 4
+	waitstate
+	release
+	end
+
+.global UnionRoom_EventScript_Player5_Frlg
+UnionRoom_EventScript_Player5_Frlg::
+	lock
+	faceplayer
+	setvar VAR_RESULT, 5
+	waitstate
+	release
+	end
+
+.global UnionRoom_EventScript_Player6_Frlg
+UnionRoom_EventScript_Player6_Frlg::
+	lock
+	faceplayer
+	setvar VAR_RESULT, 6
+	waitstate
+	release
+	end
+
+.global UnionRoom_EventScript_Player7_Frlg
+UnionRoom_EventScript_Player7_Frlg::
+	lock
+	faceplayer
+	setvar VAR_RESULT, 7
+	waitstate
+	release
+	end
+
+.global UnionRoom_EventScript_Player8_Frlg
+UnionRoom_EventScript_Player8_Frlg::
+	lock
+	faceplayer
+	setvar VAR_RESULT, 8
+	waitstate
+	release
+	end
+
+.global UnionRoom_EventScript_Attendant_Frlg
+UnionRoom_EventScript_Attendant_Frlg::
+	lock
+	faceplayer
+	setvar VAR_RESULT, 9
+	waitstate
+	release
+	end
+
+.global UnionRoom_EventScript_Unused_Frlg
+UnionRoom_EventScript_Unused_Frlg::
+	lockall
+	setvar VAR_RESULT, 10
+	waitstate
+	releaseall
+	end
+
+.global Kanto_Union_Sala_EventScript_Player1_Frlg
+.global Kanto_Union_Sala_EventScript_Player1_Frlg
+Kanto_Union_Sala_EventScript_Player1_Frlg::
+goto UnionRoom_EventScript_Player1_Frlg
+
+.global Kanto_Union_Sala_EventScript_Player2_Frlg
+.global Kanto_Union_Sala_EventScript_Player2_Frlg
+Kanto_Union_Sala_EventScript_Player2_Frlg::
+goto UnionRoom_EventScript_Player2_Frlg
+
+.global Kanto_Union_Sala_EventScript_Player3_Frlg
+.global Kanto_Union_Sala_EventScript_Player3_Frlg
+Kanto_Union_Sala_EventScript_Player3_Frlg::
+goto UnionRoom_EventScript_Player3_Frlg
+
+.global Kanto_Union_Sala_EventScript_Player4_Frlg
+.global Kanto_Union_Sala_EventScript_Player4_Frlg
+Kanto_Union_Sala_EventScript_Player4_Frlg::
+goto UnionRoom_EventScript_Player4_Frlg
+
+.global Kanto_Union_Sala_EventScript_Player5_Frlg
+.global Kanto_Union_Sala_EventScript_Player5_Frlg
+Kanto_Union_Sala_EventScript_Player5_Frlg::
+goto UnionRoom_EventScript_Player5_Frlg
+
+.global Kanto_Union_Sala_EventScript_Player6_Frlg
+.global Kanto_Union_Sala_EventScript_Player6_Frlg
+Kanto_Union_Sala_EventScript_Player6_Frlg::
+goto UnionRoom_EventScript_Player6_Frlg
+
+.global Kanto_Union_Sala_EventScript_Player7_Frlg
+.global Kanto_Union_Sala_EventScript_Player7_Frlg
+Kanto_Union_Sala_EventScript_Player7_Frlg::
+goto UnionRoom_EventScript_Player7_Frlg
+
+.global Kanto_Union_Sala_EventScript_Player8_Frlg
+.global Kanto_Union_Sala_EventScript_Player8_Frlg
+Kanto_Union_Sala_EventScript_Player8_Frlg::
+goto UnionRoom_EventScript_Player8_Frlg
+
+.global Kanto_Union_Sala_EventScript_Attendant_Frlg
+.global Kanto_Union_Sala_EventScript_Attendant_Frlg
+Kanto_Union_Sala_EventScript_Attendant_Frlg::
+goto UnionRoom_EventScript_Attendant_Frlg

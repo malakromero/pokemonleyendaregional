@@ -41,13 +41,13 @@
 	special CallBattlePikeFunction
 	.endm
 
-	@ Sets a bool that's never read
+	@ Sets a bool thats never read
 	.macro pike_inwildmonroom
 	setvar VAR_0x8004, BATTLE_PIKE_FUNC_SET_IN_WILD_MON_ROOM
 	special CallBattlePikeFunction
 	.endm
 
-	@ Clears a bool that's never read
+	@ Clears a bool thats never read
 	.macro pike_exitwildmonroom
 	setvar VAR_0x8004, BATTLE_PIKE_FUNC_CLEAR_IN_WILD_MON_ROOM
 	special CallBattlePikeFunction

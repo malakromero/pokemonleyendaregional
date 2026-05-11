@@ -1,0 +1,20 @@
+.global Three_Isla_Dunsparce_Tunnel_MapScripts
+Three_Isla_Dunsparce_Tunnel_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Three_Isla_Dunsparce_Tunnel_OnTransition
+	.byte 0
+
+.global Three_Isla_Dunsparce_Tunnel_OnTransition
+Three_Isla_Dunsparce_Tunnel_OnTransition::
+	setworldmapflag FLAG_WORLD_MAP_KANTO_THREE_ISLA_DUNSPARCE_TUNNEL
+	end
+
+.global Three_Isla_Dunsparce_Tunnel_EventScript_Prospector
+Three_Isla_Dunsparce_Tunnel_EventScript_Prospector::
+	lock
+	faceplayer
+	msgbox Three_Isla_DunsparceTunnel_Text_ProspectingForGold
+	release
+	end
+
+.global Three_Isla_DunsparceTunnel_Text_ProspectingForGold
+Three_Isla_DunsparceTunnel_Text_ProspectingForGold: .string "Prospecting for gold.$"

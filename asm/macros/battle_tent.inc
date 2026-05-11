@@ -141,25 +141,25 @@
 	special CallSlateportTentFunction
 	.endm
 
-	@ Slateport Tent's version of factory_rentmons
+	@ Slateport Tents version of factory_rentmons
 	.macro slateporttent_rentmons
 	setvar VAR_0x8004, SLATEPORT_TENT_FUNC_SELECT_RENT_MONS
 	special CallSlateportTentFunction
 	.endm
 
-	@ Slateport Tent's version of factory_swapmons
+	@ Slateport Tents version of factory_swapmons
 	.macro slateporttent_swapmons
 	setvar VAR_0x8004, SLATEPORT_TENT_FUNC_SWAP_RENT_MONS
 	special CallSlateportTentFunction
 	.endm
 
-	@ Slateport Tent's version of factory_generateopponentmons
+	@ Slateport Tents version of factory_generateopponentmons
 	.macro slateporttent_generateopponentmons
 	setvar VAR_0x8004, SLATEPORT_TENT_FUNC_GENERATE_OPPONENT_MONS
 	special CallSlateportTentFunction
 	.endm
 
-	@ Slateport Tent's version of factory_generaterentalmons
+	@ Slateport Tents version of factory_generaterentalmons
 	.macro slateporttent_generaterentalmons
 	setvar VAR_0x8004, SLATEPORT_TENT_FUNC_GENERATE_RENTAL_MONS
 	special CallSlateportTentFunction

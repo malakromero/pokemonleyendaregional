@@ -1,0 +1,46 @@
+.global Underground_Path_North_Entrada_MapScripts
+Underground_Path_North_Entrada_MapScripts::
+	.byte 0
+
+.global UndergroundPath_NorthEntrance_EventScript_Saige
+UndergroundPath_NorthEntrance_EventScript_Saige::
+	lock
+	faceplayer
+	setvar VAR_0x8008, INGAME_TRADE_NIDORAN
+	call EventScript_GetInGameTradeSpeciesInfo
+	goto_if_set FLAG_DID_MS_NIDO_TRADE, UndergroundPath_NorthEntrance_EventScript_AlreadyTraded
+	msgbox Trade_Text_DoYouHaveMonWantToTradeForMon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, UndergroundPath_NorthEntrance_EventScript_DeclineTrade
+	call EventScript_ChooseMonForInGameTrade
+	goto_if_ge VAR_0x8004, PARTY_SIZE, UndergroundPath_NorthEntrance_EventScript_DeclineTrade
+	call EventScript_GetInGameTradeSpecies
+	goto_if_ne VAR_RESULT, VAR_0x8009, UndergroundPath_NorthEntrance_EventScript_NotRequestedMon
+	call EventScript_DoInGameTrade
+	msgbox Trade_Text_ThanksYoureAPal
+	setflag FLAG_DID_MS_NIDO_TRADE
+	release
+	end
+
+.global UndergroundPath_NorthEntrance_EventScript_DeclineTrade
+UndergroundPath_NorthEntrance_EventScript_DeclineTrade::
+	msgbox Trade_Text_ThatsTooBad
+	release
+	end
+
+.global UndergroundPath_NorthEntrance_EventScript_NotRequestedMon
+UndergroundPath_NorthEntrance_EventScript_NotRequestedMon::
+	bufferspeciesname STR_VAR_1, VAR_0x8009
+	msgbox Trade_Text_ThisIsNoMon
+	release
+	end
+
+.global UndergroundPath_NorthEntrance_EventScript_AlreadyTraded
+UndergroundPath_NorthEntrance_EventScript_AlreadyTraded::
+	msgbox Trade_Text_HowIsMyOldMon
+	release
+	end
+
+.global Underground_Path_North_Entrada_EventScript_Saige
+.global Underground_Path_North_Entrada_EventScript_Saige
+Underground_Path_North_Entrada_EventScript_Saige::
+goto UndergroundPath_NorthEntrance_EventScript_Saige

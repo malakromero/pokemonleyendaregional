@@ -602,7 +602,11 @@ struct SaveBlock2
              //u16 padding2;
     /*0x18*/ struct Pokedex pokedex;
     /*0x90*/ u8 playerSpriteIndex; // CHAR_SPRITE_* from char_customize.h
-    /*0x91*/ u8 filler_91[0x7];
+    /*0x91*/ u8 selectedRegion;
+    /*0x92*/ u8 selectedCity;
+    /*0x93*/ u8 playerSkinColor;
+    /*0x94*/ u8 playerOutfitColor;
+    /*0x95*/ u8 filler_92[0x3];
     /*0x98*/ struct Time localTimeOffset;
     /*0xA0*/ struct Time lastBerryTreeUpdate;
     /*0xA8*/ u32 gcnLinkFlags; // Read by Pokémon Colosseum/XD

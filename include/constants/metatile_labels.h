@@ -1079,4 +1079,8 @@
 #define METATILE_RSMossdeepGym_Switch_Down           0x239
 #define METATILE_RSMossdeepGym_Switch_Up             0x238
 
+// Johto Underground
+#define METATILE_Underground_Door_Closed  0x2CB
+#define METATILE_Underground_Door_Open    0x2CA
+
 #endif // GUARD_METATILE_LABELS_H

@@ -1,0 +1,10 @@
+.global Pueblo_Azalea_Centro_Pokemon2F_MapScripts
+Pueblo_Azalea_Centro_Pokemon2F_MapScripts::
+	.byte 0
+
+.global Pueblo_Azalea_Centro_Pokemon2F_EventScript_MysteryGiftMan
+Pueblo_Azalea_Centro_Pokemon2F_EventScript_MysteryGiftMan::
+	msgbox Pueblo_Azalea_Text_Placeholder, MSGBOX_NPC
+	end
+
+Pueblo_Azalea_Text_Placeholder: .string "Welcome.$"

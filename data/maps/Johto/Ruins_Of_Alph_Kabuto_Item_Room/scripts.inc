@@ -1,0 +1,23 @@
+.global Ruins_Of_Alph_Kabuto_Item_Room_MapScripts
+Ruins_Of_Alph_Kabuto_Item_Room_MapScripts::
+	.byte 0
+
+.global Ruins_Of_Alph_Kabuto_Item_Room_EventScript_ItemHealPowder
+Ruins_Of_Alph_Kabuto_Item_Room_EventScript_ItemHealPowder::
+	finditem ITEM_HEAL_POWDER
+	end
+
+.global Ruins_Of_Alph_Kabuto_Item_Room_EventScript_ItemEnergyPowder
+Ruins_Of_Alph_Kabuto_Item_Room_EventScript_ItemEnergyPowder::
+	finditem ITEM_ENERGY_POWDER
+	end
+
+.global Ruins_Of_Alph_Kabuto_Item_Room_EventScript_ItemOranBerry
+Ruins_Of_Alph_Kabuto_Item_Room_EventScript_ItemOranBerry::
+	finditem ITEM_ORAN_BERRY
+	end
+
+.global Ruins_Of_Alph_Kabuto_Item_Room_EventScript_ItemPechaBerry
+Ruins_Of_Alph_Kabuto_Item_Room_EventScript_ItemPechaBerry::
+	finditem ITEM_PECHA_BERRY
+	end

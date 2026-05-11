@@ -1,2807 +1,3275 @@
-Route3_EventScript_Ben::
-	trainerbattle_single TRAINER_YOUNGSTER_BEN, Route3_Text_BenIntro, Route3_Text_BenDefeat
+.global Ruta3_EventScript_Ben
+Ruta3_EventScript_Ben::
+	trainerbattle_single TRAINER_YOUNGSTER_BEN, Ruta3_Text_BenIntro, Ruta3_Text_BenDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route3_EventScript_BenRematch
-	msgbox Route3_Text_BenPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta3_EventScript_BenRematch
+	msgbox Ruta3_Text_BenPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route3_EventScript_BenRematch::
-	trainerbattle_rematch TRAINER_YOUNGSTER_BEN, Route3_Text_BenRematchIntro, Route3_Text_BenDefeat
-	msgbox Route3_Text_BenPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta3_EventScript_BenRematch
+Ruta3_EventScript_BenRematch::
+	trainerbattle_rematch TRAINER_YOUNGSTER_BEN, Ruta3_Text_BenRematchIntro, Ruta3_Text_BenDefeat
+	msgbox Ruta3_Text_BenPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route3_EventScript_Calvin::
-	trainerbattle_single TRAINER_YOUNGSTER_CALVIN, Route3_Text_CalvinIntro, Route3_Text_CalvinDefeat
+.global Ruta3_EventScript_Calvin
+Ruta3_EventScript_Calvin::
+	trainerbattle_single TRAINER_YOUNGSTER_CALVIN, Ruta3_Text_CalvinIntro, Ruta3_Text_CalvinDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route3_EventScript_CalvinRematch
-	msgbox Route3_Text_CalvinPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta3_EventScript_CalvinRematch
+	msgbox Ruta3_Text_CalvinPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route3_EventScript_CalvinRematch::
-	trainerbattle_rematch TRAINER_YOUNGSTER_CALVIN, Route3_Text_CalvinRematchIntro, Route3_Text_CalvinDefeat
-	msgbox Route3_Text_CalvinPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta3_EventScript_CalvinRematch
+Ruta3_EventScript_CalvinRematch::
+	trainerbattle_rematch TRAINER_YOUNGSTER_CALVIN, Ruta3_Text_CalvinRematchIntro, Ruta3_Text_CalvinDefeat
+	msgbox Ruta3_Text_CalvinPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route3_EventScript_Colton::
-	trainerbattle_single TRAINER_BUG_CATCHER_COLTON, Route3_Text_ColtonIntro, Route3_Text_ColtonDefeat
+.global Ruta3_EventScript_Colton
+Ruta3_EventScript_Colton::
+	trainerbattle_single TRAINER_BUG_CATCHER_COLTON, Ruta3_Text_ColtonIntro, Ruta3_Text_ColtonDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route3_EventScript_ColtonRematch
-	msgbox Route3_Text_ColtonPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta3_EventScript_ColtonRematch
+	msgbox Ruta3_Text_ColtonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route3_EventScript_ColtonRematch::
-	trainerbattle_rematch TRAINER_BUG_CATCHER_COLTON, Route3_Text_ColtonRematchIntro, Route3_Text_ColtonDefeat
-	msgbox Route3_Text_ColtonPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta3_EventScript_ColtonRematch
+Ruta3_EventScript_ColtonRematch::
+	trainerbattle_rematch TRAINER_BUG_CATCHER_COLTON, Ruta3_Text_ColtonRematchIntro, Ruta3_Text_ColtonDefeat
+	msgbox Ruta3_Text_ColtonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route3_EventScript_Greg::
-	trainerbattle_single TRAINER_BUG_CATCHER_GREG, Route3_Text_GregIntro, Route3_Text_GregDefeat
+.global Ruta3_EventScript_Greg
+Ruta3_EventScript_Greg::
+	trainerbattle_single TRAINER_BUG_CATCHER_GREG, Ruta3_Text_GregIntro, Ruta3_Text_GregDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route3_EventScript_GregRematch
-	msgbox Route3_Text_GregPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta3_EventScript_GregRematch
+	msgbox Ruta3_Text_GregPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route3_EventScript_GregRematch::
-	trainerbattle_rematch TRAINER_BUG_CATCHER_GREG, Route3_Text_GregRematchIntro, Route3_Text_GregDefeat
-	msgbox Route3_Text_GregPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta3_EventScript_GregRematch
+Ruta3_EventScript_GregRematch::
+	trainerbattle_rematch TRAINER_BUG_CATCHER_GREG, Ruta3_Text_GregRematchIntro, Ruta3_Text_GregDefeat
+	msgbox Ruta3_Text_GregPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route3_EventScript_James::
-	trainerbattle_single TRAINER_BUG_CATCHER_JAMES, Route3_Text_JamesIntro, Route3_Text_JamesDefeat
+.global Ruta3_EventScript_James
+Ruta3_EventScript_James::
+	trainerbattle_single TRAINER_BUG_CATCHER_JAMES, Ruta3_Text_JamesIntro, Ruta3_Text_JamesDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route3_EventScript_JamesRematch
-	msgbox Route3_Text_JamesPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta3_EventScript_JamesRematch
+	msgbox Ruta3_Text_JamesPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route3_EventScript_JamesRematch::
-	trainerbattle_rematch TRAINER_BUG_CATCHER_JAMES, Route3_Text_JamesRematchIntro, Route3_Text_JamesDefeat
-	msgbox Route3_Text_JamesPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta3_EventScript_JamesRematch
+Ruta3_EventScript_JamesRematch::
+	trainerbattle_rematch TRAINER_BUG_CATCHER_JAMES, Ruta3_Text_JamesRematchIntro, Ruta3_Text_JamesDefeat
+	msgbox Ruta3_Text_JamesPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route3_EventScript_Janice::
-	trainerbattle_single TRAINER_LASS_JANICE, Route3_Text_JaniceIntro, Route3_Text_JaniceDefeat
+.global Ruta3_EventScript_Janice
+Ruta3_EventScript_Janice::
+	trainerbattle_single TRAINER_LASS_JANICE, Ruta3_Text_JaniceIntro, Ruta3_Text_JaniceDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route3_EventScript_JaniceRematch
-	msgbox Route3_Text_JanicePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta3_EventScript_JaniceRematch
+	msgbox Ruta3_Text_JanicePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route3_EventScript_JaniceRematch::
-	trainerbattle_rematch TRAINER_LASS_JANICE, Route3_Text_JaniceRematchIntro, Route3_Text_JaniceDefeat
-	msgbox Route3_Text_JanicePostBattle, MSGBOX_AUTOCLOSE
+.global Ruta3_EventScript_JaniceRematch
+Ruta3_EventScript_JaniceRematch::
+	trainerbattle_rematch TRAINER_LASS_JANICE, Ruta3_Text_JaniceRematchIntro, Ruta3_Text_JaniceDefeat
+	msgbox Ruta3_Text_JanicePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route3_EventScript_Sally::
-	trainerbattle_single TRAINER_LASS_SALLY, Route3_Text_SallyIntro, Route3_Text_SallyDefeat
+.global Ruta3_EventScript_Sally
+Ruta3_EventScript_Sally::
+	trainerbattle_single TRAINER_LASS_SALLY, Ruta3_Text_SallyIntro, Ruta3_Text_SallyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route3_EventScript_SallyRematch
-	msgbox Route3_Text_SallyPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta3_EventScript_SallyRematch
+	msgbox Ruta3_Text_SallyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route3_EventScript_SallyRematch::
-	trainerbattle_rematch TRAINER_LASS_SALLY, Route3_Text_SallyRematchIntro, Route3_Text_SallyDefeat
-	msgbox Route3_Text_SallyPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta3_EventScript_SallyRematch
+Ruta3_EventScript_SallyRematch::
+	trainerbattle_rematch TRAINER_LASS_SALLY, Ruta3_Text_SallyRematchIntro, Ruta3_Text_SallyDefeat
+	msgbox Ruta3_Text_SallyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route3_EventScript_Robin::
-	trainerbattle_single TRAINER_LASS_ROBIN, Route3_Text_RobinIntro, Route3_Text_RobinDefeat
+.global Ruta3_EventScript_Robin
+Ruta3_EventScript_Robin::
+	trainerbattle_single TRAINER_LASS_ROBIN, Ruta3_Text_RobinIntro, Ruta3_Text_RobinDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route3_EventScript_RobinRematch
-	msgbox Route3_Text_RobinPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta3_EventScript_RobinRematch
+	msgbox Ruta3_Text_RobinPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route3_EventScript_RobinRematch::
-	trainerbattle_rematch TRAINER_LASS_ROBIN, Route3_Text_RobinRematchIntro, Route3_Text_RobinDefeat
-	msgbox Route3_Text_RobinPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta3_EventScript_RobinRematch
+Ruta3_EventScript_RobinRematch::
+	trainerbattle_rematch TRAINER_LASS_ROBIN, Ruta3_Text_RobinRematchIntro, Ruta3_Text_RobinDefeat
+	msgbox Ruta3_Text_RobinPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route4_EventScript_Crissy::
-	trainerbattle_single TRAINER_LASS_CRISSY, Route4_Text_CrissyIntro, Route4_Text_CrissyDefeat
+.global Ruta4_EventScript_Crissy
+Ruta4_EventScript_Crissy::
+	trainerbattle_single TRAINER_LASS_CRISSY, Ruta4_Text_CrissyIntro, Ruta4_Text_CrissyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route4_EventScript_CrissyRematch
-	msgbox Route4_Text_CrissyPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta4_EventScript_CrissyRematch
+	msgbox Ruta4_Text_CrissyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route4_EventScript_CrissyRematch::
-	trainerbattle_rematch TRAINER_LASS_CRISSY, Route4_Text_CrissyRematchIntro, Route4_Text_CrissyDefeat
-	msgbox Route4_Text_CrissyPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta4_EventScript_CrissyRematch
+Ruta4_EventScript_CrissyRematch::
+	trainerbattle_rematch TRAINER_LASS_CRISSY, Ruta4_Text_CrissyRematchIntro, Ruta4_Text_CrissyDefeat
+	msgbox Ruta4_Text_CrissyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route24_EventScript_Timmy::
-	trainerbattle_single TRAINER_YOUNGSTER_TIMMY, Route24_Text_TimmyIntro, Route24_Text_TimmyDefeat
+.global Ruta24_EventScript_Timmy
+Ruta24_EventScript_Timmy::
+	trainerbattle_single TRAINER_YOUNGSTER_TIMMY, Ruta24_Text_TimmyIntro, Ruta24_Text_TimmyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route24_EventScript_TimmyRematch
-	msgbox Route24_Text_TimmyPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta24_EventScript_TimmyRematch
+	msgbox Ruta24_Text_TimmyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route24_EventScript_TimmyRematch::
-	trainerbattle_rematch TRAINER_YOUNGSTER_TIMMY, Route24_Text_TimmyRematchIntro, Route24_Text_TimmyDefeat
-	msgbox Route24_Text_TimmyPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta24_EventScript_TimmyRematch
+Ruta24_EventScript_TimmyRematch::
+	trainerbattle_rematch TRAINER_YOUNGSTER_TIMMY, Ruta24_Text_TimmyRematchIntro, Ruta24_Text_TimmyDefeat
+	msgbox Ruta24_Text_TimmyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route24_EventScript_Cale::
-	trainerbattle_single TRAINER_BUG_CATCHER_CALE, Route24_Text_CaleIntro, Route24_Text_CaleDefeat
+.global Ruta24_EventScript_Cale
+Ruta24_EventScript_Cale::
+	trainerbattle_single TRAINER_BUG_CATCHER_CALE, Ruta24_Text_CaleIntro, Ruta24_Text_CaleDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route24_EventScript_CaleRematch
-	msgbox Route24_Text_CalePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta24_EventScript_CaleRematch
+	msgbox Ruta24_Text_CalePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route24_EventScript_CaleRematch::
-	trainerbattle_rematch TRAINER_BUG_CATCHER_CALE, Route24_Text_CaleRematchIntro, Route24_Text_CaleDefeat
-	msgbox Route24_Text_CalePostBattle, MSGBOX_AUTOCLOSE
+.global Ruta24_EventScript_CaleRematch
+Ruta24_EventScript_CaleRematch::
+	trainerbattle_rematch TRAINER_BUG_CATCHER_CALE, Ruta24_Text_CaleRematchIntro, Ruta24_Text_CaleDefeat
+	msgbox Ruta24_Text_CalePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route24_EventScript_Reli::
-	trainerbattle_single TRAINER_LASS_RELI, Route24_Text_ReliIntro, Route24_Text_ReliDefeat
+.global Ruta24_EventScript_Reli
+Ruta24_EventScript_Reli::
+	trainerbattle_single TRAINER_LASS_RELI, Ruta24_Text_ReliIntro, Ruta24_Text_ReliDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route24_EventScript_ReliRematch
-	msgbox Route24_Text_ReliPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta24_EventScript_ReliRematch
+	msgbox Ruta24_Text_ReliPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route24_EventScript_ReliRematch::
-	trainerbattle_rematch TRAINER_LASS_RELI, Route24_Text_ReliRematchIntro, Route24_Text_ReliDefeat
-	msgbox Route24_Text_ReliPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta24_EventScript_ReliRematch
+Ruta24_EventScript_ReliRematch::
+	trainerbattle_rematch TRAINER_LASS_RELI, Ruta24_Text_ReliRematchIntro, Ruta24_Text_ReliDefeat
+	msgbox Ruta24_Text_ReliPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route24_EventScript_Ali::
-	trainerbattle_single TRAINER_LASS_ALI, Route24_Text_AliIntro, Route24_Text_AliDefeat
+.global Ruta24_EventScript_Ali
+Ruta24_EventScript_Ali::
+	trainerbattle_single TRAINER_LASS_ALI, Ruta24_Text_AliIntro, Ruta24_Text_AliDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route24_EventScript_AliRematch
-	msgbox Route24_Text_AliPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta24_EventScript_AliRematch
+	msgbox Ruta24_Text_AliPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route24_EventScript_AliRematch::
-	trainerbattle_rematch TRAINER_LASS_ALI, Route24_Text_AliRematchIntro, Route24_Text_AliDefeat
-	msgbox Route24_Text_AliPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta24_EventScript_AliRematch
+Ruta24_EventScript_AliRematch::
+	trainerbattle_rematch TRAINER_LASS_ALI, Ruta24_Text_AliRematchIntro, Ruta24_Text_AliDefeat
+	msgbox Ruta24_Text_AliPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route24_EventScript_Shane::
-	trainerbattle_single TRAINER_CAMPER_SHANE, Route24_Text_ShaneIntro, Route24_Text_ShaneDefeat
+.global Ruta24_EventScript_Shane
+Ruta24_EventScript_Shane::
+	trainerbattle_single TRAINER_CAMPER_SHANE, Ruta24_Text_ShaneIntro, Ruta24_Text_ShaneDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route24_EventScript_ShaneRematch
-	msgbox Route24_Text_ShanePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta24_EventScript_ShaneRematch
+	msgbox Ruta24_Text_ShanePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route24_EventScript_ShaneRematch::
-	trainerbattle_rematch TRAINER_CAMPER_SHANE, Route24_Text_ShaneRematchIntro, Route24_Text_ShaneDefeat
-	msgbox Route24_Text_ShanePostBattle, MSGBOX_AUTOCLOSE
+.global Ruta24_EventScript_ShaneRematch
+Ruta24_EventScript_ShaneRematch::
+	trainerbattle_rematch TRAINER_CAMPER_SHANE, Ruta24_Text_ShaneRematchIntro, Ruta24_Text_ShaneDefeat
+	msgbox Ruta24_Text_ShanePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route24_EventScript_Ethan::
-	trainerbattle_single TRAINER_CAMPER_ETHAN, Route24_Text_EthanIntro, Route24_Text_EthanDefeat
+.global Ruta24_EventScript_Ethan
+Ruta24_EventScript_Ethan::
+	trainerbattle_single TRAINER_CAMPER_ETHAN, Ruta24_Text_EthanIntro, Ruta24_Text_EthanDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route24_EventScript_EthanRematch
-	msgbox Route24_Text_EthanPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta24_EventScript_EthanRematch
+	msgbox Ruta24_Text_EthanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route24_EventScript_EthanRematch::
-	trainerbattle_rematch TRAINER_CAMPER_ETHAN, Route24_Text_EthanRematchIntro, Route24_Text_EthanDefeat
-	msgbox Route24_Text_EthanPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta24_EventScript_EthanRematch
+Ruta24_EventScript_EthanRematch::
+	trainerbattle_rematch TRAINER_CAMPER_ETHAN, Ruta24_Text_EthanRematchIntro, Ruta24_Text_EthanDefeat
+	msgbox Ruta24_Text_EthanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route25_EventScript_Joey::
-	trainerbattle_single TRAINER_YOUNGSTER_JOEY, Route25_Text_JoeyIntro, Route25_Text_JoeyDefeat
+.global Ruta25_EventScript_Joey
+Ruta25_EventScript_Joey::
+	trainerbattle_single TRAINER_YOUNGSTER_JOEY, Ruta25_Text_JoeyIntro, Ruta25_Text_JoeyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route25_EventScript_JoeyRematch
-	msgbox Route25_Text_JoeyPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta25_EventScript_JoeyRematch
+	msgbox Ruta25_Text_JoeyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route25_EventScript_JoeyRematch::
-	trainerbattle_rematch TRAINER_YOUNGSTER_JOEY, Route25_Text_JoeyRematchIntro, Route25_Text_JoeyDefeat
-	msgbox Route25_Text_JoeyPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta25_EventScript_JoeyRematch
+Ruta25_EventScript_JoeyRematch::
+	trainerbattle_rematch TRAINER_YOUNGSTER_JOEY, Ruta25_Text_JoeyRematchIntro, Ruta25_Text_JoeyDefeat
+	msgbox Ruta25_Text_JoeyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route25_EventScript_Dan::
-	trainerbattle_single TRAINER_YOUNGSTER_DAN, Route25_Text_DanIntro, Route25_Text_DanDefeat
+.global Ruta25_EventScript_Dan
+Ruta25_EventScript_Dan::
+	trainerbattle_single TRAINER_YOUNGSTER_DAN, Ruta25_Text_DanIntro, Ruta25_Text_DanDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route25_EventScript_DanRematch
-	msgbox Route25_Text_DanPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta25_EventScript_DanRematch
+	msgbox Ruta25_Text_DanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route25_EventScript_DanRematch::
-	trainerbattle_rematch TRAINER_YOUNGSTER_DAN, Route25_Text_DanRematchIntro, Route25_Text_DanDefeat
-	msgbox Route25_Text_DanPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta25_EventScript_DanRematch
+Ruta25_EventScript_DanRematch::
+	trainerbattle_rematch TRAINER_YOUNGSTER_DAN, Ruta25_Text_DanRematchIntro, Ruta25_Text_DanDefeat
+	msgbox Ruta25_Text_DanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route25_EventScript_Chad::
-	trainerbattle_single TRAINER_YOUNGSTER_CHAD, Route25_Text_ChadIntro, Route25_Text_ChadDefeat
+.global Ruta25_EventScript_Chad
+Ruta25_EventScript_Chad::
+	trainerbattle_single TRAINER_YOUNGSTER_CHAD, Ruta25_Text_ChadIntro, Ruta25_Text_ChadDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route25_EventScript_ChadRematch
-	msgbox Route25_Text_ChadPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta25_EventScript_ChadRematch
+	msgbox Ruta25_Text_ChadPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route25_EventScript_ChadRematch::
-	trainerbattle_rematch TRAINER_YOUNGSTER_CHAD, Route25_Text_ChadRematchIntro, Route25_Text_ChadDefeat
-	msgbox Route25_Text_ChadPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta25_EventScript_ChadRematch
+Ruta25_EventScript_ChadRematch::
+	trainerbattle_rematch TRAINER_YOUNGSTER_CHAD, Ruta25_Text_ChadRematchIntro, Ruta25_Text_ChadDefeat
+	msgbox Ruta25_Text_ChadPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route25_EventScript_Kelsey::
-	trainerbattle_single TRAINER_PICNICKER_KELSEY, Route25_Text_KelseyIntro, Route25_Text_KelseyDefeat
+.global Ruta25_EventScript_Kelsey
+Ruta25_EventScript_Kelsey::
+	trainerbattle_single TRAINER_PICNICKER_KELSEY, Ruta25_Text_KelseyIntro, Ruta25_Text_KelseyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route25_EventScript_KelseyRematch
-	msgbox Route25_Text_KelseyPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta25_EventScript_KelseyRematch
+	msgbox Ruta25_Text_KelseyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route25_EventScript_KelseyRematch::
-	trainerbattle_rematch TRAINER_PICNICKER_KELSEY, Route25_Text_KelseyRematchIntro, Route25_Text_KelseyDefeat
-	msgbox Route25_Text_KelseyPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta25_EventScript_KelseyRematch
+Ruta25_EventScript_KelseyRematch::
+	trainerbattle_rematch TRAINER_PICNICKER_KELSEY, Ruta25_Text_KelseyRematchIntro, Ruta25_Text_KelseyDefeat
+	msgbox Ruta25_Text_KelseyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route25_EventScript_Haley::
-	trainerbattle_single TRAINER_LASS_HALEY, Route25_Text_HaleyIntro, Route25_Text_HaleyDefeat
+.global Ruta25_EventScript_Haley
+Ruta25_EventScript_Haley::
+	trainerbattle_single TRAINER_LASS_HALEY, Ruta25_Text_HaleyIntro, Ruta25_Text_HaleyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route25_EventScript_HaleyRematch
-	msgbox Route25_Text_HaleyPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta25_EventScript_HaleyRematch
+	msgbox Ruta25_Text_HaleyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route25_EventScript_HaleyRematch::
-	trainerbattle_rematch TRAINER_LASS_HALEY, Route25_Text_HaleyRematchIntro, Route25_Text_HaleyDefeat
-	msgbox Route25_Text_HaleyPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta25_EventScript_HaleyRematch
+Ruta25_EventScript_HaleyRematch::
+	trainerbattle_rematch TRAINER_LASS_HALEY, Ruta25_Text_HaleyRematchIntro, Ruta25_Text_HaleyDefeat
+	msgbox Ruta25_Text_HaleyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route25_EventScript_Franklin::
-	trainerbattle_single TRAINER_HIKER_FRANKLIN, Route25_Text_FranklinIntro, Route25_Text_FranklinDefeat
+.global Ruta25_EventScript_Franklin
+Ruta25_EventScript_Franklin::
+	trainerbattle_single TRAINER_HIKER_FRANKLIN, Ruta25_Text_FranklinIntro, Ruta25_Text_FranklinDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route25_EventScript_FranklinRematch
-	msgbox Route25_Text_FranklinPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta25_EventScript_FranklinRematch
+	msgbox Ruta25_Text_FranklinPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route25_EventScript_FranklinRematch::
-	trainerbattle_rematch TRAINER_HIKER_FRANKLIN, Route25_Text_FranklinRematchIntro, Route25_Text_FranklinDefeat
-	msgbox Route25_Text_FranklinPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta25_EventScript_FranklinRematch
+Ruta25_EventScript_FranklinRematch::
+	trainerbattle_rematch TRAINER_HIKER_FRANKLIN, Ruta25_Text_FranklinRematchIntro, Ruta25_Text_FranklinDefeat
+	msgbox Ruta25_Text_FranklinPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route25_EventScript_Nob::
-	trainerbattle_single TRAINER_HIKER_NOB, Route25_Text_NobIntro, Route25_Text_NobDefeat
+.global Ruta25_EventScript_Nob
+Ruta25_EventScript_Nob::
+	trainerbattle_single TRAINER_HIKER_NOB, Ruta25_Text_NobIntro, Ruta25_Text_NobDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route25_EventScript_NobRematch
-	msgbox Route25_Text_NobPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta25_EventScript_NobRematch
+	msgbox Ruta25_Text_NobPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route25_EventScript_NobRematch::
-	trainerbattle_rematch TRAINER_HIKER_NOB, Route25_Text_NobRematchIntro, Route25_Text_NobDefeat
-	msgbox Route25_Text_NobPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta25_EventScript_NobRematch
+Ruta25_EventScript_NobRematch::
+	trainerbattle_rematch TRAINER_HIKER_NOB, Ruta25_Text_NobRematchIntro, Ruta25_Text_NobDefeat
+	msgbox Ruta25_Text_NobPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route25_EventScript_Wayne::
-	trainerbattle_single TRAINER_HIKER_WAYNE, Route25_Text_WayneIntro, Route25_Text_WayneDefeat
+.global Ruta25_EventScript_Wayne
+Ruta25_EventScript_Wayne::
+	trainerbattle_single TRAINER_HIKER_WAYNE, Ruta25_Text_WayneIntro, Ruta25_Text_WayneDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route25_EventScript_WayneRematch
-	msgbox Route25_Text_WaynePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta25_EventScript_WayneRematch
+	msgbox Ruta25_Text_WaynePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route25_EventScript_WayneRematch::
-	trainerbattle_rematch TRAINER_HIKER_WAYNE, Route25_Text_WayneRematchIntro, Route25_Text_WayneDefeat
-	msgbox Route25_Text_WaynePostBattle, MSGBOX_AUTOCLOSE
+.global Ruta25_EventScript_WayneRematch
+Ruta25_EventScript_WayneRematch::
+	trainerbattle_rematch TRAINER_HIKER_WAYNE, Ruta25_Text_WayneRematchIntro, Ruta25_Text_WayneDefeat
+	msgbox Ruta25_Text_WaynePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route25_EventScript_Flint::
-	trainerbattle_single TRAINER_CAMPER_FLINT, Route25_Text_FlintIntro, Route25_Text_FlintDefeat
+.global Ruta25_EventScript_Flint
+Ruta25_EventScript_Flint::
+	trainerbattle_single TRAINER_CAMPER_FLINT, Ruta25_Text_FlintIntro, Ruta25_Text_FlintDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route25_EventScript_FlintRematch
-	msgbox Route25_Text_FlintPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta25_EventScript_FlintRematch
+	msgbox Ruta25_Text_FlintPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route25_EventScript_FlintRematch::
-	trainerbattle_rematch TRAINER_CAMPER_FLINT, Route25_Text_FlintRematchIntro, Route25_Text_FlintDefeat
-	msgbox Route25_Text_FlintPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta25_EventScript_FlintRematch
+Ruta25_EventScript_FlintRematch::
+	trainerbattle_rematch TRAINER_CAMPER_FLINT, Ruta25_Text_FlintRematchIntro, Ruta25_Text_FlintDefeat
+	msgbox Ruta25_Text_FlintPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route6_EventScript_Keigo::
-	trainerbattle_single TRAINER_BUG_CATCHER_KEIGO, Route6_Text_KeigoIntro, Route6_Text_KeigoDefeat
+.global Ruta6_EventScript_Keigo
+Ruta6_EventScript_Keigo::
+	trainerbattle_single TRAINER_BUG_CATCHER_KEIGO, Ruta6_Text_KeigoIntro, Ruta6_Text_KeigoDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route6_EventScript_KeigoRematch
-	msgbox Route6_Text_KeigoPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta6_EventScript_KeigoRematch
+	msgbox Ruta6_Text_KeigoPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route6_EventScript_KeigoRematch::
-	trainerbattle_rematch TRAINER_BUG_CATCHER_KEIGO, Route6_Text_KeigoRematchIntro, Route6_Text_KeigoDefeat
-	msgbox Route6_Text_KeigoPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta6_EventScript_KeigoRematch
+Ruta6_EventScript_KeigoRematch::
+	trainerbattle_rematch TRAINER_BUG_CATCHER_KEIGO, Ruta6_Text_KeigoRematchIntro, Ruta6_Text_KeigoDefeat
+	msgbox Ruta6_Text_KeigoPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route6_EventScript_Elijah::
-	trainerbattle_single TRAINER_BUG_CATCHER_ELIJAH, Route6_Text_ElijahIntro, Route6_Text_ElijahDefeat
+.global Ruta6_EventScript_Elijah
+Ruta6_EventScript_Elijah::
+	trainerbattle_single TRAINER_BUG_CATCHER_ELIJAH, Ruta6_Text_ElijahIntro, Ruta6_Text_ElijahDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route6_EventScript_ElijahRematch
-	msgbox Route6_Text_ElijahPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta6_EventScript_ElijahRematch
+	msgbox Ruta6_Text_ElijahPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route6_EventScript_ElijahRematch::
-	trainerbattle_rematch TRAINER_BUG_CATCHER_ELIJAH, Route6_Text_ElijahRematchIntro, Route6_Text_ElijahDefeat
-	msgbox Route6_Text_ElijahPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta6_EventScript_ElijahRematch
+Ruta6_EventScript_ElijahRematch::
+	trainerbattle_rematch TRAINER_BUG_CATCHER_ELIJAH, Ruta6_Text_ElijahRematchIntro, Ruta6_Text_ElijahDefeat
+	msgbox Ruta6_Text_ElijahPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route6_EventScript_Ricky::
-	trainerbattle_single TRAINER_CAMPER_RICKY, Route6_Text_RickyIntro, Route6_Text_RickyDefeat
+.global Ruta6_EventScript_Ricky
+Ruta6_EventScript_Ricky::
+	trainerbattle_single TRAINER_CAMPER_RICKY, Ruta6_Text_RickyIntro, Ruta6_Text_RickyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route6_EventScript_RickyRematch
-	msgbox Route6_Text_RickyPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta6_EventScript_RickyRematch
+	msgbox Ruta6_Text_RickyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route6_EventScript_RickyRematch::
-	trainerbattle_rematch TRAINER_CAMPER_RICKY, Route6_Text_RickyRematchIntro, Route6_Text_RickyDefeat
-	msgbox Route6_Text_RickyPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta6_EventScript_RickyRematch
+Ruta6_EventScript_RickyRematch::
+	trainerbattle_rematch TRAINER_CAMPER_RICKY, Ruta6_Text_RickyRematchIntro, Ruta6_Text_RickyDefeat
+	msgbox Ruta6_Text_RickyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route6_EventScript_Jeff::
-	trainerbattle_single TRAINER_CAMPER_JEFF, Route6_Text_JeffIntro, Route6_Text_JeffDefeat
+.global Ruta6_EventScript_Jeff
+Ruta6_EventScript_Jeff::
+	trainerbattle_single TRAINER_CAMPER_JEFF, Ruta6_Text_JeffIntro, Ruta6_Text_JeffDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route6_EventScript_JeffRematch
-	msgbox Route6_Text_JeffPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta6_EventScript_JeffRematch
+	msgbox Ruta6_Text_JeffPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route6_EventScript_JeffRematch::
-	trainerbattle_rematch TRAINER_CAMPER_JEFF, Route6_Text_JeffRematchIntro, Route6_Text_JeffDefeat
-	msgbox Route6_Text_JeffPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta6_EventScript_JeffRematch
+Ruta6_EventScript_JeffRematch::
+	trainerbattle_rematch TRAINER_CAMPER_JEFF, Ruta6_Text_JeffRematchIntro, Ruta6_Text_JeffDefeat
+	msgbox Ruta6_Text_JeffPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route6_EventScript_Nancy::
-	trainerbattle_single TRAINER_PICNICKER_NANCY, Route6_Text_NancyIntro, Route6_Text_NancyDefeat
+.global Ruta6_EventScript_Nancy
+Ruta6_EventScript_Nancy::
+	trainerbattle_single TRAINER_PICNICKER_NANCY, Ruta6_Text_NancyIntro, Ruta6_Text_NancyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route6_EventScript_NancyRematch
-	msgbox Route6_Text_NancyPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta6_EventScript_NancyRematch
+	msgbox Ruta6_Text_NancyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route6_EventScript_NancyRematch::
-	trainerbattle_rematch TRAINER_PICNICKER_NANCY, Route6_Text_NancyRematchIntro, Route6_Text_NancyDefeat
-	msgbox Route6_Text_NancyPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta6_EventScript_NancyRematch
+Ruta6_EventScript_NancyRematch::
+	trainerbattle_rematch TRAINER_PICNICKER_NANCY, Ruta6_Text_NancyRematchIntro, Ruta6_Text_NancyDefeat
+	msgbox Ruta6_Text_NancyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route6_EventScript_Isabelle::
-	trainerbattle_single TRAINER_PICNICKER_ISABELLE, Route6_Text_IsabelleIntro, Route6_Text_IsabelleDefeat
+.global Ruta6_EventScript_Isabelle
+Ruta6_EventScript_Isabelle::
+	trainerbattle_single TRAINER_PICNICKER_ISABELLE, Ruta6_Text_IsabelleIntro, Ruta6_Text_IsabelleDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route6_EventScript_IsabelleRematch
-	msgbox Route6_Text_IsabellePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta6_EventScript_IsabelleRematch
+	msgbox Ruta6_Text_IsabellePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route6_EventScript_IsabelleRematch::
-	trainerbattle_rematch TRAINER_PICNICKER_ISABELLE, Route6_Text_IsabelleRematchIntro, Route6_Text_IsabelleDefeat
-	msgbox Route6_Text_IsabellePostBattle, MSGBOX_AUTOCLOSE
+.global Ruta6_EventScript_IsabelleRematch
+Ruta6_EventScript_IsabelleRematch::
+	trainerbattle_rematch TRAINER_PICNICKER_ISABELLE, Ruta6_Text_IsabelleRematchIntro, Ruta6_Text_IsabelleDefeat
+	msgbox Ruta6_Text_IsabellePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route11_EventScript_Eddie::
-	trainerbattle_single TRAINER_YOUNGSTER_EDDIE, Route11_Text_EddieIntro, Route11_Text_EddieDefeat
+.global Ruta11_EventScript_Eddie
+Ruta11_EventScript_Eddie::
+	trainerbattle_single TRAINER_YOUNGSTER_EDDIE, Ruta11_Text_EddieIntro, Ruta11_Text_EddieDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route11_EventScript_EddieRematch
-	msgbox Route11_Text_EddiePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta11_EventScript_EddieRematch
+	msgbox Ruta11_Text_EddiePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route11_EventScript_EddieRematch::
-	trainerbattle_rematch TRAINER_YOUNGSTER_EDDIE, Route11_Text_EddieRematchIntro, Route11_Text_EddieDefeat
-	msgbox Route11_Text_EddiePostBattle, MSGBOX_AUTOCLOSE
+.global Ruta11_EventScript_EddieRematch
+Ruta11_EventScript_EddieRematch::
+	trainerbattle_rematch TRAINER_YOUNGSTER_EDDIE, Ruta11_Text_EddieRematchIntro, Ruta11_Text_EddieDefeat
+	msgbox Ruta11_Text_EddiePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route11_EventScript_Dillon::
-	trainerbattle_single TRAINER_YOUNGSTER_DILLON, Route11_Text_DillonIntro, Route11_Text_DillonDefeat
+.global Ruta11_EventScript_Dillon
+Ruta11_EventScript_Dillon::
+	trainerbattle_single TRAINER_YOUNGSTER_DILLON, Ruta11_Text_DillonIntro, Ruta11_Text_DillonDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route11_EventScript_DillonRematch
-	msgbox Route11_Text_DillonPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta11_EventScript_DillonRematch
+	msgbox Ruta11_Text_DillonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route11_EventScript_DillonRematch::
-	trainerbattle_rematch TRAINER_YOUNGSTER_DILLON, Route11_Text_DillonRematchIntro, Route11_Text_DillonDefeat
-	msgbox Route11_Text_DillonPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta11_EventScript_DillonRematch
+Ruta11_EventScript_DillonRematch::
+	trainerbattle_rematch TRAINER_YOUNGSTER_DILLON, Ruta11_Text_DillonRematchIntro, Ruta11_Text_DillonDefeat
+	msgbox Ruta11_Text_DillonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route11_EventScript_Yasu::
-	trainerbattle_single TRAINER_YOUNGSTER_YASU, Route11_Text_YasuIntro, Route11_Text_YasuDefeat
+.global Ruta11_EventScript_Yasu
+Ruta11_EventScript_Yasu::
+	trainerbattle_single TRAINER_YOUNGSTER_YASU, Ruta11_Text_YasuIntro, Ruta11_Text_YasuDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route11_EventScript_YasuRematch
-	msgbox Route11_Text_YasuPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta11_EventScript_YasuRematch
+	msgbox Ruta11_Text_YasuPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route11_EventScript_YasuRematch::
-	trainerbattle_rematch TRAINER_YOUNGSTER_YASU, Route11_Text_YasuRematchIntro, Route11_Text_YasuDefeat
-	msgbox Route11_Text_YasuPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta11_EventScript_YasuRematch
+Ruta11_EventScript_YasuRematch::
+	trainerbattle_rematch TRAINER_YOUNGSTER_YASU, Ruta11_Text_YasuRematchIntro, Ruta11_Text_YasuDefeat
+	msgbox Ruta11_Text_YasuPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route11_EventScript_Dave::
-	trainerbattle_single TRAINER_YOUNGSTER_DAVE, Route11_Text_DaveIntro, Route11_Text_DaveDefeat
+.global Ruta11_EventScript_Dave
+Ruta11_EventScript_Dave::
+	trainerbattle_single TRAINER_YOUNGSTER_DAVE, Ruta11_Text_DaveIntro, Ruta11_Text_DaveDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route11_EventScript_DaveRematch
-	msgbox Route11_Text_DavePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta11_EventScript_DaveRematch
+	msgbox Ruta11_Text_DavePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route11_EventScript_DaveRematch::
-	trainerbattle_rematch TRAINER_YOUNGSTER_DAVE, Route11_Text_DaveRematchIntro, Route11_Text_DaveDefeat
-	msgbox Route11_Text_DavePostBattle, MSGBOX_AUTOCLOSE
+.global Ruta11_EventScript_DaveRematch
+Ruta11_EventScript_DaveRematch::
+	trainerbattle_rematch TRAINER_YOUNGSTER_DAVE, Ruta11_Text_DaveRematchIntro, Ruta11_Text_DaveDefeat
+	msgbox Ruta11_Text_DavePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route11_EventScript_Braxton::
-	trainerbattle_single TRAINER_ENGINEER_BRAXTON, Route11_Text_BraxtonIntro, Route11_Text_BraxtonDefeat
+.global Ruta11_EventScript_Braxton
+Ruta11_EventScript_Braxton::
+	trainerbattle_single TRAINER_ENGINEER_BRAXTON, Ruta11_Text_BraxtonIntro, Ruta11_Text_BraxtonDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route11_EventScript_BraxtonRematch
-	msgbox Route11_Text_BraxtonPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta11_EventScript_BraxtonRematch
+	msgbox Ruta11_Text_BraxtonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route11_EventScript_BraxtonRematch::
-	trainerbattle_rematch TRAINER_ENGINEER_BRAXTON, Route11_Text_BraxtonRematchIntro, Route11_Text_BraxtonDefeat
-	msgbox Route11_Text_BraxtonPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta11_EventScript_BraxtonRematch
+Ruta11_EventScript_BraxtonRematch::
+	trainerbattle_rematch TRAINER_ENGINEER_BRAXTON, Ruta11_Text_BraxtonRematchIntro, Ruta11_Text_BraxtonDefeat
+	msgbox Ruta11_Text_BraxtonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route11_EventScript_Bernie::
-	trainerbattle_single TRAINER_ENGINEER_BERNIE, Route11_Text_BernieIntro, Route11_Text_BernieDefeat
+.global Ruta11_EventScript_Bernie
+Ruta11_EventScript_Bernie::
+	trainerbattle_single TRAINER_ENGINEER_BERNIE, Ruta11_Text_BernieIntro, Ruta11_Text_BernieDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route11_EventScript_BernieRematch
-	msgbox Route11_Text_BerniePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta11_EventScript_BernieRematch
+	msgbox Ruta11_Text_BerniePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route11_EventScript_BernieRematch::
-	trainerbattle_rematch TRAINER_ENGINEER_BERNIE, Route11_Text_BernieRematchIntro, Route11_Text_BernieDefeat
-	msgbox Route11_Text_BerniePostBattle, MSGBOX_AUTOCLOSE
+.global Ruta11_EventScript_BernieRematch
+Ruta11_EventScript_BernieRematch::
+	trainerbattle_rematch TRAINER_ENGINEER_BERNIE, Ruta11_Text_BernieRematchIntro, Ruta11_Text_BernieDefeat
+	msgbox Ruta11_Text_BerniePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route11_EventScript_Hugo::
-	trainerbattle_single TRAINER_GAMER_HUGO, Route11_Text_HugoIntro, Route11_Text_HugoDefeat
+.global Ruta11_EventScript_Hugo
+Ruta11_EventScript_Hugo::
+	trainerbattle_single TRAINER_GAMER_HUGO, Ruta11_Text_HugoIntro, Ruta11_Text_HugoDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route11_EventScript_HugoRematch
-	msgbox Route11_Text_HugoPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta11_EventScript_HugoRematch
+	msgbox Ruta11_Text_HugoPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route11_EventScript_HugoRematch::
-	trainerbattle_rematch TRAINER_GAMER_HUGO, Route11_Text_HugoRematchIntro, Route11_Text_HugoDefeat
-	msgbox Route11_Text_HugoPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta11_EventScript_HugoRematch
+Ruta11_EventScript_HugoRematch::
+	trainerbattle_rematch TRAINER_GAMER_HUGO, Ruta11_Text_HugoRematchIntro, Ruta11_Text_HugoDefeat
+	msgbox Ruta11_Text_HugoPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route11_EventScript_Jasper::
-	trainerbattle_single TRAINER_GAMER_JASPER, Route11_Text_JasperIntro, Route11_Text_JasperDefeat
+.global Ruta11_EventScript_Jasper
+Ruta11_EventScript_Jasper::
+	trainerbattle_single TRAINER_GAMER_JASPER, Ruta11_Text_JasperIntro, Ruta11_Text_JasperDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route11_EventScript_JasperRematch
-	msgbox Route11_Text_JasperPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta11_EventScript_JasperRematch
+	msgbox Ruta11_Text_JasperPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route11_EventScript_JasperRematch::
-	trainerbattle_rematch TRAINER_GAMER_JASPER, Route11_Text_JasperRematchIntro, Route11_Text_JasperDefeat
-	msgbox Route11_Text_JasperPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta11_EventScript_JasperRematch
+Ruta11_EventScript_JasperRematch::
+	trainerbattle_rematch TRAINER_GAMER_JASPER, Ruta11_Text_JasperRematchIntro, Ruta11_Text_JasperDefeat
+	msgbox Ruta11_Text_JasperPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route11_EventScript_Dirk::
-	trainerbattle_single TRAINER_GAMER_DIRK, Route11_Text_DirkIntro, Route11_Text_DirkDefeat
+.global Ruta11_EventScript_Dirk
+Ruta11_EventScript_Dirk::
+	trainerbattle_single TRAINER_GAMER_DIRK, Ruta11_Text_DirkIntro, Ruta11_Text_DirkDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route11_EventScript_DirkRematch
-	msgbox Route11_Text_DirkPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta11_EventScript_DirkRematch
+	msgbox Ruta11_Text_DirkPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route11_EventScript_DirkRematch::
-	trainerbattle_rematch TRAINER_GAMER_DIRK, Route11_Text_DirkRematchIntro, Route11_Text_DirkDefeat
-	msgbox Route11_Text_DirkPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta11_EventScript_DirkRematch
+Ruta11_EventScript_DirkRematch::
+	trainerbattle_rematch TRAINER_GAMER_DIRK, Ruta11_Text_DirkRematchIntro, Ruta11_Text_DirkDefeat
+	msgbox Ruta11_Text_DirkPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route11_EventScript_Darian::
-	trainerbattle_single TRAINER_GAMER_DARIAN, Route11_Text_DarianIntro, Route11_Text_DarianDefeat
+.global Ruta11_EventScript_Darian
+Ruta11_EventScript_Darian::
+	trainerbattle_single TRAINER_GAMER_DARIAN, Ruta11_Text_DarianIntro, Ruta11_Text_DarianDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route11_EventScript_DarianRematch
-	msgbox Route11_Text_DarianPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta11_EventScript_DarianRematch
+	msgbox Ruta11_Text_DarianPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route11_EventScript_DarianRematch::
-	trainerbattle_rematch TRAINER_GAMER_DARIAN, Route11_Text_DarianRematchIntro, Route11_Text_DarianDefeat
-	msgbox Route11_Text_DarianPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta11_EventScript_DarianRematch
+Ruta11_EventScript_DarianRematch::
+	trainerbattle_rematch TRAINER_GAMER_DARIAN, Ruta11_Text_DarianRematchIntro, Ruta11_Text_DarianDefeat
+	msgbox Ruta11_Text_DarianPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route9_EventScript_Brent::
-	trainerbattle_single TRAINER_BUG_CATCHER_BRENT, Route9_Text_BrentIntro, Route9_Text_BrentDefeat
+.global Ruta9_EventScript_Brent
+Ruta9_EventScript_Brent::
+	trainerbattle_single TRAINER_BUG_CATCHER_BRENT, Ruta9_Text_BrentIntro, Ruta9_Text_BrentDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route9_EventScript_BrentRematch
-	msgbox Route9_Text_BrentPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta9_EventScript_BrentRematch
+	msgbox Ruta9_Text_BrentPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route9_EventScript_BrentRematch::
-	trainerbattle_rematch TRAINER_BUG_CATCHER_BRENT, Route9_Text_BrentRematchIntro, Route9_Text_BrentDefeat
-	msgbox Route9_Text_BrentPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta9_EventScript_BrentRematch
+Ruta9_EventScript_BrentRematch::
+	trainerbattle_rematch TRAINER_BUG_CATCHER_BRENT, Ruta9_Text_BrentRematchIntro, Ruta9_Text_BrentDefeat
+	msgbox Ruta9_Text_BrentPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route9_EventScript_Conner::
-	trainerbattle_single TRAINER_BUG_CATCHER_CONNER, Route9_Text_ConnerIntro, Route9_Text_ConnerDefeat
+.global Ruta9_EventScript_Conner
+Ruta9_EventScript_Conner::
+	trainerbattle_single TRAINER_BUG_CATCHER_CONNER, Ruta9_Text_ConnerIntro, Ruta9_Text_ConnerDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route9_EventScript_ConnerRematch
-	msgbox Route9_Text_ConnerPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta9_EventScript_ConnerRematch
+	msgbox Ruta9_Text_ConnerPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route9_EventScript_ConnerRematch::
-	trainerbattle_rematch TRAINER_BUG_CATCHER_CONNER, Route9_Text_ConnerRematchIntro, Route9_Text_ConnerDefeat
-	msgbox Route9_Text_ConnerPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta9_EventScript_ConnerRematch
+Ruta9_EventScript_ConnerRematch::
+	trainerbattle_rematch TRAINER_BUG_CATCHER_CONNER, Ruta9_Text_ConnerRematchIntro, Ruta9_Text_ConnerDefeat
+	msgbox Ruta9_Text_ConnerPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route9_EventScript_Chris::
-	trainerbattle_single TRAINER_CAMPER_CHRIS, Route9_Text_ChrisIntro, Route9_Text_ChrisDefeat
+.global Ruta9_EventScript_Chris
+Ruta9_EventScript_Chris::
+	trainerbattle_single TRAINER_CAMPER_CHRIS, Ruta9_Text_ChrisIntro, Ruta9_Text_ChrisDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route9_EventScript_ChrisRematch
-	msgbox Route9_Text_ChrisPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta9_EventScript_ChrisRematch
+	msgbox Ruta9_Text_ChrisPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route9_EventScript_ChrisRematch::
-	trainerbattle_rematch TRAINER_CAMPER_CHRIS, Route9_Text_ChrisRematchIntro, Route9_Text_ChrisDefeat
-	msgbox Route9_Text_ChrisPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta9_EventScript_ChrisRematch
+Ruta9_EventScript_ChrisRematch::
+	trainerbattle_rematch TRAINER_CAMPER_CHRIS, Ruta9_Text_ChrisRematchIntro, Ruta9_Text_ChrisDefeat
+	msgbox Ruta9_Text_ChrisPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route9_EventScript_Drew::
-	trainerbattle_single TRAINER_CAMPER_DREW, Route9_Text_DrewIntro, Route9_Text_DrewDefeat
+.global Ruta9_EventScript_Drew
+Ruta9_EventScript_Drew::
+	trainerbattle_single TRAINER_CAMPER_DREW, Ruta9_Text_DrewIntro, Ruta9_Text_DrewDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route9_EventScript_DrewRematch
-	msgbox Route9_Text_DrewPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta9_EventScript_DrewRematch
+	msgbox Ruta9_Text_DrewPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route9_EventScript_DrewRematch::
-	trainerbattle_rematch TRAINER_CAMPER_DREW, Route9_Text_DrewRematchIntro, Route9_Text_DrewDefeat
-	msgbox Route9_Text_DrewPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta9_EventScript_DrewRematch
+Ruta9_EventScript_DrewRematch::
+	trainerbattle_rematch TRAINER_CAMPER_DREW, Ruta9_Text_DrewRematchIntro, Ruta9_Text_DrewDefeat
+	msgbox Ruta9_Text_DrewPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route9_EventScript_Alicia::
-	trainerbattle_single TRAINER_PICNICKER_ALICIA, Route9_Text_AliciaIntro, Route9_Text_AliciaDefeat
+.global Ruta9_EventScript_Alicia
+Ruta9_EventScript_Alicia::
+	trainerbattle_single TRAINER_PICNICKER_ALICIA, Ruta9_Text_AliciaIntro, Ruta9_Text_AliciaDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route9_EventScript_AliciaRematch
-	msgbox Route9_Text_AliciaPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta9_EventScript_AliciaRematch
+	msgbox Ruta9_Text_AliciaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route9_EventScript_AliciaRematch::
-	trainerbattle_rematch TRAINER_PICNICKER_ALICIA, Route9_Text_AliciaRematchIntro, Route9_Text_AliciaDefeat
-	msgbox Route9_Text_AliciaPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta9_EventScript_AliciaRematch
+Ruta9_EventScript_AliciaRematch::
+	trainerbattle_rematch TRAINER_PICNICKER_ALICIA, Ruta9_Text_AliciaRematchIntro, Ruta9_Text_AliciaDefeat
+	msgbox Ruta9_Text_AliciaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route9_EventScript_Caitlin::
-	trainerbattle_single TRAINER_PICNICKER_CAITLIN, Route9_Text_CaitlinIntro, Route9_Text_CaitlinDefeat
+.global Ruta9_EventScript_Caitlin
+Ruta9_EventScript_Caitlin::
+	trainerbattle_single TRAINER_PICNICKER_CAITLIN, Ruta9_Text_CaitlinIntro, Ruta9_Text_CaitlinDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route9_EventScript_CaitlinRematch
-	msgbox Route9_Text_CaitlinPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta9_EventScript_CaitlinRematch
+	msgbox Ruta9_Text_CaitlinPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route9_EventScript_CaitlinRematch::
-	trainerbattle_rematch TRAINER_PICNICKER_CAITLIN, Route9_Text_CaitlinRematchIntro, Route9_Text_CaitlinDefeat
-	msgbox Route9_Text_CaitlinPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta9_EventScript_CaitlinRematch
+Ruta9_EventScript_CaitlinRematch::
+	trainerbattle_rematch TRAINER_PICNICKER_CAITLIN, Ruta9_Text_CaitlinRematchIntro, Ruta9_Text_CaitlinDefeat
+	msgbox Ruta9_Text_CaitlinPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route9_EventScript_Alan::
-	trainerbattle_single TRAINER_HIKER_ALAN, Route9_Text_AlanIntro, Route9_Text_AlanDefeat
+.global Ruta9_EventScript_Alan
+Ruta9_EventScript_Alan::
+	trainerbattle_single TRAINER_HIKER_ALAN, Ruta9_Text_AlanIntro, Ruta9_Text_AlanDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route9_EventScript_AlanRematch
-	msgbox Route9_Text_AlanPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta9_EventScript_AlanRematch
+	msgbox Ruta9_Text_AlanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route9_EventScript_AlanRematch::
-	trainerbattle_rematch TRAINER_HIKER_ALAN, Route9_Text_AlanRematchIntro, Route9_Text_AlanDefeat
-	msgbox Route9_Text_AlanPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta9_EventScript_AlanRematch
+Ruta9_EventScript_AlanRematch::
+	trainerbattle_rematch TRAINER_HIKER_ALAN, Ruta9_Text_AlanRematchIntro, Ruta9_Text_AlanDefeat
+	msgbox Ruta9_Text_AlanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route9_EventScript_Brice::
-	trainerbattle_single TRAINER_HIKER_BRICE, Route9_Text_BriceIntro, Route9_Text_BriceDefeat
+.global Ruta9_EventScript_Brice
+Ruta9_EventScript_Brice::
+	trainerbattle_single TRAINER_HIKER_BRICE, Ruta9_Text_BriceIntro, Ruta9_Text_BriceDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route9_EventScript_BriceRematch
-	msgbox Route9_Text_BricePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta9_EventScript_BriceRematch
+	msgbox Ruta9_Text_BricePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route9_EventScript_BriceRematch::
-	trainerbattle_rematch TRAINER_HIKER_BRICE, Route9_Text_BriceRematchIntro, Route9_Text_BriceDefeat
-	msgbox Route9_Text_BricePostBattle, MSGBOX_AUTOCLOSE
+.global Ruta9_EventScript_BriceRematch
+Ruta9_EventScript_BriceRematch::
+	trainerbattle_rematch TRAINER_HIKER_BRICE, Ruta9_Text_BriceRematchIntro, Ruta9_Text_BriceDefeat
+	msgbox Ruta9_Text_BricePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route9_EventScript_Jeremy::
-	trainerbattle_single TRAINER_HIKER_JEREMY, Route9_Text_JeremyIntro, Route9_Text_JeremyDefeat
+.global Ruta9_EventScript_Jeremy
+Ruta9_EventScript_Jeremy::
+	trainerbattle_single TRAINER_HIKER_JEREMY, Ruta9_Text_JeremyIntro, Ruta9_Text_JeremyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route9_EventScript_JeremyRematch
-	msgbox Route9_Text_JeremyPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta9_EventScript_JeremyRematch
+	msgbox Ruta9_Text_JeremyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route9_EventScript_JeremyRematch::
-	trainerbattle_rematch TRAINER_HIKER_JEREMY, Route9_Text_JeremyRematchIntro, Route9_Text_JeremyDefeat
-	msgbox Route9_Text_JeremyPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta9_EventScript_JeremyRematch
+Ruta9_EventScript_JeremyRematch::
+	trainerbattle_rematch TRAINER_HIKER_JEREMY, Ruta9_Text_JeremyRematchIntro, Ruta9_Text_JeremyDefeat
+	msgbox Ruta9_Text_JeremyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route10_EventScript_Heidi::
-	trainerbattle_single TRAINER_PICNICKER_HEIDI, Route10_Text_HeidiIntro, Route10_Text_HeidiDefeat
+.global Ruta10_EventScript_Heidi
+Ruta10_EventScript_Heidi::
+	trainerbattle_single TRAINER_PICNICKER_HEIDI, Ruta10_Text_HeidiIntro, Ruta10_Text_HeidiDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route10_EventScript_HeidiRematch
-	msgbox Route10_Text_HeidiPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta10_EventScript_HeidiRematch
+	msgbox Ruta10_Text_HeidiPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route10_EventScript_HeidiRematch::
-	trainerbattle_rematch TRAINER_PICNICKER_HEIDI, Route10_Text_HeidiRematchIntro, Route10_Text_HeidiDefeat
-	msgbox Route10_Text_HeidiPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta10_EventScript_HeidiRematch
+Ruta10_EventScript_HeidiRematch::
+	trainerbattle_rematch TRAINER_PICNICKER_HEIDI, Ruta10_Text_HeidiRematchIntro, Ruta10_Text_HeidiDefeat
+	msgbox Ruta10_Text_HeidiPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route10_EventScript_Carol::
-	trainerbattle_single TRAINER_PICNICKER_CAROL, Route10_Text_CarolIntro, Route10_Text_CarolDefeat
+.global Ruta10_EventScript_Carol
+Ruta10_EventScript_Carol::
+	trainerbattle_single TRAINER_PICNICKER_CAROL, Ruta10_Text_CarolIntro, Ruta10_Text_CarolDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route10_EventScript_CarolRematch
-	msgbox Route10_Text_CarolPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta10_EventScript_CarolRematch
+	msgbox Ruta10_Text_CarolPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route10_EventScript_CarolRematch::
-	trainerbattle_rematch TRAINER_PICNICKER_CAROL, Route10_Text_CarolRematchIntro, Route10_Text_CarolDefeat
-	msgbox Route10_Text_CarolPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta10_EventScript_CarolRematch
+Ruta10_EventScript_CarolRematch::
+	trainerbattle_rematch TRAINER_PICNICKER_CAROL, Ruta10_Text_CarolRematchIntro, Ruta10_Text_CarolDefeat
+	msgbox Ruta10_Text_CarolPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route10_EventScript_Mark::
-	trainerbattle_single TRAINER_POKEMANIAC_MARK, Route10_Text_MarkIntro, Route10_Text_MarkDefeat
+.global Ruta10_EventScript_Mark
+Ruta10_EventScript_Mark::
+	trainerbattle_single TRAINER_POKEMANIAC_MARK, Ruta10_Text_MarkIntro, Ruta10_Text_MarkDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route10_EventScript_MarkRematch
-	msgbox Route10_Text_MarkPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta10_EventScript_MarkRematch
+	msgbox Ruta10_Text_MarkPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route10_EventScript_MarkRematch::
-	trainerbattle_rematch TRAINER_POKEMANIAC_MARK, Route10_Text_MarkRematchIntro, Route10_Text_MarkDefeat
-	msgbox Route10_Text_MarkPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta10_EventScript_MarkRematch
+Ruta10_EventScript_MarkRematch::
+	trainerbattle_rematch TRAINER_POKEMANIAC_MARK, Ruta10_Text_MarkRematchIntro, Ruta10_Text_MarkDefeat
+	msgbox Ruta10_Text_MarkPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route10_EventScript_Herman::
-	trainerbattle_single TRAINER_POKEMANIAC_HERMAN, Route10_Text_HermanIntro, Route10_Text_HermanDefeat
+.global Ruta10_EventScript_Herman
+Ruta10_EventScript_Herman::
+	trainerbattle_single TRAINER_POKEMANIAC_HERMAN, Ruta10_Text_HermanIntro, Ruta10_Text_HermanDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route10_EventScript_HermanRematch
-	msgbox Route10_Text_HermanPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta10_EventScript_HermanRematch
+	msgbox Ruta10_Text_HermanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route10_EventScript_HermanRematch::
-	trainerbattle_rematch TRAINER_POKEMANIAC_HERMAN, Route10_Text_HermanRematchIntro, Route10_Text_HermanDefeat
-	msgbox Route10_Text_HermanPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta10_EventScript_HermanRematch
+Ruta10_EventScript_HermanRematch::
+	trainerbattle_rematch TRAINER_POKEMANIAC_HERMAN, Ruta10_Text_HermanRematchIntro, Ruta10_Text_HermanDefeat
+	msgbox Ruta10_Text_HermanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route10_EventScript_Clark::
-	trainerbattle_single TRAINER_HIKER_CLARK, Route10_Text_ClarkIntro, Route10_Text_ClarkDefeat
+.global Ruta10_EventScript_Clark
+Ruta10_EventScript_Clark::
+	trainerbattle_single TRAINER_HIKER_CLARK, Ruta10_Text_ClarkIntro, Ruta10_Text_ClarkDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route10_EventScript_ClarkRematch
-	msgbox Route10_Text_ClarkPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta10_EventScript_ClarkRematch
+	msgbox Ruta10_Text_ClarkPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route10_EventScript_ClarkRematch::
-	trainerbattle_rematch TRAINER_HIKER_CLARK, Route10_Text_ClarkRematchIntro, Route10_Text_ClarkDefeat
-	msgbox Route10_Text_ClarkPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta10_EventScript_ClarkRematch
+Ruta10_EventScript_ClarkRematch::
+	trainerbattle_rematch TRAINER_HIKER_CLARK, Ruta10_Text_ClarkRematchIntro, Ruta10_Text_ClarkDefeat
+	msgbox Ruta10_Text_ClarkPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route10_EventScript_Trent::
-	trainerbattle_single TRAINER_HIKER_TRENT, Route10_Text_TrentIntro, Route10_Text_TrentDefeat
+.global Ruta10_EventScript_Trent
+Ruta10_EventScript_Trent::
+	trainerbattle_single TRAINER_HIKER_TRENT, Ruta10_Text_TrentIntro, Ruta10_Text_TrentDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route10_EventScript_TrentRematch
-	msgbox Route10_Text_TrentPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta10_EventScript_TrentRematch
+	msgbox Ruta10_Text_TrentPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route10_EventScript_TrentRematch::
-	trainerbattle_rematch TRAINER_HIKER_TRENT, Route10_Text_TrentRematchIntro, Route10_Text_TrentDefeat
-	msgbox Route10_Text_TrentPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta10_EventScript_TrentRematch
+Ruta10_EventScript_TrentRematch::
+	trainerbattle_rematch TRAINER_HIKER_TRENT, Ruta10_Text_TrentRematchIntro, Ruta10_Text_TrentDefeat
+	msgbox Ruta10_Text_TrentPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route8_EventScript_Paige::
-	trainerbattle_single TRAINER_LASS_PAIGE, Route8_Text_PaigeIntro, Route8_Text_PaigeDefeat
+.global Ruta8_EventScript_Paige
+Ruta8_EventScript_Paige::
+	trainerbattle_single TRAINER_LASS_PAIGE, Ruta8_Text_PaigeIntro, Ruta8_Text_PaigeDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route8_EventScript_PaigeRematch
-	msgbox Route8_Text_PaigePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta8_EventScript_PaigeRematch
+	msgbox Ruta8_Text_PaigePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route8_EventScript_PaigeRematch::
-	trainerbattle_rematch TRAINER_LASS_PAIGE, Route8_Text_PaigeRematchIntro, Route8_Text_PaigeDefeat
-	msgbox Route8_Text_PaigePostBattle, MSGBOX_AUTOCLOSE
+.global Ruta8_EventScript_PaigeRematch
+Ruta8_EventScript_PaigeRematch::
+	trainerbattle_rematch TRAINER_LASS_PAIGE, Ruta8_Text_PaigeRematchIntro, Ruta8_Text_PaigeDefeat
+	msgbox Ruta8_Text_PaigePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route8_EventScript_Andrea::
-	trainerbattle_single TRAINER_LASS_ANDREA, Route8_Text_AndreaIntro, Route8_Text_AndreaDefeat
+.global Ruta8_EventScript_Andrea
+Ruta8_EventScript_Andrea::
+	trainerbattle_single TRAINER_LASS_ANDREA, Ruta8_Text_AndreaIntro, Ruta8_Text_AndreaDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route8_EventScript_AndreaRematch
-	msgbox Route8_Text_AndreaPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta8_EventScript_AndreaRematch
+	msgbox Ruta8_Text_AndreaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route8_EventScript_AndreaRematch::
-	trainerbattle_rematch TRAINER_LASS_ANDREA, Route8_Text_AndreaRematchIntro, Route8_Text_AndreaDefeat
-	msgbox Route8_Text_AndreaPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta8_EventScript_AndreaRematch
+Ruta8_EventScript_AndreaRematch::
+	trainerbattle_rematch TRAINER_LASS_ANDREA, Ruta8_Text_AndreaRematchIntro, Ruta8_Text_AndreaDefeat
+	msgbox Ruta8_Text_AndreaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route8_EventScript_Megan::
-	trainerbattle_single TRAINER_LASS_MEGAN, Route8_Text_MeganIntro, Route8_Text_MeganDefeat
+.global Ruta8_EventScript_Megan
+Ruta8_EventScript_Megan::
+	trainerbattle_single TRAINER_LASS_MEGAN, Ruta8_Text_MeganIntro, Ruta8_Text_MeganDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route8_EventScript_MeganRematch
-	msgbox Route8_Text_MeganPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta8_EventScript_MeganRematch
+	msgbox Ruta8_Text_MeganPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route8_EventScript_MeganRematch::
-	trainerbattle_rematch TRAINER_LASS_MEGAN, Route8_Text_MeganRematchIntro, Route8_Text_MeganDefeat
-	msgbox Route8_Text_MeganPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta8_EventScript_MeganRematch
+Ruta8_EventScript_MeganRematch::
+	trainerbattle_rematch TRAINER_LASS_MEGAN, Ruta8_Text_MeganRematchIntro, Ruta8_Text_MeganDefeat
+	msgbox Ruta8_Text_MeganPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route8_EventScript_Julia::
-	trainerbattle_single TRAINER_LASS_JULIA, Route8_Text_JuliaIntro, Route8_Text_JuliaDefeat
+.global Ruta8_EventScript_Julia
+Ruta8_EventScript_Julia::
+	trainerbattle_single TRAINER_LASS_JULIA, Ruta8_Text_JuliaIntro, Ruta8_Text_JuliaDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route8_EventScript_JuliaRematch
-	msgbox Route8_Text_JuliaPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta8_EventScript_JuliaRematch
+	msgbox Ruta8_Text_JuliaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route8_EventScript_JuliaRematch::
-	trainerbattle_rematch TRAINER_LASS_JULIA, Route8_Text_JuliaRematchIntro, Route8_Text_JuliaDefeat
-	msgbox Route8_Text_JuliaPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta8_EventScript_JuliaRematch
+Ruta8_EventScript_JuliaRematch::
+	trainerbattle_rematch TRAINER_LASS_JULIA, Ruta8_Text_JuliaRematchIntro, Ruta8_Text_JuliaDefeat
+	msgbox Ruta8_Text_JuliaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route8_EventScript_Aidan::
-	trainerbattle_single TRAINER_SUPER_NERD_AIDAN, Route8_Text_AidanIntro, Route8_Text_AidanDefeat
+.global Ruta8_EventScript_Aidan
+Ruta8_EventScript_Aidan::
+	trainerbattle_single TRAINER_SUPER_NERD_AIDAN, Ruta8_Text_AidanIntro, Ruta8_Text_AidanDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route8_EventScript_AidanRematch
-	msgbox Route8_Text_AidanPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta8_EventScript_AidanRematch
+	msgbox Ruta8_Text_AidanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route8_EventScript_AidanRematch::
-	trainerbattle_rematch TRAINER_SUPER_NERD_AIDAN, Route8_Text_AidanRematchIntro, Route8_Text_AidanDefeat
-	msgbox Route8_Text_AidanPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta8_EventScript_AidanRematch
+Ruta8_EventScript_AidanRematch::
+	trainerbattle_rematch TRAINER_SUPER_NERD_AIDAN, Ruta8_Text_AidanRematchIntro, Ruta8_Text_AidanDefeat
+	msgbox Ruta8_Text_AidanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route8_EventScript_Glenn::
-	trainerbattle_single TRAINER_SUPER_NERD_GLENN, Route8_Text_GlennIntro, Route8_Text_GlennDefeat
+.global Ruta8_EventScript_Glenn
+Ruta8_EventScript_Glenn::
+	trainerbattle_single TRAINER_SUPER_NERD_GLENN, Ruta8_Text_GlennIntro, Ruta8_Text_GlennDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route8_EventScript_GlennRematch
-	msgbox Route8_Text_GlennPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta8_EventScript_GlennRematch
+	msgbox Ruta8_Text_GlennPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route8_EventScript_GlennRematch::
-	trainerbattle_rematch TRAINER_SUPER_NERD_GLENN, Route8_Text_GlennRematchIntro, Route8_Text_GlennDefeat
-	msgbox Route8_Text_GlennPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta8_EventScript_GlennRematch
+Ruta8_EventScript_GlennRematch::
+	trainerbattle_rematch TRAINER_SUPER_NERD_GLENN, Ruta8_Text_GlennRematchIntro, Ruta8_Text_GlennDefeat
+	msgbox Ruta8_Text_GlennPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route8_EventScript_Leslie::
-	trainerbattle_single TRAINER_SUPER_NERD_LESLIE, Route8_Text_LeslieIntro, Route8_Text_LeslieDefeat
+.global Ruta8_EventScript_Leslie
+Ruta8_EventScript_Leslie::
+	trainerbattle_single TRAINER_SUPER_NERD_LESLIE, Ruta8_Text_LeslieIntro, Ruta8_Text_LeslieDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route8_EventScript_LeslieRematch
-	msgbox Route8_Text_LesliePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta8_EventScript_LeslieRematch
+	msgbox Ruta8_Text_LesliePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route8_EventScript_LeslieRematch::
-	trainerbattle_rematch TRAINER_SUPER_NERD_LESLIE, Route8_Text_LeslieRematchIntro, Route8_Text_LeslieDefeat
-	msgbox Route8_Text_LesliePostBattle, MSGBOX_AUTOCLOSE
+.global Ruta8_EventScript_LeslieRematch
+Ruta8_EventScript_LeslieRematch::
+	trainerbattle_rematch TRAINER_SUPER_NERD_LESLIE, Ruta8_Text_LeslieRematchIntro, Ruta8_Text_LeslieDefeat
+	msgbox Ruta8_Text_LesliePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route8_EventScript_Stan::
-	trainerbattle_single TRAINER_GAMER_STAN, Route8_Text_StanIntro, Route8_Text_StanDefeat
+.global Ruta8_EventScript_Stan
+Ruta8_EventScript_Stan::
+	trainerbattle_single TRAINER_GAMER_STAN, Ruta8_Text_StanIntro, Ruta8_Text_StanDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route8_EventScript_StanRematch
-	msgbox Route8_Text_StanPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta8_EventScript_StanRematch
+	msgbox Ruta8_Text_StanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route8_EventScript_StanRematch::
-	trainerbattle_rematch TRAINER_GAMER_STAN, Route8_Text_StanRematchIntro, Route8_Text_StanDefeat
-	msgbox Route8_Text_StanPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta8_EventScript_StanRematch
+Ruta8_EventScript_StanRematch::
+	trainerbattle_rematch TRAINER_GAMER_STAN, Ruta8_Text_StanRematchIntro, Ruta8_Text_StanDefeat
+	msgbox Ruta8_Text_StanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route8_EventScript_Rich::
-	trainerbattle_single TRAINER_GAMER_RICH, Route8_Text_RichIntro, Route8_Text_RichDefeat
+.global Ruta8_EventScript_Rich
+Ruta8_EventScript_Rich::
+	trainerbattle_single TRAINER_GAMER_RICH, Ruta8_Text_RichIntro, Ruta8_Text_RichDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route8_EventScript_RichRematch
-	msgbox Route8_Text_RichPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta8_EventScript_RichRematch
+	msgbox Ruta8_Text_RichPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route8_EventScript_RichRematch::
-	trainerbattle_rematch TRAINER_GAMER_RICH, Route8_Text_RichRematchIntro, Route8_Text_RichDefeat
-	msgbox Route8_Text_RichPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta8_EventScript_RichRematch
+Ruta8_EventScript_RichRematch::
+	trainerbattle_rematch TRAINER_GAMER_RICH, Ruta8_Text_RichRematchIntro, Ruta8_Text_RichDefeat
+	msgbox Ruta8_Text_RichPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route8_EventScript_Eli::
-	trainerbattle_double TRAINER_TWINS_ELI_ANNE, Route8_Text_EliIntro, Route8_Text_EliDefeat, Route8_Text_EliNotEnoughMons
+.global Ruta8_EventScript_Eli
+Ruta8_EventScript_Eli::
+	trainerbattle_double TRAINER_TWINS_ELI_ANNE, Ruta8_Text_EliIntro, Ruta8_Text_EliDefeat, Ruta8_Text_EliNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route8_EventScript_EliRematch
-	msgbox Route8_Text_EliPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta8_EventScript_EliRematch
+	msgbox Ruta8_Text_EliPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route8_EventScript_EliRematch::
-	trainerbattle_rematch_double TRAINER_TWINS_ELI_ANNE, Route8_Text_EliRematchIntro, Route8_Text_EliDefeat, Route8_Text_EliNotEnoughMons
-	msgbox Route8_Text_EliPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta8_EventScript_EliRematch
+Ruta8_EventScript_EliRematch::
+	trainerbattle_rematch_double TRAINER_TWINS_ELI_ANNE, Ruta8_Text_EliRematchIntro, Ruta8_Text_EliDefeat, Ruta8_Text_EliNotEnoughMons
+	msgbox Ruta8_Text_EliPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route8_EventScript_Anne::
-	trainerbattle_double TRAINER_TWINS_ELI_ANNE, Route8_Text_AnneIntro, Route8_Text_AnneDefeat, Route8_Text_AnneNotEnoughMons
+.global Ruta8_EventScript_Anne
+Ruta8_EventScript_Anne::
+	trainerbattle_double TRAINER_TWINS_ELI_ANNE, Ruta8_Text_AnneIntro, Ruta8_Text_AnneDefeat, Ruta8_Text_AnneNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route8_EventScript_AnneRematch
-	msgbox Route8_Text_AnnePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta8_EventScript_AnneRematch
+	msgbox Ruta8_Text_AnnePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route8_EventScript_AnneRematch::
-	trainerbattle_rematch_double TRAINER_TWINS_ELI_ANNE, Route8_Text_AnneRematchIntro, Route8_Text_AnneDefeat, Route8_Text_AnneNotEnoughMons
-	msgbox Route8_Text_AnnePostBattle, MSGBOX_AUTOCLOSE
+.global Ruta8_EventScript_AnneRematch
+Ruta8_EventScript_AnneRematch::
+	trainerbattle_rematch_double TRAINER_TWINS_ELI_ANNE, Ruta8_Text_AnneRematchIntro, Ruta8_Text_AnneDefeat, Ruta8_Text_AnneNotEnoughMons
+	msgbox Ruta8_Text_AnnePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route8_EventScript_Ricardo::
-	trainerbattle_single TRAINER_BIKER_RICARDO, Route8_Text_RicardoIntro, Route8_Text_RicardoDefeat
+.global Ruta8_EventScript_Ricardo
+Ruta8_EventScript_Ricardo::
+	trainerbattle_single TRAINER_BIKER_RICARDO, Ruta8_Text_RicardoIntro, Ruta8_Text_RicardoDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route8_EventScript_RicardoRematch
-	msgbox Route8_Text_RicardoPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta8_EventScript_RicardoRematch
+	msgbox Ruta8_Text_RicardoPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route8_EventScript_RicardoRematch::
-	trainerbattle_rematch TRAINER_BIKER_RICARDO, Route8_Text_RicardoRematchIntro, Route8_Text_RicardoDefeat
-	msgbox Route8_Text_RicardoPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta8_EventScript_RicardoRematch
+Ruta8_EventScript_RicardoRematch::
+	trainerbattle_rematch TRAINER_BIKER_RICARDO, Ruta8_Text_RicardoRematchIntro, Ruta8_Text_RicardoDefeat
+	msgbox Ruta8_Text_RicardoPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route8_EventScript_Jaren::
-	trainerbattle_single TRAINER_BIKER_JAREN, Route8_Text_JarenIntro, Route8_Text_JarenDefeat
+.global Ruta8_EventScript_Jaren
+Ruta8_EventScript_Jaren::
+	trainerbattle_single TRAINER_BIKER_JAREN, Ruta8_Text_JarenIntro, Ruta8_Text_JarenDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route8_EventScript_JarenRematch
-	msgbox Route8_Text_JarenPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta8_EventScript_JarenRematch
+	msgbox Ruta8_Text_JarenPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route8_EventScript_JarenRematch::
-	trainerbattle_rematch TRAINER_BIKER_JAREN, Route8_Text_JarenRematchIntro, Route8_Text_JarenDefeat
-	msgbox Route8_Text_JarenPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta8_EventScript_JarenRematch
+Ruta8_EventScript_JarenRematch::
+	trainerbattle_rematch TRAINER_BIKER_JAREN, Ruta8_Text_JarenRematchIntro, Ruta8_Text_JarenDefeat
+	msgbox Ruta8_Text_JarenPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route12_EventScript_Ned::
-	trainerbattle_single TRAINER_FISHERMAN_NED, Route12_Text_NedIntro, Route12_Text_NedDefeat
+.global Ruta12_EventScript_Ned
+Ruta12_EventScript_Ned::
+	trainerbattle_single TRAINER_FISHERMAN_NED, Ruta12_Text_NedIntro, Ruta12_Text_NedDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route12_EventScript_NedRematch
-	msgbox Route12_Text_NedPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta12_EventScript_NedRematch
+	msgbox Ruta12_Text_NedPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route12_EventScript_NedRematch::
-	trainerbattle_rematch TRAINER_FISHERMAN_NED, Route12_Text_NedRematchIntro, Route12_Text_NedDefeat
-	msgbox Route12_Text_NedPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta12_EventScript_NedRematch
+Ruta12_EventScript_NedRematch::
+	trainerbattle_rematch TRAINER_FISHERMAN_NED, Ruta12_Text_NedRematchIntro, Ruta12_Text_NedDefeat
+	msgbox Ruta12_Text_NedPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route12_EventScript_Chip::
-	trainerbattle_single TRAINER_FISHERMAN_CHIP, Route12_Text_ChipIntro, Route12_Text_ChipDefeat
+.global Ruta12_EventScript_Chip
+Ruta12_EventScript_Chip::
+	trainerbattle_single TRAINER_FISHERMAN_CHIP, Ruta12_Text_ChipIntro, Ruta12_Text_ChipDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route12_EventScript_ChipRematch
-	msgbox Route12_Text_ChipPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta12_EventScript_ChipRematch
+	msgbox Ruta12_Text_ChipPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route12_EventScript_ChipRematch::
-	trainerbattle_rematch TRAINER_FISHERMAN_CHIP, Route12_Text_ChipRematchIntro, Route12_Text_ChipDefeat
-	msgbox Route12_Text_ChipPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta12_EventScript_ChipRematch
+Ruta12_EventScript_ChipRematch::
+	trainerbattle_rematch TRAINER_FISHERMAN_CHIP, Ruta12_Text_ChipRematchIntro, Ruta12_Text_ChipDefeat
+	msgbox Ruta12_Text_ChipPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route12_EventScript_Hank::
-	trainerbattle_single TRAINER_FISHERMAN_HANK, Route12_Text_HankIntro, Route12_Text_HankDefeat
+.global Ruta12_EventScript_Hank
+Ruta12_EventScript_Hank::
+	trainerbattle_single TRAINER_FISHERMAN_HANK, Ruta12_Text_HankIntro, Ruta12_Text_HankDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route12_EventScript_HankRematch
-	msgbox Route12_Text_HankPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta12_EventScript_HankRematch
+	msgbox Ruta12_Text_HankPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route12_EventScript_HankRematch::
-	trainerbattle_rematch TRAINER_FISHERMAN_HANK, Route12_Text_HankRematchIntro, Route12_Text_HankDefeat
-	msgbox Route12_Text_HankPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta12_EventScript_HankRematch
+Ruta12_EventScript_HankRematch::
+	trainerbattle_rematch TRAINER_FISHERMAN_HANK, Ruta12_Text_HankRematchIntro, Ruta12_Text_HankDefeat
+	msgbox Ruta12_Text_HankPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route12_EventScript_Elliot::
-	trainerbattle_single TRAINER_FISHERMAN_ELLIOT, Route12_Text_ElliotIntro, Route12_Text_ElliotDefeat
+.global Ruta12_EventScript_Elliot
+Ruta12_EventScript_Elliot::
+	trainerbattle_single TRAINER_FISHERMAN_ELLIOT, Ruta12_Text_ElliotIntro, Ruta12_Text_ElliotDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route12_EventScript_ElliotRematch
-	msgbox Route12_Text_ElliotPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta12_EventScript_ElliotRematch
+	msgbox Ruta12_Text_ElliotPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route12_EventScript_ElliotRematch::
-	trainerbattle_rematch TRAINER_FISHERMAN_ELLIOT, Route12_Text_ElliotRematchIntro, Route12_Text_ElliotDefeat
-	msgbox Route12_Text_ElliotPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta12_EventScript_ElliotRematch
+Ruta12_EventScript_ElliotRematch::
+	trainerbattle_rematch TRAINER_FISHERMAN_ELLIOT, Ruta12_Text_ElliotRematchIntro, Ruta12_Text_ElliotDefeat
+	msgbox Ruta12_Text_ElliotPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route12_EventScript_Andrew::
-	trainerbattle_single TRAINER_FISHERMAN_ANDREW, Route12_Text_AndrewIntro, Route12_Text_AndrewDefeat
+.global Ruta12_EventScript_Andrew
+Ruta12_EventScript_Andrew::
+	trainerbattle_single TRAINER_FISHERMAN_ANDREW, Ruta12_Text_AndrewIntro, Ruta12_Text_AndrewDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route12_EventScript_AndrewRematch
-	msgbox Route12_Text_AndrewPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta12_EventScript_AndrewRematch
+	msgbox Ruta12_Text_AndrewPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route12_EventScript_AndrewRematch::
-	trainerbattle_rematch TRAINER_FISHERMAN_ANDREW, Route12_Text_AndrewRematchIntro, Route12_Text_AndrewDefeat
-	msgbox Route12_Text_AndrewPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta12_EventScript_AndrewRematch
+Ruta12_EventScript_AndrewRematch::
+	trainerbattle_rematch TRAINER_FISHERMAN_ANDREW, Ruta12_Text_AndrewRematchIntro, Ruta12_Text_AndrewDefeat
+	msgbox Ruta12_Text_AndrewPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route12_EventScript_Luca::
-	trainerbattle_single TRAINER_ROCKER_LUCA, Route12_Text_LucaIntro, Route12_Text_LucaDefeat
+.global Ruta12_EventScript_Luca
+Ruta12_EventScript_Luca::
+	trainerbattle_single TRAINER_ROCKER_LUCA, Ruta12_Text_LucaIntro, Ruta12_Text_LucaDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route12_EventScript_LucaRematch
-	msgbox Route12_Text_LucaPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta12_EventScript_LucaRematch
+	msgbox Ruta12_Text_LucaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route12_EventScript_LucaRematch::
-	trainerbattle_rematch TRAINER_ROCKER_LUCA, Route12_Text_LucaRematchIntro, Route12_Text_LucaDefeat
-	msgbox Route12_Text_LucaPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta12_EventScript_LucaRematch
+Ruta12_EventScript_LucaRematch::
+	trainerbattle_rematch TRAINER_ROCKER_LUCA, Ruta12_Text_LucaRematchIntro, Ruta12_Text_LucaDefeat
+	msgbox Ruta12_Text_LucaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route12_EventScript_Justin::
-	trainerbattle_single TRAINER_CAMPER_JUSTIN, Route12_Text_JustinIntro, Route12_Text_JustinDefeat
+.global Ruta12_EventScript_Justin
+Ruta12_EventScript_Justin::
+	trainerbattle_single TRAINER_CAMPER_JUSTIN, Ruta12_Text_JustinIntro, Ruta12_Text_JustinDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route12_EventScript_JustinRematch
-	msgbox Route12_Text_JustinPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta12_EventScript_JustinRematch
+	msgbox Ruta12_Text_JustinPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route12_EventScript_JustinRematch::
-	trainerbattle_rematch TRAINER_CAMPER_JUSTIN, Route12_Text_JustinRematchIntro, Route12_Text_JustinDefeat
-	msgbox Route12_Text_JustinPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta12_EventScript_JustinRematch
+Ruta12_EventScript_JustinRematch::
+	trainerbattle_rematch TRAINER_CAMPER_JUSTIN, Ruta12_Text_JustinRematchIntro, Ruta12_Text_JustinDefeat
+	msgbox Ruta12_Text_JustinPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route12_EventScript_Jes::
-	trainerbattle_double TRAINER_YOUNG_COUPLE_GIA_JES, Route12_Text_JesIntro, Route12_Text_JesDefeat, Route12_Text_JesNotEnoughMons
+.global Ruta12_EventScript_Jes
+Ruta12_EventScript_Jes::
+	trainerbattle_double TRAINER_YOUNG_COUPLE_GIA_JES, Ruta12_Text_JesIntro, Ruta12_Text_JesDefeat, Ruta12_Text_JesNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route12_EventScript_JesRematch
-	msgbox Route12_Text_JesPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta12_EventScript_JesRematch
+	msgbox Ruta12_Text_JesPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route12_EventScript_JesRematch::
-	trainerbattle_rematch_double TRAINER_YOUNG_COUPLE_GIA_JES, Route12_Text_JesRematchIntro, Route12_Text_JesDefeat, Route12_Text_JesNotEnoughMons
-	msgbox Route12_Text_JesPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta12_EventScript_JesRematch
+Ruta12_EventScript_JesRematch::
+	trainerbattle_rematch_double TRAINER_YOUNG_COUPLE_GIA_JES, Ruta12_Text_JesRematchIntro, Ruta12_Text_JesDefeat, Ruta12_Text_JesNotEnoughMons
+	msgbox Ruta12_Text_JesPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route12_EventScript_Gia::
-	trainerbattle_double TRAINER_YOUNG_COUPLE_GIA_JES, Route12_Text_GiaIntro, Route12_Text_GiaDefeat, Route12_Text_GiaNotEnoughMons
+.global Ruta12_EventScript_Gia
+Ruta12_EventScript_Gia::
+	trainerbattle_double TRAINER_YOUNG_COUPLE_GIA_JES, Ruta12_Text_GiaIntro, Ruta12_Text_GiaDefeat, Ruta12_Text_GiaNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route12_EventScript_GiaRematch
-	msgbox Route12_Text_GiaPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta12_EventScript_GiaRematch
+	msgbox Ruta12_Text_GiaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route12_EventScript_GiaRematch::
-	trainerbattle_rematch_double TRAINER_YOUNG_COUPLE_GIA_JES, Route12_Text_GiaRematchIntro, Route12_Text_GiaDefeat, Route12_Text_GiaNotEnoughMons
-	msgbox Route12_Text_GiaPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta12_EventScript_GiaRematch
+Ruta12_EventScript_GiaRematch::
+	trainerbattle_rematch_double TRAINER_YOUNG_COUPLE_GIA_JES, Ruta12_Text_GiaRematchIntro, Ruta12_Text_GiaDefeat, Ruta12_Text_GiaNotEnoughMons
+	msgbox Ruta12_Text_GiaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route13_EventScript_Jared::
-	trainerbattle_single TRAINER_BIKER_JARED, Route13_Text_JaredIntro, Route13_Text_JaredDefeat
+.global Ruta13_EventScript_Jared
+Ruta13_EventScript_Jared::
+	trainerbattle_single TRAINER_BIKER_JARED, Ruta13_Text_JaredIntro, Ruta13_Text_JaredDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route13_EventScript_JaredRematch
-	msgbox Route13_Text_JaredPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta13_EventScript_JaredRematch
+	msgbox Ruta13_Text_JaredPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route13_EventScript_JaredRematch::
-	trainerbattle_rematch TRAINER_BIKER_JARED, Route13_Text_JaredRematchIntro, Route13_Text_JaredDefeat
-	msgbox Route13_Text_JaredPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta13_EventScript_JaredRematch
+Ruta13_EventScript_JaredRematch::
+	trainerbattle_rematch TRAINER_BIKER_JARED, Ruta13_Text_JaredRematchIntro, Ruta13_Text_JaredDefeat
+	msgbox Ruta13_Text_JaredPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route13_EventScript_Lola::
-	trainerbattle_single TRAINER_BEAUTY_LOLA, Route13_Text_LolaIntro, Route13_Text_LolaDefeat
+.global Ruta13_EventScript_Lola
+Ruta13_EventScript_Lola::
+	trainerbattle_single TRAINER_BEAUTY_LOLA, Ruta13_Text_LolaIntro, Ruta13_Text_LolaDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route13_EventScript_LolaRematch
-	msgbox Route13_Text_LolaPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta13_EventScript_LolaRematch
+	msgbox Ruta13_Text_LolaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route13_EventScript_LolaRematch::
-	trainerbattle_rematch TRAINER_BEAUTY_LOLA, Route13_Text_LolaRematchIntro, Route13_Text_LolaDefeat
-	msgbox Route13_Text_LolaPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta13_EventScript_LolaRematch
+Ruta13_EventScript_LolaRematch::
+	trainerbattle_rematch TRAINER_BEAUTY_LOLA, Ruta13_Text_LolaRematchIntro, Ruta13_Text_LolaDefeat
+	msgbox Ruta13_Text_LolaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route13_EventScript_Sheila::
-	trainerbattle_single TRAINER_BEAUTY_SHEILA, Route13_Text_SheilaIntro, Route13_Text_SheilaDefeat
+.global Ruta13_EventScript_Sheila
+Ruta13_EventScript_Sheila::
+	trainerbattle_single TRAINER_BEAUTY_SHEILA, Ruta13_Text_SheilaIntro, Ruta13_Text_SheilaDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route13_EventScript_SheilaRematch
-	msgbox Route13_Text_SheilaPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta13_EventScript_SheilaRematch
+	msgbox Ruta13_Text_SheilaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route13_EventScript_SheilaRematch::
-	trainerbattle_rematch TRAINER_BEAUTY_SHEILA, Route13_Text_SheilaRematchIntro, Route13_Text_SheilaDefeat
-	msgbox Route13_Text_SheilaPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta13_EventScript_SheilaRematch
+Ruta13_EventScript_SheilaRematch::
+	trainerbattle_rematch TRAINER_BEAUTY_SHEILA, Ruta13_Text_SheilaRematchIntro, Ruta13_Text_SheilaDefeat
+	msgbox Ruta13_Text_SheilaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route13_EventScript_Sebastian::
-	trainerbattle_single TRAINER_BIRD_KEEPER_SEBASTIAN, Route13_Text_SebastianIntro, Route13_Text_SebastianDefeat
+.global Ruta13_EventScript_Sebastian
+Ruta13_EventScript_Sebastian::
+	trainerbattle_single TRAINER_BIRD_KEEPER_SEBASTIAN, Ruta13_Text_SebastianIntro, Ruta13_Text_SebastianDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route13_EventScript_SebastianRematch
-	msgbox Route13_Text_SebastianPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta13_EventScript_SebastianRematch
+	msgbox Ruta13_Text_SebastianPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route13_EventScript_SebastianRematch::
-	trainerbattle_rematch TRAINER_BIRD_KEEPER_SEBASTIAN, Route13_Text_SebastianRematchIntro, Route13_Text_SebastianDefeat
-	msgbox Route13_Text_SebastianPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta13_EventScript_SebastianRematch
+Ruta13_EventScript_SebastianRematch::
+	trainerbattle_rematch TRAINER_BIRD_KEEPER_SEBASTIAN, Ruta13_Text_SebastianRematchIntro, Ruta13_Text_SebastianDefeat
+	msgbox Ruta13_Text_SebastianPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route13_EventScript_Perry::
-	trainerbattle_single TRAINER_BIRD_KEEPER_PERRY, Route13_Text_PerryIntro, Route13_Text_PerryDefeat
+.global Ruta13_EventScript_Perry
+Ruta13_EventScript_Perry::
+	trainerbattle_single TRAINER_BIRD_KEEPER_PERRY, Ruta13_Text_PerryIntro, Ruta13_Text_PerryDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route13_EventScript_PerryRematch
-	msgbox Route13_Text_PerryPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta13_EventScript_PerryRematch
+	msgbox Ruta13_Text_PerryPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route13_EventScript_PerryRematch::
-	trainerbattle_rematch TRAINER_BIRD_KEEPER_PERRY, Route13_Text_PerryRematchIntro, Route13_Text_PerryDefeat
-	msgbox Route13_Text_PerryPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta13_EventScript_PerryRematch
+Ruta13_EventScript_PerryRematch::
+	trainerbattle_rematch TRAINER_BIRD_KEEPER_PERRY, Ruta13_Text_PerryRematchIntro, Ruta13_Text_PerryDefeat
+	msgbox Ruta13_Text_PerryPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route13_EventScript_Robert::
-	trainerbattle_single TRAINER_BIRD_KEEPER_ROBERT, Route13_Text_RobertIntro, Route13_Text_RobertDefeat
+.global Ruta13_EventScript_Robert
+Ruta13_EventScript_Robert::
+	trainerbattle_single TRAINER_BIRD_KEEPER_ROBERT, Ruta13_Text_RobertIntro, Ruta13_Text_RobertDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route13_EventScript_RobertRematch
-	msgbox Route13_Text_RobertPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta13_EventScript_RobertRematch
+	msgbox Ruta13_Text_RobertPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route13_EventScript_RobertRematch::
-	trainerbattle_rematch TRAINER_BIRD_KEEPER_ROBERT, Route13_Text_RobertRematchIntro, Route13_Text_RobertDefeat
-	msgbox Route13_Text_RobertPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta13_EventScript_RobertRematch
+Ruta13_EventScript_RobertRematch::
+	trainerbattle_rematch TRAINER_BIRD_KEEPER_ROBERT, Ruta13_Text_RobertRematchIntro, Ruta13_Text_RobertDefeat
+	msgbox Ruta13_Text_RobertPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route13_EventScript_Alma::
-	trainerbattle_single TRAINER_PICNICKER_ALMA, Route13_Text_AlmaIntro, Route13_Text_AlmaDefeat
+.global Ruta13_EventScript_Alma
+Ruta13_EventScript_Alma::
+	trainerbattle_single TRAINER_PICNICKER_ALMA, Ruta13_Text_AlmaIntro, Ruta13_Text_AlmaDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route13_EventScript_AlmaRematch
-	msgbox Route13_Text_AlmaPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta13_EventScript_AlmaRematch
+	msgbox Ruta13_Text_AlmaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route13_EventScript_AlmaRematch::
-	trainerbattle_rematch TRAINER_PICNICKER_ALMA, Route13_Text_AlmaRematchIntro, Route13_Text_AlmaDefeat
-	msgbox Route13_Text_AlmaPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta13_EventScript_AlmaRematch
+Ruta13_EventScript_AlmaRematch::
+	trainerbattle_rematch TRAINER_PICNICKER_ALMA, Ruta13_Text_AlmaRematchIntro, Ruta13_Text_AlmaDefeat
+	msgbox Ruta13_Text_AlmaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route13_EventScript_Susie::
-	trainerbattle_single TRAINER_PICNICKER_SUSIE, Route13_Text_SusieIntro, Route13_Text_SusieDefeat
+.global Ruta13_EventScript_Susie
+Ruta13_EventScript_Susie::
+	trainerbattle_single TRAINER_PICNICKER_SUSIE, Ruta13_Text_SusieIntro, Ruta13_Text_SusieDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route13_EventScript_SusieRematch
-	msgbox Route13_Text_SusiePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta13_EventScript_SusieRematch
+	msgbox Ruta13_Text_SusiePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route13_EventScript_SusieRematch::
-	trainerbattle_rematch TRAINER_PICNICKER_SUSIE, Route13_Text_SusieRematchIntro, Route13_Text_SusieDefeat
-	msgbox Route13_Text_SusiePostBattle, MSGBOX_AUTOCLOSE
+.global Ruta13_EventScript_SusieRematch
+Ruta13_EventScript_SusieRematch::
+	trainerbattle_rematch TRAINER_PICNICKER_SUSIE, Ruta13_Text_SusieRematchIntro, Ruta13_Text_SusieDefeat
+	msgbox Ruta13_Text_SusiePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route13_EventScript_Valerie::
-	trainerbattle_single TRAINER_PICNICKER_VALERIE, Route13_Text_ValerieIntro, Route13_Text_ValerieDefeat
+.global Ruta13_EventScript_Valerie
+Ruta13_EventScript_Valerie::
+	trainerbattle_single TRAINER_PICNICKER_VALERIE, Ruta13_Text_ValerieIntro, Ruta13_Text_ValerieDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route13_EventScript_ValerieRematch
-	msgbox Route13_Text_ValeriePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta13_EventScript_ValerieRematch
+	msgbox Ruta13_Text_ValeriePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route13_EventScript_ValerieRematch::
-	trainerbattle_rematch TRAINER_PICNICKER_VALERIE, Route13_Text_ValerieRematchIntro, Route13_Text_ValerieDefeat
-	msgbox Route13_Text_ValeriePostBattle, MSGBOX_AUTOCLOSE
+.global Ruta13_EventScript_ValerieRematch
+Ruta13_EventScript_ValerieRematch::
+	trainerbattle_rematch TRAINER_PICNICKER_VALERIE, Ruta13_Text_ValerieRematchIntro, Ruta13_Text_ValerieDefeat
+	msgbox Ruta13_Text_ValeriePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route13_EventScript_Gwen::
-	trainerbattle_single TRAINER_PICNICKER_GWEN, Route13_Text_GwenIntro, Route13_Text_GwenDefeat
+.global Ruta13_EventScript_Gwen
+Ruta13_EventScript_Gwen::
+	trainerbattle_single TRAINER_PICNICKER_GWEN, Ruta13_Text_GwenIntro, Ruta13_Text_GwenDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route13_EventScript_GwenRematch
-	msgbox Route13_Text_GwenPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta13_EventScript_GwenRematch
+	msgbox Ruta13_Text_GwenPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route13_EventScript_GwenRematch::
-	trainerbattle_rematch TRAINER_PICNICKER_GWEN, Route13_Text_GwenRematchIntro, Route13_Text_GwenDefeat
-	msgbox Route13_Text_GwenPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta13_EventScript_GwenRematch
+Ruta13_EventScript_GwenRematch::
+	trainerbattle_rematch TRAINER_PICNICKER_GWEN, Ruta13_Text_GwenRematchIntro, Ruta13_Text_GwenDefeat
+	msgbox Ruta13_Text_GwenPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route14_EventScript_Malik::
-	trainerbattle_single TRAINER_BIKER_MALIK, Route14_Text_MalikIntro, Route14_Text_MalikDefeat
+.global Ruta14_EventScript_Malik
+Ruta14_EventScript_Malik::
+	trainerbattle_single TRAINER_BIKER_MALIK, Ruta14_Text_MalikIntro, Ruta14_Text_MalikDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route14_EventScript_MalikRematch
-	msgbox Route14_Text_MalikPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta14_EventScript_MalikRematch
+	msgbox Ruta14_Text_MalikPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route14_EventScript_MalikRematch::
-	trainerbattle_rematch TRAINER_BIKER_MALIK, Route14_Text_MalikRematchIntro, Route14_Text_MalikDefeat
-	msgbox Route14_Text_MalikPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta14_EventScript_MalikRematch
+Ruta14_EventScript_MalikRematch::
+	trainerbattle_rematch TRAINER_BIKER_MALIK, Ruta14_Text_MalikRematchIntro, Ruta14_Text_MalikDefeat
+	msgbox Ruta14_Text_MalikPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route14_EventScript_Lukas::
-	trainerbattle_single TRAINER_BIKER_LUKAS, Route14_Text_LukasIntro, Route14_Text_LukasDefeat
+.global Ruta14_EventScript_Lukas
+Ruta14_EventScript_Lukas::
+	trainerbattle_single TRAINER_BIKER_LUKAS, Ruta14_Text_LukasIntro, Ruta14_Text_LukasDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route14_EventScript_LukasRematch
-	msgbox Route14_Text_LukasPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta14_EventScript_LukasRematch
+	msgbox Ruta14_Text_LukasPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route14_EventScript_LukasRematch::
-	trainerbattle_rematch TRAINER_BIKER_LUKAS, Route14_Text_LukasRematchIntro, Route14_Text_LukasDefeat
-	msgbox Route14_Text_LukasPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta14_EventScript_LukasRematch
+Ruta14_EventScript_LukasRematch::
+	trainerbattle_rematch TRAINER_BIKER_LUKAS, Ruta14_Text_LukasRematchIntro, Ruta14_Text_LukasDefeat
+	msgbox Ruta14_Text_LukasPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route14_EventScript_Isaac::
-	trainerbattle_single TRAINER_BIKER_ISAAC, Route14_Text_IsaacIntro, Route14_Text_IsaacDefeat
+.global Ruta14_EventScript_Isaac
+Ruta14_EventScript_Isaac::
+	trainerbattle_single TRAINER_BIKER_ISAAC, Ruta14_Text_IsaacIntro, Ruta14_Text_IsaacDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route14_EventScript_IsaacRematch
-	msgbox Route14_Text_IsaacPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta14_EventScript_IsaacRematch
+	msgbox Ruta14_Text_IsaacPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route14_EventScript_IsaacRematch::
-	trainerbattle_rematch TRAINER_BIKER_ISAAC, Route14_Text_IsaacRematchIntro, Route14_Text_IsaacDefeat
-	msgbox Route14_Text_IsaacPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta14_EventScript_IsaacRematch
+Ruta14_EventScript_IsaacRematch::
+	trainerbattle_rematch TRAINER_BIKER_ISAAC, Ruta14_Text_IsaacRematchIntro, Ruta14_Text_IsaacDefeat
+	msgbox Ruta14_Text_IsaacPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route14_EventScript_Gerald::
-	trainerbattle_single TRAINER_BIKER_GERALD, Route14_Text_GeraldIntro, Route14_Text_GeraldDefeat
+.global Ruta14_EventScript_Gerald
+Ruta14_EventScript_Gerald::
+	trainerbattle_single TRAINER_BIKER_GERALD, Ruta14_Text_GeraldIntro, Ruta14_Text_GeraldDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route14_EventScript_GeraldRematch
-	msgbox Route14_Text_GeraldPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta14_EventScript_GeraldRematch
+	msgbox Ruta14_Text_GeraldPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route14_EventScript_GeraldRematch::
-	trainerbattle_rematch TRAINER_BIKER_GERALD, Route14_Text_GeraldRematchIntro, Route14_Text_GeraldDefeat
-	msgbox Route14_Text_GeraldPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta14_EventScript_GeraldRematch
+Ruta14_EventScript_GeraldRematch::
+	trainerbattle_rematch TRAINER_BIKER_GERALD, Ruta14_Text_GeraldRematchIntro, Ruta14_Text_GeraldDefeat
+	msgbox Ruta14_Text_GeraldPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route14_EventScript_Donald::
-	trainerbattle_single TRAINER_BIRD_KEEPER_DONALD, Route14_Text_DonaldIntro, Route14_Text_DonaldDefeat
+.global Ruta14_EventScript_Donald
+Ruta14_EventScript_Donald::
+	trainerbattle_single TRAINER_BIRD_KEEPER_DONALD, Ruta14_Text_DonaldIntro, Ruta14_Text_DonaldDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route14_EventScript_DonaldRematch
-	msgbox Route14_Text_DonaldPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta14_EventScript_DonaldRematch
+	msgbox Ruta14_Text_DonaldPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route14_EventScript_DonaldRematch::
-	trainerbattle_rematch TRAINER_BIRD_KEEPER_DONALD, Route14_Text_DonaldRematchIntro, Route14_Text_DonaldDefeat
-	msgbox Route14_Text_DonaldPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta14_EventScript_DonaldRematch
+Ruta14_EventScript_DonaldRematch::
+	trainerbattle_rematch TRAINER_BIRD_KEEPER_DONALD, Ruta14_Text_DonaldRematchIntro, Ruta14_Text_DonaldDefeat
+	msgbox Ruta14_Text_DonaldPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route14_EventScript_Benny::
-	trainerbattle_single TRAINER_BIRD_KEEPER_BENNY, Route14_Text_BennyIntro, Route14_Text_BennyDefeat
+.global Ruta14_EventScript_Benny
+Ruta14_EventScript_Benny::
+	trainerbattle_single TRAINER_BIRD_KEEPER_BENNY, Ruta14_Text_BennyIntro, Ruta14_Text_BennyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route14_EventScript_BennyRematch
-	msgbox Route14_Text_BennyPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta14_EventScript_BennyRematch
+	msgbox Ruta14_Text_BennyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route14_EventScript_BennyRematch::
-	trainerbattle_rematch TRAINER_BIRD_KEEPER_BENNY, Route14_Text_BennyRematchIntro, Route14_Text_BennyDefeat
-	msgbox Route14_Text_BennyPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta14_EventScript_BennyRematch
+Ruta14_EventScript_BennyRematch::
+	trainerbattle_rematch TRAINER_BIRD_KEEPER_BENNY, Ruta14_Text_BennyRematchIntro, Ruta14_Text_BennyDefeat
+	msgbox Ruta14_Text_BennyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route14_EventScript_Carter::
-	trainerbattle_single TRAINER_BIRD_KEEPER_CARTER, Route14_Text_CarterIntro, Route14_Text_CarterDefeat
+.global Ruta14_EventScript_Carter
+Ruta14_EventScript_Carter::
+	trainerbattle_single TRAINER_BIRD_KEEPER_CARTER, Ruta14_Text_CarterIntro, Ruta14_Text_CarterDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route14_EventScript_CarterRematch
-	msgbox Route14_Text_CarterPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta14_EventScript_CarterRematch
+	msgbox Ruta14_Text_CarterPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route14_EventScript_CarterRematch::
-	trainerbattle_rematch TRAINER_BIRD_KEEPER_CARTER, Route14_Text_CarterRematchIntro, Route14_Text_CarterDefeat
-	msgbox Route14_Text_CarterPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta14_EventScript_CarterRematch
+Ruta14_EventScript_CarterRematch::
+	trainerbattle_rematch TRAINER_BIRD_KEEPER_CARTER, Ruta14_Text_CarterRematchIntro, Ruta14_Text_CarterDefeat
+	msgbox Ruta14_Text_CarterPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route14_EventScript_Mitch::
-	trainerbattle_single TRAINER_BIRD_KEEPER_MITCH, Route14_Text_MitchIntro, Route14_Text_MitchDefeat
+.global Ruta14_EventScript_Mitch
+Ruta14_EventScript_Mitch::
+	trainerbattle_single TRAINER_BIRD_KEEPER_MITCH, Ruta14_Text_MitchIntro, Ruta14_Text_MitchDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route14_EventScript_MitchRematch
-	msgbox Route14_Text_MitchPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta14_EventScript_MitchRematch
+	msgbox Ruta14_Text_MitchPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route14_EventScript_MitchRematch::
-	trainerbattle_rematch TRAINER_BIRD_KEEPER_MITCH, Route14_Text_MitchRematchIntro, Route14_Text_MitchDefeat
-	msgbox Route14_Text_MitchPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta14_EventScript_MitchRematch
+Ruta14_EventScript_MitchRematch::
+	trainerbattle_rematch TRAINER_BIRD_KEEPER_MITCH, Ruta14_Text_MitchRematchIntro, Ruta14_Text_MitchDefeat
+	msgbox Ruta14_Text_MitchPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route14_EventScript_Beck::
-	trainerbattle_single TRAINER_BIRD_KEEPER_BECK, Route14_Text_BeckIntro, Route14_Text_BeckDefeat
+.global Ruta14_EventScript_Beck
+Ruta14_EventScript_Beck::
+	trainerbattle_single TRAINER_BIRD_KEEPER_BECK, Ruta14_Text_BeckIntro, Ruta14_Text_BeckDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route14_EventScript_BeckRematch
-	msgbox Route14_Text_BeckPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta14_EventScript_BeckRematch
+	msgbox Ruta14_Text_BeckPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route14_EventScript_BeckRematch::
-	trainerbattle_rematch TRAINER_BIRD_KEEPER_BECK, Route14_Text_BeckRematchIntro, Route14_Text_BeckDefeat
-	msgbox Route14_Text_BeckPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta14_EventScript_BeckRematch
+Ruta14_EventScript_BeckRematch::
+	trainerbattle_rematch TRAINER_BIRD_KEEPER_BECK, Ruta14_Text_BeckRematchIntro, Ruta14_Text_BeckDefeat
+	msgbox Ruta14_Text_BeckPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route14_EventScript_Marlon::
-	trainerbattle_single TRAINER_BIRD_KEEPER_MARLON, Route14_Text_MarlonIntro, Route14_Text_MarlonDefeat
+.global Ruta14_EventScript_Marlon
+Ruta14_EventScript_Marlon::
+	trainerbattle_single TRAINER_BIRD_KEEPER_MARLON, Ruta14_Text_MarlonIntro, Ruta14_Text_MarlonDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route14_EventScript_MarlonRematch
-	msgbox Route14_Text_MarlonPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta14_EventScript_MarlonRematch
+	msgbox Ruta14_Text_MarlonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route14_EventScript_MarlonRematch::
-	trainerbattle_rematch TRAINER_BIRD_KEEPER_MARLON, Route14_Text_MarlonRematchIntro, Route14_Text_MarlonDefeat
-	msgbox Route14_Text_MarlonPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta14_EventScript_MarlonRematch
+Ruta14_EventScript_MarlonRematch::
+	trainerbattle_rematch TRAINER_BIRD_KEEPER_MARLON, Ruta14_Text_MarlonRematchIntro, Ruta14_Text_MarlonDefeat
+	msgbox Ruta14_Text_MarlonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route14_EventScript_Kiri::
-	trainerbattle_double TRAINER_TWINS_KIRI_JAN, Route14_Text_KiriIntro, Route14_Text_KiriDefeat, Route14_Text_KiriNotEnoughMons
+.global Ruta14_EventScript_Kiri
+Ruta14_EventScript_Kiri::
+	trainerbattle_double TRAINER_TWINS_KIRI_JAN, Ruta14_Text_KiriIntro, Ruta14_Text_KiriDefeat, Ruta14_Text_KiriNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route14_EventScript_KiriRematch
-	msgbox Route14_Text_KiriPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta14_EventScript_KiriRematch
+	msgbox Ruta14_Text_KiriPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route14_EventScript_KiriRematch::
-	trainerbattle_rematch_double TRAINER_TWINS_KIRI_JAN, Route14_Text_KiriRematchIntro, Route14_Text_KiriDefeat, Route14_Text_KiriNotEnoughMons
-	msgbox Route14_Text_KiriPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta14_EventScript_KiriRematch
+Ruta14_EventScript_KiriRematch::
+	trainerbattle_rematch_double TRAINER_TWINS_KIRI_JAN, Ruta14_Text_KiriRematchIntro, Ruta14_Text_KiriDefeat, Ruta14_Text_KiriNotEnoughMons
+	msgbox Ruta14_Text_KiriPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route14_EventScript_Jan::
-	trainerbattle_double TRAINER_TWINS_KIRI_JAN, Route14_Text_JanIntro, Route14_Text_JanDefeat, Route14_Text_JanNotEnoughMons
+.global Ruta14_EventScript_Jan
+Ruta14_EventScript_Jan::
+	trainerbattle_double TRAINER_TWINS_KIRI_JAN, Ruta14_Text_JanIntro, Ruta14_Text_JanDefeat, Ruta14_Text_JanNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route14_EventScript_JanRematch
-	msgbox Route14_Text_JanPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta14_EventScript_JanRematch
+	msgbox Ruta14_Text_JanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route14_EventScript_JanRematch::
-	trainerbattle_rematch_double TRAINER_TWINS_KIRI_JAN, Route14_Text_JanRematchIntro, Route14_Text_JanDefeat, Route14_Text_JanNotEnoughMons
-	msgbox Route14_Text_JanPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta14_EventScript_JanRematch
+Ruta14_EventScript_JanRematch::
+	trainerbattle_rematch_double TRAINER_TWINS_KIRI_JAN, Ruta14_Text_JanRematchIntro, Ruta14_Text_JanDefeat, Ruta14_Text_JanNotEnoughMons
+	msgbox Ruta14_Text_JanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route15_EventScript_Ernest::
-	trainerbattle_single TRAINER_BIKER_ERNEST, Route15_Text_ErnestIntro, Route15_Text_ErnestDefeat
+.global Ruta15_EventScript_Ernest
+Ruta15_EventScript_Ernest::
+	trainerbattle_single TRAINER_BIKER_ERNEST, Ruta15_Text_ErnestIntro, Ruta15_Text_ErnestDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route15_EventScript_ErnestRematch
-	msgbox Route15_Text_ErnestPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta15_EventScript_ErnestRematch
+	msgbox Ruta15_Text_ErnestPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route15_EventScript_ErnestRematch::
-	trainerbattle_rematch TRAINER_BIKER_ERNEST, Route15_Text_ErnestRematchIntro, Route15_Text_ErnestDefeat
-	msgbox Route15_Text_ErnestPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta15_EventScript_ErnestRematch
+Ruta15_EventScript_ErnestRematch::
+	trainerbattle_rematch TRAINER_BIKER_ERNEST, Ruta15_Text_ErnestRematchIntro, Ruta15_Text_ErnestDefeat
+	msgbox Ruta15_Text_ErnestPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route15_EventScript_Alex::
-	trainerbattle_single TRAINER_BIKER_ALEX, Route15_Text_AlexIntro, Route15_Text_AlexDefeat
+.global Ruta15_EventScript_Alex
+Ruta15_EventScript_Alex::
+	trainerbattle_single TRAINER_BIKER_ALEX, Ruta15_Text_AlexIntro, Ruta15_Text_AlexDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route15_EventScript_AlexRematch
-	msgbox Route15_Text_AlexPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta15_EventScript_AlexRematch
+	msgbox Ruta15_Text_AlexPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route15_EventScript_AlexRematch::
-	trainerbattle_rematch TRAINER_BIKER_ALEX, Route15_Text_AlexRematchIntro, Route15_Text_AlexDefeat
-	msgbox Route15_Text_AlexPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta15_EventScript_AlexRematch
+Ruta15_EventScript_AlexRematch::
+	trainerbattle_rematch TRAINER_BIKER_ALEX, Ruta15_Text_AlexRematchIntro, Ruta15_Text_AlexDefeat
+	msgbox Ruta15_Text_AlexPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route15_EventScript_Grace::
-	trainerbattle_single TRAINER_BEAUTY_GRACE, Route15_Text_GraceIntro, Route15_Text_GraceDefeat
+.global Ruta15_EventScript_Grace
+Ruta15_EventScript_Grace::
+	trainerbattle_single TRAINER_BEAUTY_GRACE, Ruta15_Text_GraceIntro, Ruta15_Text_GraceDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route15_EventScript_GraceRematch
-	msgbox Route15_Text_GracePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta15_EventScript_GraceRematch
+	msgbox Ruta15_Text_GracePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route15_EventScript_GraceRematch::
-	trainerbattle_rematch TRAINER_BEAUTY_GRACE, Route15_Text_GraceRematchIntro, Route15_Text_GraceDefeat
-	msgbox Route15_Text_GracePostBattle, MSGBOX_AUTOCLOSE
+.global Ruta15_EventScript_GraceRematch
+Ruta15_EventScript_GraceRematch::
+	trainerbattle_rematch TRAINER_BEAUTY_GRACE, Ruta15_Text_GraceRematchIntro, Ruta15_Text_GraceDefeat
+	msgbox Ruta15_Text_GracePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route15_EventScript_Olivia::
-	trainerbattle_single TRAINER_BEAUTY_OLIVIA, Route15_Text_OliviaIntro, Route15_Text_OliviaDefeat
+.global Ruta15_EventScript_Olivia
+Ruta15_EventScript_Olivia::
+	trainerbattle_single TRAINER_BEAUTY_OLIVIA, Ruta15_Text_OliviaIntro, Ruta15_Text_OliviaDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route15_EventScript_OliviaRematch
-	msgbox Route15_Text_OliviaPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta15_EventScript_OliviaRematch
+	msgbox Ruta15_Text_OliviaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route15_EventScript_OliviaRematch::
-	trainerbattle_rematch TRAINER_BEAUTY_OLIVIA, Route15_Text_OliviaRematchIntro, Route15_Text_OliviaDefeat
-	msgbox Route15_Text_OliviaPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta15_EventScript_OliviaRematch
+Ruta15_EventScript_OliviaRematch::
+	trainerbattle_rematch TRAINER_BEAUTY_OLIVIA, Ruta15_Text_OliviaRematchIntro, Ruta15_Text_OliviaDefeat
+	msgbox Ruta15_Text_OliviaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route15_EventScript_Edwin::
-	trainerbattle_single TRAINER_BIRD_KEEPER_EDWIN, Route15_Text_EdwinIntro, Route15_Text_EdwinDefeat
+.global Ruta15_EventScript_Edwin
+Ruta15_EventScript_Edwin::
+	trainerbattle_single TRAINER_BIRD_KEEPER_EDWIN, Ruta15_Text_EdwinIntro, Ruta15_Text_EdwinDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route15_EventScript_EdwinRematch
-	msgbox Route15_Text_EdwinPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta15_EventScript_EdwinRematch
+	msgbox Ruta15_Text_EdwinPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route15_EventScript_EdwinRematch::
-	trainerbattle_rematch TRAINER_BIRD_KEEPER_EDWIN, Route15_Text_EdwinRematchIntro, Route15_Text_EdwinDefeat
-	msgbox Route15_Text_EdwinPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta15_EventScript_EdwinRematch
+Ruta15_EventScript_EdwinRematch::
+	trainerbattle_rematch TRAINER_BIRD_KEEPER_EDWIN, Ruta15_Text_EdwinRematchIntro, Ruta15_Text_EdwinDefeat
+	msgbox Ruta15_Text_EdwinPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route15_EventScript_Chester::
-	trainerbattle_single TRAINER_BIRD_KEEPER_CHESTER, Route15_Text_ChesterIntro, Route15_Text_ChesterDefeat
+.global Ruta15_EventScript_Chester
+Ruta15_EventScript_Chester::
+	trainerbattle_single TRAINER_BIRD_KEEPER_CHESTER, Ruta15_Text_ChesterIntro, Ruta15_Text_ChesterDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route15_EventScript_ChesterRematch
-	msgbox Route15_Text_ChesterPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta15_EventScript_ChesterRematch
+	msgbox Ruta15_Text_ChesterPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route15_EventScript_ChesterRematch::
-	trainerbattle_rematch TRAINER_BIRD_KEEPER_CHESTER, Route15_Text_ChesterRematchIntro, Route15_Text_ChesterDefeat
-	msgbox Route15_Text_ChesterPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta15_EventScript_ChesterRematch
+Ruta15_EventScript_ChesterRematch::
+	trainerbattle_rematch TRAINER_BIRD_KEEPER_CHESTER, Ruta15_Text_ChesterRematchIntro, Ruta15_Text_ChesterDefeat
+	msgbox Ruta15_Text_ChesterPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route15_EventScript_Yazmin::
-	trainerbattle_single TRAINER_PICNICKER_YAZMIN, Route15_Text_YazminIntro, Route15_Text_YazminDefeat
+.global Ruta15_EventScript_Yazmin
+Ruta15_EventScript_Yazmin::
+	trainerbattle_single TRAINER_PICNICKER_YAZMIN, Ruta15_Text_YazminIntro, Ruta15_Text_YazminDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route15_EventScript_YazminRematch
-	msgbox Route15_Text_YazminPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta15_EventScript_YazminRematch
+	msgbox Ruta15_Text_YazminPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route15_EventScript_YazminRematch::
-	trainerbattle_rematch TRAINER_PICNICKER_YAZMIN, Route15_Text_YazminRematchIntro, Route15_Text_YazminDefeat
-	msgbox Route15_Text_YazminPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta15_EventScript_YazminRematch
+Ruta15_EventScript_YazminRematch::
+	trainerbattle_rematch TRAINER_PICNICKER_YAZMIN, Ruta15_Text_YazminRematchIntro, Ruta15_Text_YazminDefeat
+	msgbox Ruta15_Text_YazminPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route15_EventScript_Kindra::
-	trainerbattle_single TRAINER_PICNICKER_KINDRA, Route15_Text_KindraIntro, Route15_Text_KindraDefeat
+.global Ruta15_EventScript_Kindra
+Ruta15_EventScript_Kindra::
+	trainerbattle_single TRAINER_PICNICKER_KINDRA, Ruta15_Text_KindraIntro, Ruta15_Text_KindraDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route15_EventScript_KindraRematch
-	msgbox Route15_Text_KindraPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta15_EventScript_KindraRematch
+	msgbox Ruta15_Text_KindraPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route15_EventScript_KindraRematch::
-	trainerbattle_rematch TRAINER_PICNICKER_KINDRA, Route15_Text_KindraRematchIntro, Route15_Text_KindraDefeat
-	msgbox Route15_Text_KindraPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta15_EventScript_KindraRematch
+Ruta15_EventScript_KindraRematch::
+	trainerbattle_rematch TRAINER_PICNICKER_KINDRA, Ruta15_Text_KindraRematchIntro, Ruta15_Text_KindraDefeat
+	msgbox Ruta15_Text_KindraPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route15_EventScript_Becky::
-	trainerbattle_single TRAINER_PICNICKER_BECKY, Route15_Text_BeckyIntro, Route15_Text_BeckyDefeat
+.global Ruta15_EventScript_Becky
+Ruta15_EventScript_Becky::
+	trainerbattle_single TRAINER_PICNICKER_BECKY, Ruta15_Text_BeckyIntro, Ruta15_Text_BeckyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route15_EventScript_BeckyRematch
-	msgbox Route15_Text_BeckyPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta15_EventScript_BeckyRematch
+	msgbox Ruta15_Text_BeckyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route15_EventScript_BeckyRematch::
-	trainerbattle_rematch TRAINER_PICNICKER_BECKY, Route15_Text_BeckyRematchIntro, Route15_Text_BeckyDefeat
-	msgbox Route15_Text_BeckyPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta15_EventScript_BeckyRematch
+Ruta15_EventScript_BeckyRematch::
+	trainerbattle_rematch TRAINER_PICNICKER_BECKY, Ruta15_Text_BeckyRematchIntro, Ruta15_Text_BeckyDefeat
+	msgbox Ruta15_Text_BeckyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route15_EventScript_Celia::
-	trainerbattle_single TRAINER_PICNICKER_CELIA, Route15_Text_CeliaIntro, Route15_Text_CeliaDefeat
+.global Ruta15_EventScript_Celia
+Ruta15_EventScript_Celia::
+	trainerbattle_single TRAINER_PICNICKER_CELIA, Ruta15_Text_CeliaIntro, Ruta15_Text_CeliaDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route15_EventScript_CeliaRematch
-	msgbox Route15_Text_CeliaPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta15_EventScript_CeliaRematch
+	msgbox Ruta15_Text_CeliaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route15_EventScript_CeliaRematch::
-	trainerbattle_rematch TRAINER_PICNICKER_CELIA, Route15_Text_CeliaRematchIntro, Route15_Text_CeliaDefeat
-	msgbox Route15_Text_CeliaPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta15_EventScript_CeliaRematch
+Ruta15_EventScript_CeliaRematch::
+	trainerbattle_rematch TRAINER_PICNICKER_CELIA, Ruta15_Text_CeliaRematchIntro, Ruta15_Text_CeliaDefeat
+	msgbox Ruta15_Text_CeliaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route15_EventScript_Mya::
-	trainerbattle_double TRAINER_CRUSH_KIN_RON_MYA, Route15_Text_MyaIntro, Route15_Text_MyaDefeat, Route15_Text_MyaNotEnoughMons
+.global Ruta15_EventScript_Mya
+Ruta15_EventScript_Mya::
+	trainerbattle_double TRAINER_CRUSH_KIN_RON_MYA, Ruta15_Text_MyaIntro, Ruta15_Text_MyaDefeat, Ruta15_Text_MyaNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route15_EventScript_MyaRematch
-	msgbox Route15_Text_MyaPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta15_EventScript_MyaRematch
+	msgbox Ruta15_Text_MyaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route15_EventScript_MyaRematch::
-	trainerbattle_rematch_double TRAINER_CRUSH_KIN_RON_MYA, Route15_Text_MyaRematchIntro, Route15_Text_MyaDefeat, Route15_Text_MyaNotEnoughMons
-	msgbox Route15_Text_MyaPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta15_EventScript_MyaRematch
+Ruta15_EventScript_MyaRematch::
+	trainerbattle_rematch_double TRAINER_CRUSH_KIN_RON_MYA, Ruta15_Text_MyaRematchIntro, Ruta15_Text_MyaDefeat, Ruta15_Text_MyaNotEnoughMons
+	msgbox Ruta15_Text_MyaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route15_EventScript_Ron::
-	trainerbattle_double TRAINER_CRUSH_KIN_RON_MYA, Route15_Text_RonIntro, Route15_Text_RonDefeat, Route15_Text_RonNotEnoughMons
+.global Ruta15_EventScript_Ron
+Ruta15_EventScript_Ron::
+	trainerbattle_double TRAINER_CRUSH_KIN_RON_MYA, Ruta15_Text_RonIntro, Ruta15_Text_RonDefeat, Ruta15_Text_RonNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route15_EventScript_RonRematch
-	msgbox Route15_Text_RonPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta15_EventScript_RonRematch
+	msgbox Ruta15_Text_RonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route15_EventScript_RonRematch::
-	trainerbattle_rematch_double TRAINER_CRUSH_KIN_RON_MYA, Route15_Text_RonRematchIntro, Route15_Text_RonDefeat, Route15_Text_RonNotEnoughMons
-	msgbox Route15_Text_RonPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta15_EventScript_RonRematch
+Ruta15_EventScript_RonRematch::
+	trainerbattle_rematch_double TRAINER_CRUSH_KIN_RON_MYA, Ruta15_Text_RonRematchIntro, Ruta15_Text_RonDefeat, Ruta15_Text_RonNotEnoughMons
+	msgbox Ruta15_Text_RonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route16_EventScript_Lao::
-	trainerbattle_single TRAINER_BIKER_LAO, Route16_Text_LaoIntro, Route16_Text_LaoDefeat
+.global Ruta16_EventScript_Lao
+Ruta16_EventScript_Lao::
+	trainerbattle_single TRAINER_BIKER_LAO, Ruta16_Text_LaoIntro, Ruta16_Text_LaoDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route16_EventScript_LaoRematch
-	msgbox Route16_Text_LaoPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta16_EventScript_LaoRematch
+	msgbox Ruta16_Text_LaoPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route16_EventScript_LaoRematch::
-	trainerbattle_rematch TRAINER_BIKER_LAO, Route16_Text_LaoRematchIntro, Route16_Text_LaoDefeat
-	msgbox Route16_Text_LaoPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta16_EventScript_LaoRematch
+Ruta16_EventScript_LaoRematch::
+	trainerbattle_rematch TRAINER_BIKER_LAO, Ruta16_Text_LaoRematchIntro, Ruta16_Text_LaoDefeat
+	msgbox Ruta16_Text_LaoPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route16_EventScript_Hideo::
-	trainerbattle_single TRAINER_BIKER_HIDEO, Route16_Text_HideoIntro, Route16_Text_HideoDefeat
+.global Ruta16_EventScript_Hideo
+Ruta16_EventScript_Hideo::
+	trainerbattle_single TRAINER_BIKER_HIDEO, Ruta16_Text_HideoIntro, Ruta16_Text_HideoDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route16_EventScript_HideoRematch
-	msgbox Route16_Text_HideoPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta16_EventScript_HideoRematch
+	msgbox Ruta16_Text_HideoPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route16_EventScript_HideoRematch::
-	trainerbattle_rematch TRAINER_BIKER_HIDEO, Route16_Text_HideoRematchIntro, Route16_Text_HideoDefeat
-	msgbox Route16_Text_HideoPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta16_EventScript_HideoRematch
+Ruta16_EventScript_HideoRematch::
+	trainerbattle_rematch TRAINER_BIKER_HIDEO, Ruta16_Text_HideoRematchIntro, Ruta16_Text_HideoDefeat
+	msgbox Ruta16_Text_HideoPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route16_EventScript_Ruben::
-	trainerbattle_single TRAINER_BIKER_RUBEN, Route16_Text_RubenIntro, Route16_Text_RubenDefeat
+.global Ruta16_EventScript_Ruben
+Ruta16_EventScript_Ruben::
+	trainerbattle_single TRAINER_BIKER_RUBEN, Ruta16_Text_RubenIntro, Ruta16_Text_RubenDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route16_EventScript_RubenRematch
-	msgbox Route16_Text_RubenPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta16_EventScript_RubenRematch
+	msgbox Ruta16_Text_RubenPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route16_EventScript_RubenRematch::
-	trainerbattle_rematch TRAINER_BIKER_RUBEN, Route16_Text_RubenRematchIntro, Route16_Text_RubenDefeat
-	msgbox Route16_Text_RubenPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta16_EventScript_RubenRematch
+Ruta16_EventScript_RubenRematch::
+	trainerbattle_rematch TRAINER_BIKER_RUBEN, Ruta16_Text_RubenRematchIntro, Ruta16_Text_RubenDefeat
+	msgbox Ruta16_Text_RubenPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route16_EventScript_Koji::
-	trainerbattle_single TRAINER_CUE_BALL_KOJI, Route16_Text_KojiIntro, Route16_Text_KojiDefeat
+.global Ruta16_EventScript_Koji
+Ruta16_EventScript_Koji::
+	trainerbattle_single TRAINER_CUE_BALL_KOJI, Ruta16_Text_KojiIntro, Ruta16_Text_KojiDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route16_EventScript_KojiRematch
-	msgbox Route16_Text_KojiPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta16_EventScript_KojiRematch
+	msgbox Ruta16_Text_KojiPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route16_EventScript_KojiRematch::
-	trainerbattle_rematch TRAINER_CUE_BALL_KOJI, Route16_Text_KojiRematchIntro, Route16_Text_KojiDefeat
-	msgbox Route16_Text_KojiPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta16_EventScript_KojiRematch
+Ruta16_EventScript_KojiRematch::
+	trainerbattle_rematch TRAINER_CUE_BALL_KOJI, Ruta16_Text_KojiRematchIntro, Ruta16_Text_KojiDefeat
+	msgbox Ruta16_Text_KojiPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route16_EventScript_Luke::
-	trainerbattle_single TRAINER_CUE_BALL_LUKE, Route16_Text_LukeIntro, Route16_Text_LukeDefeat
+.global Ruta16_EventScript_Luke
+Ruta16_EventScript_Luke::
+	trainerbattle_single TRAINER_CUE_BALL_LUKE, Ruta16_Text_LukeIntro, Ruta16_Text_LukeDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route16_EventScript_LukeRematch
-	msgbox Route16_Text_LukePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta16_EventScript_LukeRematch
+	msgbox Ruta16_Text_LukePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route16_EventScript_LukeRematch::
-	trainerbattle_rematch TRAINER_CUE_BALL_LUKE, Route16_Text_LukeRematchIntro, Route16_Text_LukeDefeat
-	msgbox Route16_Text_LukePostBattle, MSGBOX_AUTOCLOSE
+.global Ruta16_EventScript_LukeRematch
+Ruta16_EventScript_LukeRematch::
+	trainerbattle_rematch TRAINER_CUE_BALL_LUKE, Ruta16_Text_LukeRematchIntro, Ruta16_Text_LukeDefeat
+	msgbox Ruta16_Text_LukePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route16_EventScript_Camron::
-	trainerbattle_single TRAINER_CUE_BALL_CAMRON, Route16_Text_CamronIntro, Route16_Text_CamronDefeat
+.global Ruta16_EventScript_Camron
+Ruta16_EventScript_Camron::
+	trainerbattle_single TRAINER_CUE_BALL_CAMRON, Ruta16_Text_CamronIntro, Ruta16_Text_CamronDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route16_EventScript_CamronRematch
-	msgbox Route16_Text_CamronPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta16_EventScript_CamronRematch
+	msgbox Ruta16_Text_CamronPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route16_EventScript_CamronRematch::
-	trainerbattle_rematch TRAINER_CUE_BALL_CAMRON, Route16_Text_CamronRematchIntro, Route16_Text_CamronDefeat
-	msgbox Route16_Text_CamronPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta16_EventScript_CamronRematch
+Ruta16_EventScript_CamronRematch::
+	trainerbattle_rematch TRAINER_CUE_BALL_CAMRON, Ruta16_Text_CamronRematchIntro, Ruta16_Text_CamronDefeat
+	msgbox Ruta16_Text_CamronPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route16_EventScript_Jed::
-	trainerbattle_double TRAINER_YOUNG_COUPLE_LEA_JED, Route16_Text_JedIntro, Route16_Text_JedDefeat, Route16_Text_JedNotEnoughMons
+.global Ruta16_EventScript_Jed
+Ruta16_EventScript_Jed::
+	trainerbattle_double TRAINER_YOUNG_COUPLE_LEA_JED, Ruta16_Text_JedIntro, Ruta16_Text_JedDefeat, Ruta16_Text_JedNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route16_EventScript_JedRematch
-	msgbox Route16_Text_JedPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta16_EventScript_JedRematch
+	msgbox Ruta16_Text_JedPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route16_EventScript_JedRematch::
-	trainerbattle_rematch_double TRAINER_YOUNG_COUPLE_LEA_JED, Route16_Text_JedRematchIntro, Route16_Text_JedDefeat, Route16_Text_JedNotEnoughMons
-	msgbox Route16_Text_JedPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta16_EventScript_JedRematch
+Ruta16_EventScript_JedRematch::
+	trainerbattle_rematch_double TRAINER_YOUNG_COUPLE_LEA_JED, Ruta16_Text_JedRematchIntro, Ruta16_Text_JedDefeat, Ruta16_Text_JedNotEnoughMons
+	msgbox Ruta16_Text_JedPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route16_EventScript_Lea::
-	trainerbattle_double TRAINER_YOUNG_COUPLE_LEA_JED, Route16_Text_LeaIntro, Route16_Text_LeaDefeat, Route16_Text_LeaNotEnoughMons
+.global Ruta16_EventScript_Lea
+Ruta16_EventScript_Lea::
+	trainerbattle_double TRAINER_YOUNG_COUPLE_LEA_JED, Ruta16_Text_LeaIntro, Ruta16_Text_LeaDefeat, Ruta16_Text_LeaNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route16_EventScript_LeaRematch
-	msgbox Route16_Text_LeaPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta16_EventScript_LeaRematch
+	msgbox Ruta16_Text_LeaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route16_EventScript_LeaRematch::
-	trainerbattle_rematch_double TRAINER_YOUNG_COUPLE_LEA_JED, Route16_Text_LeaRematchIntro, Route16_Text_LeaDefeat, Route16_Text_LeaNotEnoughMons
-	msgbox Route16_Text_LeaPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta16_EventScript_LeaRematch
+Ruta16_EventScript_LeaRematch::
+	trainerbattle_rematch_double TRAINER_YOUNG_COUPLE_LEA_JED, Ruta16_Text_LeaRematchIntro, Ruta16_Text_LeaDefeat, Ruta16_Text_LeaNotEnoughMons
+	msgbox Ruta16_Text_LeaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route17_EventScript_Billy::
-	trainerbattle_single TRAINER_BIKER_BILLY, Route17_Text_BillyIntro, Route17_Text_BillyDefeat
+.global Ruta17_EventScript_Billy
+Ruta17_EventScript_Billy::
+	trainerbattle_single TRAINER_BIKER_BILLY, Ruta17_Text_BillyIntro, Ruta17_Text_BillyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route17_EventScript_BillyRematch
-	msgbox Route17_Text_BillyPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta17_EventScript_BillyRematch
+	msgbox Ruta17_Text_BillyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route17_EventScript_BillyRematch::
-	trainerbattle_rematch TRAINER_BIKER_BILLY, Route17_Text_BillyRematchIntro, Route17_Text_BillyDefeat
-	msgbox Route17_Text_BillyPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta17_EventScript_BillyRematch
+Ruta17_EventScript_BillyRematch::
+	trainerbattle_rematch TRAINER_BIKER_BILLY, Ruta17_Text_BillyRematchIntro, Ruta17_Text_BillyDefeat
+	msgbox Ruta17_Text_BillyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route17_EventScript_Nikolas::
-	trainerbattle_single TRAINER_BIKER_NIKOLAS, Route17_Text_NikolasIntro, Route17_Text_NikolasDefeat
+.global Ruta17_EventScript_Nikolas
+Ruta17_EventScript_Nikolas::
+	trainerbattle_single TRAINER_BIKER_NIKOLAS, Ruta17_Text_NikolasIntro, Ruta17_Text_NikolasDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route17_EventScript_NikolasRematch
-	msgbox Route17_Text_NikolasPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta17_EventScript_NikolasRematch
+	msgbox Ruta17_Text_NikolasPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route17_EventScript_NikolasRematch::
-	trainerbattle_rematch TRAINER_BIKER_NIKOLAS, Route17_Text_NikolasRematchIntro, Route17_Text_NikolasDefeat
-	msgbox Route17_Text_NikolasPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta17_EventScript_NikolasRematch
+Ruta17_EventScript_NikolasRematch::
+	trainerbattle_rematch TRAINER_BIKER_NIKOLAS, Ruta17_Text_NikolasRematchIntro, Ruta17_Text_NikolasDefeat
+	msgbox Ruta17_Text_NikolasPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route17_EventScript_Jaxon::
-	trainerbattle_single TRAINER_BIKER_JAXON, Route17_Text_JaxonIntro, Route17_Text_JaxonDefeat
+.global Ruta17_EventScript_Jaxon
+Ruta17_EventScript_Jaxon::
+	trainerbattle_single TRAINER_BIKER_JAXON, Ruta17_Text_JaxonIntro, Ruta17_Text_JaxonDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route17_EventScript_JaxonRematch
-	msgbox Route17_Text_JaxonPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta17_EventScript_JaxonRematch
+	msgbox Ruta17_Text_JaxonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route17_EventScript_JaxonRematch::
-	trainerbattle_rematch TRAINER_BIKER_JAXON, Route17_Text_JaxonRematchIntro, Route17_Text_JaxonDefeat
-	msgbox Route17_Text_JaxonPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta17_EventScript_JaxonRematch
+Ruta17_EventScript_JaxonRematch::
+	trainerbattle_rematch TRAINER_BIKER_JAXON, Ruta17_Text_JaxonRematchIntro, Ruta17_Text_JaxonDefeat
+	msgbox Ruta17_Text_JaxonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route17_EventScript_William::
-	trainerbattle_single TRAINER_BIKER_WILLIAM, Route17_Text_WilliamIntro, Route17_Text_WilliamDefeat
+.global Ruta17_EventScript_William
+Ruta17_EventScript_William::
+	trainerbattle_single TRAINER_BIKER_WILLIAM, Ruta17_Text_WilliamIntro, Ruta17_Text_WilliamDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route17_EventScript_WilliamRematch
-	msgbox Route17_Text_WilliamPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta17_EventScript_WilliamRematch
+	msgbox Ruta17_Text_WilliamPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route17_EventScript_WilliamRematch::
-	trainerbattle_rematch TRAINER_BIKER_WILLIAM, Route17_Text_WilliamRematchIntro, Route17_Text_WilliamDefeat
-	msgbox Route17_Text_WilliamPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta17_EventScript_WilliamRematch
+Ruta17_EventScript_WilliamRematch::
+	trainerbattle_rematch TRAINER_BIKER_WILLIAM, Ruta17_Text_WilliamRematchIntro, Ruta17_Text_WilliamDefeat
+	msgbox Ruta17_Text_WilliamPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route17_EventScript_Raul::
-	trainerbattle_single TRAINER_CUE_BALL_RAUL, Route17_Text_RaulIntro, Route17_Text_RaulDefeat
+.global Ruta17_EventScript_Raul
+Ruta17_EventScript_Raul::
+	trainerbattle_single TRAINER_CUE_BALL_RAUL, Ruta17_Text_RaulIntro, Ruta17_Text_RaulDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route17_EventScript_RaulRematch
-	msgbox Route17_Text_RaulPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta17_EventScript_RaulRematch
+	msgbox Ruta17_Text_RaulPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route17_EventScript_RaulRematch::
-	trainerbattle_rematch TRAINER_CUE_BALL_RAUL, Route17_Text_RaulRematchIntro, Route17_Text_RaulDefeat
-	msgbox Route17_Text_RaulPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta17_EventScript_RaulRematch
+Ruta17_EventScript_RaulRematch::
+	trainerbattle_rematch TRAINER_CUE_BALL_RAUL, Ruta17_Text_RaulRematchIntro, Ruta17_Text_RaulDefeat
+	msgbox Ruta17_Text_RaulPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route17_EventScript_Isaiah::
-	trainerbattle_single TRAINER_CUE_BALL_ISAIAH, Route17_Text_IsaiahIntro, Route17_Text_IsaiahDefeat
+.global Ruta17_EventScript_Isaiah
+Ruta17_EventScript_Isaiah::
+	trainerbattle_single TRAINER_CUE_BALL_ISAIAH, Ruta17_Text_IsaiahIntro, Ruta17_Text_IsaiahDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route17_EventScript_IsaiahRematch
-	msgbox Route17_Text_IsaiahPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta17_EventScript_IsaiahRematch
+	msgbox Ruta17_Text_IsaiahPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route17_EventScript_IsaiahRematch::
-	trainerbattle_rematch TRAINER_CUE_BALL_ISAIAH, Route17_Text_IsaiahRematchIntro, Route17_Text_IsaiahDefeat
-	msgbox Route17_Text_IsaiahPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta17_EventScript_IsaiahRematch
+Ruta17_EventScript_IsaiahRematch::
+	trainerbattle_rematch TRAINER_CUE_BALL_ISAIAH, Ruta17_Text_IsaiahRematchIntro, Ruta17_Text_IsaiahDefeat
+	msgbox Ruta17_Text_IsaiahPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route17_EventScript_Zeek::
-	trainerbattle_single TRAINER_CUE_BALL_ZEEK, Route17_Text_ZeekIntro, Route17_Text_ZeekDefeat
+.global Ruta17_EventScript_Zeek
+Ruta17_EventScript_Zeek::
+	trainerbattle_single TRAINER_CUE_BALL_ZEEK, Ruta17_Text_ZeekIntro, Ruta17_Text_ZeekDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route17_EventScript_ZeekRematch
-	msgbox Route17_Text_ZeekPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta17_EventScript_ZeekRematch
+	msgbox Ruta17_Text_ZeekPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route17_EventScript_ZeekRematch::
-	trainerbattle_rematch TRAINER_CUE_BALL_ZEEK, Route17_Text_ZeekRematchIntro, Route17_Text_ZeekDefeat
-	msgbox Route17_Text_ZeekPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta17_EventScript_ZeekRematch
+Ruta17_EventScript_ZeekRematch::
+	trainerbattle_rematch TRAINER_CUE_BALL_ZEEK, Ruta17_Text_ZeekRematchIntro, Ruta17_Text_ZeekDefeat
+	msgbox Ruta17_Text_ZeekPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route17_EventScript_Jamal::
-	trainerbattle_single TRAINER_CUE_BALL_JAMAL, Route17_Text_JamalIntro, Route17_Text_JamalDefeat
+.global Ruta17_EventScript_Jamal
+Ruta17_EventScript_Jamal::
+	trainerbattle_single TRAINER_CUE_BALL_JAMAL, Ruta17_Text_JamalIntro, Ruta17_Text_JamalDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route17_EventScript_JamalRematch
-	msgbox Route17_Text_JamalPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta17_EventScript_JamalRematch
+	msgbox Ruta17_Text_JamalPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route17_EventScript_JamalRematch::
-	trainerbattle_rematch TRAINER_CUE_BALL_JAMAL, Route17_Text_JamalRematchIntro, Route17_Text_JamalDefeat
-	msgbox Route17_Text_JamalPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta17_EventScript_JamalRematch
+Ruta17_EventScript_JamalRematch::
+	trainerbattle_rematch TRAINER_CUE_BALL_JAMAL, Ruta17_Text_JamalRematchIntro, Ruta17_Text_JamalDefeat
+	msgbox Ruta17_Text_JamalPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route17_EventScript_Corey::
-	trainerbattle_single TRAINER_CUE_BALL_COREY, Route17_Text_CoreyIntro, Route17_Text_CoreyDefeat
+.global Ruta17_EventScript_Corey
+Ruta17_EventScript_Corey::
+	trainerbattle_single TRAINER_CUE_BALL_COREY, Ruta17_Text_CoreyIntro, Ruta17_Text_CoreyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route17_EventScript_CoreyRematch
-	msgbox Route17_Text_CoreyPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta17_EventScript_CoreyRematch
+	msgbox Ruta17_Text_CoreyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route17_EventScript_CoreyRematch::
-	trainerbattle_rematch TRAINER_CUE_BALL_COREY, Route17_Text_CoreyRematchIntro, Route17_Text_CoreyDefeat
-	msgbox Route17_Text_CoreyPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta17_EventScript_CoreyRematch
+Ruta17_EventScript_CoreyRematch::
+	trainerbattle_rematch TRAINER_CUE_BALL_COREY, Ruta17_Text_CoreyRematchIntro, Ruta17_Text_CoreyDefeat
+	msgbox Ruta17_Text_CoreyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route17_EventScript_Virgil::
-	trainerbattle_single TRAINER_BIKER_VIRGIL, Route17_Text_VirgilIntro, Route17_Text_VirgilDefeat
+.global Ruta17_EventScript_Virgil
+Ruta17_EventScript_Virgil::
+	trainerbattle_single TRAINER_BIKER_VIRGIL, Ruta17_Text_VirgilIntro, Ruta17_Text_VirgilDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route17_EventScript_VirgilRematch
-	msgbox Route17_Text_VirgilPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta17_EventScript_VirgilRematch
+	msgbox Ruta17_Text_VirgilPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route17_EventScript_VirgilRematch::
-	trainerbattle_rematch TRAINER_BIKER_VIRGIL, Route17_Text_VirgilRematchIntro, Route17_Text_VirgilDefeat
-	msgbox Route17_Text_VirgilPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta17_EventScript_VirgilRematch
+Ruta17_EventScript_VirgilRematch::
+	trainerbattle_rematch TRAINER_BIKER_VIRGIL, Ruta17_Text_VirgilRematchIntro, Ruta17_Text_VirgilDefeat
+	msgbox Ruta17_Text_VirgilPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route18_EventScript_Wilton::
-	trainerbattle_single TRAINER_BIRD_KEEPER_WILTON, Route18_Text_WiltonIntro, Route18_Text_WiltonDefeat
+.global Ruta18_EventScript_Wilton
+Ruta18_EventScript_Wilton::
+	trainerbattle_single TRAINER_BIRD_KEEPER_WILTON, Ruta18_Text_WiltonIntro, Ruta18_Text_WiltonDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route18_EventScript_WiltonRematch
-	msgbox Route18_Text_WiltonPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta18_EventScript_WiltonRematch
+	msgbox Ruta18_Text_WiltonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route18_EventScript_WiltonRematch::
-	trainerbattle_rematch TRAINER_BIRD_KEEPER_WILTON, Route18_Text_WiltonRematchIntro, Route18_Text_WiltonDefeat
-	msgbox Route18_Text_WiltonPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta18_EventScript_WiltonRematch
+Ruta18_EventScript_WiltonRematch::
+	trainerbattle_rematch TRAINER_BIRD_KEEPER_WILTON, Ruta18_Text_WiltonRematchIntro, Ruta18_Text_WiltonDefeat
+	msgbox Ruta18_Text_WiltonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route18_EventScript_Ramiro::
-	trainerbattle_single TRAINER_BIRD_KEEPER_RAMIRO, Route18_Text_RamiroIntro, Route18_Text_RamiroDefeat
+.global Ruta18_EventScript_Ramiro
+Ruta18_EventScript_Ramiro::
+	trainerbattle_single TRAINER_BIRD_KEEPER_RAMIRO, Ruta18_Text_RamiroIntro, Ruta18_Text_RamiroDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route18_EventScript_RamiroRematch
-	msgbox Route18_Text_RamiroPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta18_EventScript_RamiroRematch
+	msgbox Ruta18_Text_RamiroPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route18_EventScript_RamiroRematch::
-	trainerbattle_rematch TRAINER_BIRD_KEEPER_RAMIRO, Route18_Text_RamiroRematchIntro, Route18_Text_RamiroDefeat
-	msgbox Route18_Text_RamiroPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta18_EventScript_RamiroRematch
+Ruta18_EventScript_RamiroRematch::
+	trainerbattle_rematch TRAINER_BIRD_KEEPER_RAMIRO, Ruta18_Text_RamiroRematchIntro, Ruta18_Text_RamiroDefeat
+	msgbox Ruta18_Text_RamiroPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route18_EventScript_Jacob::
-	trainerbattle_single TRAINER_BIRD_KEEPER_JACOB, Route18_Text_JacobIntro, Route18_Text_JacobDefeat
+.global Ruta18_EventScript_Jacob
+Ruta18_EventScript_Jacob::
+	trainerbattle_single TRAINER_BIRD_KEEPER_JACOB, Ruta18_Text_JacobIntro, Ruta18_Text_JacobDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route18_EventScript_JacobRematch
-	msgbox Route18_Text_JacobPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta18_EventScript_JacobRematch
+	msgbox Ruta18_Text_JacobPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route18_EventScript_JacobRematch::
-	trainerbattle_rematch TRAINER_BIRD_KEEPER_JACOB, Route18_Text_JacobRematchIntro, Route18_Text_JacobDefeat
-	msgbox Route18_Text_JacobPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta18_EventScript_JacobRematch
+Ruta18_EventScript_JacobRematch::
+	trainerbattle_rematch TRAINER_BIRD_KEEPER_JACOB, Ruta18_Text_JacobRematchIntro, Ruta18_Text_JacobDefeat
+	msgbox Ruta18_Text_JacobPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route19_EventScript_Richard::
-	trainerbattle_single TRAINER_SWIMMER_MALE_RICHARD, Route19_Text_RichardIntro, Route19_Text_RichardDefeat
+.global Ruta19_EventScript_Richard
+Ruta19_EventScript_Richard::
+	trainerbattle_single TRAINER_SWIMMER_MALE_RICHARD, Ruta19_Text_RichardIntro, Ruta19_Text_RichardDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route19_EventScript_RichardRematch
-	msgbox Route19_Text_RichardPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta19_EventScript_RichardRematch
+	msgbox Ruta19_Text_RichardPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route19_EventScript_RichardRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_MALE_RICHARD, Route19_Text_RichardRematchIntro, Route19_Text_RichardDefeat
-	msgbox Route19_Text_RichardPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta19_EventScript_RichardRematch
+Ruta19_EventScript_RichardRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_MALE_RICHARD, Ruta19_Text_RichardRematchIntro, Ruta19_Text_RichardDefeat
+	msgbox Ruta19_Text_RichardPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route19_EventScript_Reece::
-	trainerbattle_single TRAINER_SWIMMER_MALE_REECE, Route19_Text_ReeceIntro, Route19_Text_ReeceDefeat
+.global Ruta19_EventScript_Reece
+Ruta19_EventScript_Reece::
+	trainerbattle_single TRAINER_SWIMMER_MALE_REECE, Ruta19_Text_ReeceIntro, Ruta19_Text_ReeceDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route19_EventScript_ReeceRematch
-	msgbox Route19_Text_ReecePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta19_EventScript_ReeceRematch
+	msgbox Ruta19_Text_ReecePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route19_EventScript_ReeceRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_MALE_REECE, Route19_Text_ReeceRematchIntro, Route19_Text_ReeceDefeat
-	msgbox Route19_Text_ReecePostBattle, MSGBOX_AUTOCLOSE
+.global Ruta19_EventScript_ReeceRematch
+Ruta19_EventScript_ReeceRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_MALE_REECE, Ruta19_Text_ReeceRematchIntro, Ruta19_Text_ReeceDefeat
+	msgbox Ruta19_Text_ReecePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route19_EventScript_Matthew::
-	trainerbattle_single TRAINER_SWIMMER_MALE_MATTHEW, Route19_Text_MatthewIntro, Route19_Text_MatthewDefeat
+.global Ruta19_EventScript_Matthew
+Ruta19_EventScript_Matthew::
+	trainerbattle_single TRAINER_SWIMMER_MALE_MATTHEW, Ruta19_Text_MatthewIntro, Ruta19_Text_MatthewDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route19_EventScript_MatthewRematch
-	msgbox Route19_Text_MatthewPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta19_EventScript_MatthewRematch
+	msgbox Ruta19_Text_MatthewPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route19_EventScript_MatthewRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_MALE_MATTHEW, Route19_Text_MatthewRematchIntro, Route19_Text_MatthewDefeat
-	msgbox Route19_Text_MatthewPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta19_EventScript_MatthewRematch
+Ruta19_EventScript_MatthewRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_MALE_MATTHEW, Ruta19_Text_MatthewRematchIntro, Ruta19_Text_MatthewDefeat
+	msgbox Ruta19_Text_MatthewPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route19_EventScript_Douglas::
-	trainerbattle_single TRAINER_SWIMMER_MALE_DOUGLAS, Route19_Text_DouglasIntro, Route19_Text_DouglasDefeat
+.global Ruta19_EventScript_Douglas
+Ruta19_EventScript_Douglas::
+	trainerbattle_single TRAINER_SWIMMER_MALE_DOUGLAS, Ruta19_Text_DouglasIntro, Ruta19_Text_DouglasDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route19_EventScript_DouglasRematch
-	msgbox Route19_Text_DouglasPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta19_EventScript_DouglasRematch
+	msgbox Ruta19_Text_DouglasPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route19_EventScript_DouglasRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_MALE_DOUGLAS, Route19_Text_DouglasRematchIntro, Route19_Text_DouglasDefeat
-	msgbox Route19_Text_DouglasPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta19_EventScript_DouglasRematch
+Ruta19_EventScript_DouglasRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_MALE_DOUGLAS, Ruta19_Text_DouglasRematchIntro, Ruta19_Text_DouglasDefeat
+	msgbox Ruta19_Text_DouglasPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route19_EventScript_David::
-	trainerbattle_single TRAINER_SWIMMER_MALE_DAVID, Route19_Text_DavidIntro, Route19_Text_DavidDefeat
+.global Ruta19_EventScript_David
+Ruta19_EventScript_David::
+	trainerbattle_single TRAINER_SWIMMER_MALE_DAVID, Ruta19_Text_DavidIntro, Ruta19_Text_DavidDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route19_EventScript_DavidRematch
-	msgbox Route19_Text_DavidPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta19_EventScript_DavidRematch
+	msgbox Ruta19_Text_DavidPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route19_EventScript_DavidRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_MALE_DAVID, Route19_Text_DavidRematchIntro, Route19_Text_DavidDefeat
-	msgbox Route19_Text_DavidPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta19_EventScript_DavidRematch
+Ruta19_EventScript_DavidRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_MALE_DAVID, Ruta19_Text_DavidRematchIntro, Ruta19_Text_DavidDefeat
+	msgbox Ruta19_Text_DavidPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route19_EventScript_Tony::
-	trainerbattle_single TRAINER_SWIMMER_MALE_TONY, Route19_Text_TonyIntro, Route19_Text_TonyDefeat
+.global Ruta19_EventScript_Tony
+Ruta19_EventScript_Tony::
+	trainerbattle_single TRAINER_SWIMMER_MALE_TONY, Ruta19_Text_TonyIntro, Ruta19_Text_TonyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route19_EventScript_TonyRematch
-	msgbox Route19_Text_TonyPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta19_EventScript_TonyRematch
+	msgbox Ruta19_Text_TonyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route19_EventScript_TonyRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_MALE_TONY, Route19_Text_TonyRematchIntro, Route19_Text_TonyDefeat
-	msgbox Route19_Text_TonyPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta19_EventScript_TonyRematch
+Ruta19_EventScript_TonyRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_MALE_TONY, Ruta19_Text_TonyRematchIntro, Ruta19_Text_TonyDefeat
+	msgbox Ruta19_Text_TonyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route19_EventScript_Axle::
-	trainerbattle_single TRAINER_SWIMMER_MALE_AXLE, Route19_Text_AxleIntro, Route19_Text_AxleDefeat
+.global Ruta19_EventScript_Axle
+Ruta19_EventScript_Axle::
+	trainerbattle_single TRAINER_SWIMMER_MALE_AXLE, Ruta19_Text_AxleIntro, Ruta19_Text_AxleDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route19_EventScript_AxleRematch
-	msgbox Route19_Text_AxlePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta19_EventScript_AxleRematch
+	msgbox Ruta19_Text_AxlePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route19_EventScript_AxleRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_MALE_AXLE, Route19_Text_AxleRematchIntro, Route19_Text_AxleDefeat
-	msgbox Route19_Text_AxlePostBattle, MSGBOX_AUTOCLOSE
+.global Ruta19_EventScript_AxleRematch
+Ruta19_EventScript_AxleRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_MALE_AXLE, Ruta19_Text_AxleRematchIntro, Ruta19_Text_AxleDefeat
+	msgbox Ruta19_Text_AxlePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route19_EventScript_Anya::
-	trainerbattle_single TRAINER_SWIMMER_FEMALE_ANYA, Route19_Text_AnyaIntro, Route19_Text_AnyaDefeat
+.global Ruta19_EventScript_Anya
+Ruta19_EventScript_Anya::
+	trainerbattle_single TRAINER_SWIMMER_FEMALE_ANYA, Ruta19_Text_AnyaIntro, Ruta19_Text_AnyaDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route19_EventScript_AnyaRematch
-	msgbox Route19_Text_AnyaPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta19_EventScript_AnyaRematch
+	msgbox Ruta19_Text_AnyaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route19_EventScript_AnyaRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_FEMALE_ANYA, Route19_Text_AnyaRematchIntro, Route19_Text_AnyaDefeat
-	msgbox Route19_Text_AnyaPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta19_EventScript_AnyaRematch
+Ruta19_EventScript_AnyaRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_FEMALE_ANYA, Ruta19_Text_AnyaRematchIntro, Ruta19_Text_AnyaDefeat
+	msgbox Ruta19_Text_AnyaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route19_EventScript_Alice::
-	trainerbattle_single TRAINER_SWIMMER_FEMALE_ALICE, Route19_Text_AliceIntro, Route19_Text_AliceDefeat
+.global Ruta19_EventScript_Alice
+Ruta19_EventScript_Alice::
+	trainerbattle_single TRAINER_SWIMMER_FEMALE_ALICE, Ruta19_Text_AliceIntro, Ruta19_Text_AliceDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route19_EventScript_AliceRematch
-	msgbox Route19_Text_AlicePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta19_EventScript_AliceRematch
+	msgbox Ruta19_Text_AlicePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route19_EventScript_AliceRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_FEMALE_ALICE, Route19_Text_AliceRematchIntro, Route19_Text_AliceDefeat
-	msgbox Route19_Text_AlicePostBattle, MSGBOX_AUTOCLOSE
+.global Ruta19_EventScript_AliceRematch
+Ruta19_EventScript_AliceRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_FEMALE_ALICE, Ruta19_Text_AliceRematchIntro, Ruta19_Text_AliceDefeat
+	msgbox Ruta19_Text_AlicePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route19_EventScript_Connie::
-	trainerbattle_single TRAINER_SWIMMER_FEMALE_CONNIE, Route19_Text_ConnieIntro, Route19_Text_ConnieDefeat
+.global Ruta19_EventScript_Connie
+Ruta19_EventScript_Connie::
+	trainerbattle_single TRAINER_SWIMMER_FEMALE_CONNIE, Ruta19_Text_ConnieIntro, Ruta19_Text_ConnieDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route19_EventScript_ConnieRematch
-	msgbox Route19_Text_ConniePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta19_EventScript_ConnieRematch
+	msgbox Ruta19_Text_ConniePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route19_EventScript_ConnieRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_FEMALE_CONNIE, Route19_Text_ConnieRematchIntro, Route19_Text_ConnieDefeat
-	msgbox Route19_Text_ConniePostBattle, MSGBOX_AUTOCLOSE
+.global Ruta19_EventScript_ConnieRematch
+Ruta19_EventScript_ConnieRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_FEMALE_CONNIE, Ruta19_Text_ConnieRematchIntro, Ruta19_Text_ConnieDefeat
+	msgbox Ruta19_Text_ConniePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route19_EventScript_Lia::
-	trainerbattle_double TRAINER_SIS_AND_BRO_LIA_LUC, Route19_Text_LiaIntro, Route19_Text_LiaDefeat, Route19_Text_LiaNotEnoughMons
+.global Ruta19_EventScript_Lia
+Ruta19_EventScript_Lia::
+	trainerbattle_double TRAINER_SIS_AND_BRO_LIA_LUC, Ruta19_Text_LiaIntro, Ruta19_Text_LiaDefeat, Ruta19_Text_LiaNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route19_EventScript_LiaRematch
-	msgbox Route19_Text_LiaPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta19_EventScript_LiaRematch
+	msgbox Ruta19_Text_LiaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route19_EventScript_LiaRematch::
-	trainerbattle_rematch_double TRAINER_SIS_AND_BRO_LIA_LUC, Route19_Text_LiaRematchIntro, Route19_Text_LiaDefeat, Route19_Text_LiaNotEnoughMons
-	msgbox Route19_Text_LiaPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta19_EventScript_LiaRematch
+Ruta19_EventScript_LiaRematch::
+	trainerbattle_rematch_double TRAINER_SIS_AND_BRO_LIA_LUC, Ruta19_Text_LiaRematchIntro, Ruta19_Text_LiaDefeat, Ruta19_Text_LiaNotEnoughMons
+	msgbox Ruta19_Text_LiaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route19_EventScript_Luc::
-	trainerbattle_double TRAINER_SIS_AND_BRO_LIA_LUC, Route19_Text_LucIntro, Route19_Text_LucDefeat, Route19_Text_LucNotEnoughMons
+.global Ruta19_EventScript_Luc
+Ruta19_EventScript_Luc::
+	trainerbattle_double TRAINER_SIS_AND_BRO_LIA_LUC, Ruta19_Text_LucIntro, Ruta19_Text_LucDefeat, Ruta19_Text_LucNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route19_EventScript_LucRematch
-	msgbox Route19_Text_LucPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta19_EventScript_LucRematch
+	msgbox Ruta19_Text_LucPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route19_EventScript_LucRematch::
-	trainerbattle_rematch_double TRAINER_SIS_AND_BRO_LIA_LUC, Route19_Text_LucRematchIntro, Route19_Text_LucDefeat, Route19_Text_LucNotEnoughMons
-	msgbox Route19_Text_LucPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta19_EventScript_LucRematch
+Ruta19_EventScript_LucRematch::
+	trainerbattle_rematch_double TRAINER_SIS_AND_BRO_LIA_LUC, Ruta19_Text_LucRematchIntro, Ruta19_Text_LucDefeat, Ruta19_Text_LucNotEnoughMons
+	msgbox Ruta19_Text_LucPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route20_EventScript_Barry::
-	trainerbattle_single TRAINER_SWIMMER_MALE_BARRY, Route20_Text_BarryIntro, Route20_Text_BarryDefeat
+.global Ruta20_EventScript_Barry
+Ruta20_EventScript_Barry::
+	trainerbattle_single TRAINER_SWIMMER_MALE_BARRY, Ruta20_Text_BarryIntro, Ruta20_Text_BarryDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route20_EventScript_BarryRematch
-	msgbox Route20_Text_BarryPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta20_EventScript_BarryRematch
+	msgbox Ruta20_Text_BarryPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route20_EventScript_BarryRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_MALE_BARRY, Route20_Text_BarryRematchIntro, Route20_Text_BarryDefeat
-	msgbox Route20_Text_BarryPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta20_EventScript_BarryRematch
+Ruta20_EventScript_BarryRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_MALE_BARRY, Ruta20_Text_BarryRematchIntro, Ruta20_Text_BarryDefeat
+	msgbox Ruta20_Text_BarryPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route20_EventScript_Dean::
-	trainerbattle_single TRAINER_SWIMMER_MALE_DEAN, Route20_Text_DeanIntro, Route20_Text_DeanDefeat
+.global Ruta20_EventScript_Dean
+Ruta20_EventScript_Dean::
+	trainerbattle_single TRAINER_SWIMMER_MALE_DEAN, Ruta20_Text_DeanIntro, Ruta20_Text_DeanDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route20_EventScript_DeanRematch
-	msgbox Route20_Text_DeanPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta20_EventScript_DeanRematch
+	msgbox Ruta20_Text_DeanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route20_EventScript_DeanRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_MALE_DEAN, Route20_Text_DeanRematchIntro, Route20_Text_DeanDefeat
-	msgbox Route20_Text_DeanPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta20_EventScript_DeanRematch
+Ruta20_EventScript_DeanRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_MALE_DEAN, Ruta20_Text_DeanRematchIntro, Ruta20_Text_DeanDefeat
+	msgbox Ruta20_Text_DeanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route20_EventScript_Darrin::
-	trainerbattle_single TRAINER_SWIMMER_MALE_DARRIN, Route20_Text_DarrinIntro, Route20_Text_DarrinDefeat
+.global Ruta20_EventScript_Darrin
+Ruta20_EventScript_Darrin::
+	trainerbattle_single TRAINER_SWIMMER_MALE_DARRIN, Ruta20_Text_DarrinIntro, Ruta20_Text_DarrinDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route20_EventScript_DarrinRematch
-	msgbox Route20_Text_DarrinPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta20_EventScript_DarrinRematch
+	msgbox Ruta20_Text_DarrinPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route20_EventScript_DarrinRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_MALE_DARRIN, Route20_Text_DarrinRematchIntro, Route20_Text_DarrinDefeat
-	msgbox Route20_Text_DarrinPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta20_EventScript_DarrinRematch
+Ruta20_EventScript_DarrinRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_MALE_DARRIN, Ruta20_Text_DarrinRematchIntro, Ruta20_Text_DarrinDefeat
+	msgbox Ruta20_Text_DarrinPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route20_EventScript_Tiffany::
-	trainerbattle_single TRAINER_SWIMMER_FEMALE_TIFFANY, Route20_Text_TiffanyIntro, Route20_Text_TiffanyDefeat
+.global Ruta20_EventScript_Tiffany
+Ruta20_EventScript_Tiffany::
+	trainerbattle_single TRAINER_SWIMMER_FEMALE_TIFFANY, Ruta20_Text_TiffanyIntro, Ruta20_Text_TiffanyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route20_EventScript_TiffanyRematch
-	msgbox Route20_Text_TiffanyPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta20_EventScript_TiffanyRematch
+	msgbox Ruta20_Text_TiffanyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route20_EventScript_TiffanyRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_FEMALE_TIFFANY, Route20_Text_TiffanyRematchIntro, Route20_Text_TiffanyDefeat
-	msgbox Route20_Text_TiffanyPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta20_EventScript_TiffanyRematch
+Ruta20_EventScript_TiffanyRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_FEMALE_TIFFANY, Ruta20_Text_TiffanyRematchIntro, Ruta20_Text_TiffanyDefeat
+	msgbox Ruta20_Text_TiffanyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route20_EventScript_Nora::
-	trainerbattle_single TRAINER_SWIMMER_FEMALE_NORA, Route20_Text_NoraIntro, Route20_Text_NoraDefeat
+.global Ruta20_EventScript_Nora
+Ruta20_EventScript_Nora::
+	trainerbattle_single TRAINER_SWIMMER_FEMALE_NORA, Ruta20_Text_NoraIntro, Ruta20_Text_NoraDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route20_EventScript_NoraRematch
-	msgbox Route20_Text_NoraPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta20_EventScript_NoraRematch
+	msgbox Ruta20_Text_NoraPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route20_EventScript_NoraRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_FEMALE_NORA, Route20_Text_NoraRematchIntro, Route20_Text_NoraDefeat
-	msgbox Route20_Text_NoraPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta20_EventScript_NoraRematch
+Ruta20_EventScript_NoraRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_FEMALE_NORA, Ruta20_Text_NoraRematchIntro, Ruta20_Text_NoraDefeat
+	msgbox Ruta20_Text_NoraPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route20_EventScript_Melissa::
-	trainerbattle_single TRAINER_SWIMMER_FEMALE_MELISSA, Route20_Text_MelissaIntro, Route20_Text_MelissaDefeat
+.global Ruta20_EventScript_Melissa
+Ruta20_EventScript_Melissa::
+	trainerbattle_single TRAINER_SWIMMER_FEMALE_MELISSA, Ruta20_Text_MelissaIntro, Ruta20_Text_MelissaDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route20_EventScript_MelissaRematch
-	msgbox Route20_Text_MelissaPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta20_EventScript_MelissaRematch
+	msgbox Ruta20_Text_MelissaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route20_EventScript_MelissaRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_FEMALE_MELISSA, Route20_Text_MelissaRematchIntro, Route20_Text_MelissaDefeat
-	msgbox Route20_Text_MelissaPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta20_EventScript_MelissaRematch
+Ruta20_EventScript_MelissaRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_FEMALE_MELISSA, Ruta20_Text_MelissaRematchIntro, Ruta20_Text_MelissaDefeat
+	msgbox Ruta20_Text_MelissaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route20_EventScript_Shirley::
-	trainerbattle_single TRAINER_SWIMMER_FEMALE_SHIRLEY, Route20_Text_ShirleyIntro, Route20_Text_ShirleyDefeat
+.global Ruta20_EventScript_Shirley
+Ruta20_EventScript_Shirley::
+	trainerbattle_single TRAINER_SWIMMER_FEMALE_SHIRLEY, Ruta20_Text_ShirleyIntro, Ruta20_Text_ShirleyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route20_EventScript_ShirleyRematch
-	msgbox Route20_Text_ShirleyPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta20_EventScript_ShirleyRematch
+	msgbox Ruta20_Text_ShirleyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route20_EventScript_ShirleyRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_FEMALE_SHIRLEY, Route20_Text_ShirleyRematchIntro, Route20_Text_ShirleyDefeat
-	msgbox Route20_Text_ShirleyPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta20_EventScript_ShirleyRematch
+Ruta20_EventScript_ShirleyRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_FEMALE_SHIRLEY, Ruta20_Text_ShirleyRematchIntro, Ruta20_Text_ShirleyDefeat
+	msgbox Ruta20_Text_ShirleyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route20_EventScript_Roger::
-	trainerbattle_single TRAINER_BIRD_KEEPER_ROGER, Route20_Text_RogerIntro, Route20_Text_RogerDefeat
+.global Ruta20_EventScript_Roger
+Ruta20_EventScript_Roger::
+	trainerbattle_single TRAINER_BIRD_KEEPER_ROGER, Ruta20_Text_RogerIntro, Ruta20_Text_RogerDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route20_EventScript_RogerRematch
-	msgbox Route20_Text_RogerPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta20_EventScript_RogerRematch
+	msgbox Ruta20_Text_RogerPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route20_EventScript_RogerRematch::
-	trainerbattle_rematch TRAINER_BIRD_KEEPER_ROGER, Route20_Text_RogerRematchIntro, Route20_Text_RogerDefeat
-	msgbox Route20_Text_RogerPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta20_EventScript_RogerRematch
+Ruta20_EventScript_RogerRematch::
+	trainerbattle_rematch TRAINER_BIRD_KEEPER_ROGER, Ruta20_Text_RogerRematchIntro, Ruta20_Text_RogerDefeat
+	msgbox Ruta20_Text_RogerPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route20_EventScript_Missy::
-	trainerbattle_single TRAINER_PICNICKER_MISSY, Route20_Text_MissyIntro, Route20_Text_MissyDefeat
+.global Ruta20_EventScript_Missy
+Ruta20_EventScript_Missy::
+	trainerbattle_single TRAINER_PICNICKER_MISSY, Ruta20_Text_MissyIntro, Ruta20_Text_MissyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route20_EventScript_MissyRematch
-	msgbox Route20_Text_MissyPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta20_EventScript_MissyRematch
+	msgbox Ruta20_Text_MissyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route20_EventScript_MissyRematch::
-	trainerbattle_rematch TRAINER_PICNICKER_MISSY, Route20_Text_MissyRematchIntro, Route20_Text_MissyDefeat
-	msgbox Route20_Text_MissyPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta20_EventScript_MissyRematch
+Ruta20_EventScript_MissyRematch::
+	trainerbattle_rematch TRAINER_PICNICKER_MISSY, Ruta20_Text_MissyRematchIntro, Ruta20_Text_MissyDefeat
+	msgbox Ruta20_Text_MissyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route20_EventScript_Irene::
-	trainerbattle_single TRAINER_PICNICKER_IRENE, Route20_Text_IreneIntro, Route20_Text_IreneDefeat
+.global Ruta20_EventScript_Irene
+Ruta20_EventScript_Irene::
+	trainerbattle_single TRAINER_PICNICKER_IRENE, Ruta20_Text_IreneIntro, Ruta20_Text_IreneDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route20_EventScript_IreneRematch
-	msgbox Route20_Text_IrenePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta20_EventScript_IreneRematch
+	msgbox Ruta20_Text_IrenePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route20_EventScript_IreneRematch::
-	trainerbattle_rematch TRAINER_PICNICKER_IRENE, Route20_Text_IreneRematchIntro, Route20_Text_IreneDefeat
-	msgbox Route20_Text_IrenePostBattle, MSGBOX_AUTOCLOSE
+.global Ruta20_EventScript_IreneRematch
+Ruta20_EventScript_IreneRematch::
+	trainerbattle_rematch TRAINER_PICNICKER_IRENE, Ruta20_Text_IreneRematchIntro, Ruta20_Text_IreneDefeat
+	msgbox Ruta20_Text_IrenePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route21_North_EventScript_Ronald::
-	trainerbattle_single TRAINER_FISHERMAN_RONALD, Route21_North_Text_RonaldIntro, Route21_North_Text_RonaldDefeat
+.global Ruta21_North_EventScript_Ronald
+Ruta21_North_EventScript_Ronald::
+	trainerbattle_single TRAINER_FISHERMAN_RONALD, Ruta21_North_Text_RonaldIntro, Ruta21_North_Text_RonaldDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route21_North_EventScript_RonaldRematch
-	msgbox Route21_North_Text_RonaldPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta21_North_EventScript_RonaldRematch
+	msgbox Ruta21_North_Text_RonaldPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route21_North_EventScript_RonaldRematch::
-	trainerbattle_rematch TRAINER_FISHERMAN_RONALD, Route21_North_Text_RonaldRematchIntro, Route21_North_Text_RonaldDefeat
-	msgbox Route21_North_Text_RonaldPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta21_North_EventScript_RonaldRematch
+Ruta21_North_EventScript_RonaldRematch::
+	trainerbattle_rematch TRAINER_FISHERMAN_RONALD, Ruta21_North_Text_RonaldRematchIntro, Ruta21_North_Text_RonaldDefeat
+	msgbox Ruta21_North_Text_RonaldPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route21_South_EventScript_Claude::
-	trainerbattle_single TRAINER_FISHERMAN_CLAUDE, Route21_South_Text_ClaudeIntro, Route21_South_Text_ClaudeDefeat
+.global Ruta21_South_EventScript_Claude
+Ruta21_South_EventScript_Claude::
+	trainerbattle_single TRAINER_FISHERMAN_CLAUDE, Ruta21_South_Text_ClaudeIntro, Ruta21_South_Text_ClaudeDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route21_South_EventScript_ClaudeRematch
-	msgbox Route21_South_Text_ClaudePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta21_South_EventScript_ClaudeRematch
+	msgbox Ruta21_South_Text_ClaudePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route21_South_EventScript_ClaudeRematch::
-	trainerbattle_rematch TRAINER_FISHERMAN_CLAUDE, Route21_South_Text_ClaudeRematchIntro, Route21_South_Text_ClaudeDefeat
-	msgbox Route21_South_Text_ClaudePostBattle, MSGBOX_AUTOCLOSE
+.global Ruta21_South_EventScript_ClaudeRematch
+Ruta21_South_EventScript_ClaudeRematch::
+	trainerbattle_rematch TRAINER_FISHERMAN_CLAUDE, Ruta21_South_Text_ClaudeRematchIntro, Ruta21_South_Text_ClaudeDefeat
+	msgbox Ruta21_South_Text_ClaudePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route21_North_EventScript_Wade::
-	trainerbattle_single TRAINER_FISHERMAN_WADE, Route21_North_Text_WadeIntro, Route21_North_Text_WadeDefeat
+.global Ruta21_North_EventScript_Wade
+Ruta21_North_EventScript_Wade::
+	trainerbattle_single TRAINER_FISHERMAN_WADE, Ruta21_North_Text_WadeIntro, Ruta21_North_Text_WadeDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route21_North_EventScript_WadeRematch
-	msgbox Route21_North_Text_WadePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta21_North_EventScript_WadeRematch
+	msgbox Ruta21_North_Text_WadePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route21_North_EventScript_WadeRematch::
-	trainerbattle_rematch TRAINER_FISHERMAN_WADE, Route21_North_Text_WadeRematchIntro, Route21_North_Text_WadeDefeat
-	msgbox Route21_North_Text_WadePostBattle, MSGBOX_AUTOCLOSE
+.global Ruta21_North_EventScript_WadeRematch
+Ruta21_North_EventScript_WadeRematch::
+	trainerbattle_rematch TRAINER_FISHERMAN_WADE, Ruta21_North_Text_WadeRematchIntro, Ruta21_North_Text_WadeDefeat
+	msgbox Ruta21_North_Text_WadePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route21_South_EventScript_Nolan::
-	trainerbattle_single TRAINER_FISHERMAN_NOLAN, Route21_South_Text_NolanIntro, Route21_South_Text_NolanDefeat
+.global Ruta21_South_EventScript_Nolan
+Ruta21_South_EventScript_Nolan::
+	trainerbattle_single TRAINER_FISHERMAN_NOLAN, Ruta21_South_Text_NolanIntro, Ruta21_South_Text_NolanDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route21_South_EventScript_NolanRematch
-	msgbox Route21_South_Text_NolanPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta21_South_EventScript_NolanRematch
+	msgbox Ruta21_South_Text_NolanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route21_South_EventScript_NolanRematch::
-	trainerbattle_rematch TRAINER_FISHERMAN_NOLAN, Route21_South_Text_NolanRematchIntro, Route21_South_Text_NolanDefeat
-	msgbox Route21_South_Text_NolanPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta21_South_EventScript_NolanRematch
+Ruta21_South_EventScript_NolanRematch::
+	trainerbattle_rematch TRAINER_FISHERMAN_NOLAN, Ruta21_South_Text_NolanRematchIntro, Ruta21_South_Text_NolanDefeat
+	msgbox Ruta21_South_Text_NolanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route21_North_EventScript_Spencer::
-	trainerbattle_single TRAINER_SWIMMER_MALE_SPENCER, Route21_North_Text_SpencerIntro, Route21_North_Text_SpencerDefeat
+.global Ruta21_North_EventScript_Spencer
+Ruta21_North_EventScript_Spencer::
+	trainerbattle_single TRAINER_SWIMMER_MALE_SPENCER, Ruta21_North_Text_SpencerIntro, Ruta21_North_Text_SpencerDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route21_North_EventScript_SpencerRematch
-	msgbox Route21_North_Text_SpencerPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta21_North_EventScript_SpencerRematch
+	msgbox Ruta21_North_Text_SpencerPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route21_North_EventScript_SpencerRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_MALE_SPENCER, Route21_North_Text_SpencerRematchIntro, Route21_North_Text_SpencerDefeat
-	msgbox Route21_North_Text_SpencerPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta21_North_EventScript_SpencerRematch
+Ruta21_North_EventScript_SpencerRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_MALE_SPENCER, Ruta21_North_Text_SpencerRematchIntro, Ruta21_North_Text_SpencerDefeat
+	msgbox Ruta21_North_Text_SpencerPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route21_South_EventScript_Jack::
-	trainerbattle_single TRAINER_SWIMMER_MALE_JACK, Route21_South_Text_JackIntro, Route21_South_Text_JackDefeat
+.global Ruta21_South_EventScript_Jack
+Ruta21_South_EventScript_Jack::
+	trainerbattle_single TRAINER_SWIMMER_MALE_JACK, Ruta21_South_Text_JackIntro, Ruta21_South_Text_JackDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route21_South_EventScript_JackRematch
-	msgbox Route21_South_Text_JackPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta21_South_EventScript_JackRematch
+	msgbox Ruta21_South_Text_JackPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route21_South_EventScript_JackRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_MALE_JACK, Route21_South_Text_JackRematchIntro, Route21_South_Text_JackDefeat
-	msgbox Route21_South_Text_JackPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta21_South_EventScript_JackRematch
+Ruta21_South_EventScript_JackRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_MALE_JACK, Ruta21_South_Text_JackRematchIntro, Ruta21_South_Text_JackDefeat
+	msgbox Ruta21_South_Text_JackPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route21_South_EventScript_Jerome::
-	trainerbattle_single TRAINER_SWIMMER_MALE_JEROME, Route21_South_Text_JeromeIntro, Route21_South_Text_JeromeDefeat
+.global Ruta21_South_EventScript_Jerome
+Ruta21_South_EventScript_Jerome::
+	trainerbattle_single TRAINER_SWIMMER_MALE_JEROME, Ruta21_South_Text_JeromeIntro, Ruta21_South_Text_JeromeDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route21_South_EventScript_JeromeRematch
-	msgbox Route21_South_Text_JeromePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta21_South_EventScript_JeromeRematch
+	msgbox Ruta21_South_Text_JeromePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route21_South_EventScript_JeromeRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_MALE_JEROME, Route21_South_Text_JeromeRematchIntro, Route21_South_Text_JeromeDefeat
-	msgbox Route21_South_Text_JeromePostBattle, MSGBOX_AUTOCLOSE
+.global Ruta21_South_EventScript_JeromeRematch
+Ruta21_South_EventScript_JeromeRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_MALE_JEROME, Ruta21_South_Text_JeromeRematchIntro, Ruta21_South_Text_JeromeDefeat
+	msgbox Ruta21_South_Text_JeromePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route21_South_EventScript_Roland::
-	trainerbattle_single TRAINER_SWIMMER_MALE_ROLAND, Route21_South_Text_RolandIntro, Route21_South_Text_RolandDefeat
+.global Ruta21_South_EventScript_Roland
+Ruta21_South_EventScript_Roland::
+	trainerbattle_single TRAINER_SWIMMER_MALE_ROLAND, Ruta21_South_Text_RolandIntro, Ruta21_South_Text_RolandDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route21_South_EventScript_RolandRematch
-	msgbox Route21_South_Text_RolandPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta21_South_EventScript_RolandRematch
+	msgbox Ruta21_South_Text_RolandPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route21_South_EventScript_RolandRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_MALE_ROLAND, Route21_South_Text_RolandRematchIntro, Route21_South_Text_RolandDefeat
-	msgbox Route21_South_Text_RolandPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta21_South_EventScript_RolandRematch
+Ruta21_South_EventScript_RolandRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_MALE_ROLAND, Ruta21_South_Text_RolandRematchIntro, Ruta21_South_Text_RolandDefeat
+	msgbox Ruta21_South_Text_RolandPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route21_North_EventScript_Lil::
-	trainerbattle_double TRAINER_SIS_AND_BRO_LIL_IAN, Route21_North_Text_LilIntro, Route21_North_Text_LilDefeat, Route21_North_Text_LilNotEnoughMons
+.global Ruta21_North_EventScript_Lil
+Ruta21_North_EventScript_Lil::
+	trainerbattle_double TRAINER_SIS_AND_BRO_LIL_IAN, Ruta21_North_Text_LilIntro, Ruta21_North_Text_LilDefeat, Ruta21_North_Text_LilNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route21_North_EventScript_LilRematch
-	msgbox Route21_North_Text_LilPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta21_North_EventScript_LilRematch
+	msgbox Ruta21_North_Text_LilPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route21_North_EventScript_LilRematch::
-	trainerbattle_rematch_double TRAINER_SIS_AND_BRO_LIL_IAN, Route21_North_Text_LilRematchIntro, Route21_North_Text_LilDefeat, Route21_North_Text_LilNotEnoughMons
-	msgbox Route21_North_Text_LilPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta21_North_EventScript_LilRematch
+Ruta21_North_EventScript_LilRematch::
+	trainerbattle_rematch_double TRAINER_SIS_AND_BRO_LIL_IAN, Ruta21_North_Text_LilRematchIntro, Ruta21_North_Text_LilDefeat, Ruta21_North_Text_LilNotEnoughMons
+	msgbox Ruta21_North_Text_LilPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route21_North_EventScript_Ian::
-	trainerbattle_double TRAINER_SIS_AND_BRO_LIL_IAN, Route21_North_Text_IanIntro, Route21_North_Text_IanDefeat, Route21_North_Text_IanNotEnoughMons
+.global Ruta21_North_EventScript_Ian
+Ruta21_North_EventScript_Ian::
+	trainerbattle_double TRAINER_SIS_AND_BRO_LIL_IAN, Ruta21_North_Text_IanIntro, Ruta21_North_Text_IanDefeat, Ruta21_North_Text_IanNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, Route21_North_EventScript_IanRematch
-	msgbox Route21_North_Text_IanPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Ruta21_North_EventScript_IanRematch
+	msgbox Ruta21_North_Text_IanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-Route21_North_EventScript_IanRematch::
-	trainerbattle_rematch_double TRAINER_SIS_AND_BRO_LIL_IAN, Route21_North_Text_IanRematchIntro, Route21_North_Text_IanDefeat, Route21_North_Text_IanNotEnoughMons
-	msgbox Route21_North_Text_IanPostBattle, MSGBOX_AUTOCLOSE
+.global Ruta21_North_EventScript_IanRematch
+Ruta21_North_EventScript_IanRematch::
+	trainerbattle_rematch_double TRAINER_SIS_AND_BRO_LIL_IAN, Ruta21_North_Text_IanRematchIntro, Ruta21_North_Text_IanDefeat, Ruta21_North_Text_IanNotEnoughMons
+	msgbox Ruta21_North_Text_IanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-OneIsland_KindleRoad_EventScript_Maria::
-	trainerbattle_single TRAINER_SWIMMER_FEMALE_MARIA, OneIsland_KindleRoad_Text_MariaIntro, OneIsland_KindleRoad_Text_MariaDefeat
+.global One_Isla_KindleRoad_EventScript_Maria
+One_Isla_KindleRoad_EventScript_Maria::
+	trainerbattle_single TRAINER_SWIMMER_FEMALE_MARIA, One_Isla_KindleRoad_Text_MariaIntro, One_Isla_KindleRoad_Text_MariaDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, OneIsland_KindleRoad_EventScript_MariaRematch
-	msgbox OneIsland_KindleRoad_Text_MariaPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, One_Isla_KindleRoad_EventScript_MariaRematch
+	msgbox One_Isla_KindleRoad_Text_MariaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-OneIsland_KindleRoad_EventScript_MariaRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_FEMALE_MARIA, OneIsland_KindleRoad_Text_MariaRematchIntro, OneIsland_KindleRoad_Text_MariaDefeat
-	msgbox OneIsland_KindleRoad_Text_MariaPostBattle, MSGBOX_AUTOCLOSE
+.global One_Isla_KindleRoad_EventScript_MariaRematch
+One_Isla_KindleRoad_EventScript_MariaRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_FEMALE_MARIA, One_Isla_KindleRoad_Text_MariaRematchIntro, One_Isla_KindleRoad_Text_MariaDefeat
+	msgbox One_Isla_KindleRoad_Text_MariaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-OneIsland_KindleRoad_EventScript_Abigail::
-	trainerbattle_single TRAINER_SWIMMER_FEMALE_ABIGAIL, OneIsland_KindleRoad_Text_AbigailIntro, OneIsland_KindleRoad_Text_AbigailDefeat
+.global One_Isla_KindleRoad_EventScript_Abigail
+One_Isla_KindleRoad_EventScript_Abigail::
+	trainerbattle_single TRAINER_SWIMMER_FEMALE_ABIGAIL, One_Isla_KindleRoad_Text_AbigailIntro, One_Isla_KindleRoad_Text_AbigailDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, OneIsland_KindleRoad_EventScript_AbigailRematch
-	msgbox OneIsland_KindleRoad_Text_AbigailPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, One_Isla_KindleRoad_EventScript_AbigailRematch
+	msgbox One_Isla_KindleRoad_Text_AbigailPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-OneIsland_KindleRoad_EventScript_AbigailRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_FEMALE_ABIGAIL, OneIsland_KindleRoad_Text_AbigailRematchIntro, OneIsland_KindleRoad_Text_AbigailDefeat
-	msgbox OneIsland_KindleRoad_Text_AbigailPostBattle, MSGBOX_AUTOCLOSE
+.global One_Isla_KindleRoad_EventScript_AbigailRematch
+One_Isla_KindleRoad_EventScript_AbigailRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_FEMALE_ABIGAIL, One_Isla_KindleRoad_Text_AbigailRematchIntro, One_Isla_KindleRoad_Text_AbigailDefeat
+	msgbox One_Isla_KindleRoad_Text_AbigailPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-OneIsland_KindleRoad_EventScript_Finn::
-	trainerbattle_single TRAINER_SWIMMER_MALE_FINN, OneIsland_KindleRoad_Text_FinnIntro, OneIsland_KindleRoad_Text_FinnDefeat
+.global One_Isla_KindleRoad_EventScript_Finn
+One_Isla_KindleRoad_EventScript_Finn::
+	trainerbattle_single TRAINER_SWIMMER_MALE_FINN, One_Isla_KindleRoad_Text_FinnIntro, One_Isla_KindleRoad_Text_FinnDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, OneIsland_KindleRoad_EventScript_FinnRematch
-	msgbox OneIsland_KindleRoad_Text_FinnPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, One_Isla_KindleRoad_EventScript_FinnRematch
+	msgbox One_Isla_KindleRoad_Text_FinnPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-OneIsland_KindleRoad_EventScript_FinnRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_MALE_FINN, OneIsland_KindleRoad_Text_FinnRematchIntro, OneIsland_KindleRoad_Text_FinnDefeat
-	msgbox OneIsland_KindleRoad_Text_FinnPostBattle, MSGBOX_AUTOCLOSE
+.global One_Isla_KindleRoad_EventScript_FinnRematch
+One_Isla_KindleRoad_EventScript_FinnRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_MALE_FINN, One_Isla_KindleRoad_Text_FinnRematchIntro, One_Isla_KindleRoad_Text_FinnDefeat
+	msgbox One_Isla_KindleRoad_Text_FinnPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-OneIsland_KindleRoad_EventScript_Garrett::
-	trainerbattle_single TRAINER_SWIMMER_MALE_GARRETT, OneIsland_KindleRoad_Text_GarrettIntro, OneIsland_KindleRoad_Text_GarrettDefeat
+.global One_Isla_KindleRoad_EventScript_Garrett
+One_Isla_KindleRoad_EventScript_Garrett::
+	trainerbattle_single TRAINER_SWIMMER_MALE_GARRETT, One_Isla_KindleRoad_Text_GarrettIntro, One_Isla_KindleRoad_Text_GarrettDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, OneIsland_KindleRoad_EventScript_GarrettRematch
-	msgbox OneIsland_KindleRoad_Text_GarrettPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, One_Isla_KindleRoad_EventScript_GarrettRematch
+	msgbox One_Isla_KindleRoad_Text_GarrettPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-OneIsland_KindleRoad_EventScript_GarrettRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_MALE_GARRETT, OneIsland_KindleRoad_Text_GarrettRematchIntro, OneIsland_KindleRoad_Text_GarrettDefeat
-	msgbox OneIsland_KindleRoad_Text_GarrettPostBattle, MSGBOX_AUTOCLOSE
+.global One_Isla_KindleRoad_EventScript_GarrettRematch
+One_Isla_KindleRoad_EventScript_GarrettRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_MALE_GARRETT, One_Isla_KindleRoad_Text_GarrettRematchIntro, One_Isla_KindleRoad_Text_GarrettDefeat
+	msgbox One_Isla_KindleRoad_Text_GarrettPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-OneIsland_KindleRoad_EventScript_Tommy::
-	trainerbattle_single TRAINER_FISHERMAN_TOMMY, OneIsland_KindleRoad_Text_TommyIntro, OneIsland_KindleRoad_Text_TommyDefeat
+.global One_Isla_KindleRoad_EventScript_Tommy
+One_Isla_KindleRoad_EventScript_Tommy::
+	trainerbattle_single TRAINER_FISHERMAN_TOMMY, One_Isla_KindleRoad_Text_TommyIntro, One_Isla_KindleRoad_Text_TommyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, OneIsland_KindleRoad_EventScript_TommyRematch
-	msgbox OneIsland_KindleRoad_Text_TommyPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, One_Isla_KindleRoad_EventScript_TommyRematch
+	msgbox One_Isla_KindleRoad_Text_TommyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-OneIsland_KindleRoad_EventScript_TommyRematch::
-	trainerbattle_rematch TRAINER_FISHERMAN_TOMMY, OneIsland_KindleRoad_Text_TommyRematchIntro, OneIsland_KindleRoad_Text_TommyDefeat
-	msgbox OneIsland_KindleRoad_Text_TommyPostBattle, MSGBOX_AUTOCLOSE
+.global One_Isla_KindleRoad_EventScript_TommyRematch
+One_Isla_KindleRoad_EventScript_TommyRematch::
+	trainerbattle_rematch TRAINER_FISHERMAN_TOMMY, One_Isla_KindleRoad_Text_TommyRematchIntro, One_Isla_KindleRoad_Text_TommyDefeat
+	msgbox One_Isla_KindleRoad_Text_TommyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-OneIsland_KindleRoad_EventScript_Sharon::
-	trainerbattle_single TRAINER_CRUSH_GIRL_SHARON, OneIsland_KindleRoad_Text_SharonIntro, OneIsland_KindleRoad_Text_SharonDefeat
+.global One_Isla_KindleRoad_EventScript_Sharon
+One_Isla_KindleRoad_EventScript_Sharon::
+	trainerbattle_single TRAINER_CRUSH_GIRL_SHARON, One_Isla_KindleRoad_Text_SharonIntro, One_Isla_KindleRoad_Text_SharonDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, OneIsland_KindleRoad_EventScript_SharonRematch
-	msgbox OneIsland_KindleRoad_Text_SharonPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, One_Isla_KindleRoad_EventScript_SharonRematch
+	msgbox One_Isla_KindleRoad_Text_SharonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-OneIsland_KindleRoad_EventScript_SharonRematch::
-	trainerbattle_rematch TRAINER_CRUSH_GIRL_SHARON, OneIsland_KindleRoad_Text_SharonRematchIntro, OneIsland_KindleRoad_Text_SharonDefeat
-	msgbox OneIsland_KindleRoad_Text_SharonPostBattle, MSGBOX_AUTOCLOSE
+.global One_Isla_KindleRoad_EventScript_SharonRematch
+One_Isla_KindleRoad_EventScript_SharonRematch::
+	trainerbattle_rematch TRAINER_CRUSH_GIRL_SHARON, One_Isla_KindleRoad_Text_SharonRematchIntro, One_Isla_KindleRoad_Text_SharonDefeat
+	msgbox One_Isla_KindleRoad_Text_SharonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-OneIsland_KindleRoad_EventScript_Tanya::
-	trainerbattle_single TRAINER_CRUSH_GIRL_TANYA, OneIsland_KindleRoad_Text_TanyaIntro, OneIsland_KindleRoad_Text_TanyaDefeat
+.global One_Isla_KindleRoad_EventScript_Tanya
+One_Isla_KindleRoad_EventScript_Tanya::
+	trainerbattle_single TRAINER_CRUSH_GIRL_TANYA, One_Isla_KindleRoad_Text_TanyaIntro, One_Isla_KindleRoad_Text_TanyaDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, OneIsland_KindleRoad_EventScript_TanyaRematch
-	msgbox OneIsland_KindleRoad_Text_TanyaPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, One_Isla_KindleRoad_EventScript_TanyaRematch
+	msgbox One_Isla_KindleRoad_Text_TanyaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-OneIsland_KindleRoad_EventScript_TanyaRematch::
-	trainerbattle_rematch TRAINER_CRUSH_GIRL_TANYA, OneIsland_KindleRoad_Text_TanyaRematchIntro, OneIsland_KindleRoad_Text_TanyaDefeat
-	msgbox OneIsland_KindleRoad_Text_TanyaPostBattle, MSGBOX_AUTOCLOSE
+.global One_Isla_KindleRoad_EventScript_TanyaRematch
+One_Isla_KindleRoad_EventScript_TanyaRematch::
+	trainerbattle_rematch TRAINER_CRUSH_GIRL_TANYA, One_Isla_KindleRoad_Text_TanyaRematchIntro, One_Isla_KindleRoad_Text_TanyaDefeat
+	msgbox One_Isla_KindleRoad_Text_TanyaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-OneIsland_KindleRoad_EventScript_Shea::
-	trainerbattle_single TRAINER_BLACK_BELT_SHEA, OneIsland_KindleRoad_Text_SheaIntro, OneIsland_KindleRoad_Text_SheaDefeat
+.global One_Isla_KindleRoad_EventScript_Shea
+One_Isla_KindleRoad_EventScript_Shea::
+	trainerbattle_single TRAINER_BLACK_BELT_SHEA, One_Isla_KindleRoad_Text_SheaIntro, One_Isla_KindleRoad_Text_SheaDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, OneIsland_KindleRoad_EventScript_SheaRematch
-	msgbox OneIsland_KindleRoad_Text_SheaPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, One_Isla_KindleRoad_EventScript_SheaRematch
+	msgbox One_Isla_KindleRoad_Text_SheaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-OneIsland_KindleRoad_EventScript_SheaRematch::
-	trainerbattle_rematch TRAINER_BLACK_BELT_SHEA, OneIsland_KindleRoad_Text_SheaRematchIntro, OneIsland_KindleRoad_Text_SheaDefeat
-	msgbox OneIsland_KindleRoad_Text_SheaPostBattle, MSGBOX_AUTOCLOSE
+.global One_Isla_KindleRoad_EventScript_SheaRematch
+One_Isla_KindleRoad_EventScript_SheaRematch::
+	trainerbattle_rematch TRAINER_BLACK_BELT_SHEA, One_Isla_KindleRoad_Text_SheaRematchIntro, One_Isla_KindleRoad_Text_SheaDefeat
+	msgbox One_Isla_KindleRoad_Text_SheaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-OneIsland_KindleRoad_EventScript_Hugh::
-	trainerbattle_single TRAINER_BLACK_BELT_HUGH, OneIsland_KindleRoad_Text_HughIntro, OneIsland_KindleRoad_Text_HughDefeat
+.global One_Isla_KindleRoad_EventScript_Hugh
+One_Isla_KindleRoad_EventScript_Hugh::
+	trainerbattle_single TRAINER_BLACK_BELT_HUGH, One_Isla_KindleRoad_Text_HughIntro, One_Isla_KindleRoad_Text_HughDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, OneIsland_KindleRoad_EventScript_HughRematch
-	msgbox OneIsland_KindleRoad_Text_HughPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, One_Isla_KindleRoad_EventScript_HughRematch
+	msgbox One_Isla_KindleRoad_Text_HughPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-OneIsland_KindleRoad_EventScript_HughRematch::
-	trainerbattle_rematch TRAINER_BLACK_BELT_HUGH, OneIsland_KindleRoad_Text_HughRematchIntro, OneIsland_KindleRoad_Text_HughDefeat
-	msgbox OneIsland_KindleRoad_Text_HughPostBattle, MSGBOX_AUTOCLOSE
+.global One_Isla_KindleRoad_EventScript_HughRematch
+One_Isla_KindleRoad_EventScript_HughRematch::
+	trainerbattle_rematch TRAINER_BLACK_BELT_HUGH, One_Isla_KindleRoad_Text_HughRematchIntro, One_Isla_KindleRoad_Text_HughDefeat
+	msgbox One_Isla_KindleRoad_Text_HughPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-OneIsland_KindleRoad_EventScript_Bryce::
-	trainerbattle_single TRAINER_CAMPER_BRYCE, OneIsland_KindleRoad_Text_BryceIntro, OneIsland_KindleRoad_Text_BryceDefeat
+.global One_Isla_KindleRoad_EventScript_Bryce
+One_Isla_KindleRoad_EventScript_Bryce::
+	trainerbattle_single TRAINER_CAMPER_BRYCE, One_Isla_KindleRoad_Text_BryceIntro, One_Isla_KindleRoad_Text_BryceDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, OneIsland_KindleRoad_EventScript_BryceRematch
-	msgbox OneIsland_KindleRoad_Text_BrycePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, One_Isla_KindleRoad_EventScript_BryceRematch
+	msgbox One_Isla_KindleRoad_Text_BrycePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-OneIsland_KindleRoad_EventScript_BryceRematch::
-	trainerbattle_rematch TRAINER_CAMPER_BRYCE, OneIsland_KindleRoad_Text_BryceRematchIntro, OneIsland_KindleRoad_Text_BryceDefeat
-	msgbox OneIsland_KindleRoad_Text_BrycePostBattle, MSGBOX_AUTOCLOSE
+.global One_Isla_KindleRoad_EventScript_BryceRematch
+One_Isla_KindleRoad_EventScript_BryceRematch::
+	trainerbattle_rematch TRAINER_CAMPER_BRYCE, One_Isla_KindleRoad_Text_BryceRematchIntro, One_Isla_KindleRoad_Text_BryceDefeat
+	msgbox One_Isla_KindleRoad_Text_BrycePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-OneIsland_KindleRoad_EventScript_Claire::
-	trainerbattle_single TRAINER_PICNICKER_CLAIRE, OneIsland_KindleRoad_Text_ClaireIntro, OneIsland_KindleRoad_Text_ClaireDefeat
+.global One_Isla_KindleRoad_EventScript_Claire
+One_Isla_KindleRoad_EventScript_Claire::
+	trainerbattle_single TRAINER_PICNICKER_CLAIRE, One_Isla_KindleRoad_Text_ClaireIntro, One_Isla_KindleRoad_Text_ClaireDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, OneIsland_KindleRoad_EventScript_ClaireRematch
-	msgbox OneIsland_KindleRoad_Text_ClairePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, One_Isla_KindleRoad_EventScript_ClaireRematch
+	msgbox One_Isla_KindleRoad_Text_ClairePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-OneIsland_KindleRoad_EventScript_ClaireRematch::
-	trainerbattle_rematch TRAINER_PICNICKER_CLAIRE, OneIsland_KindleRoad_Text_ClaireRematchIntro, OneIsland_KindleRoad_Text_ClaireDefeat
-	msgbox OneIsland_KindleRoad_Text_ClairePostBattle, MSGBOX_AUTOCLOSE
+.global One_Isla_KindleRoad_EventScript_ClaireRematch
+One_Isla_KindleRoad_EventScript_ClaireRematch::
+	trainerbattle_rematch TRAINER_PICNICKER_CLAIRE, One_Isla_KindleRoad_Text_ClaireRematchIntro, One_Isla_KindleRoad_Text_ClaireDefeat
+	msgbox One_Isla_KindleRoad_Text_ClairePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-OneIsland_KindleRoad_EventScript_Kia::
-	trainerbattle_double TRAINER_CRUSH_KIN_MIK_KIA, OneIsland_KindleRoad_Text_KiaIntro, OneIsland_KindleRoad_Text_KiaDefeat, OneIsland_KindleRoad_Text_KiaNotEnoughMons
+.global One_Isla_KindleRoad_EventScript_Kia
+One_Isla_KindleRoad_EventScript_Kia::
+	trainerbattle_double TRAINER_CRUSH_KIN_MIK_KIA, One_Isla_KindleRoad_Text_KiaIntro, One_Isla_KindleRoad_Text_KiaDefeat, One_Isla_KindleRoad_Text_KiaNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, OneIsland_KindleRoad_EventScript_KiaRematch
-	msgbox OneIsland_KindleRoad_Text_KiaPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, One_Isla_KindleRoad_EventScript_KiaRematch
+	msgbox One_Isla_KindleRoad_Text_KiaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-OneIsland_KindleRoad_EventScript_KiaRematch::
-	trainerbattle_rematch_double TRAINER_CRUSH_KIN_MIK_KIA, OneIsland_KindleRoad_Text_KiaRematchIntro, OneIsland_KindleRoad_Text_KiaDefeat, OneIsland_KindleRoad_Text_KiaNotEnoughMons
-	msgbox OneIsland_KindleRoad_Text_KiaPostBattle, MSGBOX_AUTOCLOSE
+.global One_Isla_KindleRoad_EventScript_KiaRematch
+One_Isla_KindleRoad_EventScript_KiaRematch::
+	trainerbattle_rematch_double TRAINER_CRUSH_KIN_MIK_KIA, One_Isla_KindleRoad_Text_KiaRematchIntro, One_Isla_KindleRoad_Text_KiaDefeat, One_Isla_KindleRoad_Text_KiaNotEnoughMons
+	msgbox One_Isla_KindleRoad_Text_KiaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-OneIsland_KindleRoad_EventScript_Mik::
-	trainerbattle_double TRAINER_CRUSH_KIN_MIK_KIA, OneIsland_KindleRoad_Text_MikIntro, OneIsland_KindleRoad_Text_MikDefeat, OneIsland_KindleRoad_Text_MikNotEnoughMons
+.global One_Isla_KindleRoad_EventScript_Mik
+One_Isla_KindleRoad_EventScript_Mik::
+	trainerbattle_double TRAINER_CRUSH_KIN_MIK_KIA, One_Isla_KindleRoad_Text_MikIntro, One_Isla_KindleRoad_Text_MikDefeat, One_Isla_KindleRoad_Text_MikNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, OneIsland_KindleRoad_EventScript_MikRematch
-	msgbox OneIsland_KindleRoad_Text_MikPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, One_Isla_KindleRoad_EventScript_MikRematch
+	msgbox One_Isla_KindleRoad_Text_MikPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-OneIsland_KindleRoad_EventScript_MikRematch::
-	trainerbattle_rematch_double TRAINER_CRUSH_KIN_MIK_KIA, OneIsland_KindleRoad_Text_MikRematchIntro, OneIsland_KindleRoad_Text_MikDefeat, OneIsland_KindleRoad_Text_MikNotEnoughMons
-	msgbox OneIsland_KindleRoad_Text_MikPostBattle, MSGBOX_AUTOCLOSE
+.global One_Isla_KindleRoad_EventScript_MikRematch
+One_Isla_KindleRoad_EventScript_MikRematch::
+	trainerbattle_rematch_double TRAINER_CRUSH_KIN_MIK_KIA, One_Isla_KindleRoad_Text_MikRematchIntro, One_Isla_KindleRoad_Text_MikDefeat, One_Isla_KindleRoad_Text_MikNotEnoughMons
+	msgbox One_Isla_KindleRoad_Text_MikPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-OneIsland_TreasureBeach_EventScript_Amara::
-	trainerbattle_single TRAINER_SWIMMER_FEMALE_AMARA, OneIsland_TreasureBeach_Text_AmaraIntro, OneIsland_TreasureBeach_Text_AmaraDefeat
+.global One_Isla_TreasureBeach_EventScript_Amara
+One_Isla_TreasureBeach_EventScript_Amara::
+	trainerbattle_single TRAINER_SWIMMER_FEMALE_AMARA, One_Isla_TreasureBeach_Text_AmaraIntro, One_Isla_TreasureBeach_Text_AmaraDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, OneIsland_TreasureBeach_EventScript_AmaraRematch
-	msgbox OneIsland_TreasureBeach_Text_AmaraPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, One_Isla_TreasureBeach_EventScript_AmaraRematch
+	msgbox One_Isla_TreasureBeach_Text_AmaraPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-OneIsland_TreasureBeach_EventScript_AmaraRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_FEMALE_AMARA, OneIsland_TreasureBeach_Text_AmaraRematchIntro, OneIsland_TreasureBeach_Text_AmaraDefeat
-	msgbox OneIsland_TreasureBeach_Text_AmaraPostBattle, MSGBOX_AUTOCLOSE
+.global One_Isla_TreasureBeach_EventScript_AmaraRematch
+One_Isla_TreasureBeach_EventScript_AmaraRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_FEMALE_AMARA, One_Isla_TreasureBeach_Text_AmaraRematchIntro, One_Isla_TreasureBeach_Text_AmaraDefeat
+	msgbox One_Isla_TreasureBeach_Text_AmaraPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-ThreeIsland_BondBridge_EventScript_Nikki::
-	trainerbattle_single TRAINER_AROMA_LADY_NIKKI, ThreeIsland_BondBridge_Text_NikkiIntro, ThreeIsland_BondBridge_Text_NikkiDefeat
+.global Three_Isla_BondBridge_EventScript_Nikki
+Three_Isla_BondBridge_EventScript_Nikki::
+	trainerbattle_single TRAINER_AROMA_LADY_NIKKI, Three_Isla_BondBridge_Text_NikkiIntro, Three_Isla_BondBridge_Text_NikkiDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, ThreeIsland_BondBridge_EventScript_NikkiRematch
-	msgbox ThreeIsland_BondBridge_Text_NikkiPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Three_Isla_BondBridge_EventScript_NikkiRematch
+	msgbox Three_Isla_BondBridge_Text_NikkiPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-ThreeIsland_BondBridge_EventScript_NikkiRematch::
-	trainerbattle_rematch TRAINER_AROMA_LADY_NIKKI, ThreeIsland_BondBridge_Text_NikkiRematchIntro, ThreeIsland_BondBridge_Text_NikkiDefeat
-	msgbox ThreeIsland_BondBridge_Text_NikkiPostBattle, MSGBOX_AUTOCLOSE
+.global Three_Isla_BondBridge_EventScript_NikkiRematch
+Three_Isla_BondBridge_EventScript_NikkiRematch::
+	trainerbattle_rematch TRAINER_AROMA_LADY_NIKKI, Three_Isla_BondBridge_Text_NikkiRematchIntro, Three_Isla_BondBridge_Text_NikkiDefeat
+	msgbox Three_Isla_BondBridge_Text_NikkiPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-ThreeIsland_BondBridge_EventScript_Violet::
-	trainerbattle_single TRAINER_AROMA_LADY_VIOLET, ThreeIsland_BondBridge_Text_VioletIntro, ThreeIsland_BondBridge_Text_VioletDefeat
+.global Three_Isla_BondBridge_EventScript_Violet
+Three_Isla_BondBridge_EventScript_Violet::
+	trainerbattle_single TRAINER_AROMA_LADY_VIOLET, Three_Isla_BondBridge_Text_VioletIntro, Three_Isla_BondBridge_Text_VioletDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, ThreeIsland_BondBridge_EventScript_VioletRematch
-	msgbox ThreeIsland_BondBridge_Text_VioletPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Three_Isla_BondBridge_EventScript_VioletRematch
+	msgbox Three_Isla_BondBridge_Text_VioletPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-ThreeIsland_BondBridge_EventScript_VioletRematch::
-	trainerbattle_rematch TRAINER_AROMA_LADY_VIOLET, ThreeIsland_BondBridge_Text_VioletRematchIntro, ThreeIsland_BondBridge_Text_VioletDefeat
-	msgbox ThreeIsland_BondBridge_Text_VioletPostBattle, MSGBOX_AUTOCLOSE
+.global Three_Isla_BondBridge_EventScript_VioletRematch
+Three_Isla_BondBridge_EventScript_VioletRematch::
+	trainerbattle_rematch TRAINER_AROMA_LADY_VIOLET, Three_Isla_BondBridge_Text_VioletRematchIntro, Three_Isla_BondBridge_Text_VioletDefeat
+	msgbox Three_Isla_BondBridge_Text_VioletPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-ThreeIsland_BondBridge_EventScript_Amira::
-	trainerbattle_single TRAINER_TUBER_AMIRA, ThreeIsland_BondBridge_Text_AmiraIntro, ThreeIsland_BondBridge_Text_AmiraDefeat
+.global Three_Isla_BondBridge_EventScript_Amira
+Three_Isla_BondBridge_EventScript_Amira::
+	trainerbattle_single TRAINER_TUBER_AMIRA, Three_Isla_BondBridge_Text_AmiraIntro, Three_Isla_BondBridge_Text_AmiraDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, ThreeIsland_BondBridge_EventScript_AmiraRematch
-	msgbox ThreeIsland_BondBridge_Text_AmiraPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Three_Isla_BondBridge_EventScript_AmiraRematch
+	msgbox Three_Isla_BondBridge_Text_AmiraPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-ThreeIsland_BondBridge_EventScript_AmiraRematch::
-	trainerbattle_rematch TRAINER_TUBER_AMIRA, ThreeIsland_BondBridge_Text_AmiraRematchIntro, ThreeIsland_BondBridge_Text_AmiraDefeat
-	msgbox ThreeIsland_BondBridge_Text_AmiraPostBattle, MSGBOX_AUTOCLOSE
+.global Three_Isla_BondBridge_EventScript_AmiraRematch
+Three_Isla_BondBridge_EventScript_AmiraRematch::
+	trainerbattle_rematch TRAINER_TUBER_AMIRA, Three_Isla_BondBridge_Text_AmiraRematchIntro, Three_Isla_BondBridge_Text_AmiraDefeat
+	msgbox Three_Isla_BondBridge_Text_AmiraPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-ThreeIsland_BondBridge_EventScript_Alexis::
-	trainerbattle_single TRAINER_TUBER_ALEXIS, ThreeIsland_BondBridge_Text_AlexisIntro, ThreeIsland_BondBridge_Text_AlexisDefeat
+.global Three_Isla_BondBridge_EventScript_Alexis
+Three_Isla_BondBridge_EventScript_Alexis::
+	trainerbattle_single TRAINER_TUBER_ALEXIS, Three_Isla_BondBridge_Text_AlexisIntro, Three_Isla_BondBridge_Text_AlexisDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, ThreeIsland_BondBridge_EventScript_AlexisRematch
-	msgbox ThreeIsland_BondBridge_Text_AlexisPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Three_Isla_BondBridge_EventScript_AlexisRematch
+	msgbox Three_Isla_BondBridge_Text_AlexisPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-ThreeIsland_BondBridge_EventScript_AlexisRematch::
-	trainerbattle_rematch TRAINER_TUBER_ALEXIS, ThreeIsland_BondBridge_Text_AlexisRematchIntro, ThreeIsland_BondBridge_Text_AlexisDefeat
-	msgbox ThreeIsland_BondBridge_Text_AlexisPostBattle, MSGBOX_AUTOCLOSE
+.global Three_Isla_BondBridge_EventScript_AlexisRematch
+Three_Isla_BondBridge_EventScript_AlexisRematch::
+	trainerbattle_rematch TRAINER_TUBER_ALEXIS, Three_Isla_BondBridge_Text_AlexisRematchIntro, Three_Isla_BondBridge_Text_AlexisDefeat
+	msgbox Three_Isla_BondBridge_Text_AlexisPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-ThreeIsland_BondBridge_EventScript_Tisha::
-	trainerbattle_single TRAINER_SWIMMER_FEMALE_TISHA, ThreeIsland_BondBridge_Text_TishaIntro, ThreeIsland_BondBridge_Text_TishaDefeat
+.global Three_Isla_BondBridge_EventScript_Tisha
+Three_Isla_BondBridge_EventScript_Tisha::
+	trainerbattle_single TRAINER_SWIMMER_FEMALE_TISHA, Three_Isla_BondBridge_Text_TishaIntro, Three_Isla_BondBridge_Text_TishaDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, ThreeIsland_BondBridge_EventScript_TishaRematch
-	msgbox ThreeIsland_BondBridge_Text_TishaPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Three_Isla_BondBridge_EventScript_TishaRematch
+	msgbox Three_Isla_BondBridge_Text_TishaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-ThreeIsland_BondBridge_EventScript_TishaRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_FEMALE_TISHA, ThreeIsland_BondBridge_Text_TishaRematchIntro, ThreeIsland_BondBridge_Text_TishaDefeat
-	msgbox ThreeIsland_BondBridge_Text_TishaPostBattle, MSGBOX_AUTOCLOSE
+.global Three_Isla_BondBridge_EventScript_TishaRematch
+Three_Isla_BondBridge_EventScript_TishaRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_FEMALE_TISHA, Three_Isla_BondBridge_Text_TishaRematchIntro, Three_Isla_BondBridge_Text_TishaDefeat
+	msgbox Three_Isla_BondBridge_Text_TishaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-ThreeIsland_BondBridge_EventScript_Joy::
-	trainerbattle_double TRAINER_TWINS_JOY_MEG, ThreeIsland_BondBridge_Text_JoyIntro, ThreeIsland_BondBridge_Text_JoyDefeat, ThreeIsland_BondBridge_Text_JoyNotEnoughMons
+.global Three_Isla_BondBridge_EventScript_Joy
+Three_Isla_BondBridge_EventScript_Joy::
+	trainerbattle_double TRAINER_TWINS_JOY_MEG, Three_Isla_BondBridge_Text_JoyIntro, Three_Isla_BondBridge_Text_JoyDefeat, Three_Isla_BondBridge_Text_JoyNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, ThreeIsland_BondBridge_EventScript_JoyRematch
-	msgbox ThreeIsland_BondBridge_Text_JoyPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Three_Isla_BondBridge_EventScript_JoyRematch
+	msgbox Three_Isla_BondBridge_Text_JoyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-ThreeIsland_BondBridge_EventScript_JoyRematch::
-	trainerbattle_rematch_double TRAINER_TWINS_JOY_MEG, ThreeIsland_BondBridge_Text_JoyRematchIntro, ThreeIsland_BondBridge_Text_JoyDefeat, ThreeIsland_BondBridge_Text_JoyNotEnoughMons
-	msgbox ThreeIsland_BondBridge_Text_JoyPostBattle, MSGBOX_AUTOCLOSE
+.global Three_Isla_BondBridge_EventScript_JoyRematch
+Three_Isla_BondBridge_EventScript_JoyRematch::
+	trainerbattle_rematch_double TRAINER_TWINS_JOY_MEG, Three_Isla_BondBridge_Text_JoyRematchIntro, Three_Isla_BondBridge_Text_JoyDefeat, Three_Isla_BondBridge_Text_JoyNotEnoughMons
+	msgbox Three_Isla_BondBridge_Text_JoyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-ThreeIsland_BondBridge_EventScript_Meg::
-	trainerbattle_double TRAINER_TWINS_JOY_MEG, ThreeIsland_BondBridge_Text_MegIntro, ThreeIsland_BondBridge_Text_MegDefeat, ThreeIsland_BondBridge_Text_MegNotEnoughMons
+.global Three_Isla_BondBridge_EventScript_Meg
+Three_Isla_BondBridge_EventScript_Meg::
+	trainerbattle_double TRAINER_TWINS_JOY_MEG, Three_Isla_BondBridge_Text_MegIntro, Three_Isla_BondBridge_Text_MegDefeat, Three_Isla_BondBridge_Text_MegNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, ThreeIsland_BondBridge_EventScript_MegRematch
-	msgbox ThreeIsland_BondBridge_Text_MegPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Three_Isla_BondBridge_EventScript_MegRematch
+	msgbox Three_Isla_BondBridge_Text_MegPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-ThreeIsland_BondBridge_EventScript_MegRematch::
-	trainerbattle_rematch_double TRAINER_TWINS_JOY_MEG, ThreeIsland_BondBridge_Text_MegRematchIntro, ThreeIsland_BondBridge_Text_MegDefeat, ThreeIsland_BondBridge_Text_MegNotEnoughMons
-	msgbox ThreeIsland_BondBridge_Text_MegPostBattle, MSGBOX_AUTOCLOSE
+.global Three_Isla_BondBridge_EventScript_MegRematch
+Three_Isla_BondBridge_EventScript_MegRematch::
+	trainerbattle_rematch_double TRAINER_TWINS_JOY_MEG, Three_Isla_BondBridge_Text_MegRematchIntro, Three_Isla_BondBridge_Text_MegDefeat, Three_Isla_BondBridge_Text_MegNotEnoughMons
+	msgbox Three_Isla_BondBridge_Text_MegPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-FiveIsland_ResortGorgeous_EventScript_Daisy::
-	trainerbattle_single TRAINER_PAINTER_DAISY, FiveIsland_ResortGorgeous_Text_DaisyIntro, FiveIsland_ResortGorgeous_Text_DaisyDefeat
+.global Five_Isla_ResortGorgeous_EventScript_Daisy
+Five_Isla_ResortGorgeous_EventScript_Daisy::
+	trainerbattle_single TRAINER_PAINTER_DAISY, Five_Isla_ResortGorgeous_Text_DaisyIntro, Five_Isla_ResortGorgeous_Text_DaisyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, FiveIsland_ResortGorgeous_EventScript_DaisyRematch
-	msgbox FiveIsland_ResortGorgeous_Text_DaisyPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Five_Isla_ResortGorgeous_EventScript_DaisyRematch
+	msgbox Five_Isla_ResortGorgeous_Text_DaisyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-FiveIsland_ResortGorgeous_EventScript_DaisyRematch::
-	trainerbattle_rematch TRAINER_PAINTER_DAISY, FiveIsland_ResortGorgeous_Text_DaisyRematchIntro, FiveIsland_ResortGorgeous_Text_DaisyDefeat
-	msgbox FiveIsland_ResortGorgeous_Text_DaisyPostBattle, MSGBOX_AUTOCLOSE
+.global Five_Isla_ResortGorgeous_EventScript_DaisyRematch
+Five_Isla_ResortGorgeous_EventScript_DaisyRematch::
+	trainerbattle_rematch TRAINER_PAINTER_DAISY, Five_Isla_ResortGorgeous_Text_DaisyRematchIntro, Five_Isla_ResortGorgeous_Text_DaisyDefeat
+	msgbox Five_Isla_ResortGorgeous_Text_DaisyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-FiveIsland_ResortGorgeous_EventScript_Celina::
-	trainerbattle_single TRAINER_PAINTER_CELINA, FiveIsland_ResortGorgeous_Text_CelinaIntro, FiveIsland_ResortGorgeous_Text_CelinaDefeat
+.global Five_Isla_ResortGorgeous_EventScript_Celina
+Five_Isla_ResortGorgeous_EventScript_Celina::
+	trainerbattle_single TRAINER_PAINTER_CELINA, Five_Isla_ResortGorgeous_Text_CelinaIntro, Five_Isla_ResortGorgeous_Text_CelinaDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, FiveIsland_ResortGorgeous_EventScript_CelinaRematch
-	msgbox FiveIsland_ResortGorgeous_Text_CelinaPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Five_Isla_ResortGorgeous_EventScript_CelinaRematch
+	msgbox Five_Isla_ResortGorgeous_Text_CelinaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-FiveIsland_ResortGorgeous_EventScript_CelinaRematch::
-	trainerbattle_rematch TRAINER_PAINTER_CELINA, FiveIsland_ResortGorgeous_Text_CelinaRematchIntro, FiveIsland_ResortGorgeous_Text_CelinaDefeat
-	msgbox FiveIsland_ResortGorgeous_Text_CelinaPostBattle, MSGBOX_AUTOCLOSE
+.global Five_Isla_ResortGorgeous_EventScript_CelinaRematch
+Five_Isla_ResortGorgeous_EventScript_CelinaRematch::
+	trainerbattle_rematch TRAINER_PAINTER_CELINA, Five_Isla_ResortGorgeous_Text_CelinaRematchIntro, Five_Isla_ResortGorgeous_Text_CelinaDefeat
+	msgbox Five_Isla_ResortGorgeous_Text_CelinaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-FiveIsland_ResortGorgeous_EventScript_Rayna::
-	trainerbattle_single TRAINER_PAINTER_RAYNA, FiveIsland_ResortGorgeous_Text_RaynaIntro, FiveIsland_ResortGorgeous_Text_RaynaDefeat
+.global Five_Isla_ResortGorgeous_EventScript_Rayna
+Five_Isla_ResortGorgeous_EventScript_Rayna::
+	trainerbattle_single TRAINER_PAINTER_RAYNA, Five_Isla_ResortGorgeous_Text_RaynaIntro, Five_Isla_ResortGorgeous_Text_RaynaDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, FiveIsland_ResortGorgeous_EventScript_RaynaRematch
-	msgbox FiveIsland_ResortGorgeous_Text_RaynaPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Five_Isla_ResortGorgeous_EventScript_RaynaRematch
+	msgbox Five_Isla_ResortGorgeous_Text_RaynaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-FiveIsland_ResortGorgeous_EventScript_RaynaRematch::
-	trainerbattle_rematch TRAINER_PAINTER_RAYNA, FiveIsland_ResortGorgeous_Text_RaynaRematchIntro, FiveIsland_ResortGorgeous_Text_RaynaDefeat
-	msgbox FiveIsland_ResortGorgeous_Text_RaynaPostBattle, MSGBOX_AUTOCLOSE
+.global Five_Isla_ResortGorgeous_EventScript_RaynaRematch
+Five_Isla_ResortGorgeous_EventScript_RaynaRematch::
+	trainerbattle_rematch TRAINER_PAINTER_RAYNA, Five_Isla_ResortGorgeous_Text_RaynaRematchIntro, Five_Isla_ResortGorgeous_Text_RaynaDefeat
+	msgbox Five_Isla_ResortGorgeous_Text_RaynaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-FiveIsland_ResortGorgeous_EventScript_Jacki::
-	trainerbattle_single TRAINER_LADY_JACKI, FiveIsland_ResortGorgeous_Text_JackiIntro, FiveIsland_ResortGorgeous_Text_JackiDefeat
+.global Five_Isla_ResortGorgeous_EventScript_Jacki
+Five_Isla_ResortGorgeous_EventScript_Jacki::
+	trainerbattle_single TRAINER_LADY_JACKI, Five_Isla_ResortGorgeous_Text_JackiIntro, Five_Isla_ResortGorgeous_Text_JackiDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, FiveIsland_ResortGorgeous_EventScript_JackiRematch
-	msgbox FiveIsland_ResortGorgeous_Text_JackiPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Five_Isla_ResortGorgeous_EventScript_JackiRematch
+	msgbox Five_Isla_ResortGorgeous_Text_JackiPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-FiveIsland_ResortGorgeous_EventScript_JackiRematch::
-	trainerbattle_rematch TRAINER_LADY_JACKI, FiveIsland_ResortGorgeous_Text_JackiRematchIntro, FiveIsland_ResortGorgeous_Text_JackiDefeat
-	msgbox FiveIsland_ResortGorgeous_Text_JackiPostBattle, MSGBOX_AUTOCLOSE
+.global Five_Isla_ResortGorgeous_EventScript_JackiRematch
+Five_Isla_ResortGorgeous_EventScript_JackiRematch::
+	trainerbattle_rematch TRAINER_LADY_JACKI, Five_Isla_ResortGorgeous_Text_JackiRematchIntro, Five_Isla_ResortGorgeous_Text_JackiDefeat
+	msgbox Five_Isla_ResortGorgeous_Text_JackiPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-FiveIsland_ResortGorgeous_EventScript_Gillian::
-	trainerbattle_single TRAINER_LADY_GILLIAN, FiveIsland_ResortGorgeous_Text_GillianIntro, FiveIsland_ResortGorgeous_Text_GillianDefeat
+.global Five_Isla_ResortGorgeous_EventScript_Gillian
+Five_Isla_ResortGorgeous_EventScript_Gillian::
+	trainerbattle_single TRAINER_LADY_GILLIAN, Five_Isla_ResortGorgeous_Text_GillianIntro, Five_Isla_ResortGorgeous_Text_GillianDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, FiveIsland_ResortGorgeous_EventScript_GillianRematch
-	msgbox FiveIsland_ResortGorgeous_Text_GillianPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Five_Isla_ResortGorgeous_EventScript_GillianRematch
+	msgbox Five_Isla_ResortGorgeous_Text_GillianPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-FiveIsland_ResortGorgeous_EventScript_GillianRematch::
-	trainerbattle_rematch TRAINER_LADY_GILLIAN, FiveIsland_ResortGorgeous_Text_GillianRematchIntro, FiveIsland_ResortGorgeous_Text_GillianDefeat
-	msgbox FiveIsland_ResortGorgeous_Text_GillianPostBattle, MSGBOX_AUTOCLOSE
+.global Five_Isla_ResortGorgeous_EventScript_GillianRematch
+Five_Isla_ResortGorgeous_EventScript_GillianRematch::
+	trainerbattle_rematch TRAINER_LADY_GILLIAN, Five_Isla_ResortGorgeous_Text_GillianRematchIntro, Five_Isla_ResortGorgeous_Text_GillianDefeat
+	msgbox Five_Isla_ResortGorgeous_Text_GillianPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-FiveIsland_ResortGorgeous_EventScript_Destin::
-	trainerbattle_single TRAINER_YOUNGSTER_DESTIN, FiveIsland_ResortGorgeous_Text_DestinIntro, FiveIsland_ResortGorgeous_Text_DestinDefeat
+.global Five_Isla_ResortGorgeous_EventScript_Destin
+Five_Isla_ResortGorgeous_EventScript_Destin::
+	trainerbattle_single TRAINER_YOUNGSTER_DESTIN, Five_Isla_ResortGorgeous_Text_DestinIntro, Five_Isla_ResortGorgeous_Text_DestinDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, FiveIsland_ResortGorgeous_EventScript_DestinRematch
-	msgbox FiveIsland_ResortGorgeous_Text_DestinPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Five_Isla_ResortGorgeous_EventScript_DestinRematch
+	msgbox Five_Isla_ResortGorgeous_Text_DestinPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-FiveIsland_ResortGorgeous_EventScript_DestinRematch::
-	trainerbattle_rematch TRAINER_YOUNGSTER_DESTIN, FiveIsland_ResortGorgeous_Text_DestinRematchIntro, FiveIsland_ResortGorgeous_Text_DestinDefeat
-	msgbox FiveIsland_ResortGorgeous_Text_DestinPostBattle, MSGBOX_AUTOCLOSE
+.global Five_Isla_ResortGorgeous_EventScript_DestinRematch
+Five_Isla_ResortGorgeous_EventScript_DestinRematch::
+	trainerbattle_rematch TRAINER_YOUNGSTER_DESTIN, Five_Isla_ResortGorgeous_Text_DestinRematchIntro, Five_Isla_ResortGorgeous_Text_DestinDefeat
+	msgbox Five_Isla_ResortGorgeous_Text_DestinPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-FiveIsland_ResortGorgeous_EventScript_Toby::
-	trainerbattle_single TRAINER_SWIMMER_MALE_TOBY, FiveIsland_ResortGorgeous_Text_TobyIntro, FiveIsland_ResortGorgeous_Text_TobyDefeat
+.global Five_Isla_ResortGorgeous_EventScript_Toby
+Five_Isla_ResortGorgeous_EventScript_Toby::
+	trainerbattle_single TRAINER_SWIMMER_MALE_TOBY, Five_Isla_ResortGorgeous_Text_TobyIntro, Five_Isla_ResortGorgeous_Text_TobyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, FiveIsland_ResortGorgeous_EventScript_TobyRematch
-	msgbox FiveIsland_ResortGorgeous_Text_TobyPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Five_Isla_ResortGorgeous_EventScript_TobyRematch
+	msgbox Five_Isla_ResortGorgeous_Text_TobyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-FiveIsland_ResortGorgeous_EventScript_TobyRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_MALE_TOBY, FiveIsland_ResortGorgeous_Text_TobyRematchIntro, FiveIsland_ResortGorgeous_Text_TobyDefeat
-	msgbox FiveIsland_ResortGorgeous_Text_TobyPostBattle, MSGBOX_AUTOCLOSE
+.global Five_Isla_ResortGorgeous_EventScript_TobyRematch
+Five_Isla_ResortGorgeous_EventScript_TobyRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_MALE_TOBY, Five_Isla_ResortGorgeous_Text_TobyRematchIntro, Five_Isla_ResortGorgeous_Text_TobyDefeat
+	msgbox Five_Isla_ResortGorgeous_Text_TobyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-FiveIsland_WaterLabyrinth_EventScript_Alize::
-	trainerbattle_single TRAINER_PKMN_BREEDER_ALIZE, FiveIsland_WaterLabyrinth_Text_AlizeIntro, FiveIsland_WaterLabyrinth_Text_AlizeDefeat
+.global Five_Isla_WaterLabyrinth_EventScript_Alize
+Five_Isla_WaterLabyrinth_EventScript_Alize::
+	trainerbattle_single TRAINER_PKMN_BREEDER_ALIZE, Five_Isla_WaterLabyrinth_Text_AlizeIntro, Five_Isla_WaterLabyrinth_Text_AlizeDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, FiveIsland_WaterLabyrinth_EventScript_AlizeRematch
-	msgbox FiveIsland_WaterLabyrinth_Text_AlizePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Five_Isla_WaterLabyrinth_EventScript_AlizeRematch
+	msgbox Five_Isla_WaterLabyrinth_Text_AlizePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-FiveIsland_WaterLabyrinth_EventScript_AlizeRematch::
-	trainerbattle_rematch TRAINER_PKMN_BREEDER_ALIZE, FiveIsland_WaterLabyrinth_Text_AlizeRematchIntro, FiveIsland_WaterLabyrinth_Text_AlizeDefeat
-	msgbox FiveIsland_WaterLabyrinth_Text_AlizePostBattle, MSGBOX_AUTOCLOSE
+.global Five_Isla_WaterLabyrinth_EventScript_AlizeRematch
+Five_Isla_WaterLabyrinth_EventScript_AlizeRematch::
+	trainerbattle_rematch TRAINER_PKMN_BREEDER_ALIZE, Five_Isla_WaterLabyrinth_Text_AlizeRematchIntro, Five_Isla_WaterLabyrinth_Text_AlizeDefeat
+	msgbox Five_Isla_WaterLabyrinth_Text_AlizePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-FiveIsland_MemorialPillar_EventScript_Milo::
-	trainerbattle_single TRAINER_BIRD_KEEPER_MILO, FiveIsland_MemorialPillar_Text_MiloIntro, FiveIsland_MemorialPillar_Text_MiloDefeat
+.global Five_Isla_MemorialPillar_EventScript_Milo
+Five_Isla_MemorialPillar_EventScript_Milo::
+	trainerbattle_single TRAINER_BIRD_KEEPER_MILO, Five_Isla_MemorialPillar_Text_MiloIntro, Five_Isla_MemorialPillar_Text_MiloDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, FiveIsland_MemorialPillar_EventScript_MiloRematch
-	msgbox FiveIsland_MemorialPillar_Text_MiloPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Five_Isla_MemorialPillar_EventScript_MiloRematch
+	msgbox Five_Isla_MemorialPillar_Text_MiloPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-FiveIsland_MemorialPillar_EventScript_MiloRematch::
-	trainerbattle_rematch TRAINER_BIRD_KEEPER_MILO, FiveIsland_MemorialPillar_Text_MiloRematchIntro, FiveIsland_MemorialPillar_Text_MiloDefeat
-	msgbox FiveIsland_MemorialPillar_Text_MiloPostBattle, MSGBOX_AUTOCLOSE
+.global Five_Isla_MemorialPillar_EventScript_MiloRematch
+Five_Isla_MemorialPillar_EventScript_MiloRematch::
+	trainerbattle_rematch TRAINER_BIRD_KEEPER_MILO, Five_Isla_MemorialPillar_Text_MiloRematchIntro, Five_Isla_MemorialPillar_Text_MiloDefeat
+	msgbox Five_Isla_MemorialPillar_Text_MiloPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-FiveIsland_MemorialPillar_EventScript_Chaz::
-	trainerbattle_single TRAINER_BIRD_KEEPER_CHAZ, FiveIsland_MemorialPillar_Text_ChazIntro, FiveIsland_MemorialPillar_Text_ChazDefeat
+.global Five_Isla_MemorialPillar_EventScript_Chaz
+Five_Isla_MemorialPillar_EventScript_Chaz::
+	trainerbattle_single TRAINER_BIRD_KEEPER_CHAZ, Five_Isla_MemorialPillar_Text_ChazIntro, Five_Isla_MemorialPillar_Text_ChazDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, FiveIsland_MemorialPillar_EventScript_ChazRematch
-	msgbox FiveIsland_MemorialPillar_Text_ChazPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Five_Isla_MemorialPillar_EventScript_ChazRematch
+	msgbox Five_Isla_MemorialPillar_Text_ChazPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-FiveIsland_MemorialPillar_EventScript_ChazRematch::
-	trainerbattle_rematch TRAINER_BIRD_KEEPER_CHAZ, FiveIsland_MemorialPillar_Text_ChazRematchIntro, FiveIsland_MemorialPillar_Text_ChazDefeat
-	msgbox FiveIsland_MemorialPillar_Text_ChazPostBattle, MSGBOX_AUTOCLOSE
+.global Five_Isla_MemorialPillar_EventScript_ChazRematch
+Five_Isla_MemorialPillar_EventScript_ChazRematch::
+	trainerbattle_rematch TRAINER_BIRD_KEEPER_CHAZ, Five_Isla_MemorialPillar_Text_ChazRematchIntro, Five_Isla_MemorialPillar_Text_ChazDefeat
+	msgbox Five_Isla_MemorialPillar_Text_ChazPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-FiveIsland_MemorialPillar_EventScript_Harold::
-	trainerbattle_single TRAINER_BIRD_KEEPER_HAROLD, FiveIsland_MemorialPillar_Text_HaroldIntro, FiveIsland_MemorialPillar_Text_HaroldDefeat
+.global Five_Isla_MemorialPillar_EventScript_Harold
+Five_Isla_MemorialPillar_EventScript_Harold::
+	trainerbattle_single TRAINER_BIRD_KEEPER_HAROLD, Five_Isla_MemorialPillar_Text_HaroldIntro, Five_Isla_MemorialPillar_Text_HaroldDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, FiveIsland_MemorialPillar_EventScript_HaroldRematch
-	msgbox FiveIsland_MemorialPillar_Text_HaroldPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Five_Isla_MemorialPillar_EventScript_HaroldRematch
+	msgbox Five_Isla_MemorialPillar_Text_HaroldPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-FiveIsland_MemorialPillar_EventScript_HaroldRematch::
-	trainerbattle_rematch TRAINER_BIRD_KEEPER_HAROLD, FiveIsland_MemorialPillar_Text_HaroldRematchIntro, FiveIsland_MemorialPillar_Text_HaroldDefeat
-	msgbox FiveIsland_MemorialPillar_Text_HaroldPostBattle, MSGBOX_AUTOCLOSE
+.global Five_Isla_MemorialPillar_EventScript_HaroldRematch
+Five_Isla_MemorialPillar_EventScript_HaroldRematch::
+	trainerbattle_rematch TRAINER_BIRD_KEEPER_HAROLD, Five_Isla_MemorialPillar_Text_HaroldRematchIntro, Five_Isla_MemorialPillar_Text_HaroldDefeat
+	msgbox Five_Isla_MemorialPillar_Text_HaroldPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_OutcastIsland_EventScript_Tylor::
-	trainerbattle_single TRAINER_FISHERMAN_TYLOR, SixIsland_OutcastIsland_Text_TylorIntro, SixIsland_OutcastIsland_Text_TylorDefeat
+.global Six_Isla_OutcastIsland_EventScript_Tylor
+Six_Isla_OutcastIsland_EventScript_Tylor::
+	trainerbattle_single TRAINER_FISHERMAN_TYLOR, Six_Isla_OutcastIsland_Text_TylorIntro, Six_Isla_OutcastIsland_Text_TylorDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SixIsland_OutcastIsland_EventScript_TylorRematch
-	msgbox SixIsland_OutcastIsland_Text_TylorPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Six_Isla_OutcastIsland_EventScript_TylorRematch
+	msgbox Six_Isla_OutcastIsland_Text_TylorPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_OutcastIsland_EventScript_TylorRematch::
-	trainerbattle_rematch TRAINER_FISHERMAN_TYLOR, SixIsland_OutcastIsland_Text_TylorRematchIntro, SixIsland_OutcastIsland_Text_TylorDefeat
-	msgbox SixIsland_OutcastIsland_Text_TylorPostBattle, MSGBOX_AUTOCLOSE
+.global Six_Isla_OutcastIsland_EventScript_TylorRematch
+Six_Isla_OutcastIsland_EventScript_TylorRematch::
+	trainerbattle_rematch TRAINER_FISHERMAN_TYLOR, Six_Isla_OutcastIsland_Text_TylorRematchIntro, Six_Isla_OutcastIsland_Text_TylorDefeat
+	msgbox Six_Isla_OutcastIsland_Text_TylorPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_OutcastIsland_EventScript_Mymo::
-	trainerbattle_single TRAINER_SWIMMER_MALE_MYMO, SixIsland_OutcastIsland_Text_MymoIntro, SixIsland_OutcastIsland_Text_MymoDefeat
+.global Six_Isla_OutcastIsland_EventScript_Mymo
+Six_Isla_OutcastIsland_EventScript_Mymo::
+	trainerbattle_single TRAINER_SWIMMER_MALE_MYMO, Six_Isla_OutcastIsland_Text_MymoIntro, Six_Isla_OutcastIsland_Text_MymoDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SixIsland_OutcastIsland_EventScript_MymoRematch
-	msgbox SixIsland_OutcastIsland_Text_MymoPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Six_Isla_OutcastIsland_EventScript_MymoRematch
+	msgbox Six_Isla_OutcastIsland_Text_MymoPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_OutcastIsland_EventScript_MymoRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_MALE_MYMO, SixIsland_OutcastIsland_Text_MymoRematchIntro, SixIsland_OutcastIsland_Text_MymoDefeat
-	msgbox SixIsland_OutcastIsland_Text_MymoPostBattle, MSGBOX_AUTOCLOSE
+.global Six_Isla_OutcastIsland_EventScript_MymoRematch
+Six_Isla_OutcastIsland_EventScript_MymoRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_MALE_MYMO, Six_Isla_OutcastIsland_Text_MymoRematchIntro, Six_Isla_OutcastIsland_Text_MymoDefeat
+	msgbox Six_Isla_OutcastIsland_Text_MymoPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_OutcastIsland_EventScript_Nicole::
-	trainerbattle_single TRAINER_SWIMMER_FEMALE_NICOLE, SixIsland_OutcastIsland_Text_NicoleIntro, SixIsland_OutcastIsland_Text_NicoleDefeat
+.global Six_Isla_OutcastIsland_EventScript_Nicole
+Six_Isla_OutcastIsland_EventScript_Nicole::
+	trainerbattle_single TRAINER_SWIMMER_FEMALE_NICOLE, Six_Isla_OutcastIsland_Text_NicoleIntro, Six_Isla_OutcastIsland_Text_NicoleDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SixIsland_OutcastIsland_EventScript_NicoleRematch
-	msgbox SixIsland_OutcastIsland_Text_NicolePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Six_Isla_OutcastIsland_EventScript_NicoleRematch
+	msgbox Six_Isla_OutcastIsland_Text_NicolePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_OutcastIsland_EventScript_NicoleRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_FEMALE_NICOLE, SixIsland_OutcastIsland_Text_NicoleRematchIntro, SixIsland_OutcastIsland_Text_NicoleDefeat
-	msgbox SixIsland_OutcastIsland_Text_NicolePostBattle, MSGBOX_AUTOCLOSE
+.global Six_Isla_OutcastIsland_EventScript_NicoleRematch
+Six_Isla_OutcastIsland_EventScript_NicoleRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_FEMALE_NICOLE, Six_Isla_OutcastIsland_Text_NicoleRematchIntro, Six_Isla_OutcastIsland_Text_NicoleDefeat
+	msgbox Six_Isla_OutcastIsland_Text_NicolePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_OutcastIsland_EventScript_Ava::
-	trainerbattle_double TRAINER_SIS_AND_BRO_AVA_GEB, SixIsland_OutcastIsland_Text_AvaIntro, SixIsland_OutcastIsland_Text_AvaDefeat, SixIsland_OutcastIsland_Text_AvaNotEnoughMons
+.global Six_Isla_OutcastIsland_EventScript_Ava
+Six_Isla_OutcastIsland_EventScript_Ava::
+	trainerbattle_double TRAINER_SIS_AND_BRO_AVA_GEB, Six_Isla_OutcastIsland_Text_AvaIntro, Six_Isla_OutcastIsland_Text_AvaDefeat, Six_Isla_OutcastIsland_Text_AvaNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SixIsland_OutcastIsland_EventScript_AvaRematch
-	msgbox SixIsland_OutcastIsland_Text_AvaPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Six_Isla_OutcastIsland_EventScript_AvaRematch
+	msgbox Six_Isla_OutcastIsland_Text_AvaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_OutcastIsland_EventScript_AvaRematch::
-	trainerbattle_rematch_double TRAINER_SIS_AND_BRO_AVA_GEB, SixIsland_OutcastIsland_Text_AvaRematchIntro, SixIsland_OutcastIsland_Text_AvaDefeat, SixIsland_OutcastIsland_Text_AvaNotEnoughMons
-	msgbox SixIsland_OutcastIsland_Text_AvaPostBattle, MSGBOX_AUTOCLOSE
+.global Six_Isla_OutcastIsland_EventScript_AvaRematch
+Six_Isla_OutcastIsland_EventScript_AvaRematch::
+	trainerbattle_rematch_double TRAINER_SIS_AND_BRO_AVA_GEB, Six_Isla_OutcastIsland_Text_AvaRematchIntro, Six_Isla_OutcastIsland_Text_AvaDefeat, Six_Isla_OutcastIsland_Text_AvaNotEnoughMons
+	msgbox Six_Isla_OutcastIsland_Text_AvaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_OutcastIsland_EventScript_Geb::
-	trainerbattle_double TRAINER_SIS_AND_BRO_AVA_GEB, SixIsland_OutcastIsland_Text_GebIntro, SixIsland_OutcastIsland_Text_GebDefeat, SixIsland_OutcastIsland_Text_GebNotEnoughMons
+.global Six_Isla_OutcastIsland_EventScript_Geb
+Six_Isla_OutcastIsland_EventScript_Geb::
+	trainerbattle_double TRAINER_SIS_AND_BRO_AVA_GEB, Six_Isla_OutcastIsland_Text_GebIntro, Six_Isla_OutcastIsland_Text_GebDefeat, Six_Isla_OutcastIsland_Text_GebNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SixIsland_OutcastIsland_EventScript_GebRematch
-	msgbox SixIsland_OutcastIsland_Text_GebPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Six_Isla_OutcastIsland_EventScript_GebRematch
+	msgbox Six_Isla_OutcastIsland_Text_GebPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_OutcastIsland_EventScript_GebRematch::
-	trainerbattle_rematch_double TRAINER_SIS_AND_BRO_AVA_GEB, SixIsland_OutcastIsland_Text_GebRematchIntro, SixIsland_OutcastIsland_Text_GebDefeat, SixIsland_OutcastIsland_Text_GebNotEnoughMons
-	msgbox SixIsland_OutcastIsland_Text_GebPostBattle, MSGBOX_AUTOCLOSE
+.global Six_Isla_OutcastIsland_EventScript_GebRematch
+Six_Isla_OutcastIsland_EventScript_GebRematch::
+	trainerbattle_rematch_double TRAINER_SIS_AND_BRO_AVA_GEB, Six_Isla_OutcastIsland_Text_GebRematchIntro, Six_Isla_OutcastIsland_Text_GebDefeat, Six_Isla_OutcastIsland_Text_GebNotEnoughMons
+	msgbox Six_Isla_OutcastIsland_Text_GebPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_GreenPath_EventScript_Jaclyn::
-	trainerbattle_single TRAINER_PSYCHIC_JACLYN, SixIsland_GreenPath_Text_JaclynIntro, SixIsland_GreenPath_Text_JaclynDefeat
+.global Six_Isla_GreenPath_EventScript_Jaclyn
+Six_Isla_GreenPath_EventScript_Jaclyn::
+	trainerbattle_single TRAINER_PSYCHIC_JACLYN, Six_Isla_GreenPath_Text_JaclynIntro, Six_Isla_GreenPath_Text_JaclynDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SixIsland_GreenPath_EventScript_JaclynRematch
-	msgbox SixIsland_GreenPath_Text_JaclynPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Six_Isla_GreenPath_EventScript_JaclynRematch
+	msgbox Six_Isla_GreenPath_Text_JaclynPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_GreenPath_EventScript_JaclynRematch::
-	trainerbattle_rematch TRAINER_PSYCHIC_JACLYN, SixIsland_GreenPath_Text_JaclynRematchIntro, SixIsland_GreenPath_Text_JaclynDefeat
-	msgbox SixIsland_GreenPath_Text_JaclynPostBattle, MSGBOX_AUTOCLOSE
+.global Six_Isla_GreenPath_EventScript_JaclynRematch
+Six_Isla_GreenPath_EventScript_JaclynRematch::
+	trainerbattle_rematch TRAINER_PSYCHIC_JACLYN, Six_Isla_GreenPath_Text_JaclynRematchIntro, Six_Isla_GreenPath_Text_JaclynDefeat
+	msgbox Six_Isla_GreenPath_Text_JaclynPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_WaterPath_EventScript_Rose::
-	trainerbattle_single TRAINER_AROMA_LADY_ROSE, SixIsland_WaterPath_Text_RoseIntro, SixIsland_WaterPath_Text_RoseDefeat
+.global Six_Isla_WaterPath_EventScript_Rose
+Six_Isla_WaterPath_EventScript_Rose::
+	trainerbattle_single TRAINER_AROMA_LADY_ROSE, Six_Isla_WaterPath_Text_RoseIntro, Six_Isla_WaterPath_Text_RoseDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SixIsland_WaterPath_EventScript_RoseRematch
-	msgbox SixIsland_WaterPath_Text_RosePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Six_Isla_WaterPath_EventScript_RoseRematch
+	msgbox Six_Isla_WaterPath_Text_RosePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_WaterPath_EventScript_RoseRematch::
-	trainerbattle_rematch TRAINER_AROMA_LADY_ROSE, SixIsland_WaterPath_Text_RoseRematchIntro, SixIsland_WaterPath_Text_RoseDefeat
-	msgbox SixIsland_WaterPath_Text_RosePostBattle, MSGBOX_AUTOCLOSE
+.global Six_Isla_WaterPath_EventScript_RoseRematch
+Six_Isla_WaterPath_EventScript_RoseRematch::
+	trainerbattle_rematch TRAINER_AROMA_LADY_ROSE, Six_Isla_WaterPath_Text_RoseRematchIntro, Six_Isla_WaterPath_Text_RoseDefeat
+	msgbox Six_Isla_WaterPath_Text_RosePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_WaterPath_EventScript_Edward::
-	trainerbattle_single TRAINER_JUGGLER_EDWARD, SixIsland_WaterPath_Text_EdwardIntro, SixIsland_WaterPath_Text_EdwardDefeat
+.global Six_Isla_WaterPath_EventScript_Edward
+Six_Isla_WaterPath_EventScript_Edward::
+	trainerbattle_single TRAINER_JUGGLER_EDWARD, Six_Isla_WaterPath_Text_EdwardIntro, Six_Isla_WaterPath_Text_EdwardDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SixIsland_WaterPath_EventScript_EdwardRematch
-	msgbox SixIsland_WaterPath_Text_EdwardPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Six_Isla_WaterPath_EventScript_EdwardRematch
+	msgbox Six_Isla_WaterPath_Text_EdwardPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_WaterPath_EventScript_EdwardRematch::
-	trainerbattle_rematch TRAINER_JUGGLER_EDWARD, SixIsland_WaterPath_Text_EdwardRematchIntro, SixIsland_WaterPath_Text_EdwardDefeat
-	msgbox SixIsland_WaterPath_Text_EdwardPostBattle, MSGBOX_AUTOCLOSE
+.global Six_Isla_WaterPath_EventScript_EdwardRematch
+Six_Isla_WaterPath_EventScript_EdwardRematch::
+	trainerbattle_rematch TRAINER_JUGGLER_EDWARD, Six_Isla_WaterPath_Text_EdwardRematchIntro, Six_Isla_WaterPath_Text_EdwardDefeat
+	msgbox Six_Isla_WaterPath_Text_EdwardPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_WaterPath_EventScript_Samir::
-	trainerbattle_single TRAINER_SWIMMER_MALE_SAMIR, SixIsland_WaterPath_Text_SamirIntro, SixIsland_WaterPath_Text_SamirDefeat
+.global Six_Isla_WaterPath_EventScript_Samir
+Six_Isla_WaterPath_EventScript_Samir::
+	trainerbattle_single TRAINER_SWIMMER_MALE_SAMIR, Six_Isla_WaterPath_Text_SamirIntro, Six_Isla_WaterPath_Text_SamirDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SixIsland_WaterPath_EventScript_SamirRematch
-	msgbox SixIsland_WaterPath_Text_SamirPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Six_Isla_WaterPath_EventScript_SamirRematch
+	msgbox Six_Isla_WaterPath_Text_SamirPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_WaterPath_EventScript_SamirRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_MALE_SAMIR, SixIsland_WaterPath_Text_SamirRematchIntro, SixIsland_WaterPath_Text_SamirDefeat
-	msgbox SixIsland_WaterPath_Text_SamirPostBattle, MSGBOX_AUTOCLOSE
+.global Six_Isla_WaterPath_EventScript_SamirRematch
+Six_Isla_WaterPath_EventScript_SamirRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_MALE_SAMIR, Six_Isla_WaterPath_Text_SamirRematchIntro, Six_Isla_WaterPath_Text_SamirDefeat
+	msgbox Six_Isla_WaterPath_Text_SamirPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_WaterPath_EventScript_Denise::
-	trainerbattle_single TRAINER_SWIMMER_FEMALE_DENISE, SixIsland_WaterPath_Text_DeniseIntro, SixIsland_WaterPath_Text_DeniseDefeat
+.global Six_Isla_WaterPath_EventScript_Denise
+Six_Isla_WaterPath_EventScript_Denise::
+	trainerbattle_single TRAINER_SWIMMER_FEMALE_DENISE, Six_Isla_WaterPath_Text_DeniseIntro, Six_Isla_WaterPath_Text_DeniseDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SixIsland_WaterPath_EventScript_DeniseRematch
-	msgbox SixIsland_WaterPath_Text_DenisePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Six_Isla_WaterPath_EventScript_DeniseRematch
+	msgbox Six_Isla_WaterPath_Text_DenisePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_WaterPath_EventScript_DeniseRematch::
-	trainerbattle_rematch TRAINER_SWIMMER_FEMALE_DENISE, SixIsland_WaterPath_Text_DeniseRematchIntro, SixIsland_WaterPath_Text_DeniseDefeat
-	msgbox SixIsland_WaterPath_Text_DenisePostBattle, MSGBOX_AUTOCLOSE
+.global Six_Isla_WaterPath_EventScript_DeniseRematch
+Six_Isla_WaterPath_EventScript_DeniseRematch::
+	trainerbattle_rematch TRAINER_SWIMMER_FEMALE_DENISE, Six_Isla_WaterPath_Text_DeniseRematchIntro, Six_Isla_WaterPath_Text_DeniseDefeat
+	msgbox Six_Isla_WaterPath_Text_DenisePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_WaterPath_EventScript_Miu::
-	trainerbattle_double TRAINER_TWINS_MIU_MIA, SixIsland_WaterPath_Text_MiuIntro, SixIsland_WaterPath_Text_MiuDefeat, SixIsland_WaterPath_Text_MiuNotEnoughMons
+.global Six_Isla_WaterPath_EventScript_Miu
+Six_Isla_WaterPath_EventScript_Miu::
+	trainerbattle_double TRAINER_TWINS_MIU_MIA, Six_Isla_WaterPath_Text_MiuIntro, Six_Isla_WaterPath_Text_MiuDefeat, Six_Isla_WaterPath_Text_MiuNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SixIsland_WaterPath_EventScript_MiuRematch
-	msgbox SixIsland_WaterPath_Text_MiuPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Six_Isla_WaterPath_EventScript_MiuRematch
+	msgbox Six_Isla_WaterPath_Text_MiuPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_WaterPath_EventScript_MiuRematch::
-	trainerbattle_rematch_double TRAINER_TWINS_MIU_MIA, SixIsland_WaterPath_Text_MiuRematchIntro, SixIsland_WaterPath_Text_MiuDefeat, SixIsland_WaterPath_Text_MiuNotEnoughMons
-	msgbox SixIsland_WaterPath_Text_MiuPostBattle, MSGBOX_AUTOCLOSE
+.global Six_Isla_WaterPath_EventScript_MiuRematch
+Six_Isla_WaterPath_EventScript_MiuRematch::
+	trainerbattle_rematch_double TRAINER_TWINS_MIU_MIA, Six_Isla_WaterPath_Text_MiuRematchIntro, Six_Isla_WaterPath_Text_MiuDefeat, Six_Isla_WaterPath_Text_MiuNotEnoughMons
+	msgbox Six_Isla_WaterPath_Text_MiuPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_WaterPath_EventScript_Mia::
-	trainerbattle_double TRAINER_TWINS_MIU_MIA, SixIsland_WaterPath_Text_MiaIntro, SixIsland_WaterPath_Text_MiaDefeat, SixIsland_WaterPath_Text_MiaNotEnoughMons
+.global Six_Isla_WaterPath_EventScript_Mia
+Six_Isla_WaterPath_EventScript_Mia::
+	trainerbattle_double TRAINER_TWINS_MIU_MIA, Six_Isla_WaterPath_Text_MiaIntro, Six_Isla_WaterPath_Text_MiaDefeat, Six_Isla_WaterPath_Text_MiaNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SixIsland_WaterPath_EventScript_MiaRematch
-	msgbox SixIsland_WaterPath_Text_MiaPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Six_Isla_WaterPath_EventScript_MiaRematch
+	msgbox Six_Isla_WaterPath_Text_MiaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_WaterPath_EventScript_MiaRematch::
-	trainerbattle_rematch_double TRAINER_TWINS_MIU_MIA, SixIsland_WaterPath_Text_MiaRematchIntro, SixIsland_WaterPath_Text_MiaDefeat, SixIsland_WaterPath_Text_MiaNotEnoughMons
-	msgbox SixIsland_WaterPath_Text_MiaPostBattle, MSGBOX_AUTOCLOSE
+.global Six_Isla_WaterPath_EventScript_MiaRematch
+Six_Isla_WaterPath_EventScript_MiaRematch::
+	trainerbattle_rematch_double TRAINER_TWINS_MIU_MIA, Six_Isla_WaterPath_Text_MiaRematchIntro, Six_Isla_WaterPath_Text_MiaDefeat, Six_Isla_WaterPath_Text_MiaNotEnoughMons
+	msgbox Six_Isla_WaterPath_Text_MiaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_WaterPath_EventScript_Earl::
-	trainerbattle_single TRAINER_HIKER_EARL, SixIsland_WaterPath_Text_EarlIntro, SixIsland_WaterPath_Text_EarlDefeat
+.global Six_Isla_WaterPath_EventScript_Earl
+Six_Isla_WaterPath_EventScript_Earl::
+	trainerbattle_single TRAINER_HIKER_EARL, Six_Isla_WaterPath_Text_EarlIntro, Six_Isla_WaterPath_Text_EarlDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SixIsland_WaterPath_EventScript_EarlRematch
-	msgbox SixIsland_WaterPath_Text_EarlPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Six_Isla_WaterPath_EventScript_EarlRematch
+	msgbox Six_Isla_WaterPath_Text_EarlPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_WaterPath_EventScript_EarlRematch::
-	trainerbattle_rematch TRAINER_HIKER_EARL, SixIsland_WaterPath_Text_EarlRematchIntro, SixIsland_WaterPath_Text_EarlDefeat
-	msgbox SixIsland_WaterPath_Text_EarlPostBattle, MSGBOX_AUTOCLOSE
+.global Six_Isla_WaterPath_EventScript_EarlRematch
+Six_Isla_WaterPath_EventScript_EarlRematch::
+	trainerbattle_rematch TRAINER_HIKER_EARL, Six_Isla_WaterPath_Text_EarlRematchIntro, Six_Isla_WaterPath_Text_EarlDefeat
+	msgbox Six_Isla_WaterPath_Text_EarlPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_RuinValley_EventScript_Stanly::
-	trainerbattle_single TRAINER_RUIN_MANIAC_STANLY, SixIsland_RuinValley_Text_StanlyIntro, SixIsland_RuinValley_Text_StanlyDefeat
+.global Six_Isla_RuinValley_EventScript_Stanly
+Six_Isla_RuinValley_EventScript_Stanly::
+	trainerbattle_single TRAINER_RUIN_MANIAC_STANLY, Six_Isla_RuinValley_Text_StanlyIntro, Six_Isla_RuinValley_Text_StanlyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SixIsland_RuinValley_EventScript_StanlyRematch
-	msgbox SixIsland_RuinValley_Text_StanlyPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Six_Isla_RuinValley_EventScript_StanlyRematch
+	msgbox Six_Isla_RuinValley_Text_StanlyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_RuinValley_EventScript_StanlyRematch::
-	trainerbattle_rematch TRAINER_RUIN_MANIAC_STANLY, SixIsland_RuinValley_Text_StanlyRematchIntro, SixIsland_RuinValley_Text_StanlyDefeat
-	msgbox SixIsland_RuinValley_Text_StanlyPostBattle, MSGBOX_AUTOCLOSE
+.global Six_Isla_RuinValley_EventScript_StanlyRematch
+Six_Isla_RuinValley_EventScript_StanlyRematch::
+	trainerbattle_rematch TRAINER_RUIN_MANIAC_STANLY, Six_Isla_RuinValley_Text_StanlyRematchIntro, Six_Isla_RuinValley_Text_StanlyDefeat
+	msgbox Six_Isla_RuinValley_Text_StanlyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_RuinValley_EventScript_Foster::
-	trainerbattle_single TRAINER_RUIN_MANIAC_FOSTER, SixIsland_RuinValley_Text_FosterIntro, SixIsland_RuinValley_Text_FosterDefeat
+.global Six_Isla_RuinValley_EventScript_Foster
+Six_Isla_RuinValley_EventScript_Foster::
+	trainerbattle_single TRAINER_RUIN_MANIAC_FOSTER, Six_Isla_RuinValley_Text_FosterIntro, Six_Isla_RuinValley_Text_FosterDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SixIsland_RuinValley_EventScript_FosterRematch
-	msgbox SixIsland_RuinValley_Text_FosterPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Six_Isla_RuinValley_EventScript_FosterRematch
+	msgbox Six_Isla_RuinValley_Text_FosterPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_RuinValley_EventScript_FosterRematch::
-	trainerbattle_rematch TRAINER_RUIN_MANIAC_FOSTER, SixIsland_RuinValley_Text_FosterRematchIntro, SixIsland_RuinValley_Text_FosterDefeat
-	msgbox SixIsland_RuinValley_Text_FosterPostBattle, MSGBOX_AUTOCLOSE
+.global Six_Isla_RuinValley_EventScript_FosterRematch
+Six_Isla_RuinValley_EventScript_FosterRematch::
+	trainerbattle_rematch TRAINER_RUIN_MANIAC_FOSTER, Six_Isla_RuinValley_Text_FosterRematchIntro, Six_Isla_RuinValley_Text_FosterDefeat
+	msgbox Six_Isla_RuinValley_Text_FosterPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_RuinValley_EventScript_Larry::
-	trainerbattle_single TRAINER_RUIN_MANIAC_LARRY, SixIsland_RuinValley_Text_LarryIntro, SixIsland_RuinValley_Text_LarryDefeat
+.global Six_Isla_RuinValley_EventScript_Larry
+Six_Isla_RuinValley_EventScript_Larry::
+	trainerbattle_single TRAINER_RUIN_MANIAC_LARRY, Six_Isla_RuinValley_Text_LarryIntro, Six_Isla_RuinValley_Text_LarryDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SixIsland_RuinValley_EventScript_LarryRematch
-	msgbox SixIsland_RuinValley_Text_LarryPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Six_Isla_RuinValley_EventScript_LarryRematch
+	msgbox Six_Isla_RuinValley_Text_LarryPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_RuinValley_EventScript_LarryRematch::
-	trainerbattle_rematch TRAINER_RUIN_MANIAC_LARRY, SixIsland_RuinValley_Text_LarryRematchIntro, SixIsland_RuinValley_Text_LarryDefeat
-	msgbox SixIsland_RuinValley_Text_LarryPostBattle, MSGBOX_AUTOCLOSE
+.global Six_Isla_RuinValley_EventScript_LarryRematch
+Six_Isla_RuinValley_EventScript_LarryRematch::
+	trainerbattle_rematch TRAINER_RUIN_MANIAC_LARRY, Six_Isla_RuinValley_Text_LarryRematchIntro, Six_Isla_RuinValley_Text_LarryDefeat
+	msgbox Six_Isla_RuinValley_Text_LarryPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_RuinValley_EventScript_Daryl::
-	trainerbattle_single TRAINER_HIKER_DARYL, SixIsland_RuinValley_Text_DarylIntro, SixIsland_RuinValley_Text_DarylDefeat
+.global Six_Isla_RuinValley_EventScript_Daryl
+Six_Isla_RuinValley_EventScript_Daryl::
+	trainerbattle_single TRAINER_HIKER_DARYL, Six_Isla_RuinValley_Text_DarylIntro, Six_Isla_RuinValley_Text_DarylDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SixIsland_RuinValley_EventScript_DarylRematch
-	msgbox SixIsland_RuinValley_Text_DarylPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Six_Isla_RuinValley_EventScript_DarylRematch
+	msgbox Six_Isla_RuinValley_Text_DarylPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_RuinValley_EventScript_DarylRematch::
-	trainerbattle_rematch TRAINER_HIKER_DARYL, SixIsland_RuinValley_Text_DarylRematchIntro, SixIsland_RuinValley_Text_DarylDefeat
-	msgbox SixIsland_RuinValley_Text_DarylPostBattle, MSGBOX_AUTOCLOSE
+.global Six_Isla_RuinValley_EventScript_DarylRematch
+Six_Isla_RuinValley_EventScript_DarylRematch::
+	trainerbattle_rematch TRAINER_HIKER_DARYL, Six_Isla_RuinValley_Text_DarylRematchIntro, Six_Isla_RuinValley_Text_DarylDefeat
+	msgbox Six_Isla_RuinValley_Text_DarylPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_RuinValley_EventScript_Hector::
-	trainerbattle_single TRAINER_POKEMANIAC_HECTOR, SixIsland_RuinValley_Text_HectorIntro, SixIsland_RuinValley_Text_HectorDefeat
+.global Six_Isla_RuinValley_EventScript_Hector
+Six_Isla_RuinValley_EventScript_Hector::
+	trainerbattle_single TRAINER_POKEMANIAC_HECTOR, Six_Isla_RuinValley_Text_HectorIntro, Six_Isla_RuinValley_Text_HectorDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SixIsland_RuinValley_EventScript_HectorRematch
-	msgbox SixIsland_RuinValley_Text_HectorPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Six_Isla_RuinValley_EventScript_HectorRematch
+	msgbox Six_Isla_RuinValley_Text_HectorPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SixIsland_RuinValley_EventScript_HectorRematch::
-	trainerbattle_rematch TRAINER_POKEMANIAC_HECTOR, SixIsland_RuinValley_Text_HectorRematchIntro, SixIsland_RuinValley_Text_HectorDefeat
-	msgbox SixIsland_RuinValley_Text_HectorPostBattle, MSGBOX_AUTOCLOSE
+.global Six_Isla_RuinValley_EventScript_HectorRematch
+Six_Isla_RuinValley_EventScript_HectorRematch::
+	trainerbattle_rematch TRAINER_POKEMANIAC_HECTOR, Six_Isla_RuinValley_Text_HectorRematchIntro, Six_Isla_RuinValley_Text_HectorDefeat
+	msgbox Six_Isla_RuinValley_Text_HectorPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_TrainerTower_EventScript_Dario::
-	trainerbattle_single TRAINER_PSYCHIC_DARIO, SevenIsland_TrainerTower_Text_DarioIntro, SevenIsland_TrainerTower_Text_DarioDefeat
+.global Seven_Isla_TrainerTower_EventScript_Dario
+Seven_Isla_TrainerTower_EventScript_Dario::
+	trainerbattle_single TRAINER_PSYCHIC_DARIO, Seven_Isla_TrainerTower_Text_DarioIntro, Seven_Isla_TrainerTower_Text_DarioDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SevenIsland_TrainerTower_EventScript_DarioRematch
-	msgbox SevenIsland_TrainerTower_Text_DarioPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Seven_Isla_TrainerTower_EventScript_DarioRematch
+	msgbox Seven_Isla_TrainerTower_Text_DarioPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_TrainerTower_EventScript_DarioRematch::
-	trainerbattle_rematch TRAINER_PSYCHIC_DARIO, SevenIsland_TrainerTower_Text_DarioRematchIntro, SevenIsland_TrainerTower_Text_DarioDefeat
-	msgbox SevenIsland_TrainerTower_Text_DarioPostBattle, MSGBOX_AUTOCLOSE
+.global Seven_Isla_TrainerTower_EventScript_DarioRematch
+Seven_Isla_TrainerTower_EventScript_DarioRematch::
+	trainerbattle_rematch TRAINER_PSYCHIC_DARIO, Seven_Isla_TrainerTower_Text_DarioRematchIntro, Seven_Isla_TrainerTower_Text_DarioDefeat
+	msgbox Seven_Isla_TrainerTower_Text_DarioPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_TrainerTower_EventScript_Rodette::
-	trainerbattle_single TRAINER_PSYCHIC_RODETTE, SevenIsland_TrainerTower_Text_RodetteIntro, SevenIsland_TrainerTower_Text_RodetteDefeat
+.global Seven_Isla_TrainerTower_EventScript_Rodette
+Seven_Isla_TrainerTower_EventScript_Rodette::
+	trainerbattle_single TRAINER_PSYCHIC_RODETTE, Seven_Isla_TrainerTower_Text_RodetteIntro, Seven_Isla_TrainerTower_Text_RodetteDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SevenIsland_TrainerTower_EventScript_RodetteRematch
-	msgbox SevenIsland_TrainerTower_Text_RodettePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Seven_Isla_TrainerTower_EventScript_RodetteRematch
+	msgbox Seven_Isla_TrainerTower_Text_RodettePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_TrainerTower_EventScript_RodetteRematch::
-	trainerbattle_rematch TRAINER_PSYCHIC_RODETTE, SevenIsland_TrainerTower_Text_RodetteRematchIntro, SevenIsland_TrainerTower_Text_RodetteDefeat
-	msgbox SevenIsland_TrainerTower_Text_RodettePostBattle, MSGBOX_AUTOCLOSE
+.global Seven_Isla_TrainerTower_EventScript_RodetteRematch
+Seven_Isla_TrainerTower_EventScript_RodetteRematch::
+	trainerbattle_rematch TRAINER_PSYCHIC_RODETTE, Seven_Isla_TrainerTower_Text_RodetteRematchIntro, Seven_Isla_TrainerTower_Text_RodetteDefeat
+	msgbox Seven_Isla_TrainerTower_Text_RodettePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_SevaultCanyon_Entrance_EventScript_Miah::
-	trainerbattle_single TRAINER_AROMA_LADY_MIAH, SevenIsland_SevaultCanyon_Entrance_Text_MiahIntro, SevenIsland_SevaultCanyon_Entrance_Text_MiahDefeat
+.global Seven_Isla_SevaultCanyon_Entrance_EventScript_Miah
+Seven_Isla_SevaultCanyon_Entrance_EventScript_Miah::
+	trainerbattle_single TRAINER_AROMA_LADY_MIAH, Seven_Isla_SevaultCanyon_Entrance_Text_MiahIntro, Seven_Isla_SevaultCanyon_Entrance_Text_MiahDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SevenIsland_SevaultCanyon_Entrance_EventScript_MiahRematch
-	msgbox SevenIsland_SevaultCanyon_Entrance_Text_MiahPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Seven_Isla_SevaultCanyon_Entrance_EventScript_MiahRematch
+	msgbox Seven_Isla_SevaultCanyon_Entrance_Text_MiahPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_SevaultCanyon_Entrance_EventScript_MiahRematch::
-	trainerbattle_rematch TRAINER_AROMA_LADY_MIAH, SevenIsland_SevaultCanyon_Entrance_Text_MiahRematchIntro, SevenIsland_SevaultCanyon_Entrance_Text_MiahDefeat
-	msgbox SevenIsland_SevaultCanyon_Entrance_Text_MiahPostBattle, MSGBOX_AUTOCLOSE
+.global Seven_Isla_SevaultCanyon_Entrance_EventScript_MiahRematch
+Seven_Isla_SevaultCanyon_Entrance_EventScript_MiahRematch::
+	trainerbattle_rematch TRAINER_AROMA_LADY_MIAH, Seven_Isla_SevaultCanyon_Entrance_Text_MiahRematchIntro, Seven_Isla_SevaultCanyon_Entrance_Text_MiahDefeat
+	msgbox Seven_Isla_SevaultCanyon_Entrance_Text_MiahPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_SevaultCanyon_Entrance_EventScript_Eve::
-	trainerbattle_double TRAINER_YOUNG_COUPLE_EVE_JON, SevenIsland_SevaultCanyon_Entrance_Text_EveIntro, SevenIsland_SevaultCanyon_Entrance_Text_EveDefeat, SevenIsland_SevaultCanyon_Entrance_Text_EveNotEnoughMons
+.global Seven_Isla_SevaultCanyon_Entrance_EventScript_Eve
+Seven_Isla_SevaultCanyon_Entrance_EventScript_Eve::
+	trainerbattle_double TRAINER_YOUNG_COUPLE_EVE_JON, Seven_Isla_SevaultCanyon_Entrance_Text_EveIntro, Seven_Isla_SevaultCanyon_Entrance_Text_EveDefeat, Seven_Isla_SevaultCanyon_Entrance_Text_EveNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SevenIsland_SevaultCanyon_Entrance_EventScript_EveRematch
-	msgbox SevenIsland_SevaultCanyon_Entrance_Text_EvePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Seven_Isla_SevaultCanyon_Entrance_EventScript_EveRematch
+	msgbox Seven_Isla_SevaultCanyon_Entrance_Text_EvePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_SevaultCanyon_Entrance_EventScript_EveRematch::
-	trainerbattle_rematch_double TRAINER_YOUNG_COUPLE_EVE_JON, SevenIsland_SevaultCanyon_Entrance_Text_EveRematchIntro, SevenIsland_SevaultCanyon_Entrance_Text_EveDefeat, SevenIsland_SevaultCanyon_Entrance_Text_EveNotEnoughMons
-	msgbox SevenIsland_SevaultCanyon_Entrance_Text_EvePostBattle, MSGBOX_AUTOCLOSE
+.global Seven_Isla_SevaultCanyon_Entrance_EventScript_EveRematch
+Seven_Isla_SevaultCanyon_Entrance_EventScript_EveRematch::
+	trainerbattle_rematch_double TRAINER_YOUNG_COUPLE_EVE_JON, Seven_Isla_SevaultCanyon_Entrance_Text_EveRematchIntro, Seven_Isla_SevaultCanyon_Entrance_Text_EveDefeat, Seven_Isla_SevaultCanyon_Entrance_Text_EveNotEnoughMons
+	msgbox Seven_Isla_SevaultCanyon_Entrance_Text_EvePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_SevaultCanyon_Entrance_EventScript_Jon::
-	trainerbattle_double TRAINER_YOUNG_COUPLE_EVE_JON, SevenIsland_SevaultCanyon_Entrance_Text_JonIntro, SevenIsland_SevaultCanyon_Entrance_Text_JonDefeat, SevenIsland_SevaultCanyon_Entrance_Text_JonNotEnoughMons
+.global Seven_Isla_SevaultCanyon_Entrance_EventScript_Jon
+Seven_Isla_SevaultCanyon_Entrance_EventScript_Jon::
+	trainerbattle_double TRAINER_YOUNG_COUPLE_EVE_JON, Seven_Isla_SevaultCanyon_Entrance_Text_JonIntro, Seven_Isla_SevaultCanyon_Entrance_Text_JonDefeat, Seven_Isla_SevaultCanyon_Entrance_Text_JonNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SevenIsland_SevaultCanyon_Entrance_EventScript_JonRematch
-	msgbox SevenIsland_SevaultCanyon_Entrance_Text_JonPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Seven_Isla_SevaultCanyon_Entrance_EventScript_JonRematch
+	msgbox Seven_Isla_SevaultCanyon_Entrance_Text_JonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_SevaultCanyon_Entrance_EventScript_JonRematch::
-	trainerbattle_rematch_double TRAINER_YOUNG_COUPLE_EVE_JON, SevenIsland_SevaultCanyon_Entrance_Text_JonRematchIntro, SevenIsland_SevaultCanyon_Entrance_Text_JonDefeat, SevenIsland_SevaultCanyon_Entrance_Text_JonNotEnoughMons
-	msgbox SevenIsland_SevaultCanyon_Entrance_Text_JonPostBattle, MSGBOX_AUTOCLOSE
+.global Seven_Isla_SevaultCanyon_Entrance_EventScript_JonRematch
+Seven_Isla_SevaultCanyon_Entrance_EventScript_JonRematch::
+	trainerbattle_rematch_double TRAINER_YOUNG_COUPLE_EVE_JON, Seven_Isla_SevaultCanyon_Entrance_Text_JonRematchIntro, Seven_Isla_SevaultCanyon_Entrance_Text_JonDefeat, Seven_Isla_SevaultCanyon_Entrance_Text_JonNotEnoughMons
+	msgbox Seven_Isla_SevaultCanyon_Entrance_Text_JonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_SevaultCanyon_Entrance_EventScript_Mason::
-	trainerbattle_single TRAINER_JUGGLER_MASON, SevenIsland_SevaultCanyon_Entrance_Text_MasonIntro, SevenIsland_SevaultCanyon_Entrance_Text_MasonDefeat
+.global Seven_Isla_SevaultCanyon_Entrance_EventScript_Mason
+Seven_Isla_SevaultCanyon_Entrance_EventScript_Mason::
+	trainerbattle_single TRAINER_JUGGLER_MASON, Seven_Isla_SevaultCanyon_Entrance_Text_MasonIntro, Seven_Isla_SevaultCanyon_Entrance_Text_MasonDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SevenIsland_SevaultCanyon_Entrance_EventScript_MasonRematch
-	msgbox SevenIsland_SevaultCanyon_Entrance_Text_MasonPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Seven_Isla_SevaultCanyon_Entrance_EventScript_MasonRematch
+	msgbox Seven_Isla_SevaultCanyon_Entrance_Text_MasonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_SevaultCanyon_Entrance_EventScript_MasonRematch::
-	trainerbattle_rematch TRAINER_JUGGLER_MASON, SevenIsland_SevaultCanyon_Entrance_Text_MasonRematchIntro, SevenIsland_SevaultCanyon_Entrance_Text_MasonDefeat
-	msgbox SevenIsland_SevaultCanyon_Entrance_Text_MasonPostBattle, MSGBOX_AUTOCLOSE
+.global Seven_Isla_SevaultCanyon_Entrance_EventScript_MasonRematch
+Seven_Isla_SevaultCanyon_Entrance_EventScript_MasonRematch::
+	trainerbattle_rematch TRAINER_JUGGLER_MASON, Seven_Isla_SevaultCanyon_Entrance_Text_MasonRematchIntro, Seven_Isla_SevaultCanyon_Entrance_Text_MasonDefeat
+	msgbox Seven_Isla_SevaultCanyon_Entrance_Text_MasonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_SevaultCanyon_Entrance_EventScript_Nicolas::
-	trainerbattle_single TRAINER_PKMN_RANGER_NICOLAS, SevenIsland_SevaultCanyon_Entrance_Text_NicolasIntro, SevenIsland_SevaultCanyon_Entrance_Text_NicolasDefeat
+.global Seven_Isla_SevaultCanyon_Entrance_EventScript_Nicolas
+Seven_Isla_SevaultCanyon_Entrance_EventScript_Nicolas::
+	trainerbattle_single TRAINER_PKMN_RANGER_NICOLAS, Seven_Isla_SevaultCanyon_Entrance_Text_NicolasIntro, Seven_Isla_SevaultCanyon_Entrance_Text_NicolasDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SevenIsland_SevaultCanyon_Entrance_EventScript_NicolasRematch
-	msgbox SevenIsland_SevaultCanyon_Entrance_Text_NicolasPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Seven_Isla_SevaultCanyon_Entrance_EventScript_NicolasRematch
+	msgbox Seven_Isla_SevaultCanyon_Entrance_Text_NicolasPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_SevaultCanyon_Entrance_EventScript_NicolasRematch::
-	trainerbattle_rematch TRAINER_PKMN_RANGER_NICOLAS, SevenIsland_SevaultCanyon_Entrance_Text_NicolasRematchIntro, SevenIsland_SevaultCanyon_Entrance_Text_NicolasDefeat
-	msgbox SevenIsland_SevaultCanyon_Entrance_Text_NicolasPostBattle, MSGBOX_AUTOCLOSE
+.global Seven_Isla_SevaultCanyon_Entrance_EventScript_NicolasRematch
+Seven_Isla_SevaultCanyon_Entrance_EventScript_NicolasRematch::
+	trainerbattle_rematch TRAINER_PKMN_RANGER_NICOLAS, Seven_Isla_SevaultCanyon_Entrance_Text_NicolasRematchIntro, Seven_Isla_SevaultCanyon_Entrance_Text_NicolasDefeat
+	msgbox Seven_Isla_SevaultCanyon_Entrance_Text_NicolasPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_SevaultCanyon_Entrance_EventScript_Madeline::
-	trainerbattle_single TRAINER_PKMN_RANGER_MADELINE, SevenIsland_SevaultCanyon_Entrance_Text_MadelineIntro, SevenIsland_SevaultCanyon_Entrance_Text_MadelineDefeat
+.global Seven_Isla_SevaultCanyon_Entrance_EventScript_Madeline
+Seven_Isla_SevaultCanyon_Entrance_EventScript_Madeline::
+	trainerbattle_single TRAINER_PKMN_RANGER_MADELINE, Seven_Isla_SevaultCanyon_Entrance_Text_MadelineIntro, Seven_Isla_SevaultCanyon_Entrance_Text_MadelineDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SevenIsland_SevaultCanyon_Entrance_EventScript_MadelineRematch
-	msgbox SevenIsland_SevaultCanyon_Entrance_Text_MadelinePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Seven_Isla_SevaultCanyon_Entrance_EventScript_MadelineRematch
+	msgbox Seven_Isla_SevaultCanyon_Entrance_Text_MadelinePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_SevaultCanyon_Entrance_EventScript_MadelineRematch::
-	trainerbattle_rematch TRAINER_PKMN_RANGER_MADELINE, SevenIsland_SevaultCanyon_Entrance_Text_MadelineRematchIntro, SevenIsland_SevaultCanyon_Entrance_Text_MadelineDefeat
-	msgbox SevenIsland_SevaultCanyon_Entrance_Text_MadelinePostBattle, MSGBOX_AUTOCLOSE
+.global Seven_Isla_SevaultCanyon_Entrance_EventScript_MadelineRematch
+Seven_Isla_SevaultCanyon_Entrance_EventScript_MadelineRematch::
+	trainerbattle_rematch TRAINER_PKMN_RANGER_MADELINE, Seven_Isla_SevaultCanyon_Entrance_Text_MadelineRematchIntro, Seven_Isla_SevaultCanyon_Entrance_Text_MadelineDefeat
+	msgbox Seven_Isla_SevaultCanyon_Entrance_Text_MadelinePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_SevaultCanyon_EventScript_Cyndy::
-	trainerbattle_single TRAINER_CRUSH_GIRL_CYNDY, SevenIsland_SevaultCanyon_Text_CyndyIntro, SevenIsland_SevaultCanyon_Text_CyndyDefeat
+.global Seven_Isla_SevaultCanyon_EventScript_Cyndy
+Seven_Isla_SevaultCanyon_EventScript_Cyndy::
+	trainerbattle_single TRAINER_CRUSH_GIRL_CYNDY, Seven_Isla_SevaultCanyon_Text_CyndyIntro, Seven_Isla_SevaultCanyon_Text_CyndyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SevenIsland_SevaultCanyon_EventScript_CyndyRematch
-	msgbox SevenIsland_SevaultCanyon_Text_CyndyPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Seven_Isla_SevaultCanyon_EventScript_CyndyRematch
+	msgbox Seven_Isla_SevaultCanyon_Text_CyndyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_SevaultCanyon_EventScript_CyndyRematch::
-	trainerbattle_rematch TRAINER_CRUSH_GIRL_CYNDY, SevenIsland_SevaultCanyon_Text_CyndyRematchIntro, SevenIsland_SevaultCanyon_Text_CyndyDefeat
-	msgbox SevenIsland_SevaultCanyon_Text_CyndyPostBattle, MSGBOX_AUTOCLOSE
+.global Seven_Isla_SevaultCanyon_EventScript_CyndyRematch
+Seven_Isla_SevaultCanyon_EventScript_CyndyRematch::
+	trainerbattle_rematch TRAINER_CRUSH_GIRL_CYNDY, Seven_Isla_SevaultCanyon_Text_CyndyRematchIntro, Seven_Isla_SevaultCanyon_Text_CyndyDefeat
+	msgbox Seven_Isla_SevaultCanyon_Text_CyndyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_SevaultCanyon_EventScript_Evan::
-	trainerbattle_single TRAINER_TAMER_EVAN, SevenIsland_SevaultCanyon_Text_EvanIntro, SevenIsland_SevaultCanyon_Text_EvanDefeat
+.global Seven_Isla_SevaultCanyon_EventScript_Evan
+Seven_Isla_SevaultCanyon_EventScript_Evan::
+	trainerbattle_single TRAINER_TAMER_EVAN, Seven_Isla_SevaultCanyon_Text_EvanIntro, Seven_Isla_SevaultCanyon_Text_EvanDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SevenIsland_SevaultCanyon_EventScript_EvanRematch
-	msgbox SevenIsland_SevaultCanyon_Text_EvanPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Seven_Isla_SevaultCanyon_EventScript_EvanRematch
+	msgbox Seven_Isla_SevaultCanyon_Text_EvanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_SevaultCanyon_EventScript_EvanRematch::
-	trainerbattle_rematch TRAINER_TAMER_EVAN, SevenIsland_SevaultCanyon_Text_EvanRematchIntro, SevenIsland_SevaultCanyon_Text_EvanDefeat
-	msgbox SevenIsland_SevaultCanyon_Text_EvanPostBattle, MSGBOX_AUTOCLOSE
+.global Seven_Isla_SevaultCanyon_EventScript_EvanRematch
+Seven_Isla_SevaultCanyon_EventScript_EvanRematch::
+	trainerbattle_rematch TRAINER_TAMER_EVAN, Seven_Isla_SevaultCanyon_Text_EvanRematchIntro, Seven_Isla_SevaultCanyon_Text_EvanDefeat
+	msgbox Seven_Isla_SevaultCanyon_Text_EvanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_SevaultCanyon_EventScript_Jackson::
-	trainerbattle_single TRAINER_PKMN_RANGER_JACKSON, SevenIsland_SevaultCanyon_Text_JacksonIntro, SevenIsland_SevaultCanyon_Text_JacksonDefeat
+.global Seven_Isla_SevaultCanyon_EventScript_Jackson
+Seven_Isla_SevaultCanyon_EventScript_Jackson::
+	trainerbattle_single TRAINER_PKMN_RANGER_JACKSON, Seven_Isla_SevaultCanyon_Text_JacksonIntro, Seven_Isla_SevaultCanyon_Text_JacksonDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SevenIsland_SevaultCanyon_EventScript_JacksonRematch
-	msgbox SevenIsland_SevaultCanyon_Text_JacksonPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Seven_Isla_SevaultCanyon_EventScript_JacksonRematch
+	msgbox Seven_Isla_SevaultCanyon_Text_JacksonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_SevaultCanyon_EventScript_JacksonRematch::
-	trainerbattle_rematch TRAINER_PKMN_RANGER_JACKSON, SevenIsland_SevaultCanyon_Text_JacksonRematchIntro, SevenIsland_SevaultCanyon_Text_JacksonDefeat
-	msgbox SevenIsland_SevaultCanyon_Text_JacksonPostBattle, MSGBOX_AUTOCLOSE
+.global Seven_Isla_SevaultCanyon_EventScript_JacksonRematch
+Seven_Isla_SevaultCanyon_EventScript_JacksonRematch::
+	trainerbattle_rematch TRAINER_PKMN_RANGER_JACKSON, Seven_Isla_SevaultCanyon_Text_JacksonRematchIntro, Seven_Isla_SevaultCanyon_Text_JacksonDefeat
+	msgbox Seven_Isla_SevaultCanyon_Text_JacksonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_SevaultCanyon_EventScript_Katelyn::
-	trainerbattle_single TRAINER_PKMN_RANGER_KATELYN, SevenIsland_SevaultCanyon_Text_KatelynIntro, SevenIsland_SevaultCanyon_Text_KatelynDefeat
+.global Seven_Isla_SevaultCanyon_EventScript_Katelyn
+Seven_Isla_SevaultCanyon_EventScript_Katelyn::
+	trainerbattle_single TRAINER_PKMN_RANGER_KATELYN, Seven_Isla_SevaultCanyon_Text_KatelynIntro, Seven_Isla_SevaultCanyon_Text_KatelynDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SevenIsland_SevaultCanyon_EventScript_KatelynRematch
-	msgbox SevenIsland_SevaultCanyon_Text_KatelynPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Seven_Isla_SevaultCanyon_EventScript_KatelynRematch
+	msgbox Seven_Isla_SevaultCanyon_Text_KatelynPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_SevaultCanyon_EventScript_KatelynRematch::
-	trainerbattle_rematch TRAINER_PKMN_RANGER_KATELYN, SevenIsland_SevaultCanyon_Text_KatelynRematchIntro, SevenIsland_SevaultCanyon_Text_KatelynDefeat
-	msgbox SevenIsland_SevaultCanyon_Text_KatelynPostBattle, MSGBOX_AUTOCLOSE
+.global Seven_Isla_SevaultCanyon_EventScript_KatelynRematch
+Seven_Isla_SevaultCanyon_EventScript_KatelynRematch::
+	trainerbattle_rematch TRAINER_PKMN_RANGER_KATELYN, Seven_Isla_SevaultCanyon_Text_KatelynRematchIntro, Seven_Isla_SevaultCanyon_Text_KatelynDefeat
+	msgbox Seven_Isla_SevaultCanyon_Text_KatelynPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_SevaultCanyon_EventScript_Leroy::
-	trainerbattle_single TRAINER_COOLTRAINER_LEROY, SevenIsland_SevaultCanyon_Text_LeroyIntro, SevenIsland_SevaultCanyon_Text_LeroyDefeat
+.global Seven_Isla_SevaultCanyon_EventScript_Leroy
+Seven_Isla_SevaultCanyon_EventScript_Leroy::
+	trainerbattle_single TRAINER_COOLTRAINER_LEROY, Seven_Isla_SevaultCanyon_Text_LeroyIntro, Seven_Isla_SevaultCanyon_Text_LeroyDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SevenIsland_SevaultCanyon_EventScript_LeroyRematch
-	msgbox SevenIsland_SevaultCanyon_Text_LeroyPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Seven_Isla_SevaultCanyon_EventScript_LeroyRematch
+	msgbox Seven_Isla_SevaultCanyon_Text_LeroyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_SevaultCanyon_EventScript_LeroyRematch::
-	trainerbattle_rematch TRAINER_COOLTRAINER_LEROY, SevenIsland_SevaultCanyon_Text_LeroyRematchIntro, SevenIsland_SevaultCanyon_Text_LeroyDefeat
-	msgbox SevenIsland_SevaultCanyon_Text_LeroyPostBattle, MSGBOX_AUTOCLOSE
+.global Seven_Isla_SevaultCanyon_EventScript_LeroyRematch
+Seven_Isla_SevaultCanyon_EventScript_LeroyRematch::
+	trainerbattle_rematch TRAINER_COOLTRAINER_LEROY, Seven_Isla_SevaultCanyon_Text_LeroyRematchIntro, Seven_Isla_SevaultCanyon_Text_LeroyDefeat
+	msgbox Seven_Isla_SevaultCanyon_Text_LeroyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_SevaultCanyon_EventScript_Michelle::
-	trainerbattle_single TRAINER_COOLTRAINER_MICHELLE, SevenIsland_SevaultCanyon_Text_MichelleIntro, SevenIsland_SevaultCanyon_Text_MichelleDefeat
+.global Seven_Isla_SevaultCanyon_EventScript_Michelle
+Seven_Isla_SevaultCanyon_EventScript_Michelle::
+	trainerbattle_single TRAINER_COOLTRAINER_MICHELLE, Seven_Isla_SevaultCanyon_Text_MichelleIntro, Seven_Isla_SevaultCanyon_Text_MichelleDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SevenIsland_SevaultCanyon_EventScript_MichelleRematch
-	msgbox SevenIsland_SevaultCanyon_Text_MichellePostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Seven_Isla_SevaultCanyon_EventScript_MichelleRematch
+	msgbox Seven_Isla_SevaultCanyon_Text_MichellePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_SevaultCanyon_EventScript_MichelleRematch::
-	trainerbattle_rematch TRAINER_COOLTRAINER_MICHELLE, SevenIsland_SevaultCanyon_Text_MichelleRematchIntro, SevenIsland_SevaultCanyon_Text_MichelleDefeat
-	msgbox SevenIsland_SevaultCanyon_Text_MichellePostBattle, MSGBOX_AUTOCLOSE
+.global Seven_Isla_SevaultCanyon_EventScript_MichelleRematch
+Seven_Isla_SevaultCanyon_EventScript_MichelleRematch::
+	trainerbattle_rematch TRAINER_COOLTRAINER_MICHELLE, Seven_Isla_SevaultCanyon_Text_MichelleRematchIntro, Seven_Isla_SevaultCanyon_Text_MichelleDefeat
+	msgbox Seven_Isla_SevaultCanyon_Text_MichellePostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_SevaultCanyon_EventScript_Lex::
-	trainerbattle_double TRAINER_COOL_COUPLE_LEX_NYA, SevenIsland_SevaultCanyon_Text_LexIntro, SevenIsland_SevaultCanyon_Text_LexDefeat, SevenIsland_SevaultCanyon_Text_LexNotEnoughMons
+.global Seven_Isla_SevaultCanyon_EventScript_Lex
+Seven_Isla_SevaultCanyon_EventScript_Lex::
+	trainerbattle_double TRAINER_COOL_COUPLE_LEX_NYA, Seven_Isla_SevaultCanyon_Text_LexIntro, Seven_Isla_SevaultCanyon_Text_LexDefeat, Seven_Isla_SevaultCanyon_Text_LexNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SevenIsland_SevaultCanyon_EventScript_LexRematch
-	msgbox SevenIsland_SevaultCanyon_Text_LexPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Seven_Isla_SevaultCanyon_EventScript_LexRematch
+	msgbox Seven_Isla_SevaultCanyon_Text_LexPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_SevaultCanyon_EventScript_LexRematch::
-	trainerbattle_rematch_double TRAINER_COOL_COUPLE_LEX_NYA, SevenIsland_SevaultCanyon_Text_LexRematchIntro, SevenIsland_SevaultCanyon_Text_LexDefeat, SevenIsland_SevaultCanyon_Text_LexNotEnoughMons
-	msgbox SevenIsland_SevaultCanyon_Text_LexPostBattle, MSGBOX_AUTOCLOSE
+.global Seven_Isla_SevaultCanyon_EventScript_LexRematch
+Seven_Isla_SevaultCanyon_EventScript_LexRematch::
+	trainerbattle_rematch_double TRAINER_COOL_COUPLE_LEX_NYA, Seven_Isla_SevaultCanyon_Text_LexRematchIntro, Seven_Isla_SevaultCanyon_Text_LexDefeat, Seven_Isla_SevaultCanyon_Text_LexNotEnoughMons
+	msgbox Seven_Isla_SevaultCanyon_Text_LexPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_SevaultCanyon_EventScript_Nya::
-	trainerbattle_double TRAINER_COOL_COUPLE_LEX_NYA, SevenIsland_SevaultCanyon_Text_NyaIntro, SevenIsland_SevaultCanyon_Text_NyaDefeat, SevenIsland_SevaultCanyon_Text_NyaNotEnoughMons
+.global Seven_Isla_SevaultCanyon_EventScript_Nya
+Seven_Isla_SevaultCanyon_EventScript_Nya::
+	trainerbattle_double TRAINER_COOL_COUPLE_LEX_NYA, Seven_Isla_SevaultCanyon_Text_NyaIntro, Seven_Isla_SevaultCanyon_Text_NyaDefeat, Seven_Isla_SevaultCanyon_Text_NyaNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SevenIsland_SevaultCanyon_EventScript_NyaRematch
-	msgbox SevenIsland_SevaultCanyon_Text_NyaPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Seven_Isla_SevaultCanyon_EventScript_NyaRematch
+	msgbox Seven_Isla_SevaultCanyon_Text_NyaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_SevaultCanyon_EventScript_NyaRematch::
-	trainerbattle_rematch_double TRAINER_COOL_COUPLE_LEX_NYA, SevenIsland_SevaultCanyon_Text_NyaRematchIntro, SevenIsland_SevaultCanyon_Text_NyaDefeat, SevenIsland_SevaultCanyon_Text_NyaNotEnoughMons
-	msgbox SevenIsland_SevaultCanyon_Text_NyaPostBattle, MSGBOX_AUTOCLOSE
+.global Seven_Isla_SevaultCanyon_EventScript_NyaRematch
+Seven_Isla_SevaultCanyon_EventScript_NyaRematch::
+	trainerbattle_rematch_double TRAINER_COOL_COUPLE_LEX_NYA, Seven_Isla_SevaultCanyon_Text_NyaRematchIntro, Seven_Isla_SevaultCanyon_Text_NyaDefeat, Seven_Isla_SevaultCanyon_Text_NyaNotEnoughMons
+	msgbox Seven_Isla_SevaultCanyon_Text_NyaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_TanobyRuins_EventScript_Brandon::
-	trainerbattle_single TRAINER_RUIN_MANIAC_BRANDON, SevenIsland_TanobyRuins_Text_BrandonIntro, SevenIsland_TanobyRuins_Text_BrandonDefeat
+.global Seven_Isla_TanobyRuins_EventScript_Brandon
+Seven_Isla_TanobyRuins_EventScript_Brandon::
+	trainerbattle_single TRAINER_RUIN_MANIAC_BRANDON, Seven_Isla_TanobyRuins_Text_BrandonIntro, Seven_Isla_TanobyRuins_Text_BrandonDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SevenIsland_TanobyRuins_EventScript_BrandonRematch
-	msgbox SevenIsland_TanobyRuins_Text_BrandonPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Seven_Isla_TanobyRuins_EventScript_BrandonRematch
+	msgbox Seven_Isla_TanobyRuins_Text_BrandonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_TanobyRuins_EventScript_BrandonRematch::
-	trainerbattle_rematch TRAINER_RUIN_MANIAC_BRANDON, SevenIsland_TanobyRuins_Text_BrandonRematchIntro, SevenIsland_TanobyRuins_Text_BrandonDefeat
-	msgbox SevenIsland_TanobyRuins_Text_BrandonPostBattle, MSGBOX_AUTOCLOSE
+.global Seven_Isla_TanobyRuins_EventScript_BrandonRematch
+Seven_Isla_TanobyRuins_EventScript_BrandonRematch::
+	trainerbattle_rematch TRAINER_RUIN_MANIAC_BRANDON, Seven_Isla_TanobyRuins_Text_BrandonRematchIntro, Seven_Isla_TanobyRuins_Text_BrandonDefeat
+	msgbox Seven_Isla_TanobyRuins_Text_BrandonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_TanobyRuins_EventScript_Benjamin::
-	trainerbattle_single TRAINER_RUIN_MANIAC_BENJAMIN, SevenIsland_TanobyRuins_Text_BenjaminIntro, SevenIsland_TanobyRuins_Text_BenjaminDefeat
+.global Seven_Isla_TanobyRuins_EventScript_Benjamin
+Seven_Isla_TanobyRuins_EventScript_Benjamin::
+	trainerbattle_single TRAINER_RUIN_MANIAC_BENJAMIN, Seven_Isla_TanobyRuins_Text_BenjaminIntro, Seven_Isla_TanobyRuins_Text_BenjaminDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SevenIsland_TanobyRuins_EventScript_BenjaminRematch
-	msgbox SevenIsland_TanobyRuins_Text_BenjaminPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Seven_Isla_TanobyRuins_EventScript_BenjaminRematch
+	msgbox Seven_Isla_TanobyRuins_Text_BenjaminPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_TanobyRuins_EventScript_BenjaminRematch::
-	trainerbattle_rematch TRAINER_RUIN_MANIAC_BENJAMIN, SevenIsland_TanobyRuins_Text_BenjaminRematchIntro, SevenIsland_TanobyRuins_Text_BenjaminDefeat
-	msgbox SevenIsland_TanobyRuins_Text_BenjaminPostBattle, MSGBOX_AUTOCLOSE
+.global Seven_Isla_TanobyRuins_EventScript_BenjaminRematch
+Seven_Isla_TanobyRuins_EventScript_BenjaminRematch::
+	trainerbattle_rematch TRAINER_RUIN_MANIAC_BENJAMIN, Seven_Isla_TanobyRuins_Text_BenjaminRematchIntro, Seven_Isla_TanobyRuins_Text_BenjaminDefeat
+	msgbox Seven_Isla_TanobyRuins_Text_BenjaminPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_TanobyRuins_EventScript_Edna::
-	trainerbattle_single TRAINER_PAINTER_EDNA, SevenIsland_TanobyRuins_Text_EdnaIntro, SevenIsland_TanobyRuins_Text_EdnaDefeat
+.global Seven_Isla_TanobyRuins_EventScript_Edna
+Seven_Isla_TanobyRuins_EventScript_Edna::
+	trainerbattle_single TRAINER_PAINTER_EDNA, Seven_Isla_TanobyRuins_Text_EdnaIntro, Seven_Isla_TanobyRuins_Text_EdnaDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SevenIsland_TanobyRuins_EventScript_EdnaRematch
-	msgbox SevenIsland_TanobyRuins_Text_EdnaPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Seven_Isla_TanobyRuins_EventScript_EdnaRematch
+	msgbox Seven_Isla_TanobyRuins_Text_EdnaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_TanobyRuins_EventScript_EdnaRematch::
-	trainerbattle_rematch TRAINER_PAINTER_EDNA, SevenIsland_TanobyRuins_Text_EdnaRematchIntro, SevenIsland_TanobyRuins_Text_EdnaDefeat
-	msgbox SevenIsland_TanobyRuins_Text_EdnaPostBattle, MSGBOX_AUTOCLOSE
+.global Seven_Isla_TanobyRuins_EventScript_EdnaRematch
+Seven_Isla_TanobyRuins_EventScript_EdnaRematch::
+	trainerbattle_rematch TRAINER_PAINTER_EDNA, Seven_Isla_TanobyRuins_Text_EdnaRematchIntro, Seven_Isla_TanobyRuins_Text_EdnaDefeat
+	msgbox Seven_Isla_TanobyRuins_Text_EdnaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_TanobyRuins_EventScript_Clifford::
-	trainerbattle_single TRAINER_GENTLEMAN_CLIFFORD, SevenIsland_TanobyRuins_Text_CliffordIntro, SevenIsland_TanobyRuins_Text_CliffordDefeat
+.global Seven_Isla_TanobyRuins_EventScript_Clifford
+Seven_Isla_TanobyRuins_EventScript_Clifford::
+	trainerbattle_single TRAINER_GENTLEMAN_CLIFFORD, Seven_Isla_TanobyRuins_Text_CliffordIntro, Seven_Isla_TanobyRuins_Text_CliffordDefeat
 	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, SevenIsland_TanobyRuins_EventScript_CliffordRematch
-	msgbox SevenIsland_TanobyRuins_Text_CliffordPostBattle, MSGBOX_AUTOCLOSE
+	goto_if_eq VAR_RESULT, TRUE, Seven_Isla_TanobyRuins_EventScript_CliffordRematch
+	msgbox Seven_Isla_TanobyRuins_Text_CliffordPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SevenIsland_TanobyRuins_EventScript_CliffordRematch::
-	trainerbattle_rematch TRAINER_GENTLEMAN_CLIFFORD, SevenIsland_TanobyRuins_Text_CliffordRematchIntro, SevenIsland_TanobyRuins_Text_CliffordDefeat
-	msgbox SevenIsland_TanobyRuins_Text_CliffordPostBattle, MSGBOX_AUTOCLOSE
+.global Seven_Isla_TanobyRuins_EventScript_CliffordRematch
+Seven_Isla_TanobyRuins_EventScript_CliffordRematch::
+	trainerbattle_rematch TRAINER_GENTLEMAN_CLIFFORD, Seven_Isla_TanobyRuins_Text_CliffordRematchIntro, Seven_Isla_TanobyRuins_Text_CliffordDefeat
+	msgbox Seven_Isla_TanobyRuins_Text_CliffordPostBattle, MSGBOX_AUTOCLOSE
 	end

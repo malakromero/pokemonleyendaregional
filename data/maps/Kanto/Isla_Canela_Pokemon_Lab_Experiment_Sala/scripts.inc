@@ -1,0 +1,420 @@
+.equ HELIX_FOSSIL, 1
+.equ DOME_FOSSIL,  2
+.equ OLD_AMBER,    3
+
+.global Isla_Canela_Pokemon_Lab_Experiment_Sala_MapScripts
+Isla_Canela_Pokemon_Lab_Experiment_Sala_MapScripts::
+	.byte 0
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_Garett
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_Garett::
+	lock
+	faceplayer
+	setvar VAR_0x8008, INGAME_TRADE_SEEL
+	call EventScript_GetInGameTradeSpeciesInfo
+	goto_if_set FLAG_DID_SEELOR_TRADE, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_AlreadyTraded
+	msgbox Trade_Text_LookingForMonWannaTradeForMon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_DeclineTrade
+	call EventScript_ChooseMonForInGameTrade
+	goto_if_ge VAR_0x8004, PARTY_SIZE, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_DeclineTrade
+	call EventScript_GetInGameTradeSpecies
+	goto_if_ne VAR_RESULT, VAR_0x8009, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_NotRequestedMon
+	call EventScript_DoInGameTrade
+	msgbox Trade_Text_HeyThanks
+	setflag FLAG_DID_SEELOR_TRADE
+	release
+	end
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_DeclineTrade
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_DeclineTrade::
+	msgbox Trade_Text_AwwOhWell
+	release
+	end
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_NotRequestedMon
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_NotRequestedMon::
+	bufferspeciesname STR_VAR_1, VAR_0x8009
+	msgbox Trade_Text_WhatThatsNoMon
+	release
+	end
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_AlreadyTraded
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_AlreadyTraded::
+	msgbox Trade_Text_IsntMyOldMonGreat
+	release
+	end
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_FossilScientist
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_FossilScientist::
+	lock
+	faceplayer
+	setvar VAR_RESULT, FALSE
+	call_if_set FLAG_REVIVED_AMBER, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_CheckRevivedMtMoonFossil
+	goto_if_eq VAR_RESULT, TRUE, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_RevivedAllFossils
+	goto_if_eq VAR_MAP_SCENE_CANELA_ISLA_POKEMON_LABORATORIO_EXPERIMENT_SALA_REVIVE_STATE, 2, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_GiveRevivedMon
+	goto_if_eq VAR_MAP_SCENE_CANELA_ISLA_POKEMON_LABORATORIO_EXPERIMENT_SALA_REVIVE_STATE, 1, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_FossilStillReviving
+	call Isla_Canela_PokemonLab_ExperimentRoom_EventScript_CheckAddHelixFossilToList
+	goto_if_eq VAR_RESULT, TRUE, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_ChooseFossilHelix
+	call Isla_Canela_PokemonLab_ExperimentRoom_EventScript_CheckAddDomeFossilToList
+	goto_if_eq VAR_RESULT, TRUE, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_ChooseFossilDome
+	call Isla_Canela_PokemonLab_ExperimentRoom_EventScript_CheckAddOldAmberToList
+	goto_if_eq VAR_RESULT, TRUE, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_ChooseFossilAmber
+	msgbox Isla_Canela_PokemonLab_ExperimentRoom_Text_HaveYouAFossilForMe
+	goto Isla_Canela_PokemonLab_ExperimentRoom_EventScript_DontShowFossil
+	end
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_CheckAddHelixFossilToList
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_CheckAddHelixFossilToList::
+	goto_if_unset FLAG_GOT_HELIX_FOSSIL, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_SetResultFalse
+	goto_if_set FLAG_REVIVED_HELIX, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_SetResultFalse
+	setvar VAR_RESULT, TRUE
+	return
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_CheckAddDomeFossilToList
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_CheckAddDomeFossilToList::
+	goto_if_unset FLAG_GOT_DOME_FOSSIL, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_SetResultFalse
+	goto_if_set FLAG_REVIVED_DOME, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_SetResultFalse
+	setvar VAR_RESULT, TRUE
+	return
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_CheckAddOldAmberToList
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_CheckAddOldAmberToList::
+	goto_if_unset FLAG_GOT_OLD_AMBER, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_SetResultFalse
+	goto_if_set FLAG_REVIVED_AMBER, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_SetResultFalse
+	setvar VAR_RESULT, TRUE
+	return
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_SetResultFalse
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_SetResultFalse::
+	setvar VAR_RESULT, FALSE
+	return
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_DontShowFossil
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_DontShowFossil::
+	msgbox Isla_Canela_PokemonLab_ExperimentRoom_Text_NoIsTooBad
+	release
+	end
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_ChooseFossilHelix
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_ChooseFossilHelix::
+	message Isla_Canela_PokemonLab_ExperimentRoom_Text_HaveYouAFossilForMe
+	waitmessage
+	call Isla_Canela_PokemonLab_ExperimentRoom_EventScript_CheckAddOldAmberToList
+	goto_if_eq VAR_RESULT, TRUE, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_ChooseFossilHelixAmber
+	multichoice 0, 0, MULTI_HELIX, FALSE
+	switch VAR_RESULT
+	case 0, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_ShowHelixFossil
+	case 1, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_DontShowFossil
+	case 127, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_DontShowFossil
+	end
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_ChooseFossilDome
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_ChooseFossilDome::
+	message Isla_Canela_PokemonLab_ExperimentRoom_Text_HaveYouAFossilForMe
+	waitmessage
+	call Isla_Canela_PokemonLab_ExperimentRoom_EventScript_CheckAddOldAmberToList
+	goto_if_eq VAR_RESULT, TRUE, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_ChooseFossilDomeAmber
+	multichoice 0, 0, MULTI_DOME, FALSE
+	switch VAR_RESULT
+	case 0, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_ShowDomeFossil
+	case 1, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_DontShowFossil
+	case 127, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_DontShowFossil
+	end
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_ChooseFossilAmber
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_ChooseFossilAmber::
+	message Isla_Canela_PokemonLab_ExperimentRoom_Text_HaveYouAFossilForMe
+	waitmessage
+	multichoice 0, 0, MULTI_AMBER, FALSE
+	switch VAR_RESULT
+	case 0, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_ShowOldAmber
+	case 1, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_DontShowFossil
+	case 127, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_DontShowFossil
+	end
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_ChooseFossilHelixAmber
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_ChooseFossilHelixAmber::
+	multichoice 0, 0, MULTI_HELIX_AMBER, FALSE
+	switch VAR_RESULT
+	case 0, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_ShowHelixFossil
+	case 1, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_ShowOldAmber
+	case 2, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_DontShowFossil
+	case 127, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_DontShowFossil
+	end
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_ChooseFossilDomeAmber
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_ChooseFossilDomeAmber::
+	multichoice 0, 0, MULTI_DOME_AMBER, FALSE
+	switch VAR_RESULT
+	case 0, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_ShowDomeFossil
+	case 1, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_ShowOldAmber
+	case 2, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_DontShowFossil
+	case 127, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_DontShowFossil
+	end
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_ShowHelixFossil
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_ShowHelixFossil::
+	bufferspeciesname STR_VAR_1, SPECIES_OMANYTE
+	bufferitemname STR_VAR_2, ITEM_HELIX_FOSSIL
+	msgbox Isla_Canela_PokemonLab_ExperimentRoom_Text_ThatFossilIsOfMonMakeItLiveAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_DeclineReviveFossil
+	msgbox Isla_Canela_PokemonLab_ExperimentRoom_Text_HandedFossilToWeirdDoctor
+	textcolor NPC_TEXT_COLOR_MALE
+	removeitem ITEM_HELIX_FOSSIL
+	msgbox Isla_Canela_PokemonLab_ExperimentRoom_Text_TakesTimeGoForWalk
+	setvar VAR_MAP_SCENE_CANELA_ISLA_POKEMON_LABORATORIO_EXPERIMENT_SALA_REVIVE_STATE, 1
+	setvar VAR_MAP_SCENE_CANELA_ISLA_POKEMON_LABORATORIO_EXPERIMENT_SALA_WHICH_FOSSIL, HELIX_FOSSIL
+	release
+	end
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_ShowDomeFossil
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_ShowDomeFossil::
+	bufferspeciesname STR_VAR_1, SPECIES_KABUTO
+	bufferitemname STR_VAR_2, ITEM_DOME_FOSSIL
+	msgbox Isla_Canela_PokemonLab_ExperimentRoom_Text_ThatFossilIsOfMonMakeItLiveAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_DeclineReviveFossil
+	msgbox Isla_Canela_PokemonLab_ExperimentRoom_Text_HandedFossilToWeirdDoctor
+	textcolor NPC_TEXT_COLOR_MALE
+	removeitem ITEM_DOME_FOSSIL
+	msgbox Isla_Canela_PokemonLab_ExperimentRoom_Text_TakesTimeGoForWalk
+	setvar VAR_MAP_SCENE_CANELA_ISLA_POKEMON_LABORATORIO_EXPERIMENT_SALA_REVIVE_STATE, 1
+	setvar VAR_MAP_SCENE_CANELA_ISLA_POKEMON_LABORATORIO_EXPERIMENT_SALA_WHICH_FOSSIL, DOME_FOSSIL
+	release
+	end
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_ShowOldAmber
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_ShowOldAmber::
+	bufferspeciesname STR_VAR_1, SPECIES_AERODACTYL
+	bufferitemname STR_VAR_2, ITEM_OLD_AMBER
+	msgbox Isla_Canela_PokemonLab_ExperimentRoom_Text_ThatFossilIsOfMonMakeItLiveAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_DeclineReviveFossil
+	msgbox Isla_Canela_PokemonLab_ExperimentRoom_Text_HandedFossilToWeirdDoctor
+	textcolor NPC_TEXT_COLOR_MALE
+	removeitem ITEM_OLD_AMBER
+	msgbox Isla_Canela_PokemonLab_ExperimentRoom_Text_TakesTimeGoForWalk
+	setvar VAR_MAP_SCENE_CANELA_ISLA_POKEMON_LABORATORIO_EXPERIMENT_SALA_REVIVE_STATE, 1
+	setvar VAR_MAP_SCENE_CANELA_ISLA_POKEMON_LABORATORIO_EXPERIMENT_SALA_WHICH_FOSSIL, OLD_AMBER
+	release
+	end
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_DeclineReviveFossil
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_DeclineReviveFossil::
+	msgbox Isla_Canela_PokemonLab_ExperimentRoom_Text_YouComeAgain
+	release
+	end
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_FossilStillReviving
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_FossilStillReviving::
+	msgbox Isla_Canela_PokemonLab_ExperimentRoom_Text_TakesTimeGoForWalk
+	release
+	end
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_GiveRevivedMon
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_GiveRevivedMon::
+	goto_if_eq VAR_MAP_SCENE_CANELA_ISLA_POKEMON_LABORATORIO_EXPERIMENT_SALA_WHICH_FOSSIL, HELIX_FOSSIL, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_GiveOmanyte
+	goto_if_eq VAR_MAP_SCENE_CANELA_ISLA_POKEMON_LABORATORIO_EXPERIMENT_SALA_WHICH_FOSSIL, DOME_FOSSIL, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_GiveKabuto
+	goto_if_eq VAR_MAP_SCENE_CANELA_ISLA_POKEMON_LABORATORIO_EXPERIMENT_SALA_WHICH_FOSSIL, OLD_AMBER, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_GiveAerodactyl
+	end
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_GiveOmanyte
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_GiveOmanyte::
+	setvar VAR_TEMP_1, SPECIES_OMANYTE
+	bufferspeciesname STR_VAR_1, SPECIES_OMANYTE
+	msgbox Isla_Canela_PokemonLab_ExperimentRoom_Text_FossilMonBackToLife
+	givemon SPECIES_OMANYTE, 5
+	goto_if_eq VAR_RESULT, 2, Common_EventScript_NoMoreRoomForPokemon
+	setflag FLAG_REVIVED_HELIX
+	goto_if_eq VAR_RESULT, 0, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_NicknameMonParty
+	goto_if_eq VAR_RESULT, 1, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_NicknameMonPC
+	end
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_GiveKabuto
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_GiveKabuto::
+	setvar VAR_TEMP_1, SPECIES_KABUTO
+	bufferspeciesname STR_VAR_1, SPECIES_KABUTO
+	msgbox Isla_Canela_PokemonLab_ExperimentRoom_Text_FossilMonBackToLife
+	givemon SPECIES_KABUTO, 5
+	goto_if_eq VAR_RESULT, 2, Common_EventScript_NoMoreRoomForPokemon
+	setflag FLAG_REVIVED_DOME
+	goto_if_eq VAR_RESULT, 0, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_NicknameMonParty
+	goto_if_eq VAR_RESULT, 1, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_NicknameMonPC
+	end
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_GiveAerodactyl
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_GiveAerodactyl::
+	setvar VAR_TEMP_1, SPECIES_AERODACTYL
+	bufferspeciesname STR_VAR_1, SPECIES_AERODACTYL
+	msgbox Isla_Canela_PokemonLab_ExperimentRoom_Text_FossilMonBackToLife
+	givemon SPECIES_AERODACTYL, 5
+	goto_if_eq VAR_RESULT, 2, Common_EventScript_NoMoreRoomForPokemon
+	setflag FLAG_REVIVED_AMBER
+	goto_if_eq VAR_RESULT, 0, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_NicknameMonParty
+	goto_if_eq VAR_RESULT, 1, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_NicknameMonPC
+	end
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_NicknameMonParty
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_NicknameMonParty::
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	playfanfare MUS_LEVEL_UP
+	message Isla_Canela_PokemonLab_ExperimentRoom_Text_ReceivedMonFromDoctor
+	waitmessage
+	waitfanfare
+	setvar VAR_MAP_SCENE_CANELA_ISLA_POKEMON_LABORATORIO_EXPERIMENT_SALA_REVIVE_STATE, 0
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_EndGiveMon
+	call Common_EventScript_GetGiftMonPartySlot
+	call Common_EventScript_NameReceivedPartyMon
+	goto Isla_Canela_PokemonLab_ExperimentRoom_EventScript_EndGiveMon
+	end
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_NicknameMonPC
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_NicknameMonPC::
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	playfanfare MUS_LEVEL_UP
+	message Isla_Canela_PokemonLab_ExperimentRoom_Text_ReceivedMonFromDoctor
+	waitmessage
+	waitfanfare
+	setvar VAR_MAP_SCENE_CANELA_ISLA_POKEMON_LABORATORIO_EXPERIMENT_SALA_REVIVE_STATE, 0
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_MonSentToPC
+	call Common_EventScript_NameReceivedBoxMon
+	goto Isla_Canela_PokemonLab_ExperimentRoom_EventScript_MonSentToPC
+	end
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_MonSentToPC
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_MonSentToPC::
+	call Common_EventScript_TransferredToPC
+	goto Isla_Canela_PokemonLab_ExperimentRoom_EventScript_EndGiveMon
+	end
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_EndGiveMon
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_EndGiveMon::
+	release
+	end
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_RevivedAllFossils
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_RevivedAllFossils::
+	msgbox Isla_Canela_PokemonLab_ExperimentRoom_Text_YouComeAgain
+	release
+	end
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_CheckRevivedMtMoonFossil
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_CheckRevivedMtMoonFossil::
+	goto_if_set FLAG_GOT_HELIX_FOSSIL, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_CheckRevivedHelix
+	goto_if_set FLAG_GOT_DOME_FOSSIL, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_CheckRevivedDome
+	goto Isla_Canela_PokemonLab_ExperimentRoom_EventScript_SetResultFalse
+	end
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_CheckRevivedHelix
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_CheckRevivedHelix::
+	goto_if_unset FLAG_REVIVED_HELIX, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_SetResultFalse
+	setvar VAR_RESULT, TRUE
+	return
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_EventScript_CheckRevivedDome
+Isla_Canela_PokemonLab_ExperimentRoom_EventScript_CheckRevivedDome::
+	goto_if_unset FLAG_REVIVED_DOME, Isla_Canela_PokemonLab_ExperimentRoom_EventScript_SetResultFalse
+	setvar VAR_RESULT, TRUE
+	return
+
+.global Text_MetronomeTeach
+Text_MetronomeTeach::
+	.string  "..."
+	.string  "..."
+	.string  "..."
+	.string  "..."
+	.string  "..."
+	.string  "..."
+
+.global Text_MetronomeDeclined
+Text_MetronomeDeclined::
+	.string  "..."
+
+.global Text_MetronomeWhichMon
+Text_MetronomeWhichMon::
+	.string  "..."
+	.string  "..."
+
+.global Text_MetronomeTaught
+Text_MetronomeTaught::
+	.string  "..."
+	.string  "..."
+	.string  "..."
+	.string  "..."
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_Text_HaveYouAFossilForMe
+Isla_Canela_PokemonLab_ExperimentRoom_Text_HaveYouAFossilForMe::
+	.string  "..."
+	.string  "..."
+	.string  "..."
+	.string  "..."
+	.string  "..."
+	.string  "..."
+	.string  "..."
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_Text_NoIsTooBad
+Isla_Canela_PokemonLab_ExperimentRoom_Text_NoIsTooBad::
+	.string  "..."
+	.string  "..."
+
+@ Unused
+.global Isla_Canela_PokemonLab_ExperimentRoom_Text_TakesTimeGoForWalkJP
+Isla_Canela_PokemonLab_ExperimentRoom_Text_TakesTimeGoForWalkJP::
+	.string  "..."
+	.string  "..."
+	.string  "..."
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_Text_FossilMonBackToLife
+Isla_Canela_PokemonLab_ExperimentRoom_Text_FossilMonBackToLife::
+	.string  "..."
+	.string  "..."
+	.string  "..."
+	.string  "..."
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_Text_ReceivedMonFromDoctor
+Isla_Canela_PokemonLab_ExperimentRoom_Text_ReceivedMonFromDoctor::
+	.string  "..."
+	.string  "..."
+
+@ Unused
+.global Isla_Canela_PokemonLab_ExperimentRoom_Text_NoRoomForPokemon
+Isla_Canela_PokemonLab_ExperimentRoom_Text_NoRoomForPokemon::
+	.string  "..."
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_Text_ThatFossilIsOfMonMakeItLiveAgain
+Isla_Canela_PokemonLab_ExperimentRoom_Text_ThatFossilIsOfMonMakeItLiveAgain::
+	.string  "..."
+	.string  "..."
+	.string  "..."
+	.string  "..."
+	.string  "..."
+	.string  "..."
+
+@ TODO: Resolve text dump error below?
+.global Isla_Canela_PokemonLab_ExperimentRoom_Text_HandedFossilToWeirdDoctor
+Isla_Canela_PokemonLab_ExperimentRoom_Text_HandedFossilToWeirdDoctor::
+	.string  "..."
+	.string  "..."
+	.string  "..."
+	.string  "..."
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_Text_TakesTimeGoForWalk
+Isla_Canela_PokemonLab_ExperimentRoom_Text_TakesTimeGoForWalk::
+	.string  "..."
+	.string  "..."
+
+.global Isla_Canela_PokemonLab_ExperimentRoom_Text_YouComeAgain
+Isla_Canela_PokemonLab_ExperimentRoom_Text_YouComeAgain::
+	.string  "..."
+	.string  "..."
+
+
+.global Isla_Canela_Pokemon_Lab_Experiment_Sala_EventScript_FossilScientist
+.global Isla_Canela_Pokemon_Lab_Experiment_Sala_EventScript_FossilScientist
+Isla_Canela_Pokemon_Lab_Experiment_Sala_EventScript_FossilScientist::
+goto Isla_Canela_PokemonLab_ExperimentRoom_EventScript_FossilScientist
+
+.global Isla_Canela_Pokemon_Lab_Experiment_Sala_EventScript_Garett
+.global Isla_Canela_Pokemon_Lab_Experiment_Sala_EventScript_Garett
+Isla_Canela_Pokemon_Lab_Experiment_Sala_EventScript_Garett::
+goto Isla_Canela_PokemonLab_ExperimentRoom_EventScript_Garett

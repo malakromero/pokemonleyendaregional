@@ -1,5 +1,6 @@
+
 	.set ALLOCATE_SCRIPT_CMD_TABLE, 0
-	.include "data/script_cmd_table.inc"
+#include "data/script_cmd_table.inc"
 
 	@ Does nothing.
 	.macro nop
@@ -81,12 +82,12 @@
 	.byte \function
 	.endm
 
-	@ Equivalent to the 'return' command for a RAM script.
+	@ Equivalent to the return command for a RAM script.
 	.macro returnram
 	.byte SCR_OP_RETURNRAM
 	.endm
 
-	@ Equivalent to the 'end' command for a RAM script.
+	@ Equivalent to the end command for a RAM script.
 	.macro endram
 	.byte SCR_OP_ENDRAM
 	.endm
@@ -118,14 +119,14 @@
 	.4byte \ptr
 	.endm
 
-	@ Sets the value at the specified script data index to the value at pointer 'source'.
+	@ Sets the value at the specified script data index to the value at pointer source.
 	.macro loadbytefromptr destIndex:req, source:req
 	.byte SCR_OP_LOADBYTEFROMPTR
 	.byte \destIndex
 	.4byte \source
 	.endm
 
-	@ Sets the value at pointer 'destination' to the contents of the script data at 'srcIndex'.
+	@ Sets the value at pointer destination to the contents of the script data at srcIndex.
 	.macro setptrbyte srcIndex:req, destination:req
 	.byte SCR_OP_SETPTRBYTE
 	.byte \srcIndex
@@ -187,7 +188,7 @@
 	.2byte \source
 	.endm
 
-	@ Compares the values of the script data at indexes 'local1' and 'local2'.
+	@ Compares the values of the script data at indexes local1 and local2.
 	@ The result is stored in comparisonResult to be acted on by goto_if / call_if
 	.macro compare_local_to_local local1:req, local2:req
 	.byte SCR_OP_COMPARE_LOCAL_TO_LOCAL
@@ -195,7 +196,7 @@
 	.byte \local2
 	.endm
 
-	@ Compares the value of the script data at index 'local' to a fixed value.
+	@ Compares the value of the script data at index local to a fixed value.
 	@ The result is stored in comparisonResult to be acted on by goto_if / call_if
 	.macro compare_local_to_value local:req, value:req
 	.byte SCR_OP_COMPARE_LOCAL_TO_VALUE
@@ -203,7 +204,7 @@
 	.byte \value
 	.endm
 
-	@ Compares the value of the script data at index 'local' to the value at 'ptr'
+	@ Compares the value of the script data at index local to the value at ptr
 	@ The result is stored in comparisonResult to be acted on by goto_if / call_if
 	.macro compare_local_to_ptr local:req, ptr:req
 	.byte SCR_OP_COMPARE_LOCAL_TO_PTR
@@ -211,7 +212,7 @@
 	.4byte \ptr
 	.endm
 
-	@ Compares the value at 'ptr' to the value of the script data at index 'local'.
+	@ Compares the value at ptr to the value of the script data at index local.
 	@ The result is stored in comparisonResult to be acted on by goto_if / call_if
 	.macro compare_ptr_to_local ptr:req, local:req
 	.byte SCR_OP_COMPARE_PTR_TO_LOCAL
@@ -219,7 +220,7 @@
 	.byte \local
 	.endm
 
-	@ Compares the value at 'ptr' to a fixed value.
+	@ Compares the value at ptr to a fixed value.
 	@ The result is stored in comparisonResult to be acted on by goto_if / call_if
 	.macro compare_ptr_to_value ptr:req, value:req
 	.byte SCR_OP_COMPARE_PTR_TO_VALUE
@@ -227,7 +228,7 @@
 	.byte \value
 	.endm
 
-	@ Compares the value at 'ptr1' to the value at 'ptr2'.
+	@ Compares the value at ptr1 to the value at ptr2.
 	@ The result is stored in comparisonResult to be acted on by goto_if / call_if
 	.macro compare_ptr_to_ptr ptr1:req, ptr2:req
 	.byte SCR_OP_COMPARE_PTR_TO_PTR
@@ -235,7 +236,7 @@
 	.4byte \ptr2
 	.endm
 
-	@ Compares the value of 'var' to a fixed value.
+	@ Compares the value of var to a fixed value.
 	@ The result is stored in comparisonResult to be acted on by goto_if / call_if
 	.macro compare_var_to_value var:req, value:req
 	.byte SCR_OP_COMPARE_VAR_TO_VALUE
@@ -243,7 +244,7 @@
 	.2byte \value
 	.endm
 
-	@ Compares the value of 'var1' to the value of 'var2'.
+	@ Compares the value of var1 to the value of var2.
 	@ The result is stored in comparisonResult to be acted on by goto_if / call_if
 	.macro compare_var_to_var var1:req, var2:req
 	.byte SCR_OP_COMPARE_VAR_TO_VAR
@@ -262,9 +263,9 @@
 	.endm
 
 	@ Calls the native C function stored at func.
-	@ 'callnative's should set 'requests_effects=1' if the native
-	@ contains a call to 'Script_RequestEffects', which allows them
-	@ to be analyzed by 'RunScriptImmediatelyUntilEffect'.
+	@ callnatives should set requests_effects=1 if the native
+	@ contains a call to Script_RequestEffects, which allows them
+	@ to be analyzed by RunScriptImmediatelyUntilEffect.
 	.macro callnative func:req, requests_effects=0
 	.byte SCR_OP_CALLNATIVE
 	.if \requests_effects == 0
@@ -291,7 +292,7 @@
 	.endm
 
 	@ Calls a function listed in the table in data/specials.inc.
-	@ That function's output (if any) will be written to the variable specified by 'output'.
+	@ That functions output (if any) will be written to the variable specified by output.
 	.macro specialvar output:req, function:req
 	.byte SCR_OP_SPECIALVAR
 	.2byte \output
@@ -389,7 +390,7 @@
 	.2byte \song
 	.endm
 
-	@ Crossfades the currently-playing song into the map's default song.
+	@ Crossfades the currently-playing song into the maps default song.
 	.macro fadedefaultbgm
 	.byte SCR_OP_FADEDEFAULTBGM
 	.endm
@@ -474,14 +475,14 @@
 
 	@ Warps the player to another map using a hole animation. If the specified map is MAP_UNDEFINED it will instead
 	@ use the map set by setholewarp. In either case the target coordinates on the destination map will be the
-	@ player's current position.
+	@ players current position.
 	.macro warphole map:req
 	.byte SCR_OP_WARPHOLE
 	map \map
 	.endm
 
 	@ Warps the player to the specified map using a teleport effect. Effect is similar to warpspinenter but
-	@ this warp has a fade out first and doesn't maintain the original facing direction.
+	@ this warp has a fade out first and doesnt maintain the original facing direction.
 	@ Warp commands can be given either the id of which warp location to go to on the destination map
 	@ or a pair of x/y coordinates to go to directly on the destination map.
 	.macro warpteleport map:req, a, b, c
@@ -507,7 +508,7 @@
 
 	@ Sets the destination that diving or emerging from a dive will take the player to. Note that this only
 	@ applies if the current map does not have a dive/emerge connection. If it does have a corresponding
-	@ map connection then that map and the player's current coordinates will be used as the destination instead.
+	@ map connection then that map and the players current coordinates will be used as the destination instead.
 	@ Warp commands can be given either the id of which warp location to go to on the destination map
 	@ or a pair of x/y coordinates to go to directly on the destination map.
 	.macro setdivewarp map:req, a, b, c
@@ -526,19 +527,19 @@
 	formatwarp \map, \a, \b, \c
 	.endm
 
-	@ Retrieves the player's zero-indexed x- and y-coordinates in the map, and stores them in the specified variables.
+	@ Retrieves the players zero-indexed x- and y-coordinates in the map, and stores them in the specified variables.
 	.macro getplayerxy x:req, y:req
 	.byte SCR_OP_GETPLAYERXY
 	.2byte \x
 	.2byte \y
 	.endm
 
-	@ Retrieves the number of Pokemon in the player's party, and stores that number in VAR_RESULT.
+	@ Retrieves the number of Pokemon in the players party, and stores that number in VAR_RESULT.
 	.macro getpartysize
 	.byte SCR_OP_GETPARTYSIZE
 	.endm
 
-	@ Attempts to add quantity of the specified item to the player's Bag. If the player has enough room, the item will
+	@ Attempts to add quantity of the specified item to the players Bag. If the player has enough room, the item will
 	@ be added and VAR_RESULT will be set to TRUE; otherwise, VAR_RESULT is set to FALSE.
 	.macro additem itemId:req, quantity=1
 	.byte SCR_OP_ADDITEM
@@ -546,7 +547,7 @@
 	.2byte \quantity
 	.endm
 
-	@ Removes quantity of the specified item from the player's Bag. If the player has fewer than 'quantity' in their bag
+	@ Removes quantity of the specified item from the players Bag. If the player has fewer than quantity in their bag
 	@ then none will be removed and VAR_RESULT will be set to FALSE. Otherwise it will be set to TRUE.
 	.macro removeitem itemId:req, quantity=1
 	.byte SCR_OP_REMOVEITEM
@@ -577,33 +578,33 @@
 	.2byte \itemId
 	.endm
 
-	@ Adds quantity of the specified item to the player's PC.
+	@ Adds quantity of the specified item to the players PC.
 	.macro addpcitem itemId:req, quantity=1
 	.byte SCR_OP_ADDPCITEM
 	.2byte \itemId
 	.2byte \quantity
 	.endm
 
-	@ Checks for quantity of the specified item in the player's PC.
+	@ Checks for quantity of the specified item in the players PC.
 	.macro checkpcitem itemId:req, quantity=1
 	.byte SCR_OP_CHECKPCITEM
 	.2byte \itemId
 	.2byte \quantity
 	.endm
 
-	@ Adds a decoration to the player's PC.
+	@ Adds a decoration to the players PC.
 	.macro adddecoration decoration:req
 	.byte SCR_OP_ADDDECORATION
 	.2byte \decoration
 	.endm
 
-	@ Removes a decoration from the player's PC.
+	@ Removes a decoration from the players PC.
 	.macro removedecoration decoration:req
 	.byte SCR_OP_REMOVEDECORATION
 	.2byte \decoration
 	.endm
 
-	@ Checks for decoration in the player's PC.
+	@ Checks for decoration in the players PC.
 	.macro checkdecor decoration:req
 	.byte SCR_OP_CHECKDECOR
 	.2byte \decoration
@@ -651,7 +652,7 @@
 	.endm
 
 	@ Attempts to despawn the specified (localId) object on the specified map.
-	@ It also sets the object's visibility flag if it has one.
+	@ It also sets the objects visibility flag if it has one.
 	@ If no map is specified, then the current map is used.
 	.macro removeobject localId:req, map
 		.ifb \map
@@ -665,7 +666,7 @@
 	.endm
 
 	@ Attempts to spawn the specified (localId) object the specified map.
-	@ Note that unlike removeobject this does not modify the object's flag.
+	@ Note that unlike removeobject this does not modify the objects flag.
 	@ If no map is specified, then the current map is used.
 	.macro addobject localId:req, map
 		.ifb \map
@@ -678,7 +679,7 @@
 		.endif
 	.endm
 
-	@ Sets the specified (localId) object's position on the current map.
+	@ Sets the specified (localId) objects position on the current map.
 	.macro setobjectxy localId:req, x:req, y:req
 	.byte SCR_OP_SETOBJECTXY
 	.2byte \localId
@@ -686,14 +687,14 @@
 	.2byte \y
 	.endm
 
-	@ Sets the specified object's invisibility to FALSE.
+	@ Sets the specified objects invisibility to FALSE.
 	.macro showobjectat localId:req, map:req
 	.byte SCR_OP_SHOWOBJECTAT
 	.2byte \localId
 	map \map
 	.endm
 
-	@ Set the player object's invisibility to FALSE.
+	@ Set the player objects invisibility to FALSE.
 	.macro showplayer
 	.byte SCR_OP_SHOWOBJECTAT
 	.2byte LOCALID_PLAYER
@@ -701,14 +702,14 @@
 	.byte 0 @ map num
 	.endm
 
-	@ Sets the specified object's invisibility to TRUE.
+	@ Sets the specified objects invisibility to TRUE.
 	.macro hideobjectat localId:req, map:req
 	.byte SCR_OP_HIDEOBJECTAT
 	.2byte \localId
 	map \map
 	.endm
 
-	@ Set the player object's invisibility to TRUE.
+	@ Set the player objects invisibility to TRUE.
 	.macro hideplayer
 	.byte SCR_OP_HIDEOBJECTAT
 	.2byte LOCALID_PLAYER
@@ -738,7 +739,7 @@
 	.ifgt \isDouble; .set trainerbattle_flags, trainerbattle_flags | (1 << 0); .endif
 	.ifgt \isRematch; .set trainerbattle_flags, trainerbattle_flags | (1 << 1); .endif
 	.ifgt \playMusicA; .set trainerbattle_flags, trainerbattle_flags | (1 << 2); .endif
-	.ifgt \playMusicB; .set trainerBattle_flags, trainerbattle_flags | (1 << 3); .endif
+	.ifgt \playMusicB; .set trainerbattle_flags, trainerbattle_flags | (1 << 3); .endif
 	.ifgt \type; .set trainerbattle_flags, trainerbattle_flags | (\type << 4); .endif
 	.byte trainerbattle_flags
 	.byte \localIdA             @ objEventLocalIdA
@@ -797,6 +798,23 @@
 	trainerbattle TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT, LOCALID_NONE, \trainer, NULL, \lose_text, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE
 	.endm
 
+	.macro givetmhm_msg msg:req, item:req
+	giveitem_msg \msg, \item, 1, MUS_OBTAIN_TMHM
+	.endm
+
+	.macro msgreceiveditem msg:req, item:req, amount=1, fanfare=MUS_OBTAIN_ITEM
+	loadword 0, \msg
+	setorcopyvar VAR_0x8000, \item
+	setorcopyvar VAR_0x8001, \amount
+	setorcopyvar VAR_0x8002, \fanfare
+	callstd STD_RECEIVED_ITEM
+	.endm
+
+	.macro setgymtrainers gym:req
+	setvar VAR_0x8008, \gym
+	call Common_EventScript_SetGymTrainers
+	.endm
+
 	@ Starts a double battle with the player against two trainers
 	@ Takes two trainers and defeat text for each
 	.macro trainerbattle_two_trainers trainer_a:req, lose_text_a:req, trainer_b:req, lose_text_b:req
@@ -824,7 +842,7 @@
 	.byte SCR_OP_GOTOBEATENSCRIPT
 	.endm
 
-	@ Checks if the trainer has been defeated by the player (by comparing the flag 'trainer + TRAINER_FLAGS_START' to TRUE).
+	@ Checks if the trainer has been defeated by the player (by comparing the flag trainer + TRAINER_FLAGS_START to TRUE).
 	.macro checktrainerflag trainer:req
 	.byte SCR_OP_CHECKTRAINERFLAG
 	.2byte \trainer
@@ -842,8 +860,8 @@
 	.2byte \trainer
 	.endm
 
-	@ Sets the coordinates of an object's template, so that if the sprite goes off screen
-	@ it'll still be there when it comes back on screen.
+	@ Sets the coordinates of an objects template, so that if the sprite goes off screen
+	@ itll still be there when it comes back on screen.
 	.macro setobjectxyperm localId:req, x:req, y:req
 	.byte SCR_OP_SETOBJECTXYPERM
 	.2byte \localId
@@ -851,14 +869,14 @@
 	.2byte \y
 	.endm
 
-	@ Copies a live object event's xy position to its template, so that if the sprite goes off screen
-	@ it'll still be there when it comes back on screen.
+	@ Copies a live object events xy position to its template, so that if the sprite goes off screen
+	@ itll still be there when it comes back on screen.
 	.macro copyobjectxytoperm localId:req
 	.byte SCR_OP_COPYOBJECTXYTOPERM
 	.2byte \localId
 	.endm
 
-	@ Sets the movement type (MOVEMENT_TYPE_*) for an object's template.
+	@ Sets the movement type (MOVEMENT_TYPE_*) for an objects template.
 	.macro setobjectmovementtype localId:req, movementType:req
 	.byte SCR_OP_SETOBJECTMOVEMENTTYPE
 	.2byte \localId
@@ -873,7 +891,7 @@
 
 	@ Starts displaying a standard message box containing the specified text. If text is a pointer, then the string at
 	@ that offset will be loaded and used. If text is NULL, then the value of script data 0 will be treated as
-	@ a pointer to the text. The 'loadword 0' in msgbox sets this value, for instance.
+	@ a pointer to the text. The loadword 0 in msgbox sets this value, for instance.
 	.macro message text:req
 	.byte SCR_OP_MESSAGE
 	.4byte \text
@@ -978,7 +996,7 @@
 	.endm
 
 	@ Displays a box containing the front sprite for the specified Pokemon species.
-	.macro showmonpic species:req, x:req, y:req
+	.macro showmonpic species:req, x:req, y:req, shiny=0
 	.byte SCR_OP_SHOWMONPIC
 	.2byte \species
 	.byte \x
@@ -998,7 +1016,7 @@
 
 	@ Displays the given string as braille text in a standard message box. The string should use the .braille directive
 	@ to convert text to braille, and be preceded by brailleformat. The brailleformat data is skipped over (in RS, these
-	@ bytes determined the box's size and position, but in Emerald these are calculated automatically).
+	@ bytes determined the boxs size and position, but in Emerald these are calculated automatically).
 	.macro braillemessage text:req
 	.byte SCR_OP_BRAILLEMESSAGE
 	.4byte \text
@@ -1146,7 +1164,7 @@
 	.2byte \species
 	.endm
 
-	@ Replaces the move at 'slot' of the Pokémon in the player's party at 'partyIndex' with the specified move.
+	@ Replaces the move at slot of the Pokémon in the players party at partyIndex with the specified move.
 	@ If a value greater than PARTY_SIZE is given for partyIndex it will use the last Pokémon in the party instead.
 	@ Note that this means in vanilla a value equal to PARTY_SIZE for partyIndex will go out of bounds.
 	.macro setmonmove partyIndex:req, slot:req, move:req
@@ -1156,9 +1174,9 @@
 	.2byte \move
 	.endm
 
-	@ Checks if at least one Pokemon in the player's party knows the specified field move and if the field move is unlocked. If so, VAR_RESULT is set to the
+	@ Checks if at least one Pokemon in the players party knows the specified field move and if the field move is unlocked. If so, VAR_RESULT is set to the
 	@ (zero-indexed) slot number of the first Pokemon that knows the move. If not, VAR_RESULT is set to PARTY_SIZE.
-	@ VAR_0x8004 is also set to this Pokemon's species.
+	@ VAR_0x8004 is also set to this Pokemons species.
 	.macro checkfieldmove fieldMove:req, checkUnlocked=FALSE
 	.byte SCR_OP_CHECKFIELDMOVE
 	.byte \fieldMove
@@ -1188,13 +1206,13 @@
 	.2byte \species
 	.endm
 
-	@ Writes the name of the species of the first Pokemon in the player's party to the specified buffer.
+	@ Writes the name of the species of the first Pokemon in the players party to the specified buffer.
 	.macro bufferleadmonspeciesname stringVarId:req
 	.byte SCR_OP_BUFFERLEADMONSPECIESNAME
 	stringvar \stringVarId
 	.endm
 
-	@ Writes the nickname of the Pokemon in 'slot' (zero-indexed) of the player's party to the specified buffer.
+	@ Writes the nickname of the Pokemon in slot (zero-indexed) of the players party to the specified buffer.
 	@ If an empty or invalid slot is specified, ten spaces ("") are written to the buffer.
 	.macro bufferpartymonnick stringVarId:req, slot:req
 	.byte SCR_OP_BUFFERPARTYMONNICK
@@ -1278,7 +1296,7 @@
 	.2byte \id
 	.endm
 
-	@ Sets a berry tree's berry and growth stage. treeId is any BERRY_TREE_* constant (an index into berryTrees in SaveBlock1),
+	@ Sets a berry trees berry and growth stage. treeId is any BERRY_TREE_* constant (an index into berryTrees in SaveBlock1),
 	@ berry is any ITEM_TO_BERRY(ITEM_BERRY_NAME) value, and growthStage is any BERRY_STAGE_* constant.
 	.macro setberrytree treeId:req, berry:req, growthStage:req
 	.byte SCR_OP_SETBERRYTREE
@@ -1313,16 +1331,16 @@
 	.2byte \limit
 	.endm
 
-	@ Adds value to the player's money. If adding 'value' money would exceed MAX_MONEY, the player's money is set to MAX_MONEY.
-	@ If 'disable' is set to anything but 0 then this command does nothing.
+	@ Adds value to the players money. If adding value money would exceed MAX_MONEY, the players money is set to MAX_MONEY.
+	@ If disable is set to anything but 0 then this command does nothing.
 	.macro addmoney value:req, disable=0
 	.byte SCR_OP_ADDMONEY
 	.4byte \value
 	.byte \disable
 	.endm
 
-	@ Subtracts value from the player's money. If the player has less than 'value' money, their money is set to 0.
-	@ If 'disable' is set to anything but 0 then this command does nothing.
+	@ Subtracts value from the players money. If the player has less than value money, their money is set to 0.
+	@ If disable is set to anything but 0 then this command does nothing.
 	.macro removemoney value:req, disable=0
 	.byte SCR_OP_REMOVEMONEY
 	.4byte \value
@@ -1330,7 +1348,7 @@
 	.endm
 
 	@ Checks if the player has money >= value. VAR_RESULT is set to TRUE if the player has enough money, or FALSE if they do not.
-	@ If 'disable' is set to anything but 0 then this command does nothing.
+	@ If disable is set to anything but 0 then this command does nothing.
 	.macro checkmoney value:req, disable=0
 	.byte SCR_OP_CHECKMONEY
 	.4byte \value
@@ -1338,7 +1356,7 @@
 	.endm
 
 	@ Creates a window showing how much money the player has.
-	@ If 'disable' is set to anything but 0 then this command does nothing.
+	@ If disable is set to anything but 0 then this command does nothing.
 	.macro showmoneybox x:req, y:req, disable=0
 	.byte SCR_OP_SHOWMONEYBOX
 	.byte \x
@@ -1354,7 +1372,7 @@
 	.endm
 
 	@ Updates the window created by showmoneybox. Consumption of the x and y arguments was dummied out.
-	@ If 'disable' is set to anything but 0 then this command does nothing.
+	@ If disable is set to anything but 0 then this command does nothing.
 	.macro updatemoneybox disable=0
 	.byte SCR_OP_UPDATEMONEYBOX
 	.byte 0  @ \x
@@ -1389,7 +1407,7 @@
 	.endm
 
 	@ Animates the flash radius from its current size to the size it would be at the specified level.
-	@ Note that this does not actually change the current flash level. It's typically used just before a setflashlevel.
+	@ Note that this does not actually change the current flash level. Its typically used just before a setflashlevel.
 	.macro animateflash level:req
 	.byte SCR_OP_ANIMATEFLASH
 	.byte \level
@@ -1407,7 +1425,7 @@
 	.2byte \animation
 	.endm
 
-	@ Sets the field effect argument at index 'argNum' to 'value.'
+	@ Sets the field effect argument at index argNum to value.
 	.macro setfieldeffectargument argNum:req, value:req
 	.byte SCR_OP_SETFIELDEFFECTARGUMENT
 	.byte \argNum
@@ -1426,7 +1444,7 @@
 	.2byte \heallocation
 	.endm
 
-	@ Checks the player's gender. Stores the result (MALE (0) or FEMALE (1)) in VAR_RESULT.
+	@ Checks the players gender. Stores the result (MALE (0) or FEMALE (1)) in VAR_RESULT.
 	.macro checkplayergender
 	.byte SCR_OP_CHECKPLAYERGENDER
 	.endm
@@ -1477,7 +1495,7 @@
 	.2byte \index
 	.endm
 
-	@ Sets the specified object's sprite's subpriority, and sets fixedPriority to TRUE.
+	@ Sets the specified objects sprites subpriority, and sets fixedPriority to TRUE.
 	@ Only used to hide the player and Briney behind the boat.
 	.macro setobjectsubpriority localId:req, map:req, subpriority:req
 	.byte SCR_OP_SETOBJECTSUBPRIORITY
@@ -1486,7 +1504,7 @@
 	.byte \subpriority
 	.endm
 
-	@ Sets the specified object's fixedPriority to FALSE. Does not change the subpriority field.
+	@ Sets the specified objects fixedPriority to FALSE. Does not change the subpriority field.
 	.macro resetobjectsubpriority localId:req, map:req
 	.byte SCR_OP_RESETOBJECTSUBPRIORITY
 	.2byte \localId
@@ -1560,30 +1578,30 @@
 	.byte SCR_OP_SHOWELEVMENU
 	.endm
 
-	@ Gets the number of coins the player has and stores it in the variable 'out'.
+	@ Gets the number of coins the player has and stores it in the variable out.
 	.macro checkcoins out:req
 	.byte SCR_OP_CHECKCOINS
 	.2byte \out
 	.endm
 
-	@ Gives 'count' coins to the player, up to a total of MAX_COINS.
+	@ Gives count coins to the player, up to a total of MAX_COINS.
 	@ If the player already has MAX_COINS then VAR_RESULT is set to TRUE, otherwise it is set to FALSE.
 	.macro addcoins count:req
 	.byte SCR_OP_ADDCOINS
 	.2byte \count
 	.endm
 
-	@ Takes 'count' coins from the player.
-	@ If the player has fewer than 'count' coins then no coins are taken and VAR_RESULT is set to TRUE.
+	@ Takes count coins from the player.
+	@ If the player has fewer than count coins then no coins are taken and VAR_RESULT is set to TRUE.
 	@ Otherwise VAR_RESULT is set to FALSE.
 	.macro removecoins count:req
 	.byte SCR_OP_REMOVECOINS
 	.2byte \count
 	.endm
 
-	@ Prepares to start a wild battle against a 'species' at 'level' holding 'item'.
-	@ If 'species2' is something other than SPECIES_NONE, then the battle is a double battle
-	@ that is also against 'species2' at 'level2' holding 'item2'.
+	@ Prepares to start a wild battle against a species at level holding item.
+	@ If species2 is something other than SPECIES_NONE, then the battle is a double battle
+	@ that is also against species2 at level2 holding item2.
 	@ Running this command will not affect normal wild battles. You start the prepared battle with dowildbattle.
 	@ If the player only has one Pokemon, a scripted double battle will be buggy.
 	.macro setwildbattle species:req, level:req, item=ITEM_NONE, species2=SPECIES_NONE, level2=0, item2=ITEM_NONE
@@ -1659,14 +1677,14 @@
 	.byte \y
 	.endm
 
-	@ Destroys the window created by showcoins. It consumes its arguments but doesn't use them.
+	@ Destroys the window created by showcoins. It consumes its arguments but doesnt use them.
 	.macro hidecoinsbox x:req, y:req
 	.byte SCR_OP_HIDECOINSBOX
 	.byte \x
 	.byte \y
 	.endm
 
-	@ Updates the window created by showcoins. It consumes its arguments but doesn't use them.
+	@ Updates the window created by showcoins. It consumes its arguments but doesnt use them.
 	.macro updatecoinsbox x:req, y:req
 	.byte SCR_OP_UPDATECOINSBOX
 	.byte \x
@@ -1733,13 +1751,13 @@
 	.4byte \value
 	.endm
 
-	@ Sets the modernFatefulEncounter bit for the Pokemon in the specified slot of the player's party.
+	@ Sets the modernFatefulEncounter bit for the Pokemon in the specified slot of the players party.
 	.macro setmodernfatefulencounter slot:req
 	.byte SCR_OP_SETMODERNFATEFULENCOUNTER
 	.2byte \slot
 	.endm
 
-	@ Checks if the modernFatefulEncounter bit is set for the Pokemon in the specified slot of the player's party. If it isn't set,
+	@ Checks if the modernFatefulEncounter bit is set for the Pokemon in the specified slot of the players party. If it isnt set,
 	@ VAR_RESULT is TRUE. If the bit is set (or if the specified slot is empty or invalid), VAR_RESULT is FALSE.
 	.macro checkmodernfatefulencounter slot:req
 	.byte SCR_OP_CHECKMODERNFATEFULENCOUNTER
@@ -1834,14 +1852,14 @@
 	@ Equivalent to fadescreen but uses a hardware fade and darken/lighten blend modes,
 	@ to avoid modifying palettes at all.
 	@ Useful for fade-out/fade-in without leaving the overworld or entering a new scene.
-	@ If nowait set, doesn't wait for the fade to complete
+	@ If nowait set, doesnt wait for the fade to complete
 	.macro fadescreenswapbuffers mode:req, nowait=0
 	.byte SCR_OP_FADESCREENSWAPBUFFERS
 	.byte \mode
 	.byte \nowait
 	.endm
 
-	@ Buffers the specified trainer's class name to the given string var.
+	@ Buffers the specified trainers class name to the given string var.
 	@ If the trainer id is >= TRAINERS_COUNT it will be treated as TRAINER_NONE.
 	.macro buffertrainerclassname stringVarId:req, trainerId:req
 	.byte SCR_OP_BUFFERTRAINERCLASSNAME
@@ -1849,7 +1867,7 @@
 	.2byte \trainerId
 	.endm
 
-	@ Buffers the specified trainer's name to the given string var.
+	@ Buffers the specified trainers name to the given string var.
 	@ If the trainer id is >= TRAINERS_COUNT it will be treated as TRAINER_NONE.
 	.macro buffertrainername stringVarId:req, trainerId:req
 	.byte SCR_OP_BUFFERTRAINERNAME
@@ -1879,7 +1897,7 @@
 	.2byte \category
 	.endm
 
-	@ Writes the name of the specified item to the specified buffer. If 'item' is a Berry or ITEM_POKE_BALL
+	@ Writes the name of the specified item to the specified buffer. If item is a Berry or ITEM_POKE_BALL
 	@ and if the quantity is 2 or more, the buffered string will be pluralized ("IES" or "S" appended).
 	@ If the specified item is >= ITEMS_COUNT then the name of ITEM_NONE ("????????") is buffered instead.
 	.macro bufferitemnameplural stringVarId:req, item:req, quantity:req
@@ -1940,17 +1958,17 @@
 	goto_if TRUE, \dest
 	.endm
 
-	@ Allows 'compare' followed by a conditional goto/call to be combined into a single statement.
+	@ Allows compare followed by a conditional goto/call to be combined into a single statement.
 	@ The following are examples of the two acceptable formats this facilitates:
 	@ compare VAR_RESULT, TRUE
 	@ goto_if_eq MyScript
 	@ - or -
 	@ goto_if_eq VAR_RESULT, TRUE, MyScript
 	@
-	@ The first two arguments to this macro are the base command, e.g. 'goto_if 1' for goto_if_eq.
-	@ The remaining arguments 'a, b, c' depend on the format:
-	@ For a single statement, 'a' and 'b' are the values to compare and 'c' is the destination pointer.
-	@ For a statement preceded by a compare, 'a' is the destination pointer and 'b/c' are not provided.
+	@ The first two arguments to this macro are the base command, e.g. goto_if 1 for goto_if_eq.
+	@ The remaining arguments a, b, c depend on the format:
+	@ For a single statement, a and b are the values to compare and c is the destination pointer.
+	@ For a statement preceded by a compare, a is the destination pointer and b/c are not provided.
 	.macro trycompare jump:req, condition:req, a:req, b, c
 	.ifnb \c
 		compare \a, \b
@@ -2083,8 +2101,8 @@
 	callstd \type
 	.endm
 
-	@ Gives 'amount' of the specified 'item' to the player and prints a message with fanfare.
-	@ If the player doesn't have space for all the items then as many are added as possible, the
+	@ Gives amount of the specified item to the player and prints a message with fanfare.
+	@ If the player doesnt have space for all the items then as many are added as possible, the
 	@ message indicates there is no room, and VAR_RESULT is set to FALSE.
 	@ Otherwise VAR_RESULT is set to TRUE, and the message indicates they have received the item(s).
 	.macro giveitem item:req, amount=1
@@ -2156,7 +2174,7 @@
 	.endm
 
 	@ Set up a totem boost for the next battle.
-	@ 'battler' is the position of the mon you want to gain a boost. see B_POSITION_xx in include/constants/battle.h.
+	@ battler is the position of the mon you want to gain a boost. see B_POSITION_xx in include/constants/battle.h.
 	@ The rest of the arguments are the stat change values to each stat.
 	@ For example, giving the first opponent +1 to atk and -2 to speed would be: settotemboost B_POSITION_OPPONENT_LEFT, 1, 0, -2
 	.macro settotemboost battler:req, atk=0,def=0,speed=0,spatk=0,spdef=0,acc=0,evas=0
@@ -2218,9 +2236,9 @@
 
 	@ Attempts to trigger a special evolution method in the overworld.
 	@ There may be other conditions required which are coded for in GetEvolutionTargetSpecies.
-	@ EX: tryspecialevo EVO_WATER_SCROLL, FALSE, FALSE triggers Kubfu's EVO_WATER_SCROLL evolution
+	@ EX: tryspecialevo EVO_WATER_SCROLL, FALSE, FALSE triggers Kubfus EVO_WATER_SCROLL evolution
 	@ 	  method, cannot be cancelled in the evolution scene, and will only evolve one Kubfu if there
-	@	  are multiple in the player's party.
+	@	  are multiple in the players party.
 	.macro tryspecialevo evoMethod:req, canStopEvo=TRUE, tryMultiple=TRUE
 	setvar VAR_0x8000, \evoMethod
 	setvar VAR_0x8001, \canStopEvo
@@ -2284,8 +2302,8 @@
 	2:
 	.endm
 
-	@ Sets VAR_RESULT to TRUE with probability 'percent', and FALSE
-	@ with probability '100% - percent'.
+	@ Sets VAR_RESULT to TRUE with probability percent, and FALSE
+	@ with probability 100% - percent.
 	.macro randompercentage percent:req
 		random 100
 		goto_if_lt VAR_RESULT, \percent, 1f
@@ -2297,7 +2315,7 @@
 	.endm
 
 	@ Inflicts \status1 to the Pokémon in \slot.
-	@ If \slot is greater or equal than PARTY_SIZE, the status is inflicted on each of the Player's Pokémon.
+	@ If \slot is greater or equal than PARTY_SIZE, the status is inflicted on each of the Players Pokémon.
 	.macro setstatus1 status1:req, slot:req
 	callnative Script_SetStatus1, requests_effects=1
 	.2byte \status1
@@ -2310,13 +2328,13 @@
 	.2byte \slot
 	.endm
 
-	@ Sets VAR_RESULT to the Pokémon in \slot's Tera Type
+	@ Sets VAR_RESULT to the Pokémon in \slots Tera Type
 	.macro checkteratype slot:req
 	callnative CheckTeraType, requests_effects=1
 	.2byte \slot
 	.endm
 
-	@ Sets the Pokémon in \slot's Tera Type
+	@ Sets the Pokémon in \slots Tera Type
 	.macro setteratype type:req, slot:req
 	callnative SetTeraType, requests_effects=1
 	.byte \type
@@ -2449,13 +2467,13 @@
 	callnative ScriptHideItemDescription, requests_effects=1
 	.endm
 
-	@ Remove all of specified item from the player's bag and return the number of removed items to VAR_RESULT
+	@ Remove all of specified item from the players bag and return the number of removed items to VAR_RESULT
 	.macro removeallitem itemId:req
 	callnative ScrCmd_removeallitem, requests_effects=1
 	.2byte \itemId
 	.endm
 
-	@ Stores the position of the given object in destX and destY. Mode CURRENT_POSITION will take the object's current position. Mode TEMPLATE_POSITION will take the object's template position.
+	@ Stores the position of the given object in destX and destY. Mode CURRENT_POSITION will take the objects current position. Mode TEMPLATE_POSITION will take the objects template position.
 	.macro getobjectxy localId:req, posType:req, destX:req, destY:req
 	callnative ScrCmd_getobjectxy, requests_effects=1
 	.2byte \localId
@@ -2516,7 +2534,7 @@
 	.2byte FLAG_SET_CAUGHT
 	.endm
 
-	@ Check if the Player has speciesId in their party. OPEN_PARTY_SCREEN will have the player select a mon from their party. NO_PARTY_SCREEN will automatically check every mon in the player's party.
+	@ Check if the Player has speciesId in their party. OPEN_PARTY_SCREEN will have the player select a mon from their party. NO_PARTY_SCREEN will automatically check every mon in the players party.
 	.macro checkspecies speciesId:req, mode=NO_PARTY_SCREEN
 	.if \mode == OPEN_PARTY_SCREEN
 		special ChoosePartyMon
@@ -2777,9 +2795,9 @@
 	.2byte \battlePartner
 	.endm
 
-	@ Manually buffer a string as the speaker's name for namebox.
+	@ Manually buffer a string as the speakers name for namebox.
 	@ The next shown message/msgbox will include a namebox, if the provided string is not NULL.
-	@ An SP_NAME_* constant can also be used, it'll take the name from gSpeakerNamesTable instead.
+	@ An SP_NAME_* constant can also be used, itll take the name from gSpeakerNamesTable instead.
 	.macro setspeaker name:req
 	callnative SetSpeaker
 	.4byte \name
@@ -2813,44 +2831,5 @@
 	.macro setstartingstatus status:req
 	callnative ScrCmd_setstartingstatus
 	.byte \status
-	.endm
 
-@ FRLG
-
-
-	@ Prints the provided message after playing the fanfare music (can only be MUS_LEVEL_UP or MUS_RG_OBTAIN_KEY_ITEM).
-	@ It then prints the message shown by using putitemaway.
-	.macro msgreceiveditem msg:req, item:req, amount=1, fanfare=MUS_LEVEL_UP
-	loadword 0, \msg
-	setorcopyvar VAR_0x8000, \item
-	setorcopyvar VAR_0x8001, \amount
-	setorcopyvar VAR_0x8002, \fanfare
-	callstd STD_RECEIVED_ITEM
-	.endm
-
-	@ Adds the specified item to the bag, then prints a message with fanfare. See description of msgreceiveditem.
-	.macro giveitem_msg msg:req, item:req, amount=1, fanfare=MUS_LEVEL_UP
-	additem \item, \amount
-	msgreceiveditem \msg, \item, \amount, \fanfare
-	.endm
-
-	@ Depends on the provided function. With the default argument, unlocks the specified entry in the Fame Checker.
-	.macro famechecker person:req, index:req, function=SetFlavorTextFlagFromSpecialVars
-	setvar VAR_0x8004, \person
-	setvar VAR_0x8005, \index
-	special \function
-	.endm
-
-	@ Sets the 'defeated' flag for all trainers in the specified gym.
-	.macro set_gym_trainers_frlg gym:req
-	setvar VAR_0x8008, \gym
-	call Common_EventScript_SetGymTrainers_Frlg
-	.endm
-
-	@ Prints a braille message, then waits for users input.
-	.macro braillemessage_wait text:req
-	setvar VAR_0x8006, 0
-	braillemessage \text
-	getbraillestringwidth \text
-	call EventScript_BrailleCursorWaitButton
-	.endm
+.endm

@@ -1,9 +1,10 @@
 {
-  "id": "MAP_NAVEL_ROCK_B1F",
+  "id": "MAP_NAVELROCK_B_1_F",
   "name": "NavelRock_B1F",
-  "layout": "LAYOUT_NAVEL_ROCK_B1F",
+  "layout": "LAYOUT_NAVEL_ROCK_B1F_FRLG",
   "music": "MUS_RG_SEVII_CAVE",
-  "region_map_section": "MAPSEC_NAVEL_ROCK",
+  "region": "REGION_KANTO",
+  "region_map_section": "MAPSEC_NAVEL_ROCK_FRLG",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_UNDERGROUND",
@@ -11,23 +12,24 @@
   "allow_escaping": false,
   "allow_running": true,
   "show_map_name": true,
+  "floor_number": 0,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": null,
+  "connections": 0,
   "object_events": [],
   "warp_events": [
     {
       "x": 4,
-      "y": 3,
+      "y": 2,
       "elevation": 3,
-      "dest_map": "MAP_NAVEL_ROCK_ENTRANCE",
+      "dest_map": "MAP_KANTO_NAVEL_ROCK_1_F",
       "dest_warp_id": "0"
     },
     {
-      "x": 18,
-      "y": 9,
+      "x": 11,
+      "y": 5,
       "elevation": 3,
-      "dest_map": "MAP_NAVEL_ROCK_FORK",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_HOENN_NAVEL_ROCK_FORK",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

@@ -1,0 +1,193 @@
+.global Four_Isla_Pokemon_Day_Care_MapScripts
+Four_Isla_Pokemon_Day_Care_MapScripts::
+	.byte 0
+
+.global Four_Isla_Pokemon_Day_Care_EventScript_DaycareWoman
+Four_Isla_Pokemon_Day_Care_EventScript_DaycareWoman::
+	lock
+	faceplayer
+	specialvar VAR_RESULT, GetDaycareState
+	goto_if_eq VAR_RESULT, DAYCARE_EGG_WAITING, Four_Isla_Pokemon_Day_Care_EggWaiting
+	goto_if_eq VAR_RESULT, DAYCARE_ONE_MON, Four_Isla_Pokemon_Day_Care_OneMonInDaycare
+	goto_if_eq VAR_RESULT, DAYCARE_TWO_MONS, Four_Isla_Pokemon_Day_Care_TwoMonsInDaycare
+	msgbox DayCare_Text_WouldYouLikeUsToRaiseMon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Four_Isla_Pokemon_Day_Care_GiveMonToRaise
+	msgbox DayCare_Text_FineThenComeAgain
+	release
+	end
+
+.global Four_Isla_Pokemon_Day_Care_GiveMonToRaise
+Four_Isla_Pokemon_Day_Care_GiveMonToRaise::
+	specialvar VAR_RESULT, CountPartyNonEggMons
+	goto_if_eq VAR_RESULT, 1, Four_Isla_Pokemon_Day_Care_OnlyOneMonInParty
+	msgbox DayCare_Text_WhichMonShouldWeRaise
+	fadescreen FADE_TO_BLACK
+	special ChooseSendDaycareMon
+	waitstate
+	goto_if_ge VAR_0x8004, PARTY_SIZE, Four_Isla_Pokemon_Day_Care_ComeAgain
+	specialvar VAR_RESULT, CountPartyAliveNonEggMons_IgnoreVar0x8004Slot
+	goto_if_eq VAR_RESULT, 0, Four_Isla_Pokemon_Day_Care_OnlyOneAliveMonInParty
+	specialvar VAR_0x8005, GetSelectedMonNicknameAndSpecies
+	waitse
+	playmoncry VAR_0x8005, CRY_MODE_NORMAL
+	msgbox DayCare_Text_WellRaiseYourMon
+	waitmoncry
+	special StoreSelectedPokemonInDaycare
+	callnative UpdateFollowingPokemon
+	incrementgamestat GAME_STAT_USED_DAYCARE
+	specialvar VAR_RESULT, GetDaycareState
+	goto_if_eq VAR_RESULT, DAYCARE_ONE_MON, Four_Isla_Pokemon_Day_Care_CanRaiseOneMore
+	release
+	end
+
+.global Four_Isla_Pokemon_Day_Care_ComeAgain
+Four_Isla_Pokemon_Day_Care_ComeAgain::
+	msgbox DayCare_Text_ComeAgain
+	release
+	end
+
+.global Four_Isla_Pokemon_Day_Care_CanRaiseOneMore
+Four_Isla_Pokemon_Day_Care_CanRaiseOneMore::
+	msgbox DayCare_Text_WeCanRaiseOneMore, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Four_Isla_Pokemon_Day_Care_GiveMonToRaise
+	goto Four_Isla_Pokemon_Day_Care_ComeAgain
+	end
+
+.global Four_Isla_Pokemon_Day_Care_OnlyOneMonInParty
+Four_Isla_Pokemon_Day_Care_OnlyOneMonInParty::
+	msgbox DayCare_Text_YouHaveJustOneMon
+	release
+	end
+
+.global Four_Isla_Pokemon_Day_Care_OnlyOneAliveMonInParty
+Four_Isla_Pokemon_Day_Care_OnlyOneAliveMonInParty::
+	msgbox DayCare_Text_WhatWillYouBattleWith
+	release
+	end
+
+.global Four_Isla_Pokemon_Day_Care_EggWaiting
+Four_Isla_Pokemon_Day_Care_EggWaiting::
+	msgbox DayCare_Text_HusbandWasLookingForYou
+	release
+	end
+
+.global Four_Isla_Pokemon_Day_Care_MonHasGrownXLevels
+Four_Isla_Pokemon_Day_Care_MonHasGrownXLevels::
+	msgbox DayCare_Text_YourMonHasGrownXLevels
+	return
+
+.global Four_Isla_Pokemon_Day_Care_DisplayLevelsGained
+Four_Isla_Pokemon_Day_Care_DisplayLevelsGained::
+	specialvar VAR_RESULT, GetNumLevelsGainedFromDaycare
+	call_if_ne VAR_RESULT, 0, Four_Isla_Pokemon_Day_Care_MonHasGrownXLevels
+	return
+
+.global Four_Isla_Pokemon_Day_Care_OneMonInDaycare
+Four_Isla_Pokemon_Day_Care_OneMonInDaycare::
+	msgbox DayCare_Text_GoodToSeeYou
+	setvar VAR_0x8004, 0
+	call Four_Isla_Pokemon_Day_Care_DisplayLevelsGained
+	msgbox DayCare_Text_WeCanRaiseOneMore, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Four_Isla_Pokemon_Day_Care_GiveMonToRaise
+	msgbox DayCare_Text_TakeYourMonBack, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Four_Isla_Pokemon_Day_Care_TryRetrieveMon
+	goto Four_Isla_Pokemon_Day_Care_ComeAgain
+	end
+
+.global Four_Isla_Pokemon_Day_Care_TryRetrieveMon
+Four_Isla_Pokemon_Day_Care_TryRetrieveMon::
+	specialvar VAR_RESULT, CalculatePlayerPartyCount
+	goto_if_eq VAR_RESULT, PARTY_SIZE, Four_Isla_Pokemon_Day_Care_NoRoomInParty
+	specialvar VAR_RESULT, GetDaycareState
+	setvar VAR_0x8004, 0
+	goto_if_eq VAR_RESULT, DAYCARE_ONE_MON, Four_Isla_Pokemon_Day_Care_CostPrompt
+	special ShowDaycareLevelMenu
+	waitstate
+	copyvar VAR_0x8004, VAR_RESULT
+	goto_if_eq VAR_RESULT, DAYCARE_EXITED_LEVEL_MENU, Four_Isla_Pokemon_Day_Care_ComeAgain
+	goto Four_Isla_Pokemon_Day_Care_CostPrompt
+	end
+
+.global Four_Isla_Pokemon_Day_Care_CostPrompt
+Four_Isla_Pokemon_Day_Care_CostPrompt::
+	special GetDaycareCost
+	msgbox DayCare_Text_ItWillCostX, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Four_Isla_Pokemon_Day_Care_CheckEnoughMoney
+	goto Four_Isla_Pokemon_Day_Care_ComeAgain
+	end
+
+.global Four_Isla_Pokemon_Day_Care_CheckEnoughMoney
+Four_Isla_Pokemon_Day_Care_CheckEnoughMoney::
+	specialvar VAR_RESULT, IsEnoughForCostInVar0x8005
+	goto_if_eq VAR_RESULT, TRUE, Four_Isla_Pokemon_Day_Care_RetrieveMon
+	msgbox DayCare_Text_NotEnoughMoney
+	release
+	end
+
+.global Four_Isla_Pokemon_Day_Care_RetrieveMon
+Four_Isla_Pokemon_Day_Care_RetrieveMon::
+	applymovement LOCALID_FOUR_ISLAND_DAYCARE_WOMAN, Four_Isla_Pokemon_Day_Care_Movement_RetrieveMon
+	waitmovement 0
+	specialvar VAR_RESULT, TakePokemonFromDaycare
+	special SubtractMoneyFromVar0x8005
+	playse SE_SHOP
+	msgbox DayCare_Text_HeresYourMon
+	waitse
+	playmoncry VAR_RESULT, CRY_MODE_NORMAL
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	msgbox DayCare_Text_TookBackMon
+	call EventScript_RestorePrevTextColor
+	waitmoncry
+	specialvar VAR_RESULT, GetDaycareState
+	goto_if_eq VAR_RESULT, DAYCARE_ONE_MON, Four_Isla_Pokemon_Day_Care_AskRetrieveOtherMon
+	goto Four_Isla_Pokemon_Day_Care_ComeAgain
+	end
+
+.global Four_Isla_Pokemon_Day_Care_AskRetrieveOtherMon
+Four_Isla_Pokemon_Day_Care_AskRetrieveOtherMon::
+	msgbox DayCare_Text_TakeOtherOneBackToo, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Four_Isla_Pokemon_Day_Care_TryRetrieveMon
+	goto Four_Isla_Pokemon_Day_Care_ComeAgain
+	end
+
+.global Four_Isla_Pokemon_Day_Care_NoRoomInParty
+Four_Isla_Pokemon_Day_Care_NoRoomInParty::
+	msgbox DayCare_Text_YourPartyIsFull
+	release
+	end
+
+.global Four_Isla_Pokemon_Day_Care_Movement_RetrieveMon
+Four_Isla_Pokemon_Day_Care_Movement_RetrieveMon::
+	delay_16
+	delay_16
+	face_right
+	delay_16
+	delay_16
+	face_left
+	delay_16
+	delay_16
+	face_up
+	walk_slow_up
+	set_invisible
+	delay_16
+	delay_16
+	delay_16
+	delay_16
+	delay_16
+	face_down
+	set_visible
+	walk_slow_down
+	step_end
+
+.global Four_Isla_Pokemon_Day_Care_TwoMonsInDaycare
+Four_Isla_Pokemon_Day_Care_TwoMonsInDaycare::
+	msgbox DayCare_Text_GoodToSeeYou
+	setvar VAR_0x8004, 0
+	call Four_Isla_Pokemon_Day_Care_DisplayLevelsGained
+	setvar VAR_0x8004, 1
+	call Four_Isla_Pokemon_Day_Care_DisplayLevelsGained
+	msgbox DayCare_Text_TakeYourMonBack, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Four_Isla_Pokemon_Day_Care_TryRetrieveMon
+	msgbox DayCare_Text_ComeAgain
+	release
+	end

@@ -1,0 +1,43 @@
+{
+  "id": "MAP_KANTO_CIUDAD_AZAFRAN_CONNECTION",
+  "name": "Ciudad_Azafran_Connection",
+  "layout": "LAYOUT_SAFFRON_CITY_CONNECTION",
+  "music": "MUS_RG_PEWTER",
+  "region": "REGION_KANTO",
+  "region_map_section": "MAPSEC_CIUDAD_AZAFRAN",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_PUEBLO",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_KANTO_RUTA_5",
+      "offset": 0,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_KANTO_RUTA_6",
+      "offset": 12,
+      "direction": "down"
+    },
+    {
+      "map": "MAP_KANTO_RUTA_7",
+      "offset": 10,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_KANTO_RUTA_8",
+      "offset": 10,
+      "direction": "right"
+    }
+  ],
+  "object_events": [],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": []
+}

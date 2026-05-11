@@ -1,0 +1,88 @@
+.global Kanto_Zona_Safari_West_MapScripts
+Kanto_Zona_Safari_West_MapScripts::
+	.byte 0
+
+.global SafariZone_West_EventScript_RestCasaSign
+SafariZone_West_EventScript_RestCasaSign::
+	msgbox SafariZone_West_Text_RestCasa, MSGBOX_SIGN
+	end
+
+.global SafariZone_West_EventScript_LostTeethNotice
+SafariZone_West_EventScript_LostTeethNotice::
+	msgbox SafariZone_West_Text_PleaseFindWardensLostTeeth, MSGBOX_SIGN
+	end
+
+.global SafariZone_West_EventScript_TrainerTips
+SafariZone_West_EventScript_TrainerTips::
+	msgbox SafariZone_West_Text_SearchForSecretCasa, MSGBOX_SIGN
+	end
+
+.global SafariZone_West_EventScript_AreaSign
+SafariZone_West_EventScript_AreaSign::
+	msgbox SafariZone_West_Text_AreaSign, MSGBOX_SIGN
+	end
+
+.global SafariZone_West_Text_RestCasa
+SafariZone_West_Text_RestCasa::
+	.string "REST HOUSE$"
+
+.global SafariZone_West_Text_PleaseFindWardensLostTeeth
+SafariZone_West_Text_PleaseFindWardensLostTeeth::
+	.string "REQUEST NOTICE\p"
+	.string "Please find the SAFARI WARDEN's\n"
+	.string "lost GOLD TEETH.\l"
+	.string "They're around here somewhere.\p"
+	.string "Reward offered!\n"
+	.string "Contact: WARDEN$"
+
+.global SafariZone_West_Text_SearchForSecretCasa
+SafariZone_West_Text_SearchForSecretCasa::
+	.string "TRAINER TIPS\p"
+	.string "Zone Exploration Campaign!\n"
+	.string "The Search for the SECRET HOUSE!$"
+
+.global SafariZone_West_Text_AreaSign
+SafariZone_West_Text_AreaSign::
+	.string "AREA 3\n"
+	.string "EAST: CENTER AREA$"
+
+
+.global Kanto_Zona_Safari_West_EventScript_AreaSign
+.global Kanto_Zona_Safari_West_EventScript_AreaSign
+Kanto_Zona_Safari_West_EventScript_AreaSign::
+goto SafariZone_West_EventScript_AreaSign
+
+.global Kanto_Zona_Safari_West_EventScript_ItemGoldTeeth
+.global Kanto_Zona_Safari_West_EventScript_ItemGoldTeeth
+Kanto_Zona_Safari_West_EventScript_ItemGoldTeeth::
+goto SafariZone_West_EventScript_ItemGoldTeeth
+
+.global Kanto_Zona_Safari_West_EventScript_ItemMaxPotion
+.global Kanto_Zona_Safari_West_EventScript_ItemMaxPotion
+Kanto_Zona_Safari_West_EventScript_ItemMaxPotion::
+goto SafariZone_West_EventScript_ItemMaxPotion
+
+.global Kanto_Zona_Safari_West_EventScript_ItemMaxRevive
+.global Kanto_Zona_Safari_West_EventScript_ItemMaxRevive
+Kanto_Zona_Safari_West_EventScript_ItemMaxRevive::
+goto SafariZone_West_EventScript_ItemMaxRevive
+
+.global Kanto_Zona_Safari_West_EventScript_ItemTM32
+.global Kanto_Zona_Safari_West_EventScript_ItemTM32
+Kanto_Zona_Safari_West_EventScript_ItemTM32::
+goto SafariZone_West_EventScript_ItemTM32
+
+.global Kanto_Zona_Safari_West_EventScript_LostTeethNotice
+.global Kanto_Zona_Safari_West_EventScript_LostTeethNotice
+Kanto_Zona_Safari_West_EventScript_LostTeethNotice::
+goto SafariZone_West_EventScript_LostTeethNotice
+
+.global Kanto_Zona_Safari_West_EventScript_RestHouseSign
+.global Kanto_Zona_Safari_West_EventScript_RestHouseSign
+Kanto_Zona_Safari_West_EventScript_RestHouseSign::
+goto SafariZone_West_EventScript_RestCasaSign
+
+.global Kanto_Zona_Safari_West_EventScript_TrainerTips
+.global Kanto_Zona_Safari_West_EventScript_TrainerTips
+Kanto_Zona_Safari_West_EventScript_TrainerTips::
+goto SafariZone_West_EventScript_TrainerTips

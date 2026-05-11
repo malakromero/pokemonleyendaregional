@@ -1,0 +1,49 @@
+Ruta_108_MapScripts::
+	.byte 0
+
+Ruta_108_EventScript_Jerome::
+	trainerbattle_single TRAINER_JEROME, Ruta_108_Text_JeromeIntro, Ruta_108_Text_JeromeDefeated
+	msgbox Ruta_108_Text_JeromePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_108_EventScript_Matthew::
+	trainerbattle_single TRAINER_MATTHEW, Ruta_108_Text_MatthewIntro, Ruta_108_Text_MatthewDefeated
+	msgbox Ruta_108_Text_MatthewPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_108_EventScript_Tara::
+	trainerbattle_single TRAINER_TARA, Ruta_108_Text_TaraIntro, Ruta_108_Text_TaraDefeated
+	msgbox Ruta_108_Text_TaraPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_108_EventScript_Missy::
+	trainerbattle_single TRAINER_MISSY, Ruta_108_Text_MissyIntro, Ruta_108_Text_MissyDefeated
+	msgbox Ruta_108_Text_MissyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_108_EventScript_Carolina::
+	trainerbattle_single TRAINER_CAROLINA, Ruta_108_Text_CarolinaIntro, Ruta_108_Text_CarolinaDefeated
+	msgbox Ruta_108_Text_CarolinaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_108_EventScript_Cory::
+	trainerbattle_single TRAINER_CORY_1, Ruta_108_Text_CoryIntro, Ruta_108_Text_CoryDefeated, Ruta_108_EventScript_CoryRegisterMatchCallAfterBattle
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Ruta_108_EventScript_CoryRematch
+	msgbox Ruta_108_Text_CoryPostBattle, MSGBOX_DEFAULT
+	release
+	end
+
+Ruta_108_EventScript_CoryRegisterMatchCallAfterBattle::
+	special PlayerFaceTrainerAfterBattle
+	waitmovement 0
+	msgbox Ruta_108_Text_CoryRegister, MSGBOX_DEFAULT
+	register_matchcall TRAINER_CORY_1
+	release
+	end
+
+Ruta_108_EventScript_CoryRematch::
+	trainerbattle_rematch TRAINER_CORY_1, Ruta_108_Text_CoryRematchIntro, Ruta_108_Text_CoryRematchDefeated
+	msgbox Ruta_108_Text_CoryRematchPostBattle, MSGBOX_AUTOCLOSE
+	end
+

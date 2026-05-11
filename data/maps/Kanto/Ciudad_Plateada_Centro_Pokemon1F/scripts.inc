@@ -1,0 +1,63 @@
+.global Ciudad_Plateada_Centro_Pokemon1F_MapScripts
+Ciudad_Plateada_Centro_Pokemon1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Ciudad_Plateada_Centro_Pokemon1F_OnTransition
+	map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume
+	.byte 0
+
+.global Ciudad_Plateada_Centro_Pokemon1F_OnTransition
+Ciudad_Plateada_Centro_Pokemon1F_OnTransition::
+	setworldmapflag FLAG_WORLD_MAP_KANTO_CIUDAD_PLATEADA_CENTRO_POKEMON_1F
+	end
+
+.global Ciudad_Plateada_Centro_Pokemon1F_EventScript_Jigglypuff
+Ciudad_Plateada_Centro_Pokemon1F_EventScript_Jigglypuff::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_JIGGLYPUFF, CRY_MODE_NORMAL
+	msgbox Ciudad_Plateada_Centro_Pokemon1F_Text_Jigglypuff
+	waitmoncry
+	release
+	end
+
+.global Ciudad_Plateada_Centro_Pokemon1F_EventScript_Gentleman
+Ciudad_Plateada_Centro_Pokemon1F_EventScript_Gentleman::
+	msgbox Ciudad_Plateada_Centro_Pokemon1F_Text_Gentleman, MSGBOX_NPC
+	end
+
+.global Ciudad_Plateada_Centro_Pokemon1F_EventScript_Youngster
+Ciudad_Plateada_Centro_Pokemon1F_EventScript_Youngster::
+	msgbox Ciudad_Plateada_Centro_Pokemon1F_Text_Youngster, MSGBOX_NPC
+	end
+
+.global Ciudad_Plateada_Centro_Pokemon1F_EventScript_GBAKid1
+Ciudad_Plateada_Centro_Pokemon1F_EventScript_GBAKid1::
+	msgbox Ciudad_Plateada_Centro_Pokemon1F_Text_GBAKid1, MSGBOX_NPC
+	end
+
+.global Ciudad_Plateada_Centro_Pokemon1F_EventScript_GBAKid2
+Ciudad_Plateada_Centro_Pokemon1F_EventScript_GBAKid2::
+	msgbox Ciudad_Plateada_Centro_Pokemon1F_Text_GBAKid2, MSGBOX_NPC
+	end
+
+Ciudad_Plateada_Centro_Pokemon1F_Text_Jigglypuff: .string "Pu-pu-pu!$"
+Ciudad_Plateada_Centro_Pokemon1F_Text_Gentleman: .string "Gentleman in Pewter.$"
+Ciudad_Plateada_Centro_Pokemon1F_Text_Youngster: .string "Youngster in Pewter.$"
+Ciudad_Plateada_Centro_Pokemon1F_Text_GBAKid1: .string "I'm playing GBA.$"
+Ciudad_Plateada_Centro_Pokemon1F_Text_GBAKid2: .string "Me too!$"
+
+.global Ciudad_Plateada_Centro_Pokemon1F_EventScript_Woman
+Ciudad_Plateada_Centro_Pokemon1F_EventScript_Woman::
+	msgbox Ciudad_Plateada_Centro_Pokemon1F_Text_Woman, MSGBOX_NPC
+	end
+
+Ciudad_Plateada_Centro_Pokemon1F_Text_Woman: .string "Woman in Pewter.$"
+
+.global Ciudad_Plateada_Centro_Pokemon1F_EventScript_Nurse
+Ciudad_Plateada_Centro_Pokemon1F_EventScript_Nurse::
+	setvar VAR_0x800B, LOCALID_NURSE
+	call Common_EventScript_PkmnCenterNurse
+	waitmessage
+	waitbuttonpress
+	release
+	end

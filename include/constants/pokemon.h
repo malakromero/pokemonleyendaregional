@@ -400,3 +400,8 @@ enum ShinyMode {
 #endif
 
 #endif // GUARD_CONSTANTS_POKEMON_H
+
+// Johto Starters
+#define STARTER_CHIKORITA 0
+#define STARTER_CYNDAQUIL 1
+#define STARTER_TOTODILE  2

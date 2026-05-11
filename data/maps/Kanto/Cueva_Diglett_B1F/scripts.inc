@@ -1,0 +1,9 @@
+.global Cueva_Diglett_B1F_MapScripts
+Cueva_Diglett_B1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, DiglettsCave_B1F_OnTransition
+	.byte 0
+
+.global DiglettsCave_B1F_OnTransition
+DiglettsCave_B1F_OnTransition::
+	setworldmapflag FLAG_WORLD_MAP_DIGLETTS_CAVE_B_1_F
+	end

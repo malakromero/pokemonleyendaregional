@@ -2195,7 +2195,7 @@
 	1:
 	.endm
 
-	@ Tries to increase or decrease a battler's stat's stat stage by a specified amount. If impossible, jumps to \script.
+	@ Tries to increase or decrease a battlers stats stat stage by a specified amount. If impossible, jumps to \script.
 	.macro modifybattlerstatstage battler:req, stat:req, mode:req, amount:req, script:req, animation:req, customString
 
 	@ \mode parameters

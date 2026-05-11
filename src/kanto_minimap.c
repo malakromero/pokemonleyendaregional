@@ -3,7 +3,6 @@
 #include "decompress.h"
 #include "palette.h"
 #include "window.h"
-#include "region_select.h"
 
 // Declaraciones externas de los recursos generados
 extern const u32 gKantoRegionMapTiles[];

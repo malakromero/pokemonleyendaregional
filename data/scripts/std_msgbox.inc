@@ -66,6 +66,9 @@ Std_MsgboxPokenav:
 	waitmessage
 	return
 
+EventScript_Return::
+	return
+
 EventScript_UnusedReturn:
 	return
 

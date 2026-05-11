@@ -1,0 +1,13 @@
+.global Four_Isla_Icefall_Cave1F_MapScripts
+Four_Isla_Icefall_Cave1F_MapScripts::
+	.byte 0
+
+.global Four_Isla_Icefall_Cave1F_EventScript_ItemUltraBall
+Four_Isla_Icefall_Cave1F_EventScript_ItemUltraBall::
+	finditem ITEM_ULTRA_BALL
+	end
+
+.global Four_Isla_Icefall_Cave1F_EventScript_ItemHM07
+Four_Isla_Icefall_Cave1F_EventScript_ItemHM07::
+	finditem ITEM_HM07
+	end

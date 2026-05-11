@@ -1,0 +1,114 @@
+Pueblo_Primavera_Professor_Elms_Lab_MapScripts::
+	.byte 0
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_Elm::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_Elm_NoHatchedEggMon::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_Elm_GiveEverstone::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_ElmIntroduction::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_ElmBeggingLoop::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_ElmPostBegging::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_ElmWaitDontGo::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_Chikorita::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_Totodile::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_Cyndaquil::
+	end
+
+NewBarkTown_EventScript_PokeBallMain::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_AidePotion1::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_AidePotion2::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_AidePotion3::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_AidePotionMain::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_Officer1::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_Officer2::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_Officer3::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_OfficerMain::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_Officer_NameRival::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_AideBalls1::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_AideBalls2::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_AideBalls3::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_AideBallsMain::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_Aide::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_OpenWindow::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_HealingMachine::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_ElmsPC::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_TrashCan::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_Shelf1::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_Shelf2::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_Shelf3::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_EventScript_Shelf4::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_Text_ElmThis::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_Text_Elm_HasThatEggHatched::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_Text_Aide_AlwaysBusy::
+	end
+
+Pueblo_Primavera_Professor_Elms_Lab_Text_ShelfIntro::
+	end
+

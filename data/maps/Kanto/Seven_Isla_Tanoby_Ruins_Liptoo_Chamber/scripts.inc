@@ -1,0 +1,9 @@
+.global Seven_Isla_Tanoby_Ruins_Liptoo_Chamber_MapScripts
+Seven_Isla_Tanoby_Ruins_Liptoo_Chamber_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Seven_Isla_TanobyRuins_LiptooChamber_OnTransition
+	.byte 0
+
+.global Seven_Isla_TanobyRuins_LiptooChamber_OnTransition
+Seven_Isla_TanobyRuins_LiptooChamber_OnTransition::
+	call EventScript_TryDarkenRuins
+	end

@@ -16,6 +16,16 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ChrisFishin
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ChrisWatering;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ChrisDecorating;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ChrisUnderwater;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GoldNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GoldMachBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GoldAcroBike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GoldSurfing;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GoldFieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GoldFishing;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GoldWatering;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GoldDecorating;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GoldUnderwater;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Silver;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MalakNormal;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MalakMachBike;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MalakAcroBike;
@@ -818,6 +828,43 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_DEOXYS_N]                 = &gObjectEventGraphicsInfo_DeoxysN,
     [OBJ_EVENT_GFX_SS_ANNE]                  = &gObjectEventGraphicsInfo_SSAnne,
 #endif // IS_FRLG
+    [OBJ_EVENT_GFX_MALAK_NORMAL]             = &gObjectEventGraphicsInfo_MalakNormal,
+    [OBJ_EVENT_GFX_MALAK_MACH_BIKE]          = &gObjectEventGraphicsInfo_MalakMachBike,
+    [OBJ_EVENT_GFX_MALAK_ACRO_BIKE]          = &gObjectEventGraphicsInfo_MalakAcroBike,
+    [OBJ_EVENT_GFX_MALAK_SURFING]            = &gObjectEventGraphicsInfo_MalakSurfing,
+    [OBJ_EVENT_GFX_MALAK_FIELD_MOVE]         = &gObjectEventGraphicsInfo_MalakFieldMove,
+    [OBJ_EVENT_GFX_MALAK_FISHING]            = &gObjectEventGraphicsInfo_MalakFishing,
+    [OBJ_EVENT_GFX_MALAK_WATERING]           = &gObjectEventGraphicsInfo_MalakWatering,
+    [OBJ_EVENT_GFX_MALAK_DECORATING]         = &gObjectEventGraphicsInfo_MalakDecorating,
+    [OBJ_EVENT_GFX_MALAK_UNDERWATER]         = &gObjectEventGraphicsInfo_MalakUnderwater,
+    [OBJ_EVENT_GFX_BLUE_P_NORMAL]            = &gObjectEventGraphicsInfo_BluePNormal,
+    [OBJ_EVENT_GFX_BLUE_P_MACH_BIKE]         = &gObjectEventGraphicsInfo_BluePMachBike,
+    [OBJ_EVENT_GFX_BLUE_P_ACRO_BIKE]         = &gObjectEventGraphicsInfo_BluePAcroBike,
+    [OBJ_EVENT_GFX_BLUE_P_SURFING]           = &gObjectEventGraphicsInfo_BluePSurfing,
+    [OBJ_EVENT_GFX_BLUE_P_FIELD_MOVE]        = &gObjectEventGraphicsInfo_BluePFieldMove,
+    [OBJ_EVENT_GFX_BLUE_P_FISHING]           = &gObjectEventGraphicsInfo_BluePFishing,
+    [OBJ_EVENT_GFX_BLUE_P_WATERING]          = &gObjectEventGraphicsInfo_BluePWatering,
+    [OBJ_EVENT_GFX_BLUE_P_DECORATING]        = &gObjectEventGraphicsInfo_BluePDecorating,
+    [OBJ_EVENT_GFX_BLUE_P_UNDERWATER]        = &gObjectEventGraphicsInfo_BluePUnderwater,
+    [OBJ_EVENT_GFX_CHRIS_NORMAL]             = &gObjectEventGraphicsInfo_ChrisNormal,
+    [OBJ_EVENT_GFX_CHRIS_MACH_BIKE]          = &gObjectEventGraphicsInfo_ChrisMachBike,
+    [OBJ_EVENT_GFX_CHRIS_ACRO_BIKE]          = &gObjectEventGraphicsInfo_ChrisAcroBike,
+    [OBJ_EVENT_GFX_CHRIS_SURFING]            = &gObjectEventGraphicsInfo_ChrisSurfing,
+    [OBJ_EVENT_GFX_CHRIS_FIELD_MOVE]         = &gObjectEventGraphicsInfo_ChrisFieldMove,
+    [OBJ_EVENT_GFX_CHRIS_FISHING]            = &gObjectEventGraphicsInfo_ChrisFishing,
+    [OBJ_EVENT_GFX_CHRIS_WATERING]           = &gObjectEventGraphicsInfo_ChrisWatering,
+    [OBJ_EVENT_GFX_CHRIS_DECORATING]         = &gObjectEventGraphicsInfo_ChrisDecorating,
+    [OBJ_EVENT_GFX_CHRIS_UNDERWATER]         = &gObjectEventGraphicsInfo_ChrisUnderwater,
+    [OBJ_EVENT_GFX_GOLD_NORMAL]              = &gObjectEventGraphicsInfo_GoldNormal,
+    [OBJ_EVENT_GFX_GOLD_MACH_BIKE]           = &gObjectEventGraphicsInfo_GoldMachBike,
+    [OBJ_EVENT_GFX_GOLD_ACRO_BIKE]           = &gObjectEventGraphicsInfo_GoldAcroBike,
+    [OBJ_EVENT_GFX_GOLD_SURFING]             = &gObjectEventGraphicsInfo_GoldSurfing,
+    [OBJ_EVENT_GFX_GOLD_FIELD_MOVE]          = &gObjectEventGraphicsInfo_GoldFieldMove,
+    [OBJ_EVENT_GFX_GOLD_FISHING]             = &gObjectEventGraphicsInfo_GoldFishing,
+    [OBJ_EVENT_GFX_GOLD_WATERING]            = &gObjectEventGraphicsInfo_GoldWatering,
+    [OBJ_EVENT_GFX_GOLD_DECORATING]          = &gObjectEventGraphicsInfo_GoldDecorating,
+    [OBJ_EVENT_GFX_GOLD_UNDERWATER]          = &gObjectEventGraphicsInfo_GoldUnderwater,
+    [OBJ_EVENT_GFX_SILVER]                   = &gObjectEventGraphicsInfo_Silver,
 };
 
 const struct ObjectEventGraphicsInfo *const gMauvilleOldManGraphicsInfoPointers[] = {

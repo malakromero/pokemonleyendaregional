@@ -1,0 +1,83 @@
+Ruta_125_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Ruta_125_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, Ruta_125_OnLoad
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Ruta_125_OnFrame
+	.byte 0
+
+Ruta_125_OnTransition:
+	call_if_set FLAG_SYS_WEATHER_CTRL, Common_EventScript_SetAbnormalWeather
+	call_if_eq VAR_SHOULD_END_ABNORMAL_WEATHER, 1, AbnormalWeather_EventScript_HideMapNamePopup
+	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_RUTA_125_WEST, AbnormalWeather_StartKyogreWeather
+	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_RUTA_125_EAST, AbnormalWeather_StartKyogreWeather
+	end
+
+Ruta_125_OnLoad:
+	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_RUTA_125_WEST, AbnormalWeather_EventScript_PlaceTilesRuta_125West
+	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_RUTA_125_EAST, AbnormalWeather_EventScript_PlaceTilesRuta_125East
+	end
+
+Ruta_125_OnFrame:
+	map_script_2 VAR_SHOULD_END_ABNORMAL_WEATHER, 1, AbnormalWeather_EventScript_EndEventAndCleanup_1
+	.2byte 0
+
+Ruta_125_EventScript_Nolen::
+	trainerbattle_single TRAINER_NOLEN, Ruta_125_Text_NolenIntro, Ruta_125_Text_NolenDefeat
+	msgbox Ruta_125_Text_NolenPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_125_EventScript_Stan::
+	trainerbattle_single TRAINER_STAN, Ruta_125_Text_StanIntro, Ruta_125_Text_StanDefeat
+	msgbox Ruta_125_Text_StanPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_125_EventScript_Tanya::
+	trainerbattle_single TRAINER_TANYA, Ruta_125_Text_TanyaIntro, Ruta_125_Text_TanyaDefeat
+	msgbox Ruta_125_Text_TanyaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_125_EventScript_Sharon::
+	trainerbattle_single TRAINER_SHARON, Ruta_125_Text_SharonIntro, Ruta_125_Text_SharonDefeat
+	msgbox Ruta_125_Text_SharonPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_125_EventScript_Ernest::
+	trainerbattle_single TRAINER_ERNEST_1, Ruta_125_Text_ErnestIntro, Ruta_125_Text_ErnestDefeat, Ruta_125_EventScript_RegisterErnest
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, Ruta_125_EventScript_RematchErnest
+	msgbox Ruta_125_Text_ErnestPostBattle, MSGBOX_DEFAULT
+	release
+	end
+
+Ruta_125_EventScript_RegisterErnest::
+	special PlayerFaceTrainerAfterBattle
+	waitmovement 0
+	msgbox Ruta_125_Text_ErnestRegister, MSGBOX_DEFAULT
+	register_matchcall TRAINER_ERNEST_1
+	release
+	end
+
+Ruta_125_EventScript_RematchErnest::
+	trainerbattle_rematch TRAINER_ERNEST_1, Ruta_125_Text_ErnestRematchIntro, Ruta_125_Text_ErnestRematchDefeat
+	msgbox Ruta_125_Text_ErnestRematchPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_125_EventScript_Kim::
+	trainerbattle_double TRAINER_KIM_AND_IRIS, Ruta_125_Text_KimIntro, Ruta_125_Text_KimDefeat, Ruta_125_Text_KimNotEnoughMons
+	msgbox Ruta_125_Text_KimPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_125_EventScript_Iris::
+	trainerbattle_double TRAINER_KIM_AND_IRIS, Ruta_125_Text_IrisIntro, Ruta_125_Text_IrisDefeat, Ruta_125_Text_IrisNotEnoughMons
+	msgbox Ruta_125_Text_IrisPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_125_EventScript_Presley::
+	trainerbattle_single TRAINER_PRESLEY, Ruta_125_Text_PresleyIntro, Ruta_125_Text_PresleyDefeat
+	msgbox Ruta_125_Text_PresleyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+Ruta_125_EventScript_Auron::
+	trainerbattle_single TRAINER_AURON, Ruta_125_Text_AuronIntro, Ruta_125_Text_AuronDefeat
+	msgbox Ruta_125_Text_AuronPostBattle, MSGBOX_AUTOCLOSE
+	end
+

@@ -1,0 +1,23 @@
+.global Ruta_2Bosque_Verde_North_Entrada_MapScripts
+Ruta_2Bosque_Verde_North_Entrada_MapScripts::
+	.byte 0
+
+.global Ruta_2Bosque_Verde_North_Entrada_EventScript_Youngster
+Ruta_2Bosque_Verde_North_Entrada_EventScript_Youngster::
+	msgbox Ruta_2Bosque_Verde_North_Entrada_Text_Youngster, MSGBOX_NPC
+	end
+
+.global Ruta_2Bosque_Verde_North_Entrada_EventScript_OldMan
+Ruta_2Bosque_Verde_North_Entrada_EventScript_OldMan::
+	msgbox Ruta_2Bosque_Verde_North_Entrada_Text_OldMan, MSGBOX_NPC
+	end
+
+Ruta_2Bosque_Verde_North_Entrada_Text_Youngster: .string "Youngster.$"
+Ruta_2Bosque_Verde_North_Entrada_Text_OldMan: .string "Old Man.$"
+
+.global Ruta_2Bosque_Verde_North_Entrada_EventScript_CooltrainerF
+Ruta_2Bosque_Verde_North_Entrada_EventScript_CooltrainerF::
+	msgbox Ruta_2Bosque_Verde_North_Entrada_Text_CooltrainerF, MSGBOX_NPC
+	end
+
+Ruta_2Bosque_Verde_North_Entrada_Text_CooltrainerF: .string "I'm a cooltrainer.$"

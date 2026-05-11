@@ -637,7 +637,7 @@
 
 	@ NOTE: This function is different on expansion compared to pret
 	.macro invert_screen_color priority=2, scenery:req
-	@ NOTE: These generate 0x000 or 0x101 to match, but the code checks for '& 0x100'.
+	@ NOTE: These generate 0x000 or 0x101 to match, but the code checks for & 0x100.
 	createvisualtask AnimTask_InvertScreenColor, \priority, \scenery
 	.endm
 
